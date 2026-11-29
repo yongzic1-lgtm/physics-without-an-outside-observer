@@ -78,7 +78,7 @@ for S in evens:
 maxent = all(np.allclose(state[S].reshape(4, 4) @ state[S].reshape(4, 4).conj().T, I4 / 4) for S in evens)
 odd_empty = all(np.allclose(np.prod([1 + 0j] + [1]), 1) for _ in [0])
 check(len(state) == 16 and maxent and abs(abs(np.vdot(state[0], Omega)) - 1) < 1e-12,
-      "the joint eigenstates are sixteen pair states |S>, S the even subset of {1..5} on which the eigenvalue is -1; "
+      "the joint eigenstates are sixteen pair states |R>, R the even subset of {1..5} on which the eigenvalue is -1; "
       "all sixteen are maximally entangled; |empty> = Omega")
 signs = {}
 for S in evens:
@@ -100,8 +100,19 @@ for S in evens:
         a4 = signs[(S3, t)]
         sq.append(a1 * a2 * a3 * a4)
 check(all(abs(x + 1) < 1e-9 for x in sq),
-      "an observable gamma_t of one party takes |S> to a phase times |S + complement of t>; around every four-cycle "
+      "an observable gamma_t of one party takes |R> to a phase times |R + complement of t>; around every four-cycle "
       "(edges s, t, s, t) the phases multiply to -1: gamma_t gamma_s gamma_t gamma_s = -I")
+ebasis = [Omega] + [1j * np.kron(g[t], I4) @ Omega for t in range(5)]
+ok = np.allclose(np.array([[np.vdot(x, y) for y in ebasis] for x in ebasis]), np.eye(6))
+ok &= all(np.allclose(x.reshape(4, 4), -x.reshape(4, 4).T) for x in ebasis)
+for _ in range(300):
+    xi = rng.normal(size=6) + 1j * rng.normal(size=6)
+    xi /= np.linalg.norm(xi)
+    M6 = sum(xi[a] * ebasis[a] for a in range(6)).reshape(4, 4)
+    rho1, rho2 = M6 @ M6.conj().T, M6.T @ M6.conj()                  # reduced states of the two parties
+    ok &= abs(np.trace(rho1 @ rho2).real - (0.5 - abs(np.sum(xi ** 2)) ** 2 / 4)) < 1e-12
+check(ok, "the six pair states e_0 = Omega, e_t = i (gamma_t (x) I) Omega are orthonormal and antisymmetric, and for a unit "
+          "xi = sum xi_a e_a the overlap Tr(rho_1 rho_2) of the two reduced states is 1/2 - |q|^2/4, q = sum xi_a^2")
 
 # ---------------------------------------------------------------- correlations, CHSH, Tsirelson
 C = np.array([[np.vdot(Omega, np.kron(g[s], g[t]) @ Omega) for t in range(5)] for s in range(5)])
@@ -144,11 +155,19 @@ for _ in range(4000):
 check(loc == 2 and best <= 2 * math.sqrt(2) + 1e-12,
       "every assignment of predetermined values +-1 gives |S| <= 2; over 4000 random settings in R^5 the quantum "
       "S stays below 2 sqrt 2 (largest found %.6f)" % best)
-th = np.linspace(0, math.pi / 2, 7)
-Scurve = 3 * np.cos(th) - np.cos(3 * th)
-check(abs(max(3 * math.cos(x) - math.cos(3 * x) for x in np.linspace(0, math.pi / 2, 100001)) - 2 * math.sqrt(2)) < 1e-9,
-      "with the settings a, b, a', b' at successive angles theta in one plane, S(theta) = 3 cos(theta) - cos(3 theta), "
-      "largest at theta = pi/4")
+psi_m = np.array([0, 1, -1, 0], dtype=complex) / math.sqrt(2)       # the singlet of two spins
+ok = True
+for t in np.linspace(0, math.pi / 2, 91):
+    u = lambda k: math.cos(k * t) * e[0] + math.sin(k * t) * e[1]     # a' at 0, b at t, a at 2t, b' at 3t
+    Sop = np.kron(obs(u(2)), obs(u(1)) + obs(u(3))) + np.kron(obs(u(0)), obs(u(1)) - obs(u(3)))
+    ok &= abs(np.vdot(Omega, Sop @ Omega).real - (3 * math.cos(t) - math.cos(3 * t))) < 1e-12
+    sp = lambda k: math.cos(k * t) * s1 + math.sin(k * t) * s3        # spin component in the x-z plane
+    Ssg = np.kron(sp(2), sp(1) + sp(3)) + np.kron(sp(0), sp(1) - sp(3))
+    ok &= abs(np.vdot(psi_m, Ssg @ psi_m).real + (3 * math.cos(t) - math.cos(3 * t))) < 1e-12
+ok &= abs(3 * math.cos(math.pi / 4) - math.cos(3 * math.pi / 4) - 2 * math.sqrt(2)) < 1e-12
+ok &= max(3 * math.cos(x) - math.cos(3 * x) for x in np.linspace(0, math.pi / 2, 100001)) <= 2 * math.sqrt(2) + 1e-12
+check(ok, "with the settings a', b, a, b' at successive angles theta in one plane, S(theta) computed at 91 angles is "
+          "3 cos(theta) - cos(3 theta) in Omega and its negative in the singlet, largest in modulus at theta = pi/4, 2 sqrt 2")
 
 # ---------------------------------------------------------------- the fifteen observables and the square
 ops = {}
@@ -166,6 +185,14 @@ check(len(ops) == 15 and all(np.allclose(O, O.conj().T) and np.allclose(O @ O, I
       and all(epsO[k] == (1 if len(k) == 1 else -1) for k in ops),
       "the fifteen observables gamma_s and i gamma_s gamma_t (values +-1) are each perfectly correlated between the two "
       "parties in Omega: (O (x) O) Omega = +Omega for the five gamma_s, -Omega for the ten i gamma_s gamma_t")
+ok = all(np.allclose(Kth @ O.conj(), -O @ Kth) for k, O in ops.items() if len(k) == 2)
+ok &= all(np.allclose(Kth @ O.conj(), O @ Kth) for k, O in ops.items() if len(k) == 1)
+for k, O in ops.items():
+    if len(k) == 2:
+        Pp, Pm = (I4 + O) / 2, (I4 - O) / 2
+        ok &= np.allclose(Kth @ Pp.conj() @ np.linalg.inv(Kth), Pm)
+check(ok, "the role map commutes with the five gamma_s and anticommutes with the ten i gamma_s gamma_t: Theta exchanges "
+          "the two eigenspaces of each i gamma_s gamma_t")
 keys = list(ops)
 comm = lambda k1, k2: np.allclose(ops[k1] @ ops[k2], ops[k2] @ ops[k1])
 triples = []
