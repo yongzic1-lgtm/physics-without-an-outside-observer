@@ -1,0 +1,25 @@
+[ok] five Hermitian 4 x 4 matrices that anticommute pairwise, with product gamma_1 ... gamma_5 = I
+[ok] the five pair observables gamma_s (x) gamma_s commute
+[ok] one pair state Omega with eigenvalue +1 for all five; it is antisymmetric and maximally entangled (reduced state I/4)
+[ok] the role map Theta w = 2 Omega conj(w) is antiunitary with Theta^2 = -I and commutes with the five
+[ok] for every state v and every orthonormal basis w_b of detector states: p = |<Theta w_b|v>|^2 = 4 |<Omega|v (x) w_b>|^2, the four probabilities sum to one, and <Theta v|v> = 0 (v and Theta v a Kramers pair)
+[ok] the joint eigenstates are sixteen pair states |S>, S the even subset of {1..5} on which the eigenvalue is -1; all sixteen are maximally entangled; |empty> = Omega
+[ok] an observable gamma_t of one party takes |S> to a phase times |S + complement of t>; around every four-cycle (edges s, t, s, t) the phases multiply to -1: gamma_t gamma_s gamma_t gamma_s = -I
+[ok] <Omega| gamma_s (x) gamma_t |Omega> = delta_st
+[ok] for unit vectors a, b in R^5 the observables a.gamma have the values +-1 and E(a, b) = a.b in Omega
+[ok] with b' orthogonal to b, a = (b + b')/sqrt 2 and a' = (b - b')/sqrt 2: S = 2 sqrt 2 = 2.828427, the norm of the CHSH operator (Tsirelson's bound)
+[ok] S^2 = 4 - [A, A'] (x) [B, B'] for the CHSH operator
+[ok] every assignment of predetermined values +-1 gives |S| <= 2; over 4000 random settings in R^5 the quantum S stays below 2 sqrt 2 (largest found 2.669302)
+[ok] with the settings a, b, a', b' at successive angles theta in one plane, S(theta) = 3 cos(theta) - cos(3 theta), largest at theta = pi/4
+[ok] the fifteen observables gamma_s and i gamma_s gamma_t (values +-1) are each perfectly correlated between the two parties in Omega: (O (x) O) Omega = +Omega for the five gamma_s, -Omega for the ten i gamma_s gamma_t
+[ok] fifteen commuting triples {gamma_e, i gamma_a gamma_b, i gamma_c gamma_d} ({a,b,c,d,e} = {1..5}), each with product +-I; each observable lies in three of them
+[ok] the fifteen triples contain 10 three-by-three squares (Mermin-Peres squares; each found once with rows and columns exchanged), and in every one the six products multiply to -1: no assignment of values +-1 to the nine observables satisfies the six product rules
+   one square (rows and columns commute; product of each row and column):
+     g1           i g4 g5      i g2 g3      | -1
+     i g3 g5      g2           i g1 g4      | -1
+     i g2 g4      i g1 g3      g5           | +1
+     column products: +1, +1, -1
+[ok] the printed square: its row and column products as stated
+[ok] the table of detection probabilities has rank 16 for one system (the dimension of its operators) and 256 for a pair: the dimension of the description equals the rank
+
+18 statements, all hold

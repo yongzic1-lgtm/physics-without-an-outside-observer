@@ -1,0 +1,130 @@
+% Supplementary Information to the AP 40025 term paper. Build: xelatex SI.tex (twice).
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{booktabs,array}
+\usepackage[numbers,super,sort&compress]{natbib}
+\setlength{\bibsep}{0pt plus 0.3pt}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\titleformat{\section}{\large\bfseries}{S\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.6ex plus .2ex}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\newcommand{\Tr}{\operatorname{Tr}}
+\emergencystretch=2em
+\hypersetup{pdftitle={EPR Paradox and Bell's Inequality: Supplementary Information},pdfauthor={CHEN Yongzi}}
+\begin{document}
+
+\begin{center}
+{\large Supplementary Information}\\[3pt]
+{\LARGE\bfseries EPR Paradox and Bell's Inequality\par}
+\vspace{3pt}
+{\large\itshape When the detector is a system of the same kind\par}
+\vspace{6pt}
+CHEN Yongzi\quad\textperiodcentered\quad AP 40025 Term Paper, Topic 14
+\end{center}
+
+\noindent This supplement gives the derivations behind Section~3.5 and Section~4.3 of the paper. Sections S1 to S4 are self-contained; Section S5 summarizes the solution for the couplings, whose complete proofs are in the manuscript and its supplement;\cite{Chen2026} Section S6 lists the numerical checks.
+
+\section{The detection amplitude and the role map}
+\emph{Amplitude.} A detection of a system in the state $v$ by a detector in the state $w$, both in $\mathcal H=\mathbb C^n$, is an outcome of the pair, and its amplitude is linear in $v\otimes w$: $\langle\Theta w|v\rangle=w^{\top}K^\dagger v$ for a matrix $K$, with $\Theta w=K\bar w$ antiunitary. For an orthonormal basis $\{w_b\}$ of detector states,
+\begin{equation}
+ \textstyle\sum_b|\langle\Theta w_b|v\rangle|^2=\sum_b|\langle\bar w_b,K^\dagger v\rangle|^2=\|K^\dagger v\|^2 ,
+\end{equation}
+which equals one for every unit $v$ exactly when $K$ is unitary. The effects are then the states $E_b=|\Theta w_b\rangle\langle\Theta w_b|$ with weights $\lambda_b=1$. With $\Omega=n^{-1/2}\sum_{ij}K_{ij}|i\rangle|j\rangle$,
+\begin{equation}
+ \langle\Omega|v\otimes w\rangle=n^{-1/2}\,v^{\top}\bar K w=n^{-1/2}\,w^{\top}K^\dagger v ,\qquad\text{so}\qquad \langle\Theta w|v\rangle=\sqrt n\,\langle\Omega|v\otimes w\rangle ,
+\end{equation}
+Eq.~(8) of the paper. Both reduced states of $\Omega$ are $KK^\dagger/n=I/n$: $\Omega$ is maximally entangled, and $\Theta$ maps the state found for one member to the state found for the other.
+
+\emph{Role map.} By A2 no state is distinguished, so $|\langle\Theta v|v\rangle|=|v^{\top}K^\dagger v|$ is the same for every unit $v$. The quadratic form $v^{\top}Qv$, with $Q$ the symmetric part of $K^\dagger$, vanishes on some unit vector when $n\ge2$ (over $\mathbb C$ every quadratic form in two or more variables has a nonzero zero). A constant modulus therefore forces $v^{\top}Qv=0$ for all $v$, so $Q=0$ and $K^{\top}=-K$. Then $\bar K=(K^{\top})^{-1}=-K^{-1}$ for unitary $K$, and
+\begin{equation}
+ \Theta^2w=K\overline{K\bar w}=K\bar Kw=-w ,\qquad \langle\Theta v|v\rangle=0 ,
+\end{equation}
+Eq.~(9): $v$ and $\Theta v$ are orthogonal, a Kramers pair, and $\Omega$ is antisymmetric.
+
+\emph{Dimension and observables.} Which system is the detector is a label (A2), so an outcome projector $P$ that contains $v$ contains $\Theta v$: $P\Theta=\Theta P$, and such projectors have even rank. The smallest one containing $v$ is $P_v=|v\rangle\langle v|+|\Theta v\rangle\langle\Theta v|$. Its complement is an outcome of the same kind, $P_{v'}$, and $I=P_v+P_{v'}$ gives $n=4$. For $n=4$ the traceless Hermitian $X$ with $X\Theta=\Theta X$ form a real space of dimension five on which $X^2=\frac14\Tr(X^2)\,I$; the observables $P_v-P_{v'}$ are its unit vectors, and an orthonormal basis $\gamma_1,\dots,\gamma_5$ obeys
+\begin{equation}
+ \gamma_s\gamma_t+\gamma_t\gamma_s=2\delta_{st}I ,\qquad \gamma_1\gamma_2\gamma_3\gamma_4\gamma_5=\pm I ,
+\end{equation}
+with the sign a choice of orientation, taken as $+$. A representation, used in Section S6, is $\gamma_1=\sigma_x\otimes I$, $\gamma_2=\sigma_y\otimes I$, $\gamma_3=\sigma_z\otimes\sigma_x$, $\gamma_4=\sigma_z\otimes\sigma_y$, $\gamma_5=-\sigma_z\otimes\sigma_z$.
+
+\section{Pair states and the network}
+Because $\gamma_s$ and $\gamma_t$ anticommute for $s\ne t$, the pair observables commute: $(\gamma_s\otimes\gamma_s)(\gamma_t\otimes\gamma_t)=(\gamma_s\gamma_t)\otimes(\gamma_s\gamma_t)=(\gamma_t\gamma_s)\otimes(\gamma_t\gamma_s)$. Their product is $(\gamma_1\cdots\gamma_5)\otimes(\gamma_1\cdots\gamma_5)=I$, so the joint eigenvalues $\epsilon_s=\pm1$ obey $\prod_s\epsilon_s=1$ and the set $S$ of the $s$ with $\epsilon_s=-1$ is even. Since $\Theta$ commutes with each $\gamma_s$, $K\bar\gamma_s=\gamma_sK$ and $\gamma_sK\gamma_s^{\top}=K$: $(\gamma_s\otimes\gamma_s)\Omega=\Omega$ for all $s$. For an even set $S$ with the ordered product $\gamma_S$, $\gamma_t\gamma_S=(-1)^{[t\in S]}\gamma_S\gamma_t$, hence
+\begin{equation}
+ |S\rangle=(\gamma_S\otimes I)\,\Omega ,\qquad (\gamma_t\otimes\gamma_t)|S\rangle=(-1)^{[t\in S]}|S\rangle .
+\end{equation}
+The sixteen even sets give sixteen orthonormal states, a basis of $\mathbb C^4\otimes\mathbb C^4$; each has the reduced state $\gamma_S\frac I4\gamma_S^\dagger=\frac I4$ and is maximally entangled. In the two-qubit representation above each $|S\rangle$ is a product of a Bell state of the first qubits of the two parties and a Bell state of their second qubits.
+
+One party's observable $\gamma_t\otimes I$ maps $|S\rangle$ to $(\gamma_t\gamma_S\otimes I)\Omega$. The set $S\triangle\{t\}$ is odd, and $\gamma_1\cdots\gamma_5=I$ turns the product over an odd set into $\pm$ the product over its complement, so $(\gamma_t\otimes I)|S\rangle=\pm|S\triangle\bar t\rangle$ with $\bar t=\{1,\dots,5\}\setminus\{t\}$. Each pair state is thereby joined to five others: sixteen vertices of degree five, no triangles, and two common neighbours for any two non-adjacent vertices, the Clebsch graph. Around a four-cycle with edges $s,t,s,t$ the four signs multiply to the scalar of $\gamma_t\gamma_s\gamma_t\gamma_s=-\gamma_t^2\gamma_s^2=-I$, that is, to $-1$, for every four-cycle. A function $f$ on the vertices with $f(S\triangle\bar t)=\pm f(S)$ along every edge, with these signs, would satisfy $f=-f$ around a four-cycle: no choice of signs for the sixteen states makes every step positive.
+
+\section{Correlations, the CHSH value and Tsirelson's bound}
+\emph{Correlation.} Using $(\gamma_t\otimes\gamma_t)\Omega=\Omega$ and $\gamma_t^2=I$,
+\begin{equation}
+ \langle\Omega|\gamma_s\otimes\gamma_t|\Omega\rangle=\langle\Omega|(\gamma_s\otimes\gamma_t)(\gamma_t\otimes\gamma_t)|\Omega\rangle=\langle\Omega|\gamma_s\gamma_t\otimes I|\Omega\rangle=\tfrac14\Tr(\gamma_s\gamma_t)=\delta_{st},
+\end{equation}
+and by linearity $E(\mathbf a,\mathbf b)=\langle\Omega|(\mathbf a\cdot\symbf\gamma)\otimes(\mathbf b\cdot\symbf\gamma)|\Omega\rangle=\mathbf a\cdot\mathbf b$, Eq.~(10). The observable $\mathbf a\cdot\symbf\gamma$ has $(\mathbf a\cdot\symbf\gamma)^2=|\mathbf a|^2I$, so its values are $\pm1$ for a unit vector; and $\{\mathbf a\cdot\symbf\gamma,\mathbf a'\cdot\symbf\gamma\}=2(\mathbf a\cdot\mathbf a')I$, so two observables anticommute exactly when their vectors are orthogonal.
+
+\emph{CHSH value.} In $\Omega$, $S=\mathbf a\cdot(\mathbf b+\mathbf b')+\mathbf a'\cdot(\mathbf b-\mathbf b')$. For $\mathbf b\perp\mathbf b'$ the vectors $\mathbf b\pm\mathbf b'$ are orthogonal with length $\sqrt2$, and $\mathbf a=(\mathbf b+\mathbf b')/\sqrt2$, $\mathbf a'=(\mathbf b-\mathbf b')/\sqrt2$ give $S=2\sqrt2$. With the four settings at successive angles in one plane, $\mathbf a$ at $0$, $\mathbf b$ at $\theta$, $\mathbf a'$ at $2\theta$, $\mathbf b'$ at $3\theta$, $S(\theta)=3\cos\theta-\cos3\theta=6\cos\theta-4\cos^3\theta$, whose derivative vanishes at $\cos^2\theta=\frac12$; $S(\theta)>2$ for $0<\theta<\arccos\frac{\sqrt3-1}2\approx68.5^\circ$ (Fig.~1b of the paper). For the singlet the same holds for $|S|$, since $E=-\mathbf a\cdot\mathbf b$.
+
+\emph{Local bound.} With outcomes fixed in advance, $A[B+B']+A'[B-B']$ takes only the values $\pm2$ for the sixteen choices of $A,A',B,B'\in\{\pm1\}$; averages over $\lambda$ keep $|S|\le2$.
+
+\emph{Tsirelson's bound.} With $A^2=A'^2=B^2=B'^2=I$ and $\mathcal S=A\otimes(B+B')+A'\otimes(B-B')$,
+\begin{align}
+ \mathcal S^2&=A^2\otimes(B+B')^2+A'^2\otimes(B-B')^2\notag\\
+ &\quad+AA'\otimes(B+B')(B-B')+A'A\otimes(B-B')(B+B')=4I-[A,A']\otimes[B,B'] ,
+\end{align}
+since $(B\pm B')^2=2I\pm\{B,B'\}$, the anticommutators cancel, and $(B+B')(B-B')=-[B,B']$, $(B-B')(B+B')=[B,B']$. As $\|[A,A']\|\le2$ and $\|[B,B']\|\le2$, $\|\mathcal S^2\|\le8$ and $|\langle\mathcal S\rangle|\le2\sqrt2$, with equality only if $\|[A,A']\|=\|[B,B']\|=2$, which for $\pm1$ observables requires anticommutation. The observables $\mathbf a\cdot\symbf\gamma$ with orthogonal vectors meet this condition, and Section S6 confirms that the operator norm of $\mathcal S$ for the settings above is $2\sqrt2$.
+
+\section{All versus nothing with the fifteen observables}
+\emph{The observables.} The five $\gamma_s$ and the ten $O_{st}=i\gamma_s\gamma_t$ ($s<t$) are Hermitian with $O^2=I$; in the representation of Section S1 they are the fifteen non-trivial two-qubit Pauli products, up to sign. In $\Omega$,
+\begin{equation}
+ (\gamma_s\otimes\gamma_s)\Omega=+\Omega ,\qquad (O_{st}\otimes O_{st})\Omega=i^2(\gamma_s\otimes\gamma_s)(\gamma_t\otimes\gamma_t)\Omega=-\Omega :
+\end{equation}
+each of the fifteen is perfectly correlated, or anticorrelated, between the parties.
+
+\emph{The triples.} $\gamma_e$ commutes with $O_{ab}$ exactly when $e\notin\{a,b\}$, and $O_{ab}$ commutes with $O_{cd}$ exactly when the pairs are equal or disjoint. A set of three mutually commuting observables with a product proportional to $I$ is therefore $\{\gamma_e,O_{ab},O_{cd}\}$ with $\{a,b,c,d,e\}=\{1,\dots,5\}$: one for each choice of the single index (five) and of the pairing of the other four (three), fifteen in all, with
+\begin{equation}
+ \gamma_e\,O_{ab}\,O_{cd}=-\gamma_e\gamma_a\gamma_b\gamma_c\gamma_d=-\operatorname{sgn}(e,a,b,c,d)\;I .
+\end{equation}
+Each observable lies in three triples (the configuration of fifteen points and fifteen lines known as the generalized quadrangle of order two). Three pairwise disjoint triples whose nine observables are also covered by three other pairwise disjoint triples form a three-by-three square; there are ten such squares, and in every one the six signs multiply to $-1$ (Section S6). The square of Eq.~(11) of the paper has row products $-I,-I,+I$ and column products $+I,+I,-I$.
+
+\emph{The argument.} Let party A measure one row of the square and party B one column, in $\Omega$. Since $(O\otimes O)\Omega=\epsilon_O\Omega$ with $\epsilon_O=\pm1$, the outcome $o$ of $O$ on A predicts the outcome $\epsilon_Oo$ of $O$ on B with certainty, whatever else A measures. By the EPR criterion each of the nine observables of B has a value $v(O)=\pm1$ fixed before the measurement, and by locality it does not depend on the row chosen by A or on the other two observables measured by B. B can measure any row or any column jointly, and quantum mechanics fixes the product of the three outcomes to the sign of that row or column. The nine values then satisfy six equations; the product of the three row equations gives $\prod_Ov(O)=(-1)(-1)(+1)=+1$, that of the three column equations $\prod_Ov(O)=(+1)(+1)(-1)=-1$. No values exist. This is Cabello's two-observer theorem;\cite{Cabello2001} the observables and the state are the outcomes and the agreement state of the description.
+
+\section{The couplings: summary of the solution}
+The constraints and their solutions, from the manuscript:\cite{Chen2026}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Change of a pair.} A step along an edge, with amplitudes $\Xi$ at a vertex of $m$ equivalent edges: $\Xi\pi=\pi\Xi$ for every permutation $\pi$ (A2), $\Xi^\dagger\Xi=I$, $\Xi^2\propto I$ (repeated at once, no change: A1), $\Xi\not\propto I$. The solution is $\Xi=e^{i\varphi}(\frac2mJ-I)$, the lossless symmetric junction; here $m=5$.
+\item \emph{No time.} No parameter counts the steps (A1), so the distribution $\psi$ on the eighty arcs is invariant, $\psi=\frac14B\psi$, with $B$ the $320$ transitions between arcs. The secular equation
+\begin{equation}
+ \det(I-uB)=(1-u^2)^{24}\prod_S\bigl(1-a_Su+4u^2\bigr),\qquad a_S=5-2|S| ,
+\end{equation}
+has its least zero, simple, at $u=\frac14$; a vertex recurs after $N=16$ steps on average. The first returns to the agreement state, without and with the signs of the edges, are $F(z)=z^4(1+z)/(16-8z-3z^2-3z^3)$ and $\Phi(z)=-z^4/(16+3z^2)$.
+\item \emph{Frame.} A marking of $d=0,1,2,3$ of the observables by a factor $c$ that conserves probability, keeps the overlap of the two parties real and changes it gives $c=\pm i$ and four sectors with $u_d=\frac14c^{-d}$.
+\item \emph{Two systems.} The probability $\pi_d$ that a detection is made by a second system rather than by the system itself is fixed by three statements of A1 and A2: which transitions the frame transformations of the sector leave invariant ($M=296$ in all, $M_h=60$ along $h$); whether a system can detect itself in the frame ($\Theta_D^2=\pm I$), giving one event of probability $\mathrm a^2/n$ or two of $\mathrm a^2(1-1/n)$; and one event, one probability, $\mathrm a^2/n=\frac9{250}$ or $\frac1{72}$, each with one solution $(n',n)=(5,10)$ or $(3,8)$ among $25$ candidates. The solution is
+\begin{gather}
+ g_3^{\,2}=\bigl(\tfrac13\bigr)^2\tfrac18,\qquad
+ g_2=\frac{M_h}{M}\bigl(\tfrac35\bigr)^2\tfrac1{10}\,\frac1{1-\delta},\notag\\
+ g_1=\frac1{M^2}\bigl(1-\tfrac1{10}\bigr)W,\qquad
+ g_0=\Bigl[\bigl(\tfrac25\bigr)^{3N}\bigl(5M_k/M\bigr)^{3NM_h/320}\Bigr]^2 ,
+\end{gather}
+with $M_k=59$, $\delta=7.57357\times10^{-6}$ and $W=0.999627356150369$ from the walk of one system. Numerically $g_3=0.117851130197758$, $g_2^{-1}=137.035999177086$, $g_1=1.02682685871911\times10^{-5}$, $g_0=5.90615249377146\times10^{-39}$.
+\item \emph{Four ways to the solution.} A program given A1 and A2 as two functions and no value of an unknown returns the solution from random starts; the closed forms are proved, the listed steps with a proof assistant; a second complete description with four bits and a sign and no state space returns the same table and couplings; sampled walks give $g_3=0.1178(7)$ and $g_2^{-1}=136.995(148)$.
+\item \emph{Long-wavelength limit.} With a displacement on each edge the stationarity condition becomes $(\mu^2-\nabla^2)\psi=0$, whose static response $e^{-\mu r}/(4\pi r)$ gives the laws of Table~2 of the paper.
+\end{enumerate}
+
+\section{Numerical checks}
+The program CHECK\_BELL.py builds the five matrices of Section S1 and verifies, to machine precision: the Clifford relations and $\gamma_1\cdots\gamma_5=I$; the unique state $\Omega$ with $(\gamma_s\otimes\gamma_s)\Omega=\Omega$, antisymmetric and maximally entangled; $\Theta w=2\Omega\bar w$ antiunitary with $\Theta^2=-I$; for random states and detector bases, $|\langle\Theta w_b|v\rangle|^2=4|\langle\Omega|v\otimes w_b\rangle|^2$, summing to one, and $\langle\Theta v|v\rangle=0$; the sixteen maximally entangled pair states labelled by even sets; the edges $\gamma_t\otimes I$ and the sign $-1$ around all four-cycles; $\langle\Omega|\gamma_s\otimes\gamma_t|\Omega\rangle=\delta_{st}$ and $E(\mathbf a,\mathbf b)=\mathbf a\cdot\mathbf b$ for random unit vectors; $S=2\sqrt2$ equal to the operator norm of $\mathcal S$, and $\mathcal S^2=4I-[A,A']\otimes[B,B']$; $|S|\le2$ for all predetermined values and $S\le2\sqrt2$ for $4000$ random settings; the perfect correlations of the fifteen observables with their signs; the fifteen triples and their products; the ten squares, each with sign product $-1$; and the ranks $16$ and $256$ of the tables of detection probabilities for one system and for a pair. All eighteen statements hold; the output is CHECK\_BELL.out. The program and the sources of the paper and of this supplement are in the folder term-paper-AP40025 of the repository \url{https://github.com/yongzic1-lgtm/physics-without-an-outside-observer}.
+
+\begin{thebibliography}{9}
+\bibitem{Chen2026} Y. Chen, \emph{A closed quantum description of a system and its detector}, manuscript (2026); programs at \url{https://github.com/yongzic1-lgtm/physics-without-an-outside-observer}, folder closed-description.
+\bibitem{Cabello2001} A. Cabello, Phys. Rev. Lett. \textbf{86}, 1911 (2001); \textbf{87}, 010403 (2001).
+\end{thebibliography}
+\end{document}

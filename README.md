@@ -18,6 +18,8 @@ $$
 
 The divisions put this variable at $1/4,i/4,-1/4,-i/4$. The first return, the transport round a closed path, and the response to a source give the quantities used in the article. The programs construct the matrices, count the transitions and returns, and evaluate those quantities. The Lean development gives the mathematical statements and their proofs. The electron mass sets the laboratory mass unit.
 
+**November 2026.** The folder [`closed-description`](closed-description) holds the programs of the manuscript *A closed quantum description of a system and its detector*, with their outputs. The folder [`term-paper-AP40025`](term-paper-AP40025) holds a course paper on the EPR paradox and Bell's inequality that uses it.
+
 ## Start with the article
 
 The final main text is [ARTICLE.pdf](docs/ARTICLE.pdf), with its exact source [ARTICLE.tex](docs/ARTICLE.tex). The organized Supplemental Material is [SUPPLEMENTAL.pdf](docs/SUPPLEMENTAL.pdf), with the complete REVTeX source [SUPPLEMENTAL.tex](docs/SUPPLEMENTAL.tex).
@@ -131,6 +133,8 @@ lake env lean Comparison/System/Audit/Axioms.lean
 | `docs/INPUTS.md` | Input values and sources; finite quantities and conventions |
 | `docs/PROOFS.md` | Proof statements, scope and dependencies |
 | `lean/` | The complete Lean development |
+| `closed-description/` | The programs and outputs of the manuscript *A closed quantum description of a system and its detector* (November 2026) |
+| `term-paper-AP40025/` | A course paper on the EPR paradox and Bell's inequality, with its sources and check |
 | `CITATION.cff` | How to cite this repository |
 | `LICENSE`, `LICENSE-CC-BY-4.0.md` | MIT for the programs and the Lean development; CC BY 4.0 for the article, documents, data and outputs |
 

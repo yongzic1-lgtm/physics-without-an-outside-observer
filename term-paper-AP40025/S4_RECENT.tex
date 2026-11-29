@@ -1,0 +1,41 @@
+\section{Recent Developments, Applications and Unsolved Problems}
+
+\subsection{Device-independent applications}
+A violation of a Bell inequality certifies properties of the source without any model of the devices, because Eq.~(\ref{eq:local}) holds for every local mechanism, including one designed by an adversary. In Ekert's protocol\cite{Ekert} two users test CHSH on part of their shared pairs and turn the rest into a key; Acín and coworkers proved its security from the observed value of $S$ alone, against collective attacks.\cite{Acin2007} The first device-independent keys were distilled in 2022, from trapped ions in two traps $2$\,m apart\cite{Nadlinger2022} and from atoms $400$\,m apart.\cite{Zhang2022} In the same way the outcomes of a Bell test cannot be predetermined, so a violation certifies fresh randomness:\cite{Pironio2010} loophole-free versions now produce certified random bits.\cite{Bierhorst2018,LiuRandom2018} A maximal violation also identifies the state and the measurements up to local changes of basis, a property called self-testing.\cite{MayersYao,SupicBowles} The value $|S|=2\sqrt2$ forces a maximally entangled pair and anticommuting observables, the structure met in Section~3.5. Entanglement swapping, used in the Delft test,\cite{Hensen} is the elementary operation of quantum networks, and Bell nonlocality has become a resource with its own theory.\cite{Brunner2014}
+
+\subsection{Unsolved problems}
+\emph{Which assumption fails.} Bell's theorem forces the abandonment of at least one of: outcomes fixed by local variables; settings independent of those variables; a single definite outcome of each measurement. Bohmian mechanics keeps definite outcomes and gives up locality; the many-worlds interpretation gives up single outcomes; relational quantum mechanics\cite{rovelli} and QBism make outcomes relative to a system or agent; superdeterministic and retrocausal models give up the independence of the settings. All reproduce the experiments, and no experiment yet distinguishes them.
+
+\emph{Observers inside the theory.} The Wigner's-friend arguments place an observer inside a quantum description used by another. Frauchiger and Renner showed that no theory can be universally applicable, consistent and single-outcome at once,\cite{FrauchigerRenner2018} and Bong and coworkers derived ``local friendliness'' inequalities, stronger than Bell's, and violated them with photons.\cite{Bong2020} What counts as an observer, and whether an observer needs a description different from that of other systems, is open.
+
+\emph{Why $2\sqrt2$.} Principles such as information causality reproduce Tsirelson's bound for CHSH,\cite{Pawlowski2009} but no known physical principle singles out the whole set of quantum correlations. The proof that $\mathrm{MIP}^*=\mathrm{RE}$ showed that the correlations of commuting-operator models differ from those of tensor-product models, settling Tsirelson's problem and refuting the Connes embedding conjecture.\cite{Ji2020}
+
+\emph{What a description of measurement leaves out.} Quantum theory fixes how probabilities are computed but not the time parameter, the reference frame, or the coupling constants that enter every measurement; these are supplied from outside, as the detector is.
+
+\subsection{An application: the couplings from the same two rules}
+The formulation of Section~3.5 bears on the last problem.\cite{Chen2026} With the detector inside, the remaining elements of a measurement become unknowns of further equations of A1 and A2. A change of the pair is a step along an edge of the network of Fig.~\ref{fig:one}a, with the scattering matrix of a symmetric lossless junction, $\Xi=\frac25J-I$ for five edges, $J$ being the all-ones matrix. No parameter counts the steps, since no probability would depend on it (A1), so the distribution on the eighty arcs, a pair state with its edge of arrival, is invariant under a step: stationarity at the least zero $u=\frac14$ of $\det(I-uB)=(1-u^2)^{24}\prod_S(1-a_Su+4u^2)$, with $a_S=5-2|S|$, stands where an equation of motion stands. A frame marks $d=0,1,2,3$ of the observables with a factor $c=\pm i$, giving four sectors. In each, the probability that a detection of a system is made by a second system rather than by itself is fixed by three statements of A1 and A2, and defines a coupling:
+\begin{equation}
+ g_3^{\,2}=\tfrac1{72},\qquad
+ \frac1{g_2}=\frac{3700}{27}\,(1-\delta),\qquad
+ g_1=\frac{9\,W}{10\cdot296^2},\qquad
+ g_0=\bigl(\tfrac25\bigr)^{96}\bigl(\tfrac{295}{296}\bigr)^{18},
+ \label{eq:four}
+\end{equation}
+where $296$ is the number of transitions that do not start from the system's own arcs, and $\delta=7.6\times10^{-6}$ and $1-W=3.7\times10^{-4}$ are quantities of the walk of one system. With $\hbar/\Delta t$, the energy of one step, as the only dimensional quantity, the four numbers agree with the strong, electromagnetic, weak and gravitational couplings (Table~\ref{tab:couplings}). The derivation, solved numerically, in closed form, in a second description with no state space and by sampling, is summarized in Supplementary Section~S5.
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{The four couplings of the closed description.}\cite{Chen2026} Measured: CODATA 2022 and Particle Data Group.\cite{codata,pdgqcd} Row $d=1$: the unit $\mathcal E=\hbar/\Delta t$ from the measured Fermi constant, $g_1=G_F\mathcal E^2/(\hbar c)^3$. $\Delta/\sigma$: solved minus measured, in combined standard uncertainties.}
+\label{tab:couplings}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$d$ & Static law $V(r)$ & Solved & Measured & $\Delta/\sigma$\\
+\midrule
+$3$ & $-\frac43\,g_3\,\hbar c/r$ & $g_3=0.1178511302$ & $\alpha_s(M_Z)=0.1180(9)$ & $-0.17$\\
+$2$ & $g_2\,Q_1Q_2\,\hbar c/r$ & $g_2^{-1}=137.0359991771$ & $\alpha^{-1}=137.035999177(21)$ & $+0.004$\\
+$1$ & contact, $g_1(\hbar c)^3/\mathcal E^2$ & $\mathcal E=0.93827214(24)$\,GeV & $m_pc^2=0.93827208943(29)$\,GeV & $+0.20$\\
+$0$ & $-g_0\hbar c\,m_1m_2c^4/(\mathcal E^2r)$ & $g_0/g_1=5.7518485\times10^{-34}$ & $\frac{G\hbar^2}{G_Fc^2}=5.751846(130)\times10^{-34}$ & $+0.02$\\
+\bottomrule
+\end{tabular}
+\end{table}

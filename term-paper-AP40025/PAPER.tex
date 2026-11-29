@@ -1,0 +1,57 @@
+% AP 40025 term paper, topic 14. Build: xelatex PAPER.tex (twice).
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[numbers,super,sort&compress]{natbib}
+\setlength{\bibsep}{0pt plus 0.3pt}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.6ex plus .2ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .3ex minus .2ex}{0.4ex plus .1ex}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{3pt plus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{B5462F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ones}{\mathsf J}
+\emergencystretch=2em
+\hypersetup{pdftitle={EPR Paradox and Bell's Inequality},pdfauthor={CHEN Yongzi}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries EPR Paradox and Bell's Inequality\par}
+\vspace{3pt}
+{\large\itshape When the detector is a system of the same kind\par}
+\vspace{7pt}
+CHEN Yongzi\\[1pt]
+AP 40025 Term Paper, Topic 14\quad\textperiodcentered\quad November 2026
+\end{center}
+
+\noindent\textbf{Abstract.} In 1935 Einstein, Podolsky and Rosen argued from the perfect correlations of an entangled pair that the quantum-mechanical description is incomplete. In 1964 Bell showed that no completion by local hidden variables reproduces those correlations, and experiments since 1972, free of the main loopholes since 2015, have confirmed the quantum prediction. This paper reviews the argument, the inequality and its quantum bound, the experiments, and the applications to device-independent cryptography and randomness. It then treats measurement in a closed formulation in which the detector is a system of the same kind as the system it detects. There Born's rule becomes the overlap of two states, every detection is the projection of system and detector onto a maximally entangled pair state, and the pair states of two four-level systems are sixteen products of Bell states. The outcomes and the agreement state of this description saturate Tsirelson's bound and contain the two-observer Bell theorem without inequalities; solved further, the same constraints fix four numbers that agree with the strong, electromagnetic, weak and gravitational couplings.
+
+\input{S1_HISTORY}
+\input{S2_EXPERIMENTS}
+\input{S3_THEORY}
+\input{S4_RECENT}
+\input{S5_OUTLOOK}
+\input{S6_REFERENCES}
+
+\end{document}

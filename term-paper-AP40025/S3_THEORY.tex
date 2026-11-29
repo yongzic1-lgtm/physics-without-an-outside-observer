@@ -1,0 +1,148 @@
+\section{Theoretical Description}
+
+\subsection{The EPR argument for two spins}
+For two spin-$\frac12$ particles in the singlet $|\psi^-\rangle=(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2$, the correlation of spin measurements along unit vectors $\mathbf a$ and $\mathbf b$ is
+\begin{equation}
+ E(\mathbf a,\mathbf b)=\langle\psi^-|(\symbf{\sigma}\cdot\mathbf a)\otimes(\symbf{\sigma}\cdot\mathbf b)|\psi^-\rangle=-\,\mathbf a\cdot\mathbf b .
+ \label{eq:singlet}
+\end{equation}
+For $\mathbf a=\mathbf b$ the outcomes are opposite with certainty. A measurement of any component on particle 1 therefore predicts the same component on particle 2, which is not disturbed; by the EPR criterion every component of particle 2 is an element of reality, although no two components commute and no quantum state assigns values to more than one. This is the EPR--Bohm form of the paradox.
+
+\subsection{Local hidden variables and the CHSH inequality}
+Suppose that each pair carries variables $\lambda$ with a distribution $\rho(\lambda)$ fixed at the source, and that the outcomes are $A(\mathbf a,\lambda),B(\mathbf b,\lambda)\in\{-1,+1\}$, each depending only on its own setting and on $\lambda$. Then $E(\mathbf a,\mathbf b)=\int d\lambda\,\rho(\lambda)A(\mathbf a,\lambda)B(\mathbf b,\lambda)$, and for two settings on each side
+\begin{align}
+ S&=E(\mathbf a,\mathbf b)+E(\mathbf a,\mathbf b')+E(\mathbf a',\mathbf b)-E(\mathbf a',\mathbf b')\notag\\
+ &=\int d\lambda\,\rho(\lambda)\bigl\{A(\mathbf a,\lambda)[B(\mathbf b,\lambda)+B(\mathbf b',\lambda)]+A(\mathbf a',\lambda)[B(\mathbf b,\lambda)-B(\mathbf b',\lambda)]\bigr\}.
+ \label{eq:chsh}
+\end{align}
+For each $\lambda$ one bracket vanishes and the other is $\pm2$, so that
+\begin{equation}
+ |S|\le2 .
+ \label{eq:local}
+\end{equation}
+Outcomes that are random for given $\lambda$ give the same bound, since they are averages of deterministic ones; Fine showed that the CHSH inequalities hold exactly when a joint distribution of the four outcomes exists.\cite{Fine} With Eq.~(\ref{eq:singlet}) and the four settings at successive angles $\theta$ in one plane, quantum mechanics gives
+\begin{equation}
+ |S(\theta)|=3\cos\theta-\cos3\theta ,
+ \label{eq:stheta}
+\end{equation}
+largest at $\theta=\pi/4$, where $|S|=2\sqrt2\approx2.83$ (Fig.~\ref{fig:one}b). For photon polarization the angles are halved: the optimal analyzer settings differ by $22.5^\circ$.
+
+\subsection{Tsirelson's bound}
+For observables with values $\pm1$ ($A^2=A'^2=B^2=B'^2=I$) the CHSH operator $\mathcal S=A\otimes(B+B')+A'\otimes(B-B')$ obeys
+\begin{equation}
+ \mathcal S^2=4\,I-[A,A']\otimes[B,B'] ,
+ \label{eq:tsirelson}
+\end{equation}
+and since $\|[A,A']\|\le2$, every quantum state gives $|S|\le2\sqrt2$.\cite{Tsirelson} The bound is reached only when $A$ and $A'$ anticommute, and $B$ and $B'$ too. Tsirelson also showed that the quantum correlations $E_{ij}=\langle A_i\otimes B_j\rangle$ of $\pm1$ observables are exactly the matrices $E_{ij}=\mathbf x_i\cdot\mathbf y_j$ with unit vectors $\mathbf x_i,\mathbf y_j$, realized by anticommuting observables. The quantum set thus lies strictly between the local polytope, $|S|\le2$, and the no-signalling set, $|S|\le4$.\cite{PR}
+
+\subsection{Bell's theorem without inequalities}
+Some contradictions need no statistics. In the Mermin--Peres square,\cite{Mermin1990,Peres1990} nine two-qubit observables with values $\pm1$ are arranged so that the three in each row and in each column commute,
+\begin{equation}
+ \begin{array}{ccc}
+ X\otimes I & I\otimes X & X\otimes X\\
+ I\otimes Z & Z\otimes I & Z\otimes Z\\
+ X\otimes Z & Z\otimes X & Y\otimes Y
+ \end{array}
+ \qquad
+ \begin{array}{l}
+ \text{row products: }+I,\,+I,\,+I\\
+ \text{column products: }+I,\,+I,\,-I .
+ \end{array}
+ \label{eq:square}
+\end{equation}
+Values $v=\pm1$ assigned in advance to the nine observables would obey all six product rules, and the product of all nine values would be $+1$ by rows and $-1$ by columns. For a single system this excludes hidden variables whose values do not depend on which commuting partners are measured with them (Kochen--Specker contextuality).\cite{KS,Bell1966} Cabello showed that two observers who share a suitable maximally entangled state of two four-level systems turn it into a Bell theorem:\cite{Cabello2001} each of the nine observables of one party can be predicted with certainty from the other, so EPR's criterion supplies the very values that Eq.~(\ref{eq:square}) forbids.
+
+\subsection{The detector as a system of the same kind}
+In Born's rule,\cite{born}
+\begin{equation}
+ p_b=\Tr(\rho\,E_b),\qquad E_b\ge0,\qquad \textstyle\sum_bE_b=I ,
+ \label{eq:born}
+\end{equation}
+the measured system has a state $\rho$ and the detector has none: its effects $E_b$, with the space on which they act, the time at which they are applied, the frame to which they refer and the strength of the coupling, are supplied from outside. The EPR debate turns on this asymmetry. A recent formulation removes it with two rules and one hypothesis.\cite{Chen2026} \textbf{A1}: elements of the description that no outcome probability distinguishes are identical, and an element on which no outcome probability depends is not part of the description. \textbf{A2}: the description is the same for every observer, $g(x)=x$ for every relabelling $g$ that preserves all outcome probabilities. The hypothesis: the detector is a system of the same kind as the system that it detects, a second such system or the system itself.
+
+\emph{Detection as an EPR correlation.} Each effect is then a state $\rho_b$ of such a system with a weight $\lambda_b>0$, so that $E_b=\lambda_b\rho_b$ and $p_b=\lambda_b\Tr(\rho\,\rho_b)$: the overlap of two states, in which system and detector enter alike. For pure states $v$ of the system and $w$ of the detector in $\mathcal H=\mathbb C^n$, a detection is an outcome of the pair, its amplitude is linear in $v\otimes w$, and
+\begin{equation}
+ p(v,w)=|\langle\Theta w|v\rangle|^2=n\,|\langle\Omega|v\otimes w\rangle|^2 ,
+ \label{eq:detection}
+\end{equation}
+where $\Theta$ is antiunitary and takes the state $w$ of a detector to the state $\Theta w$ that it detects with certainty, and $\Omega$ is a maximally entangled pair state (Supplementary Section~S1). A detection is therefore the projection of system and detector onto a maximally entangled state, and $\Theta$ is the EPR correspondence of that state: whatever one member is found in, the other is found in its image. The perfect correlation that EPR found in a special preparation is here the form of every measurement.
+
+\emph{Role map, dimension, observables.} By A2 no state is distinguished, so $|\langle\Theta v|v\rangle|$ is the same for all $v$; it is a quadratic form in $v$ that vanishes somewhere when $n\ge2$, hence everywhere:
+\begin{equation}
+ \langle\Theta v|v\rangle=0\ \ \text{for all }v,\qquad \Theta^2=-I ,
+ \label{eq:theta}
+\end{equation}
+so $v$ and $\Theta v$ form a Kramers pair\cite{kramers} and $\Omega$ is antisymmetric. Which system is the detector is a label (A2), so an outcome that contains $v$ contains $\Theta v$; the smallest one is $P_v=|v\rangle\langle v|+|\Theta v\rangle\langle\Theta v|$, its other outcome is of the same kind, $I=P_v+P_{v'}$, and $n=4$. The observables $P_v-P_{v'}$ are $\mathbf x\cdot\symbf{\gamma}=\sum_sx_s\gamma_s$ with $\mathbf x$ a unit vector in $\mathbb R^5$ and five matrices with $\gamma_s\gamma_t+\gamma_t\gamma_s=2\delta_{st}I$ and $\gamma_1\cdots\gamma_5=I$: the Dirac matrices, or the Pauli operators of two qubits, no two of which are jointly measurable.\cite{Chen2026}
+
+\emph{Pair states.} On $\mathcal H\otimes\mathcal H$ the five pair observables $\gamma_s\otimes\gamma_s$ commute, and their product is $I$. Their joint eigenstates are sixteen pair states $|S\rangle$, all maximally entangled (products of two Bell states), labelled by the even subset $S\subset\{1,\dots,5\}$ on which the eigenvalue is $-1$; $\Omega=|\emptyset\rangle$ is the state on which the two parties agree in all five. An observable $\gamma_t$ of one party takes $|S\rangle$ to $\pm|S\triangle\bar t\rangle$, with $\bar t$ the complement of $\{t\}$. The sixteen states joined by the five observables of one party form the Clebsch graph (Fig.~\ref{fig:one}a), and around every four-cycle, along the edges $s,t,s,t$, the signs multiply to $-1$, because $\gamma_t\gamma_s\gamma_t\gamma_s=-I$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)},scale=0.95,line cap=round]
+ \coordinate (O) at (0,0);
+ \foreach \i in {0,...,4} {
+   \coordinate (A\i) at ({90+72*\i}:1.05);
+   \coordinate (P\i) at ({126+72*\i}:2.05);
+   \coordinate (Q\i) at ({162+72*\i}:2.85);
+ }
+ \foreach \i in {0,...,4} {
+   \pgfmathtruncatemacro{\ia}{mod(\i+1,5)}
+   \pgfmathtruncatemacro{\ib}{mod(\i+2,5)}
+   \pgfmathtruncatemacro{\im}{mod(\i+4,5)}
+   \pgfmathtruncatemacro{\in}{mod(\i+3,5)}
+   \draw[ink!45,line width=.4pt] (O)--(A\i);
+   \draw[ink!45,line width=.4pt] (A\i)--(P\i) (A\i)--(P\im) (A\i)--(Q\i) (A\i)--(Q\in);
+   \draw[ink!45,line width=.4pt] (P\i)--(P\ib) (P\i)--(Q\ib) (Q\i)--(Q\ia);
+ }
+ \foreach \i in {0,...,4} {
+   \fill[ink] (A\i) circle (2.4pt);
+   \fill[ink] (P\i) circle (2.0pt);
+   \fill[ink] (Q\i) circle (2.0pt);
+ }
+ \fill[accent] (O) circle (3.0pt);
+ \node[font=\small,anchor=west,inner sep=2pt] at (0.10,-0.25) {$\Omega$};
+ \node[font=\small\bfseries] at (-3.0,2.9) {a};
+\end{scope}
+\begin{axis}[at={(4.3cm,-2.75cm)},anchor=south west,width=8.2cm,height=6.0cm,xmin=0,xmax=90,ymin=0,ymax=3.1,
+  xtick={0,22.5,45,67.5,90},xticklabels={$0$,$\frac{\pi}{8}$,$\frac{\pi}{4}$,$\frac{3\pi}{8}$,$\frac{\pi}{2}$},
+  ytick={0,1,2,2.828},yticklabels={$0$,$1$,$2$,$2\sqrt2$},
+  xlabel={$\theta$},ylabel={$|S(\theta)|$},tick label style={font=\small},label style={font=\small},
+  axis lines=left,clip=false]
+ \addplot[name path=q,domain=0:90,samples=181,ink,line width=1pt] {3*cos(x)-cos(3*x)};
+ \addplot[name path=l,domain=0:90,accent,dashed,line width=.7pt] {2};
+ \addplot[domain=0:90,ink!60,dotted,line width=.7pt] {2.828427};
+ \addplot[accent!22] fill between[of=q and l, soft clip={domain=0:68.53}];
+ \node[font=\small,anchor=north west,inner sep=1pt] at (axis cs:2,1.96) {local bound};
+ \node[font=\small,anchor=south east,inner sep=1pt] at (axis cs:90,2.86) {Tsirelson bound};
+ \node[font=\small\bfseries] at (axis cs:-12,3.25) {b};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Two systems of the same kind.} \textbf{a}, The sixteen pair states of two four-level systems, joined by the five observables $\gamma_t\otimes I$ of one party (the Clebsch graph); $\Omega$, the state on which the two parties agree. \textbf{b}, The CHSH value of Eq.~(\ref{eq:stheta}) for settings at successive angles $\theta$: shaded where it exceeds the local bound $2$; its largest value $2\sqrt2$ at $\theta=\pi/4$ is reached in $\Omega$ by the observables of Eq.~(\ref{eq:omegacorr}).}
+\label{fig:one}
+\end{figure}
+
+\emph{The EPR correlation and Tsirelson's bound.} In $\Omega$, $\langle\Omega|\gamma_s\otimes\gamma_t|\Omega\rangle=\delta_{st}$, so for unit vectors $\mathbf a,\mathbf b\in\mathbb R^5$
+\begin{equation}
+ E(\mathbf a,\mathbf b)=\langle\Omega|(\mathbf a\cdot\symbf{\gamma})\otimes(\mathbf b\cdot\symbf{\gamma})|\Omega\rangle=\mathbf a\cdot\mathbf b .
+ \label{eq:omegacorr}
+\end{equation}
+For $\mathbf a=\mathbf b$ the two outcomes agree with certainty: EPR's perfect correlation holds for every observable of the description at once. Two observables of one party anticommute when their vectors are orthogonal, so with $\mathbf b\perp\mathbf b'$, $\mathbf a=(\mathbf b+\mathbf b')/\sqrt2$ and $\mathbf a'=(\mathbf b-\mathbf b')/\sqrt2$, Eq.~(\ref{eq:omegacorr}) gives $S=2\sqrt2$, equal to the norm of $\mathcal S$ in Eq.~(\ref{eq:tsirelson}). The outcomes and the agreement state of this description are exactly the objects for which Tsirelson's bound is saturated, and Eq.~(\ref{eq:omegacorr}) is his representation $E=\mathbf x\cdot\mathbf y$ with the vectors in $\mathbb R^5$.
+
+\emph{All versus nothing.} The fifteen observables $\gamma_s$ and $i\gamma_s\gamma_t$ ($s<t$), each with values $\pm1$, are all perfectly correlated in $\Omega$: $(O\otimes O)\,\Omega=+\Omega$ for the five $\gamma_s$ and $-\Omega$ for the ten $i\gamma_s\gamma_t$. They form fifteen commuting triples $\{\gamma_e,\,i\gamma_a\gamma_b,\,i\gamma_c\gamma_d\}$, one for each way of splitting $\{1,\dots,5\}$ into one index and two pairs, with product $\pm I$; and the triples contain ten squares of the type of Eq.~(\ref{eq:square}), in every one of which the six product rules contradict values $\pm1$. One of them is
+\begin{equation}
+ \begin{array}{ccc}
+ \gamma_1 & i\gamma_4\gamma_5 & i\gamma_2\gamma_3\\
+ i\gamma_3\gamma_5 & \gamma_2 & i\gamma_1\gamma_4\\
+ i\gamma_2\gamma_4 & i\gamma_1\gamma_3 & \gamma_5
+ \end{array}
+ \qquad
+ \begin{array}{l}
+ \text{row products: }-I,\,-I,\,+I\\
+ \text{column products: }+I,\,+I,\,-I .
+ \end{array}
+ \label{eq:ourSquare}
+\end{equation}
+By EPR's criterion each of the nine observables of the second party is an element of reality, predicted with certainty from the same observable of the first; the values would obey all six product rules, whose signs multiply to $-1$. This is Cabello's two-observer theorem,\cite{Cabello2001} tested with photon pairs entangled in polarization and path.\cite{Yang2005,Cinelli2005} Here the nine observables and the state are not chosen for the purpose: they are the outcomes and the agreement state of the description. The sign $-1$ around every four-cycle of Fig.~\ref{fig:one}a is the same fact in the language of the network: no choice of signs for the sixteen pair states makes every step positive.
+
+\emph{Completeness.} EPR asked whether the description is complete. Under A1 the question becomes an equation. A description is complete when it returns every outcome probability and contains no element on which no probability depends; for a linear description this means that its dimension equals the rank of its table of outcome probabilities, and two complete descriptions of the same table differ by an invertible change of names.\cite{kalman1963,Chen2026} The table $|\langle\Theta w|v\rangle|^2$ of a system with its detectors has rank $16$, the dimension of its operators, and that of a pair has rank $256$. A local hidden variable fails on either side: if no probability depends on it, A1 removes it from the description; if some probability does, Eqs.~(\ref{eq:local}) and (\ref{eq:ourSquare}) show that it cannot reproduce Eq.~(\ref{eq:omegacorr}). Every statement of this subsection is computed from five explicit matrices in Supplementary Section~S6.
