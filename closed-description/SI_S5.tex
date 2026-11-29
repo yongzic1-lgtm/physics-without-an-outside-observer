@@ -1,0 +1,226 @@
+\section{Frames and sectors}\label{s5}
+
+We use the notation of Sections S3 and S4. $\mathcal A\subset\mathcal H\otimes\mathcal H$ is the six-dimensional space of antisymmetric pair states, with the orthonormal basis
+$e_0=\Omega$, $e_t=i(\gamma_t\otimes I)\Omega$ (Section S3), and $Q(\xi)=\sum_{a=0}^5\xi_a^2$ for $\xi=\sum_a\xi_ae_a$. A pair state $\psi=\sum_{jl}X_{jl}\,f_j\otimes f_l$, with $(f_j)$ an
+orthonormal basis of $\mathcal H$, has the coefficient matrix $X$ and the reduced state $\rho_1=XX^\dagger$ of the first party; $X$ is antisymmetric for $\psi\in\mathcal A$, and
+$\operatorname{Pf}X=X_{12}X_{34}-X_{13}X_{24}+X_{14}X_{23}$ satisfies $(\operatorname{Pf}X)^2=\det X$. Since $\Omega$ is maximally entangled (Sections S2 and S3),
+$\Tr_2|\Omega\rangle\langle\Omega|=\frac14I$.
+
+\begin{lemma}[The overlap of the reduced states]\label{s5:overlap}
+Let $\xi=\sum_a\xi_ae_a$ be a unit vector. Its two reduced states are equal, $\rho_1=\rho_2=\frac14(I+T)$ with $T$ Hermitian, $\Tr T=0$ and $T^2=(1-|Q(\xi)|^2)I$. Their
+eigenvalues are $\frac14\bigl(1\pm\sqrt{1-|Q(\xi)|^2}\bigr)$, each twice, and
+\begin{equation}\label{s5:purity}
+ \Tr(\rho_1\rho_2)=\tfrac12-\tfrac14|Q(\xi)|^2 .
+\end{equation}
+In every orthonormal basis of $\mathcal H$, $\operatorname{Pf}X_\xi=\operatorname{Pf}(X_\Omega)\,Q(\xi)$ with $|\operatorname{Pf}X_\Omega|=\frac14$; for the phase of $\Omega$ with
+$\operatorname{Pf}X_\Omega=\frac14$, $Q(\xi)$ is four times the Pfaffian of $X_\xi$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\mathbb C^6$ let $M(x)=x_0I+i\sum_{t=1}^5x_t\gamma_t$. Then $\xi=(M(\xi)\otimes I)\Omega$ and $\rho_1=M(\xi)\Tr_2(|\Omega\rangle\langle\Omega|)M(\xi)^\dagger=\frac14M(\xi)M(\xi)^\dagger$.
+The exchange $\mathsf P$ of the two parties has $\mathsf P\xi=-\xi$ and $\Tr_1Z=\Tr_2(\mathsf PZ\mathsf P)$, so $\rho_2=\rho_1$. Write $\xi=a+ib$ with $a,b\in\mathbb R^6$. For real $x,y$,
+equation (4) of the main text gives $M(x)M(x)^\dagger=M(x)^\dagger M(x)=|x|^2I$ and, by polarization, $M(x)M(y)^\dagger+M(y)M(x)^\dagger=2(x\cdot y)I$. With $E=M(a)M(b)^\dagger$
+this gives $M(\xi)M(\xi)^\dagger=(|a|^2+|b|^2)I+i(E^\dagger-E)=I+T$, $T=i(E^\dagger-E)$, together with $E+E^\dagger=2(a\cdot b)I$ and $EE^\dagger=|a|^2|b|^2I$. Hence
+$E^2=E(2(a\cdot b)I-E^\dagger)=2(a\cdot b)E-|a|^2|b|^2I$ and $T^2=-4\bigl((a\cdot b)I-E\bigr)^2=4\bigl(|a|^2|b|^2-(a\cdot b)^2\bigr)I$. Since $\Tr\gamma_t=0$ and $\Tr(\gamma_s\gamma_t)=
+4\delta_{st}$, $\Tr E=4\,a\cdot b$ is real and $\Tr T=0$. Finally $|Q(\xi)|^2=(|a|^2-|b|^2)^2+4(a\cdot b)^2=1-4\bigl(|a|^2|b|^2-(a\cdot b)^2\bigr)$, so $T^2=(1-|Q(\xi)|^2)I$. A
+traceless Hermitian $4\times4$ matrix whose square is $r^2I$, $r\ge0$, has the eigenvalues $\pm r$, each twice. This gives the eigenvalues of $\rho_1$, and
+$\Tr\rho_1^2=\frac1{16}\bigl(2(1+r)^2+2(1-r)^2\bigr)=\frac14(1+r^2)$ with $r^2=1-|Q(\xi)|^2$, which is \eqref{s5:purity}. From $\rho_1=X_\xi X_\xi^\dagger$,
+$|\operatorname{Pf}X_\xi|^4=|\det X_\xi|^2=\det\rho_1=(|Q(\xi)|/4)^4$, in particular $|\operatorname{Pf}X_\Omega|=\frac14$. Both $\operatorname{Pf}X_\xi$ and $Q(\xi)$ are homogeneous
+quadratic polynomials in $\xi\in\mathbb C^6$, so $|\operatorname{Pf}X_\xi|=\frac14|Q(\xi)|$ everywhere, and on the connected open set $\{Q\ne0\}$ their quotient is holomorphic with
+constant modulus, hence constant; at $\xi=e_0$ it is $\operatorname{Pf}X_\Omega$. A phase $\e^{i\alpha}$ of $\Omega$ multiplies $\operatorname{Pf}X_\Omega$ by $\e^{2i\alpha}$.
+\end{proof}
+
+\begin{definition}[Frames]\label{s5:frame}
+A frame is a set $D\subseteq[5]$ of $d$ edges that the system marks by a common factor $c\in\mathbb C$: with $P_D$ the orthogonal projector of $\mathcal A$ onto the span of the
+$e_t$, $t\in D$, we define $q_D=I-P_D+cP_D$. A quadratic form on $\mathcal A$ is real if its coefficients in the basis $(e_a)$ are real. We require \textup{(F1)} that $q_D$ be
+unitary and \textup{(F2)} that $Q\circ q_D$ be real and different from $Q$, for every $D\ne\emptyset$. For $D=\emptyset$, $q_D=I$ for every $c$. By A2 the marking preserves all probabilities and treats the two parties alike, which is \textup{(F1)} and the reality in \textup{(F2)}; by A1 a marking on which no probability depends is not part of the description, which is the difference from $Q$.
+\end{definition}
+
+\begin{proposition}[Equation (8) of the main text]\label{s5:frame-prop}
+Let $D\ne\emptyset$. Then \textup{(F1)} and \textup{(F2)} hold if and only if $c=\pm i$, and then
+\[
+ Q\circ q_D(\xi)=\sum_{a\notin D}\xi_a^2-\sum_{a\in D}\xi_a^2,\qquad \det q_D=c^d .
+\]
+On the real span $V_D$ of the vectors $q_De_a$, $Q$ is a real form of signature $(6-d,d)$.
+\end{proposition}
+
+\begin{proof}
+$q_D$ is diagonal in the orthonormal basis $(e_a)$, with the entries $1$ and $c$. So (F1) is $|c|=1$, and $Q\circ q_D(\xi)=\sum_{a\notin D}\xi_a^2+c^2\sum_{a\in D}\xi_a^2$, so that
+(F2) is $c^2\in\mathbb R$, $c^2\ne1$. With $|c|=1$ these give $c^2=-1$. For $\xi=\sum_ax_a\,q_De_a$ with real $x_a$, $Q(\xi)=\sum_{a\notin D}x_a^2-\sum_{a\in D}x_a^2$, a real diagonal
+form with $6-d$ positive and $d$ negative coefficients.
+\end{proof}
+
+\begin{proposition}[The marking under the conditions of a step; the markings up to names]\label{s5:names}
+Let $|c|=1$, and let $r(\xi)=\Tr(\rho_1\rho_2)=\frac12-\frac14|Q(\xi)|^2$ be the overlap of Lemma~\ref{s5:overlap}.
+\textup{(i)} For $D\ne\emptyset$ the following are equivalent: $Q\circ q_D$ is real; $Q\circ q_D^2=Q$; $r\circ q_D^2=r$, that is, the marking repeated changes no probability. With \textup{(F1)} and $r\circ q_D\ne r$ these are the conditions on the scattering matrix in equation (5) of the main text: it conserves probability, repeated it changes no probability, and it changes one.
+\textup{(ii)} The conjugation $\xi\mapsto\bar\xi$ of the coefficients and every permutation of the $e_a$ preserve $r$: they are changes of names.
+\textup{(iii)} Let a marking be allowed on any set $D\subseteq\{0,\dots,5\}$ of the six $e_a$, with $c=\pm i$. Then $q_{D^c}(c)=c\,q_D(\bar c)$ for the complement $D^c$, and $r(q_D(\bar c)\bar\xi)=r(q_D(c)\xi)$: up to the changes of names of \textup{(ii)} a marking is fixed by the number $d\le3$ of marked states, and the four frames of Definition~\ref{s5:four} are all of them. They differ in the probabilities: the mean of $r\circ q_D$ over the real unit vectors $\xi$, on which $r=\frac14$, is $\frac12-\frac1{48}(d^2-6d+12)$, that is $\frac14$, $\frac{17}{48}$, $\frac5{12}$, $\frac7{16}$ for $d=0,1,2,3$.
+\end{proposition}
+
+\begin{proof}
+(i) With $A=\sum_{a\notin D}\xi_a^2$ and $B=\sum_{a\in D}\xi_a^2$, $Q\circ q_D=A+c^2B$ and $Q\circ q_D^2=A+c^4B$. For $|c|=1$, $c^2$ is real exactly when $c^4=1$, that is, when $Q\circ q_D^2=Q$, and then $r\circ q_D^2=r$. Conversely, $r\circ q_D^2=r$ at $\xi=(e_0+e_t)/\sqrt2$, $t\in D$, where $A=B=\frac12$, gives $|1+c^4|=2$, so $c^4=1$.
+(ii) $Q(\bar\xi)=\overline{Q(\xi)}$, and $\sum_a\xi_a^2$ is symmetric in the $\xi_a$.
+(iii) $q_{D^c}(c)=P_D+cP_{D^c}=c\,(\bar cP_D+P_{D^c})=c\,q_D(\bar c)$, since $\bar c=c^{-1}$, and the factor $c$ multiplies $Q$ by $c^2$ of modulus one; $Q(q_D(\bar c)\bar\xi)=\overline{Q(q_D(c)\xi)}$. By the permutations of (ii) a marking with $c=i$ is fixed by the number of marked states, and by the complement and the conjugation that number may be taken to be at most three. For a real unit vector $x$, $Q\circ q_D(x)=1-2B$ with $B=\sum_{a\in D}x_a^2$; over the unit sphere of $\mathbb R^6$ the means of $x_a^4$ and of $x_a^2x_b^2$, $a\ne b$, are $\frac1{16}$ and $\frac1{48}$, so the means of $B$ and $B^2$ are $\frac d6$ and $\frac{d(d+2)}{48}$, and the mean of $(1-2B)^2$ is $\frac1{12}(d^2-6d+12)$.
+\end{proof}
+
+\texttt{CHECK.py} (Part 5) computes $r$ from the reduced states and solves the conditions of (i) on the twenty-four values $c=\e^{ij\pi/12}$: for $D=\{h\}$, $\{h,k\}$, $C$ they hold for $j=6$ and $j=18$ only, $c=\pm i$. It also checks (ii) and (iii) on all $64$ sets $D$.
+
+\begin{definition}[The four frames]\label{s5:four}
+Let a system be at the arc $(S,h)$, reached by a transition from the arc $(S\triangle\bar h,k)$, $k\ne h$. Among the five edges at $S$, labelled by $[5]$, the arc and the
+transition into it distinguish the last edge $h$, the preceding edge $k$ and the set $C=[5]\setminus\{h,k\}$ of the other three edges; they do not distinguish the edges of $C$
+from one another. We take the four frames
+$D=\emptyset$, $\{h\}$, $\{h,k\}$, $C$, with $d=0,1,2,3$, and $c=i$; the choice $c=-i$ is treated by complex conjugation.
+\end{definition}
+
+\begin{proposition}[Equation (9) of the main text]\label{s5:sectors}
+Let $|D|=d\le3$ and weight each step by $\det q_D=i^d$. The zero of least modulus of $\det(I-u\,i^dB)$ is $u_d=\frac14i^{-d}$, and it is simple; the other zeros have modulus
+$\frac12$ or $1$. At $u=u_d$ the stationarity condition $\psi=u_d\,i^dB\psi$ is $\psi=\frac14B\psi$, with the uniform solution. For $c=-i$ the zeros are the complex conjugates.
+\end{proposition}
+
+\begin{proof}
+$\det(I-u\,i^dB)=p(i^du)$ with $p(u)=\det(I-uB)$, equation (7) of the main text. Its zeros are the $i^{-d}u_0$, with $u_0$ the zeros of $p$, with the same moduli and
+multiplicities, and Section S4 gives those of $p$. For $c=-i$, $\det q_D=(-i)^d$ and $u_d=\frac14i^d=\overline{\frac14i^{-d}}$.
+\end{proof}
+
+\begin{remark}[Why the determinant]\label{s5:det}
+The markings $q_D$, $D\subseteq\{0,\dots,5\}$, with $c=i$ generate the group of the diagonal matrices $\operatorname{diag}(c_0,\dots,c_5)$ with $c_a^4=1$. A factor $\chi(q)$ of modulus one that every step carries, multiplicative, $\chi(qq')=\chi(q)\chi(q')$, and unchanged by the permutations of the six states, is $\chi(q)=\prod_a\phi(c_a)$ with one character $\phi(c)=c^k$ of the fourth roots of unity: $\chi=(\det q)^k$, $k=0,1,2,3$. For $k=0$ no probability depends on the marking, which A1 excludes; $k=2$ gives $(-1)^d$ and the two zeros $\pm\frac14$; $k=1$ gives the four zeros of equation (9) and $k=3$ their complex conjugates, the same solution with $-c$ in the place of $c$. Proposition~\ref{s5:sectors} takes $k=1$, the factor that distinguishes the four markings of Proposition~\ref{s5:names}\textup{(iii)}.
+\end{remark}
+
+\begin{proposition}[The weight on the steps along $D$ only; Table~1 of the article]\label{s5:alternative}
+For $D\subseteq[5]$ let $B_D$ be the matrix $B$ with the entries of the transitions along the edges of $D$ multiplied by $i$. Let $\alpha_d=(4-d)+i(d-1)$, and let $\lambda_d$ be the
+root of larger modulus of $\lambda^2-\alpha_d\lambda-4i$. For $D=\{h\}$, $\{h,k\}$, $C$ the spectral radius is
+\[
+ \rho(B_D)=|\lambda_d|=3.5195,\ 3.3438,\ 3.3438\qquad(d=1,2,3),
+\]
+to four decimals, below $4$. Hence $\det(I-uB_D)\ne0$ for $|u|\le\frac14$, and $\psi=uB_D\psi$ has no solution $\psi\ne0$, and no stationary distribution, at $|u|=\frac14$.
+With the factor $-i$ instead of $i$, $B_D$ is replaced by its complex conjugate, which has the same spectral radius.
+\end{proposition}
+
+\begin{proof}
+Let $c_s=i^{[s\in D]}$, so that $(B_D\psi)(S',s)=c_s\sum_{t\ne s}\psi(S'\triangle\bar s,t)$. Let $\hat\psi(T,t)=\sum_S\chi_T(S)\psi(S,t)$, with the characters $\chi_T$ of Section S4. Since
+$\chi_T(S\triangle\bar s)=\chi_T(S)\eta_s$ with $\eta_s=(-1)^{[s\in T]}$, the transform of $B_D\psi$ at $(T,s)$ is $c_s\eta_s\sum_{t\ne s}\hat\psi(T,t)$. The $\chi_T$ are a basis, so $B_D$ is
+similar to the direct sum, over the sixteen even sets $T$, of the $5\times5$ matrices $M_T=W_T(\ones-I)$ with $W_T=\operatorname{diag}(w_s)$, $w_s=c_s\eta_s$, and $\prod_s\eta_s=1$. If
+$M_Tv=\lambda v$ with $v\ne0$ and $\lambda\ne-w_s$ for every $s$, then $(\lambda+W_T)v=(\mathbf 1^{\mathsf T}v)W_T\mathbf 1$ forces $\mathbf 1^{\mathsf T}v\ne0$, and summing
+$v_s=(\mathbf 1^{\mathsf T}v)w_s/(\lambda+w_s)$ over $s$ gives
+\begin{equation}\label{s5:secular}
+ \sum_{s=1}^5\frac1{1+\lambda\bar w_s}=1 .
+\end{equation}
+\emph{Blocks with an opposite pair.} Let $w_x=-w_y$ for some $x\ne y$, and let $|\lambda|=r>1$ in \eqref{s5:secular}. The terms $x$ and $y$ sum to $2/(1+\nu)$ with $|\nu|=r^2$, and
+$\operatorname{Re}\frac1{1+\mu}\le\frac1{1+|\mu|}$ for $|\mu|>1$, since $(1+|\mu|)(1+\operatorname{Re}\mu)-|1+\mu|^2=(|\mu|-1)(\operatorname{Re}\mu-|\mu|)\le0$. The real part of
+\eqref{s5:secular} gives $1\le\frac2{1+r^2}+\frac3{1+r}$, which fails for $r\ge3$ (the right side is $0.95$ at $r=3$ and decreases). The eigenvalues $-w_s$ have modulus one, so
+$\rho(M_T)<3$. \emph{Blocks without an opposite pair.} Then $\eta$ is constant on $D$ and on its complement; with $\prod_s\eta_s=1$ and $d=1,2,3$ this holds for $T=\emptyset$ and
+for one further $T$, for which $W_T=\overline{W_\emptyset}$ or $W_T=-\overline{W_\emptyset}$, so that $M_T=\pm\overline{M_\emptyset}$ has the same moduli of eigenvalues as $M_\emptyset$. The
+vectors of sum zero supported in $D$ or in its complement are eigenvectors of $M_\emptyset$ with the eigenvalues $-i$ or $-1$, and $M_\emptyset$ maps the vector with the value $v$ on
+$D$ and $w$ on its complement to the one with the values $i((d-1)v+(5-d)w)$ and $dv+(4-d)w$, with the characteristic polynomial $\lambda^2-\alpha_d\lambda-4i$. Its roots are
+$\frac12(\alpha_d\pm\sqrt{\alpha_d^2+16i})$, with $\alpha_1^2+16i=9+16i$ and $\alpha_2^2+16i=3+20i$, and their product is $-4i$. With $\sqrt{9+16i}=a_1+ib_1$ and
+$\sqrt{3+20i}=a_2+ib_2$, $a_j>0$, so that $a_1^2+b_1^2=\sqrt{337}$ and $a_2^2+b_2^2=\sqrt{409}$, the roots with the sign $+$ have $|\lambda_1|^2=\frac14(9+6a_1+\sqrt{337})$
+and $|\lambda_2|^2=\frac14(5+4a_2+2b_2+\sqrt{409})$, which give the stated values; the other roots have the modulus $4/|\lambda_d|<2$. For $D=C$,
+$i^{[s\in C]}=i\,\overline{i^{[s\in\{h,k\}]}}$, so $B_C=i\,\overline{B_{\{h,k\}}}$ and $\rho(B_C)=\rho(B_{\{h,k\}})$. Since $|\lambda_d|>3$, $\rho(B_D)=|\lambda_d|<4$. A solution $\psi\ne0$ of
+$\psi=uB_D\psi$ requires $1/u$ to be an eigenvalue of $B_D$, so $|u|\ge1/\rho(B_D)>\frac14$.
+\end{proof}
+
+\begin{proposition}[The algebra that preserves the division]\label{s5:algebra}
+For a frame $D$ with $d\le3$ and $c=i$, let $V_D=V_+\oplus V_-$, with $V_+$ the real span of the $e_a$, $a\notin D$, and $V_-$ that of the $q_De_t$, $t\in D$. For $a\ne b$ let
+$L_{ab}$ be the rotation $L_{ab}e_b=e_a$, $L_{ab}e_a=-e_b$, $L_{ab}e_x=0$ for $x\ne a,b$. \textup{(i)} The real linear maps of $V_D$ that preserve the form $Q$ infinitesimally and
+map $V_+$ and $V_-$ into themselves form the Lie algebra $\mathfrak k_D=\mathfrak{so}(6-d)\oplus\mathfrak{so}(d)$, with the basis $L_{ab}$, $a<b$, $a,b\notin D$ or $a,b\in D$;
+equivalently, $\mathfrak k_D$ consists of the rotations of the $e_a$, the real combinations of the $L_{ab}$, that commute with $q_D$.
+\textup{(ii)} The centre of $\mathfrak k_D$ is zero for $d=0,1,3$ and is $\mathbb RL_{hk}$ for $D=\{h,k\}$. \textup{(iii)} The operators $G\otimes I+I\otimes G$ on $\mathcal A$ with
+$G=\frac12\gamma_s\gamma_t$ and $G=-\frac i2\gamma_s$ are $L_{st}$ and $L_{0s}$. Hence for $d=2$ the centre is generated, in the representation on $\mathcal H$, by $\gamma_h\gamma_k$.
+\end{proposition}
+
+\begin{proof}
+(i) In the basis $q_De_a$ the form is diagonal, positive definite on $V_+$ and negative definite on $V_-$, and $q_D$ is a multiple of $I$ on each summand, so $L_{ab}$ with $a,b$ in
+one summand acts on $q_De_a,q_De_b$ as on $e_a,e_b$. A map that preserves both summands is $L_+\oplus L_-$, and it preserves a definite form infinitesimally exactly when $L_\pm$
+is antisymmetric in an orthonormal basis of its summand. A real combination $L$ of the $L_{ab}$ commutes with $q_D$, which is $1$ on the $e_a$, $a\notin D$, and $c\ne1$ on the
+$e_t$, $t\in D$, exactly when it maps the spans of these two sets into themselves, that is, when it is a combination of the $L_{ab}$ above. (ii) Let $Z$ be central in $\mathfrak{so}(p)$, $p\ge3$. It commutes with $\exp(\pi L_{xy})$, the diagonal matrix with
+the entries $-1$ at $x$ and $y$ and $1$ elsewhere, so $Z_{ab}=0$ whenever exactly one of $a,b$ lies in $\{x,y\}$; for $a\ne b$ take $x=a$ and $y\notin\{a,b\}$. Hence $Z=0$, while
+$\mathfrak{so}(2)=\mathbb RL$ is abelian and $\mathfrak{so}(1)=\mathfrak{so}(0)=0$. The centre of $\mathfrak k_D$ is the sum of the centres of its summands $\mathfrak{so}(6)$,
+$\mathfrak{so}(5)$, $\mathfrak{so}(4)\oplus\mathfrak{so}(2)$, $\mathfrak{so}(3)\oplus\mathfrak{so}(3)$ for $d=0,1,2,3$. (iii) From $(\gamma_s\otimes\gamma_s)\Omega=\Omega$ (Section S3),
+$(I\otimes\gamma_s)\Omega=(\gamma_s\otimes I)\Omega$ and $(I\otimes\gamma_s\gamma_t)\Omega=(\gamma_t\gamma_s\otimes I)\Omega$. Hence, for $\xi=(X\otimes I)\Omega$, $(G\otimes I+I\otimes G)\xi=
+([G,X]\otimes I)\Omega$ for $G=\frac12\gamma_s\gamma_t$ and $=(\{G,X\}\otimes I)\Omega$ for $G=-\frac i2\gamma_s$. With $X=I$ for $e_0$ and $X=i\gamma_r$ for $e_r$, equation (4) of the
+main text gives $[\frac12\gamma_s\gamma_t,i\gamma_r]=i(\delta_{tr}\gamma_s-\delta_{sr}\gamma_t)$, $[\frac12\gamma_s\gamma_t,I]=0$, $\{-\frac i2\gamma_s,I\}=-i\gamma_s$ and
+$\{-\frac i2\gamma_s,i\gamma_r\}=\delta_{sr}I$, which are the actions of $L_{st}$ and $L_{0s}$ on the basis.
+\end{proof}
+
+\begin{remark}[Causal orientation and the null cone]\label{s5:causal}
+The isometry algebra of $Q$ on $V_D$ is $\mathfrak{so}(6-d,d)$, and $\mathfrak k_D$ is the fixed algebra of its Cartan involution $L\mapsto JLJ$, $J=I_{V_+}\oplus(-I_{V_-})$, a maximal
+compact subalgebra. For $d=1,2,3$ the algebra $\mathfrak g=\mathfrak{so}(6-d,d)$ is simple and noncompact, and for such an algebra an invariant causal orientation, a closed convex
+cone $W\subset\mathfrak g$ with nonempty interior, $W\cap(-W)=\{0\}$ and $\operatorname{Ad}(g)W=W$ for the adjoint group, exists if and only if the centre of the maximal compact
+subalgebra is nonzero; the centre is then one-dimensional, and the closed convex cone generated by the adjoint orbit of a nonzero element of the centre is such a cone
+(Harish-Chandra, Amer. J. Math. 78, 564 (1956); Vinberg, Funct. Anal. Appl. 14, 1 (1980); Paneitz, J. Funct. Anal. 43, 313 (1981)). The compact $\mathfrak{so}(6)$ has none:
+the average over the compact adjoint group of an element $X$ in the interior of $W$ lies in the interior, since the orbit of $X$ is a compact subset of it, and it is invariant,
+hence central and $0$, so $W=\mathfrak g$. By Proposition~\ref{s5:algebra}, $d=2$ is the only case with an invariant causal orientation, defined by $\gamma_h\gamma_k$. For $d=2$, with
+$e'_a=q_De_a$, the real null directions $[\xi]$ of $Q$ in $V_D$ form the quadric $\mathcal N\cong(S^3\times S^1)/\{\pm1\}$, normalizing the components in $V_+$ and $V_-$ to unit
+length; $\mathcal N$ carries an $O(4,2)$-invariant conformal class of Lorentzian metrics and is the conformal compactification of Minkowski space, with the conformal group
+$O(4,2)/\{\pm I\}$ (Dirac, Ann. Math. 37, 429 (1936); Penrose, J. Math. Phys. 8, 345 (1967); Penrose and Rindler, Spinors and Space-Time, Vol. 2, Ch. 9 (1986); Schottenloher, A Mathematical Introduction to
+Conformal Field Theory, Ch. 2 (2008)). Explicitly,
+for $x\in\mathbb R^4$ with $x\cdot x=x_1^2+x_2^2+x_3^2-x_4^2$ and $C=\{c_1,c_2,c_3\}$, the map $x\mapsto\bigl[\frac12(1-x\cdot x)e'_0+\sum_jx_je'_{c_j}+x_4e'_k+\frac12(1+x\cdot x)e'_h\bigr]$ is a
+bijection of Minkowski space onto the dense open subset $\{\xi_0+\xi_h\ne0\}$ of $\mathcal N$, and the form $Q$ pulls back along it to $dx_1^2+dx_2^2+dx_3^2-dx_4^2$, as direct
+substitution shows. The centre $\mathbb RL_{hk}$ rotates the factor $S^1$, and on the section $|\xi_+|=|\xi_-|=1$, where the metric is that of $S^3$ minus $d\theta^2$, it generates
+$\partial_\theta$, a timelike vector field.
+\end{remark}
+
+\begin{definition}[Mode operators and mixings]\label{s5:modes}
+We define $\hat n_s=\frac12(I-\gamma_s\otimes\gamma_s)$, $s\in[5]$. On the exterior algebra $\Lambda\mathbb C^5$, with the orthonormal basis $\varepsilon_S=\varepsilon_{s_1}\wedge\dots\wedge\varepsilon_{s_r}$ for
+$S=\{s_1<\dots<s_r\}$, let $a_s^\dagger$ be the exterior multiplication by $\varepsilon_s$ and $a_s$ its adjoint, and for $Z\in M_5(\mathbb C)$ let $\rho(Z)=\sum_{s,t}Z_{st}a_s^\dagger a_t$, so
+that $\rho(Z)(v_1\wedge\dots\wedge v_r)=\sum_jv_1\wedge\dots\wedge Zv_j\wedge\dots\wedge v_r$. Let $U:\mathcal H\otimes\mathcal H\to\Lambda^{\mathrm{even}}\mathbb C^5$ be the unitary map
+$U|S\rangle=\varepsilon_S$. For $Z^\dagger=-Z$, $U^{-1}\rho(Z)U$ is a mixing of the modes, traceless if $\Tr Z=0$. In the order $h,k$ followed by $C$, $V_{hk}=\operatorname{span}\{\varepsilon_h,\varepsilon_k\}$,
+$V_C=\operatorname{span}\{\varepsilon_a:a\in C\}$, and
+\[
+ T_3=\tfrac12(\hat n_k-\hat n_h),\qquad Y=\tfrac12(\hat n_h+\hat n_k)-\tfrac13\sum_{a\in C}\hat n_a,\qquad Q=T_3+Y=\hat n_k-\tfrac13\sum_{a\in C}\hat n_a ;
+\]
+the charge operator $Q$ is distinct from the form $Q(\xi)$.
+\end{definition}
+
+\begin{lemma}[Five fermionic modes]\label{s5:fermions}
+The $\hat n_s$ are commuting orthogonal projectors with $\hat n_s|S\rangle=[s\in S]\,|S\rangle$, so that $\gamma_s\otimes\gamma_s=I-2\hat n_s$ and $U\hat n_sU^{-1}=a_s^\dagger a_s$. The
+$a_s$ satisfy $\{a_s,a_t^\dagger\}=\delta_{st}I$ and $\{a_s,a_t\}=0$: the sixteen vertices are the states of five fermionic modes with an even number of occupied modes, the
+modes $s\in S$ being occupied at the vertex $S$. The map $\rho$ is an injective homomorphism of Lie algebras from $\mathfrak{gl}(5,\mathbb C)$ to the operators on
+$\Lambda^{\mathrm{even}}\mathbb C^5$, $\rho(Z)^\dagger=\rho(Z^\dagger)$, and
+$T_3$, $Y$, $Q$ are $U^{-1}\rho(Z)U$ for the traceless diagonal matrices with the entries $(-\frac12,\frac12,0,0,0)$, $(\frac12,\frac12,-\frac13,-\frac13,-\frac13)$,
+$(0,1,-\frac13,-\frac13,-\frac13)$.
+\end{lemma}
+
+\begin{proof}
+The $\gamma_s\otimes\gamma_s$ are commuting Hermitian involutions with the eigenvalue $-1$ on $|S\rangle$ exactly for $s\in S$ (Section S3). Since $a_s^\dagger \varepsilon_S=\pm \varepsilon_{S\cup\{s\}}$
+for $s\notin S$ and $a_s^\dagger \varepsilon_S=0$ for $s\in S$, $a_s^\dagger a_s\varepsilon_S=[s\in S]\,\varepsilon_S$; the anticommutation relations follow from $\varepsilon_s\wedge \varepsilon_t=-\varepsilon_t\wedge \varepsilon_s$. $\rho(Z)$ is the
+derivative at $\tau=0$ of the action of $\e^{\tau Z}$ on $\Lambda\mathbb C^5$, so $\rho$ is a homomorphism of Lie algebras, and $(a_s^\dagger a_t)^\dagger=a_t^\dagger a_s$. If $\rho(Z)=0$ on
+$\Lambda^2\mathbb C^5$, the coefficient of $\varepsilon_s\wedge \varepsilon_j$ in $\rho(Z)(\varepsilon_t\wedge \varepsilon_j)$, for distinct $s,t,j$, gives $Z_{st}=0$, and $\rho(Z)(\varepsilon_t\wedge \varepsilon_j)=(Z_{tt}+Z_{jj})\varepsilon_t\wedge \varepsilon_j=0$ for
+all $t\ne j$ gives $Z_{tt}=0$.
+\end{proof}
+
+\begin{proposition}[The sixteen vertices as one generation]\label{s5:generation}
+\textup{(i)} The traceless mixings that preserve the split $\{h,k\}\,|\,C$, those with $ZV_{hk}\subseteq V_{hk}$ and $ZV_C\subseteq V_C$, form the Lie algebra
+$\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)$ of dimension $12$: $\mathfrak{su}(3)$ acts on $V_C$, $\mathfrak{su}(2)$ on $V_{hk}$, and $\mathfrak u(1)$ is generated by $iY$.
+\textup{(ii)} Under this algebra $\Lambda^{\mathrm{even}}\mathbb C^5=\bigoplus_{j+l\ \mathrm{even}}\Lambda^jV_{hk}\otimes\Lambda^lV_C$, with $Y=\frac j2-\frac l3$ on each summand; for
+$(j,l)=(1,1),(0,2),(2,2),(1,3),(2,0),(0,0)$ the summands are
+\[
+ (\mathbf3,\mathbf2)_{1/6}\oplus(\bar{\mathbf3},\mathbf1)_{-2/3}\oplus(\bar{\mathbf3},\mathbf1)_{1/3}\oplus(\mathbf1,\mathbf2)_{-1/2}\oplus(\mathbf1,\mathbf1)_{1}\oplus(\mathbf1,\mathbf1)_{0},
+\]
+with the subscript $Y$, $T_3=\mp\frac12$ on $\varepsilon_h,\varepsilon_k$ in the doublets, and $Q=T_3+Y$. These are the representations and hypercharges of the left-handed fields of one generation
+of quarks and leptons with a right-handed neutrino (Georgi and Glashow, Phys. Rev. Lett. 32, 438 (1974); Georgi, AIP Conf. Proc. 23, 575 (1975); Fritzsch and Minkowski, Ann. Phys. (N.Y.) 93, 193 (1975)).
+\end{proposition}
+
+\begin{proof}
+(i) A skew-Hermitian $Z$ with $ZV_{hk}\subseteq V_{hk}$ also preserves $V_C=V_{hk}^\perp$, so $Z=Z_{hk}\oplus Z_C$ with $\Tr Z_{hk}+\Tr Z_C=0$, and
+$Z=\bigl(Z_{hk}-\frac12\Tr Z_{hk}\bigr)\oplus\bigl(Z_C-\frac13\Tr Z_C\bigr)+\Tr(Z_{hk})\,\bigl(\frac12I_{V_{hk}}\oplus(-\frac13)I_{V_C}\bigr)$, a sum of commuting elements of $\mathfrak{su}(V_{hk})$,
+$\mathfrak{su}(V_C)$ and $i\mathbb R\,(\frac12I_{V_{hk}}\oplus(-\frac13)I_{V_C})$, of dimensions $3+8+1$; by Lemma~\ref{s5:fermions} $\rho$ maps this algebra injectively, and the last
+generator to $iY$. (ii) $\rho(Z_{hk}\oplus Z_C)$ preserves each $\Lambda^jV_{hk}\otimes\Lambda^lV_C$, on which it acts as $\Lambda^j(Z_{hk})\otimes I+I\otimes\Lambda^l(Z_C)$, with the derivations
+$\Lambda^j$ of the exterior powers. For $\mathfrak{su}(2)$, $\Lambda^0V_{hk}$ and $\Lambda^2V_{hk}$ are trivial ($\Lambda^2Z_{hk}=\Tr Z_{hk}=0$) and $\Lambda^1V_{hk}=\mathbf2$. For $\mathfrak{su}(3)$,
+$\Lambda^0V_C$ and $\Lambda^3V_C$ are trivial, $\Lambda^1V_C=\mathbf3$, and the invariant nondegenerate pairing $\Lambda^2V_C\times V_C\to\Lambda^3V_C\cong\mathbb C$ gives
+$\Lambda^2V_C\cong\bar{\mathbf3}$. Each occupied mode in $V_{hk}$ contributes $\frac12$ and each in $V_C$ contributes $-\frac13$ to $Y$, and $T_3$ is $-\frac12$, $\frac12$, $0$ on
+$\varepsilon_h$, $\varepsilon_k$, $\varepsilon_h\wedge \varepsilon_k$.
+\end{proof}
+
+\begin{proposition}[Traces over the sixteen vertices]\label{s5:traces}
+For every $Z\in M_5(\mathbb C)$ with $\Tr Z=0$, $\Tr\rho(Z)=0$ and $\Tr\rho(Z)^3=0$ on $\Lambda^{\mathrm{even}}\mathbb C^5$. In particular the sums of $Q$ and of $Q^3$ over the sixteen
+vertices vanish, and so do the traces of every traceless mixing and of its cube.
+\end{proposition}
+
+\begin{proof}
+By Schur's theorem $Z=VRV^{-1}$ with $V$ unitary and $R$ upper triangular, with the eigenvalues $y_1,\dots,y_5$ of $Z$ on its diagonal, and $\rho(Z)=\Lambda(V)\rho(R)\Lambda(V)^{-1}$
+with the induced map $\Lambda(V)$, which preserves $\Lambda^{\mathrm{even}}\mathbb C^5$. The terms $R_{st}a_s^\dagger a_t$, $s<t$, map $\varepsilon_S$ to multiples of $\varepsilon_{S'}$ with
+$\sum_{x\in S'}x<\sum_{x\in S}x$, so $\rho(R)$ is triangular with the diagonal entries $y_S=\sum_{s\in S}y_s$, and $\Tr\rho(Z)^k=\sum_{S\ \mathrm{even}}y_S^k$. Now
+$\sum_{S\ \mathrm{even}}\e^{\tau y_S}=\frac12\bigl[\prod_s(1+\e^{\tau y_s})+\prod_s(1-\e^{\tau y_s})\bigr]$. For $\sum_sy_s=0$ the first product is $32\prod_s\cosh(\tau y_s/2)$, an even
+function of $\tau$, and the second is $O(\tau^5)$. The coefficients of $\tau$ and $\tau^3$ give $\sum_Sy_S=\sum_Sy_S^3=0$. The charge $Q$ is diagonal, with $\sum_SQ(S)^k=\Tr Q^k$.
+\end{proof}

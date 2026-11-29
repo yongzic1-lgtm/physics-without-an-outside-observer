@@ -1,0 +1,159 @@
+verify_math.py -- exact checks of the statements in REVIEW.tex (three parts).
+====================================================================================================
+Thm2.3    (a) constant paths +-e/2 solve the law for kappa=0 and not for kappa=1 (different solution sets) PASS 
+Thm2.3    (a) a Galilean image of a solution solves the same law (forces equivariant) PASS 
+Tab1.r2   order automorphism swapping a,b moves L_a to L_b; the LY ratio is kept by S -> aS+c PASS 
+Tab1.r3   one two-point cell: (1,0) and (1/2,1/2) have one pushforward and different sorted masses PASS 
+Tab1.r5   (0,n,2n),(0,n,3n): all intervals 0; the coincidence -2(e1-e0)+(e2-e0)=0 holds only in the first PASS 
+Tab1.r7   tr(PxPyPz) = (1+i)/4 changes to (1-i)/4 under conjugation; real parts and products of imaginary parts kept PASS 
+Tab1.r9   Z3 with matter: gauge orbits = classes of the based data under one base frame (9); conjugation alone gives 27 PASS (9, 9)
+Tab1.r10  Yu=0, Yd=I: a phase on Yu's kernel fixes both Yukawas and shifts theta (theta-bar undefined) PASS 
+Tab1.r11  N(0,1), N(1,1) share covariance; raw kernel changes under x'=2x, kernel in a|x-y| does not PASS 
+Prop2.4a  (q/hbar) times the circuit integral of (hbar/iq) h^-1 dh is 2 pi n (2 pi times the winding) PASS 
+Prop2.4d  t log(Wt) >= t - 1/W: strict at t=0 (0 > -1/W), equality at t=1/W; sum (mu_i - 1/W) = 0 with zeros PASS 
+Thm3.3    (a) 40x5 table of rank 2: both quotients have dimension 2 (= dim of the row span) PASS 
+Prop4.4   (b) the complete family (0,I) has a zero column; every normalized row is nonzero PASS 
+Thm4.5    (c) hidden copies j=1..4: same visible table; the sentence holds iff j >= 2 PASS 
+Thm7.1    (c) r = s: J = diag(r) has both marginals r and agreement 1 (delta = 0)    PASS 
+Prop7.3   (b) broadcast state: Lueders reading of a fragment keeps it; (I x X_aux)R_v has the same effects and changes it PASS 
+Thm7.4    (b) triangle AB,BC,CA with C single-valued: the family extends, though no tree exists PASS 
+Thm7.4    (b) minimal clique K: odd |K| with odd parity has no assignment; even |K| has one, faces have 2^(|K|-2) atoms PASS [(3, 0, 2), (4, 1, 4), (5, 0, 8), (6, 1, 16)]
+Prop8.2   non-unitary U^2=I: history norm^2 3/2, tick probabilities 1/3,2/3, conditional 1/2 vs printed 0 PASS 
+Prop9.1   (b) qutrit detecting with P_{j+1}: p(P1,P0) = 1, p(P0,P1) = 0 (no weights restore reciprocity) PASS 
+Thm9.2    pure qubit states (1,0,0),(0,1,0),(-3/5,-4/5,0) with weights 1/2,2/3,5/6 resolve I; no two do PASS 
+Thm9.4b   d=1: the exchange is [1] (no eigenvalue -1); d=2: eigenvalues 1,1,1,-1     PASS 
+Cor10.6   correlated inputs with equal marginals I/2: CNOT pointer reads 0 with probabilities 1 and 0 PASS 
+Thm11.3   (c) G1=diag(1,1,1,-1) gives trace 3/2; aI+v.G has eigenvalues a+-|v| and response a+v.r (k=1) PASS 
+Prop11.4  (a) product tests without bilinearity: product rank 4, one more joint row gives rank 5, H_AB = 0 PASS 
+Prop11.4  (b) tensor powers of H1(C)+H2(C): (N,K) = (3^m,5^m), multiplicative and monotone, 5 != 3^r PASS [(1, 1), (3, 5), (9, 25), (27, 125), (81, 625)]
+Prop11.5  exp(-i pi XX/4)|00> = (|00>-i|11>)/sqrt2 (det -i/2, entangled); disk witness: trace -2 < -1 = product bound PASS 
+Prop11.6  (U5) D(P0,(1-eta)P0+eta P1) = eta, so l_eta = eta for d=D and 2 eta for d=2D (eta=1/2) PASS 
+PropC.2   a mixed state with a degenerate eigenvalue is a proper mixture of two rank-one eigenprojectors PASS 
+PropC.3   (d) at theta=pi/2 the phases 0 and pi give the same reading 1/2            PASS 
+PropC.4   d=1: the only projectors are 0 and I, so the diagonal action is irreducible PASS 
+PropC.5   (a) orthogonal inputs with only (I/2,I/2) admitted: error 1/2, while (1-D)/2 = 0 with all effects PASS 
+Thm2.2    (b) every invariant function factors through I iff I separates the orbits  PASS (360 group/reading pairs)
+Thm2.2    (c) A = q^-1(S) iff q(A), q(X-A) disjoint; then S = q(A)                   PASS (240 cases)
+Thm2.2    (a) equal readings are kept by every operation (300 random word models)    PASS 
+Thm2.3    (a) r'' = -kappa r: (|r|^2)''(0) = -2 kappa; rotated solutions solve the same law PASS 
+Thm2.3    (b) P_eta^k = Pi + eta^k(I-Pi); same two joint renamings; 2/3 vs 3/4       PASS (2/3, 3/4)
+Thm2.3    (c) number of covariant laws = product over orbits of |Z^{G_x}| (0 and 3)  PASS [(0, 0), (3, 3)]
+Prop2.4a  circle: A'=(hbar/2q)dtheta has F=0 and phase -1; a gauge term has phase 1  PASS 
+Prop2.4b  flavour group: 55 parameters, orbit dimension 41, so 14 invariants (+5 = 19) PASS (rank 41)
+Prop2.4b  exact flavour change: word traces kept, det(YuYd) gains e^{i delta}, theta-bar kept PASS 
+Prop2.4b  singular Yu: rephasing its kernel fixes Yu and shifts theta (theta not a fact) PASS 
+Prop2.4d  cycle 0->1->2: cells {0,1},{2} carry no step; a lumpable step does         PASS 
+Prop2.4d  Gibbs entropy of the uniform law on a cell is log W; sum mu(1-1/(mu W)) = 1-|supp|/W PASS 
+Prop3.2   factorization p=h(a(x),n) exists iff ker a inside ~ (all small tables)     PASS (27171 tables)
+Thm4.2    orbits of G_0 are exactly the classes of ~                                 PASS 
+Thm4.2    |G_0| = product over classes of |C|!                                       PASS 
+Thm4.2    f G_0-invariant <=> f constant on classes <=> f function of the row        PASS 
+Thm4.2    least (coarsest) predictive statistic has the classes of ~                 PASS 
+Thm4.2    common carrier: coarsest lossless reduction is ~ meet ~' (19683 tables)    PASS 
+Thm4.2    row quotient equals it iff ~ inside ~'; symmetric k gives ~ = ~'           PASS 
+Thm3.3    (c) data-built minimal realization = G T_a G^-1, G s0, e G^-1 with G = observability matrix PASS 
+Thm3.3    (b,c) a 3-dim description of a rank-2 series has the same Hankel matrix, rank 2 PASS 
+Thm3.3    dim of both quotients = rank of the table (random integer tables)          PASS 
+Thm3.3    rows (1,0),(0,1),(1/2,1/2): three classes, null vector (1,1,-2), rank 2    PASS 
+Prop4.3   functions constant on F-classes inside those on E-classes iff E finer than F PASS (all 15x15 partitions of a 4-set)
+Prop4.3   content => G-invariance iff orbits inside classes; converse iff classes inside orbits PASS 
+Prop4.4   identity table: joint exchange keeps p, moves a row; tests fixed: not in G_0 PASS 
+Prop4.4   orthogonal states: p(P0,P1)=0 yet p(P0,P0)=1 (one detector vs every detector) PASS 
+Thm4.5    K=QQ^T=[[5/8,3/8],[3/8,5/8]]: disjoint-support and full-overlap ontic models agree PASS 
+Thm4.5    p(x,n)=1, p(y,n)=0 forces disjoint ontic supports (all small models)       PASS 
+Thm4.5    identity table: identity update certifies, flip update does not, same table PASS 
+Thm4.5    Lueders vs X after Lueders: same probability 1/2, post-states P0 and P1    PASS 
+Thm4.5    hidden copies j=1,2: same visible table, 2 and 4 internal states           PASS 
+Prop5.1   (b) tr(xy)=0 iff orthogonal supports (rank-2 x, rays inside and outside V-perp) PASS 
+Thm5.2    (b) d=2: z -> z|z| keeps perpendicularity (z, -1/conj z) both ways; overlap 1/5 -> 1/17 PASS 
+Thm5.3    x^2/tr x^2 law: normalized, silent on perpendicular rays, reads 4/5 not 2/3, not affine in x PASS 
+Thm5.3    signed law tr(xy)+i eps tr(D[x,y]): silent on perpendicular rays, yet negative PASS (value -1/125)
+Thm5.3    d=2 linear maps silent on perpendicular rays: dim 7 = id, i[D,.], {D,.}; each one checked PASS (dim 7)
+Thm5.3    positivity: L(P) = cP + i a[Z,P] + b{Z,P} at P=|+><+| has det -(a^2+b^2) < 0 unless a=b=0 PASS 
+Thm6.2    U=diag(1,i): tests fixed change a response, tests transported keep it      PASS 
+Thm6.2    commutant of {diag(0..d-1), cyclic shift} is the scalars, d=2..5 (fixed state I/d) PASS 
+Prop6.4   two pure pairs with overlap 9/25 are related by one common unitary         PASS 
+Thm6.3    unitarily related Hermitian pairs have equal word traces (exact Cayley unitaries, d=2,3) PASS 
+Thm6.3    spans of words of length <= j in M2+M2 grow strictly, then stop, at most 2d^2 (d=2) PASS [1, 3, 7, 8, 8, 8, 8, 8]
+Thm6.3    mixed pairs: equal spectra and tr(AB)=tr(AC)=13/36, but tr(A^2B)=33/216 != 31/216 PASS 
+Prop6.4   (b) 4-cycle: equal pair and triangle readings, cycle products +-1/256, both positive definite PASS 
+Prop6.4   (c) d>=3: positive definite Grams, all overlaps 1/9, Re tr(x1x2x3) = 1/27 vs 0 PASS 
+Prop6.4   (d) d=2: 2 Re tr(x1x2x3) = tr(x1x2)+tr(x2x3)+tr(x3x1)-1; 2tr(xixj)-1 = ri.rj (symbolic) PASS 
+Thm6.5    S3, V=2, E=3: gauge orbits = conjugation orbits of S3^2 = (36+12+18)/6 = 11 PASS (11)
+Thm6.5    ((12),(12)) and ((12),(23)): same classes circuit by circuit, products of order 1 and 3 PASS 
+Thm6.5    signs on K4: 2^(6-4+1) = 8 orbits; cycle space of K4 has dimension E-V+1 = 3 PASS 
+Thm7.1    binary marginals u,v: agreement ranges over [|1-u-v|, 1-|u-v|]             PASS 
+Thm7.1    max agreement = sum min(r_a,s_a) = 1 - TV, attained (300 exact cases)      PASS 
+Thm7.1    sum_a D_a^2 = 2(I - sum P_a(x)Q_a); agreement 1 <=> D_a sigma^(1/2)=0      PASS 
+Thm7.1    unsharp marginals (I/2,I/2): a joint law that disagrees in every run       PASS 
+Prop7.2   P=|0><0|, E=|+><+| do not commute; commuting pair has joint G_ij = P_i E_j PASS 
+Prop7.2   effects with range inside ran P satisfy G = PGP (examples)                 PASS 
+Prop7.3   GHZ: exact records, a fragment read changes the joint state (not rho_S); mixture kept PASS 
+Thm7.4    (b) chain {A,B},{B,C}: mu = p_AB p_BC / p_B has both marginals (30 exact cases) PASS 
+Thm7.4    (b) 4-cycle with odd total parity: consistent fair edge laws, no assignment, no joint law PASS 
+Thm7.4    (a) PR box: consistent marginals, CHSH functional 4 > max over assignments 2 PASS 
+Thm7.5    (a) CHSH: joint law gives |S|<=2; coherent laboratories give 2*sqrt(2)     PASS S=2*sqrt(2)
+Thm7.5    record read through the copy isometry equals the friend's projector        PASS 
+Thm7.5    (b) FR state; P(obar,o)=1/12, P(obar,d)=P(h,u)=P(t,o)=0                    PASS (1/12, 0, 0, 0)
+Thm7.5    (b) event inclusion {obar,o} in {obar,d}u{h,u}u{t,o} for all 16 assignments PASS 
+Thm7.5    (c) no-signalling polytope (2x2 inputs): 24 vertices, 16 deterministic     PASS (24, 16)
+Thm7.5    (c) Local Friendliness bound: max W = 6 over all conditional vertices      PASS max=6
+Thm7.5    (c) deterministic local value of W also <= 6                               PASS (6)
+Thm7.5    (c) coherent laboratories: W = 34/5 > 6                                    PASS W=34/5
+Thm7.5    (c) two settings: q(c,d)P(a2,b2|c,d) reproduces all contexts; CHSH <= 2 (200 exact) PASS 
+Thm7.5    (c) with three settings LF admits CHSH = 4 among the non-read settings     PASS 
+Thm8.1    S3 on pairs: (X x G/H)/G = X/H (=5); complete frame keeps |X|=9; unmarked frame X/G PASS 
+Prop8.2   clock inside: (S x U)Psi = Psi and p(E|t) = <psi|U^-t E U^t|psi> (L=2 and 3) PASS 
+Prop8.4   a clock reading only omega*dt: (omega, dt) and (2omega, dt/2) give one response PASS 
+Prop8.3   boundary after the apparatus = boundary before it, effects E_b (symbolic x) PASS 
+Lem5.4    f(F)=(trF/d)^2 is normalized but not additive at F=G=I/2                   PASS 
+Prop9.1   tr[S(x(x)y)] = tr(xy) (symbolic d=2, exact d=3)                            PASS 
+Prop9.1   weights (2,1) make [[3/4,1/4],[1/2,1/2]] reciprocal; cycle 1/27 vs 1/216 forbids PASS 
+Thm9.2    d^2 pure projectors span Herm(d), their sum is positive definite (d=2,3,4) PASS 
+Thm9.2    two qubit bases with weights 1/2 resolve I (4 outcomes, pure)              PASS 
+Thm9.4b   <a|S|a> = -1 on the antisymmetric vector; (I+-S)/2 give (1+-tr xy)/2       PASS 
+Thm9.3    H_2 over R,C,H,O has dimension 2+d = s+1: the balls V_2, V_3, V_5, V_9     PASS 
+Thm9.4a   <Phi|A (x) conj(B)|Phi> = tr(AB)/2; partners answer every sharp test (3 bases) PASS 
+Thm9.4b   one frame cannot return the overlap: (x|x) = 1 but sum_i (x|p_i)(p_i|x) = 1/2 PASS 
+Thm9.4c   4+4d+2d_J=(2+d)^2 gives d_J=d^2/2; d_J=d gives d in {0,2}; dim equation r^2(r-1)^2 d(d-2)/4 PASS 
+Thm9.4c   rebits: (I+-J(x)J)/4 agree on all real symmetric products, read 1 and 0 jointly PASS 
+Thm10.2   stationary laws: one per closed class, zero on transient outcomes (25 exact chains) PASS 
+Thm10.2   square: corner test + (+-1,0) fixes the diameter (a,0), not (1,1); re-emitting corners fixes (a,a) PASS 
+Thm10.2   quantum: basis measure-and-prepare passes commuting (diagonal) states, not |+><+| PASS 
+PropB.1   symmetric stochastic 3x3 tables in sixths: idempotent <=> partition table  PASS (106 tables, 5 idempotent)
+PropB.1   weights (1,2): solutions are the two block tables 1/W_C                    PASS ([[1/3,1/3],[1/3,1/3]]; [[1,0],[0,1/2]])
+PropB.1   every end alpha in the simplex: normalized and complete (50 exact cases)   PASS 
+PropB.1   diag 5/8, off 3/8 (two mixed states): through value 17/32 != 5/8           PASS 
+Thm10.3   (a) tr[X(X-MX)] = sum_b w_b Var_rho_b(X) (random exact resolutions, d=2,3) PASS 
+Thm10.3   (b) fixed spaces: two bases (connected) 1; blocks {12},{3} 2; basis of C^3 3 PASS (1, 2, 3)
+Thm10.3   (c) block middle: ray e1 has direct 1, through 1/2                         PASS 
+Thm10.3   (d) six Pauli states: M(X)=(X+trX I)/3, trace of M = 2 = d < d^2           PASS TrM=2
+Thm10.3   (d) trace of M = sum w_b tr rho_b^2 <= sum w_b = d (exact, d=2,3)          PASS 
+Thm10.3   (e) (1/2)||[A,X]||^2 = tr(A^2X^2) - tr(AXAX), generic Hermitian 2x2        PASS 
+Thm10.3   (e) basis Lueders middle keeps diag states, sends |+><+| to I/2            PASS 
+Prop10.4  tags e1,e1,(3/5,4/5): fixed X are block diag {1,2},{3}; equal tags pass all, orthonormal dephase PASS 
+Prop10.5  equal superposition through a basis: direct 1, amplitudes 1, recorded 1/2  PASS 
+Prop10.5  same internal lists for z=+ and z=-, direct 1 and 0, recorded 1/2 both     PASS 
+Prop11.2  E = tE + (1-t)E with both parts nonzero effects; responses add             PASS 
+PropC.2   P1+P2 is an atom of the events {0,P0,P1+P2,I}; admitting P1 splits it      PASS 
+PropC.3   {0,2,5}: group Z, least value 2, least gap 2; {0,1,sqrt2}: gap sqrt2-1, no lattice PASS 
+PropC.3   ladder (n+1/2)a: spacing a, least occupied value a/2                       PASS 
+PropC.3   relative phase invisible at theta=0 iff phi in 2piZ (solutions in [-7,7]: -2pi,0,2pi) PASS 
+PropC.4   commutant dims: clock+shift 1 (irreducible), diagonal phases d (d=2..5)    PASS 
+Thm11.3   (a) K_c K_c' = K_cc'; K_c^2 = K_c iff c in {0,1}; rho=(I+-sqrt(c)Z)/2 realize K_c PASS [0, 1]
+Thm11.3   (b) tr(xE) <= tr E (20 exact cases); uniform basis gives I = log2 d (d=3)  PASS 
+Thm11.3   (c) Jordan-Wigner: 2k+1 anticommuting involutions; p = (1 + r.u)/2 (k=1,2) PASS 
+Thm11.3   (c) ball tables have response rank s+1 (s=1..5)                            PASS 
+Thm11.3   (c) an effect a+v.r on the ball that reaches 1 has a >= 1/2 (200 exact cases) PASS 
+Prop11.4  real quantum K(n)=n(n+1)/2 is not multiplicative: K(4)=10 = 9+1 != K(2)^2; complex n^2 is PASS 
+Prop11.4  two rebits: real symmetric 4x4 has dimension 10, product span 9            PASS 
+Prop11.5  s=3: A_i(x)B_j + B_i(x)A_j = [sigma_i(x)sigma_j, .]/2i on all X(x)Y (9 pairs, symbolic) PASS 
+Prop11.6  same four outcomes: values {0,1,2,3} lattice Z, {0,1,sqrt2,3} no lattice   PASS 
+PropC.1   private detector on both sides <=> graph of a bijection (all relations <=4x4) PASS (74954 relations)
+PropC.5   (a) P0 vs P+: D = 1/sqrt2, least error (1 - D)/2                           PASS 
+PropC.5   (b) k copies: tr(Pa-Pb)=0, tr(Pa-Pb)^2 = 2-2F^k, so D_k = sqrt(1-F^k)      PASS 
+Prop2.4c  ratios invariant under a change of unit; dimension matrix of c, hbar, G has det -2 PASS 
+Prop2.4c  c, hbar alone: rank 2, no invariant product (n - rank = 0)                 PASS 
+Prop2.4c  four constants of rank 3: exactly one invariant product                    PASS 
+====================================================================================================
+checks: 155   PASS: 155   FAIL: 0

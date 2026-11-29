@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{1.5pt}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+
+\newtheoremstyle{thm}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{thm}
+\newtheorem{theorem}{Theorem}
+
+\title{What exists, and what is a physical fact?\\[3pt]
+\large A short review of the definitions beneath the postulates of physical theories}
+\author{Yongzi Chen$^{1}$ and Jiaman Gao\\[2pt]
+\small $^{1}$Department of Physics and Materials, The Hong Kong Polytechnic University, Hong Kong, China}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Four questions run through the development of physics: what exists, what a physical fact is, what the
+smallest unit is, and when a description is complete. This short review follows them from Galileo's ship
+to the standard model and collects, in one language and with short proofs, what is known about them. In
+theory after theory the postulates declare that something makes no difference and that something is the
+same for every observer; these are two operations, a quotient and its invariants. The smallest
+description of given readings is fixed up to a change of names; for matrices and for transports, what
+such descriptions share is read on closed words and circuits; on quantum states, with mixtures, silence
+between perpendicular states gives the Born form of probabilities; where outcomes can be refined there
+is no least response, only a least distinction, and among alternatives that nothing tells apart the
+change is one table with no free parameter. The two operations do not in general fix the law of change
+with its constants, which the theories we have are handed, with a frame, a clock and an apparatus.
+Whether they fix them when they are applied to the observing side as well, down to the smallest unit,
+is the open problem. The paper is a summary meant to orient; it claims no new result.
+\end{abstract}
+
+\section{Galileo's ship}
+
+In 1632 Galileo asked his reader to go below decks in a large ship with some flies, a bowl of fish and
+a dripping bottle, and to watch them first with the ship at rest and then with the ship under way at
+any uniform speed. Nothing is found to differ \cite{Galileo1953}. The passage contains two statements,
+and the theories that followed made them again, each about one more thing.
+
+The first is about what there is. A uniform motion shared by everything makes no difference to anything
+that can be observed in the cabin, and so it is not among the things of which the theory speaks. Leibniz
+gave the statement its general form: a motion that no possible observation could detect is not a
+motion, and indiscernible things are one thing named twice \cite{LeibnizClarke1717,Spekkens2019Leibniz}.
+
+The second is about what counts as a fact. What the sailor finds below decks with the ship under way
+is what he finds with the ship at rest. A fact is what does not depend on who establishes it, or in
+which state of motion.
+
+In symbols, let a description be the paths $q_i(t)$ of the bodies. The exchange
+\begin{equation}\label{eq:galileo}
+q_i(t)\ \longmapsto\ R\,q_i(t)+a+vt,\qquad R^{\mathsf T}R=I,
+\end{equation}
+turns one description into another that no experiment inside the ship tells from the first. The first
+statement says that (\ref{eq:galileo}) changes nothing that such experiments read: descriptions related
+by it are counted as one state of affairs, and the states of affairs are the quotient of the descriptions
+by (\ref{eq:galileo}). The second says that the facts are functions on that quotient, among them the
+separations $|q_i-q_j|$, the angles between them and their rates of change; the positions and the
+velocity of the ship are not.
+
+This paper follows the two statements through the theories of physics (Section~\ref{sec:names}), says
+what they are as mathematics (Section~\ref{sec:math}), and collects what follows from them under stated
+hypotheses: the form of the probabilities (Section~\ref{sec:born}) and an answer to the old question of
+the smallest unit (Section~\ref{sec:unit}). It then states what they do not give, the law
+(Section~\ref{sec:law}), what it means for a description to be complete (Section~\ref{sec:complete}),
+and where the things that a theory is handed from outside stand: on the side of the observer
+(Section~\ref{sec:observer}). There the paper ends with an open problem (Section~\ref{sec:open}).
+
+The paper is a summary, written to orient. Its statements are known or elementary; they are collected
+because the four questions, of existence, of physical fact, of the smallest unit and of completeness,
+recur at every stage of physics and are seldom set side by side. The Supplementary Material (SM) holds
+the complete statements: twelve theories in one table of equations, the standard definitions of the
+literature written as conditions on one object, and all proofs.
+
+\section{One more name each time}\label{sec:names}
+
+\emph{Simultaneity and coordinates.} Einstein applied the two statements to time. Which distant events
+are simultaneous depends on the frame, and no observation singles out the answer of one frame
+\cite{Einstein1905}; the exchanges are now $e\mapsto Le+a$ with $L^{\mathsf T}\eta L=\eta$, and among
+what remains is the interval $(e_i-e_j)^{\mathsf T}\eta\,(e_i-e_j)$: only the four-dimensional world is
+given, as Minkowski put it \cite{Minkowski1909}. In 1915 the same was done to the coordinates
+themselves. The fields $(g,\Psi)$ and their images $(f^*g,f^*\Psi)$ under any smooth relabelling $f$ of
+the points describe one world, and what is observed are coincidences: a pointer against a mark, two
+paths at one point \cite{Einstein1916,EarmanNorton1987}.
+
+\emph{The potential.} In electrodynamics the potential may be changed by a gradient,
+\begin{equation}\label{eq:gauge}
+A\ \longmapsto\ A+d\chi ,
+\end{equation}
+and nothing changes. What remains is usually said to be the field $F=dA$. It is more. On a circle that
+encloses a region from which the charge is excluded, the potentials $A=0$ and
+$A'=\frac{\hbar}{2q}\,d\theta$ have the same field on the circle, zero, and yet
+\begin{equation}\label{eq:loop}
+\exp\Bigl(\frac{iq}{\hbar}\oint A\Bigr)=1,\qquad \exp\Bigl(\frac{iq}{\hbar}\oint A'\Bigr)=-1 ,
+\end{equation}
+which a balanced interferometer around the circle reads, at one of its ports, as full and as zero
+intensity. The fact is the phase around a closed circuit; this is the effect of Aharonov and Bohm
+\cite{EhrenbergSiday1949,AharonovBohm1959}. Weyl,
+and then Yang and Mills, made the freedom (\ref{eq:gauge}) a postulate: an internal frame may be chosen
+freely at every point \cite{Weyl1929,YangMills1954}.
+
+\emph{The phase and the preparation.} Quantum mechanics removed two names. One is the phase of the state
+vector: $\psi$ and $e^{i\alpha}\psi$ give every measurement the same statistics. The other lies deeper.
+An ensemble of $\ket0$ and $\ket1$ in equal parts and an ensemble of
+$(\ket0\pm\ket1)/\sqrt2$ in equal parts are different preparations that no measurement on the system
+tells apart. The class of all preparations with the same statistics is the density operator $\rho$
+\cite{vonNeumann1927,vonNeumann1932}; it is the quotient, and nothing else. The facts are the numbers $\tr(\rho E)$;
+for two pure states, their overlap $|\langle u,v\rangle|^2$.
+
+\emph{The microstate.} In statistical mechanics the microstate $z$ is the name and the macroscopic
+reading $M(z)$ the thing: all $z$ with one value of $M$ make no difference to a test that reads $M$ at
+one time \cite{Gibbs1902}. In the entropy of Boltzmann, in the form that Planck gave it
+\cite{Boltzmann1877,Planck1900Verh,Planck1901},
+\begin{equation}\label{eq:entropy}
+S=k\log W,\qquad W=\#\{z:\ M(z)=m\},
+\end{equation}
+$W$ counts the names of one state (for a continuous phase space, their volume in units of a cell), and
+$S$ is its logarithm.
+
+\emph{The flavour basis.} In the minimal standard model \cite{Weinberg1967} the three generations of each kind of fermion
+may be mixed by any unitary matrix, and the Yukawa matrices change as
+\begin{equation}\label{eq:flavour}
+Y_u\mapsto U_QY_uU_u^\dagger,\qquad Y_d\mapsto U_QY_dU_d^\dagger,\qquad Y_e\mapsto U_LY_eU_e^\dagger ,
+\end{equation}
+while the angle $\theta$ is shifted by the phases of the determinants. The three matrices and $\theta$
+hold $55$ real numbers. The exchanges (\ref{eq:flavour}) form the group $U(3)^5$, of dimension $45$, of
+which, for generic matrices, four directions change nothing: baryon number and the three lepton numbers.
+So $41$ of the $55$ numbers are names, and $14$ independent ones remain: six quark masses, three lepton
+masses, three mixing angles, one phase and $\bar\theta$. With the three gauge couplings and the two
+parameters of the Higgs potential they are the nineteen parameters of the model; neutrino masses add
+seven \cite{Tegmark2006}. A parameter of the standard model is what a change of names leaves.
+
+\emph{The units.} A change of the units of length, time and mass changes the numerical values of
+dimensional constants and no fact. What remains are the dimensionless products; $c$, $\hbar$ and $G$
+alone form none, which is why they can serve as units \cite{Planck1899,DOV2002}.
+
+Velocity, simultaneity, coordinates, the potential, the phase and the preparation, the microstate, the
+flavour basis, the units: each time a theory declared a part of its description to be a name, and kept
+as facts what is the same under every change of that name. Table~1 of the SM gives both operations, in
+equations, for twelve theories.
+
+\section{What the two statements are}\label{sec:math}
+
+To say this once for all theories, take what all of them share: experiments that return readings. A
+description $x$ (a path, a potential, a state vector, a preparation) is an open piece of an experiment;
+a completion $C$ closes it, and $C[x]$ returns a reading $p(C[x])$, a number or a probability. Write
+\begin{equation}\label{eq:equiv}
+x\equiv y\quad\Longleftrightarrow\quad p(C[x])=p(C[y])\ \ \text{for every admitted completion } C .
+\end{equation}
+\emph{What exists}, in the sense of the first statement, is the class of $x$ under
+(\ref{eq:equiv}): what makes no difference to any admitted reading is not counted. \emph{A fact}, in the
+sense of the second, is a function of descriptions that is constant on the classes and, where a group
+of exchanges is declared, on its orbits. The definition is relative to the completions that are
+admitted; this is how a theory says what can be observed.
+
+The literature has other words for the first definition: the identity of indiscernibles
+\cite{LeibnizClarke1717}, the operational criterion that a quantity has content only if some operation
+bears on it \cite{Bridgman1927}, the requirement that observables be invariant under the exchanges that
+change no reading \cite{Bergmann1961}, and operational equivalence in quantum foundations
+\cite{Spekkens2005}. They come to the quotient by (\ref{eq:equiv}) when the observations, operations
+and exchanges of which they speak are the admitted completions (SM, Theorem~4.2). Two further
+definitions do not: the element of reality of Einstein, Podolsky and Rosen \cite{EPR1935} and the ontic
+state \cite{HarriganSpekkens2010} are not fixed by a table of readings, since models with one table can
+differ in the ontic state and in whether a test disturbs (SM, Theorem~4.5).
+
+\begin{theorem}[The smallest description is fixed up to a change of names]\label{thm:names}
+Let the readings be $p(x,n)$, with $x$ what is detected and $n$ what detects.
+\begin{enumerate}
+\item[(a)] Among the tables $h$ through which the readings factor, $p(x,n)=h(a(x),b(n))$ with $a$ and
+$b$ onto the labels of $h$, there is one with distinct rows and distinct columns, and it is unique up
+to a relabelling of its rows and columns.
+\item[(b)] If $p(x,n)=\langle e_n,s_x\rangle$ with states $s_x\in\R^k$ and effects $e_n\in(\R^k)^*$, then
+$k\ge\rank p$, and any two such descriptions with $k=\rank p$ differ by one invertible matrix $G$:
+$s'_x=Gs_x$, $e'_n=e_nG^{-1}$.
+\item[(c)] If the experiments are sequences $w$ of operations with readings $e\,T_{a_l}\cdots T_{a_1}s_0$,
+the least $k$ is the rank of the table of the readings of $uv$ over all first parts $u$ and second parts
+$v$, and two descriptions of that dimension satisfy in addition $T'_a=G\,T_a\,G^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Identify $x$ with $y$ when their rows agree and $n$ with $m$ when their columns agree. The readings
+factor through these classes, and a factorization onto a table with distinct rows and columns has
+exactly these classes as its labels. (b) The rows of $p$ factor through $\R^k$, so $k\ge\rank p$. If
+$k=\rank p$, the $s_x$ span $\R^k$ and the $e_n$ separate its points, so a linear relation
+$\sum_xc_xs_x=0$ holds exactly when $\sum_xc_x\,p(x,n)=0$ for all $n$, that is, exactly when
+$\sum_xc_xs'_x=0$. Hence $G:\sum_xc_xs_x\mapsto\sum_xc_xs'_x$ is well defined and invertible, and
+$\langle e'_n,Gs\rangle=\langle e_n,s\rangle$ on the span. (c) Apply (b) to the states $T_us_0$ and the
+effects $e\,T_v$; then $G\,T_a(T_us_0)=T'_a(T'_us'_0)=T'_aG\,(T_us_0)$, and the $T_us_0$ span.
+\end{proof}
+
+This is the exact sense in which a description is a means. The smallest description loses no reading;
+it has no direction to which nothing responds; and whatever in it goes beyond the readings is the choice
+of $G$, a choice of names. A change of basis is such a $G$, and so is the passage between the pictures
+of Schr\"odinger and Heisenberg at a given time; changes of coordinates and of gauge are its analogues
+for descriptions that are not linear spaces. Part (c) is the uniqueness of minimal realizations
+\cite{schutzenberger1961,fliess1974,kalman1963}. Two smallest descriptions of the same readings are
+therefore one description under two sets of names, and a question that distinguishes them has no answer
+in any reading.
+
+What does a change of names keep? In two settings the answer is known in full.
+
+\begin{theorem}[Facts read on what is closed]\label{thm:closed}
+\begin{enumerate}
+\item[(a)] Let $(X_1,\dots,X_k)$ and $(Y_1,\dots,Y_k)$ be Hermitian $d\times d$ matrices. There is a
+unitary $U$ with $Y_i=UX_iU^\dagger$ for all $i$ if and only if
+$\tr(X_{i_1}\cdots X_{i_s})=\tr(Y_{i_1}\cdots Y_{i_s})$ for all words of length $s\le2d^2$
+\cite{specht1940,wiegmann1961,pearcy1962}.
+\item[(b)] Let a connected graph with $V$ vertices and $E$ edges carry transports $h_e$ in a group,
+with a free change of frame at every vertex, $h_e\mapsto g_{t(e)}\,h_e\,g_{s(e)}^{-1}$. Fix a spanning
+tree and a base vertex. The transports around the $E-V+1$ circuits that the edges outside the tree
+close, taken up to one common conjugation, fix the transports up to changes of frame, and every value
+of them occurs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is the theorem of Specht in Wiegmann's form for families; the bound on the length, which for one
+matrix is Pearcy's, is proved for families in the SM (Theorem~6.3). (b) Take as the frame at each vertex the one transported from
+the base vertex along the tree. Every edge of the tree then carries the identity, each of the $E-V+1$
+other edges carries the transport around the circuit that it closes, and the only freedom left is one
+change of frame at the base, which acts on all of them by conjugation.
+\end{proof}
+
+A trace of a product is a closed word, and a transport around a circuit is a closed path. The phase
+(\ref{eq:loop}) is the case of the group $U(1)$. Under all unitary exchanges a single pure state has no
+fact of its own, and two have one, their overlap. Three carry more: unit vectors with
+$\langle v_1,v_2\rangle=\langle v_2,v_3\rangle=\frac13$ and $\langle v_3,v_1\rangle=\frac13$ or
+$\frac i3$ have the same three overlaps, $\frac19$, while
+$\tr(P_1P_2P_3)=\langle v_1,v_2\rangle\langle v_2,v_3\rangle\langle v_3,v_1\rangle$ is $\frac1{27}$ or
+$\frac i{27}$. The phase of a closed circuit of three states is a fact of the three that no two of them
+carry. In these settings the facts are relations: of several things with one another, or of one thing
+with itself after a round trip.
+
+\section{The probabilities}\label{sec:born}
+
+Probabilities enter quantum theory by a postulate of their own, Born's rule. Much of it follows from
+less. Let the states be the density operators of $\C^d$, and suppose that what detects is of the same
+kind as what is detected, so that two states $x$, $y$ respond to one another by a number $q(x,y)\ge0$;
+that a mixture of states, in either place, responds by the mixture of the responses; and that
+perpendicular pure states give no response to each other. Silence, in the sense of the first statement,
+enters as the list of the pairs that give no response.
+
+\begin{theorem}[Silence and mixtures give the Born form]\label{thm:born}
+Let $q$ be defined on pairs of density operators of $\C^d$, with $q\ge0$, affine in each argument, and
+$q(P,Q)=0$ whenever $P$ and $Q$ are perpendicular pure states. Then $q(x,y)=c\,\tr(xy)$ with a constant
+$c\ge0$, in every dimension; $q(P,P)=1$ for one pure state gives $c=1$.
+\end{theorem}
+
+\begin{proof}
+For fixed $x$ the function $y\mapsto q(x,y)$ is affine and nonnegative on states, so it extends to a
+positive linear functional, $q(x,y)=\tr(M_xy)$ with $M_x\ge0$; affinity in $x$ makes $M_x=L(x)$ for a
+linear map $L$. For a pure $P$, $\tr(L(P)Q)=0$ for every pure $Q$ perpendicular to $P$, and $L(P)\ge0$,
+so $L(P)$ vanishes on the complement of $P$: $L(P)=c_PP$. For any orthonormal basis $L(I)=\sum_ic_{P_i}P_i$,
+and every unit vector belongs to such a basis; so every vector is an eigenvector of $L(I)$, which is
+therefore $c\,I$, and $c_P=c$ for all $P$. By the spectral decomposition $L(x)=c\,x$.
+\end{proof}
+
+Each hypothesis is needed: $q=[\tr(xy)]^2$, for instance, is nonnegative with the same zeros and is not
+affine. For
+$c>0$ the pattern of silence carries more still. Its closed sets are the subspaces of $\C^d$, the lattice
+of quantum logic \cite{birkhoff1936}, and for $d\ge3$ every one-to-one map of the pure states onto
+themselves that keeps perpendicularity in both directions is unitary or antiunitary, so that the zeros
+fix every overlap \cite{uhlhorn1963}. In dimension two this fails: the map $[1:z]\mapsto[1:z|z|]$, with
+$[0:1]$ fixed, keeps every zero and changes the overlap of $[1:2]$ with $[1:0]$ from $\frac15$ to
+$\frac1{17}$. For a single normalized response on all effects, the form $\tr(xE)$ follows from
+additivity \cite{Busch2003}, as it does for projections in dimension three and more \cite{Gleason1957}. On quantum states, once what detects is of the same kind as
+what is detected, the rule for probabilities is fixed up to its scale by mixtures and by which states
+do not respond to which.
+
+\section{The smallest unit}\label{sec:unit}
+
+What is the least thing that there is? The question is as old as the atoms of Leucippus and Democritus
+\cite{BerrymanSEP2022}, and physics has answered it in several ways: a least part of matter; a quantum of
+electric charge \cite{Stoney1881}; Planck's element of energy, proportional to the frequency
+\cite{Planck1901}, and light absorbed only in wholes \cite{Einstein1905Light}; the elementary particle
+as an irreducible representation of the symmetry of space-time \cite{Wigner1939}; the bit, a single
+proposition that is true or false \cite{Shannon1948,Zeilinger1999}; a least length \cite{Mead1964}. The first
+statement says something about what a unit can be. What exists is what responds; and where outcomes can
+be refined, a response has no least amount. What can be least there is a distinction.
+
+\begin{theorem}[No least response; one yes or no; one rule at a unit]\label{thm:unit}
+\begin{enumerate}
+\item[(a)] Every effect $E\ne0$ on $\C^d$ is the sum of the effects $tE$ and $(1-t)E$, $0<t<1$, whose
+responses add: among the positive responses to all effects there is no least.
+\item[(b)] Let two states $\rho_0,\rho_1$ of one kind be each other's detectors with one weight $w$,
+complete, $w(\rho_0+\rho_1)=I$, and alike, $K_{00}=K_{11}$ for $K_{ij}=w\tr(\rho_i\rho_j)$. Then
+$K=K_c=\frac12\bigl(\begin{smallmatrix}1+c&1-c\\1-c&1+c\end{smallmatrix}\bigr)$ with $0\le c\le1$, and
+$K_cK_{c'}=K_{cc'}$. The distinction is perfect if and only if $c=1$, and it passes unchanged through a
+relay that records the answer and prepares the corresponding state, $K_c^2=K_c$, if and only if $c=0$ or
+$c=1$.
+\item[(c)] Let the states of a system fill the unit ball of $\R^s$, with effects all the functions
+$a+v\cdot r$ that take values in $[0,1]$ on the ball. For every $s\ge1$ one measurement identifies with
+certainty at most two states, and the table of responses has rank $s+1$.
+\item[(d)] Let a change act among $m\ge2$ alternatives that nothing tells apart: it commutes with every
+exchange of them, it loses nothing (it is unitary), and done twice it tells nothing apart (its square is
+a multiple of the identity). If anything passes from one alternative to another, the change is, up to a
+phase, $\frac2mJ-I$ with $J$ the matrix of ones: the amplitude $\frac2m$ passes to each other
+alternative and $1-\frac2m$ stays.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is immediate. (b) The rows of $K$ sum to one, $\sum_jK_{ij}=w\tr\bigl(\rho_i(\rho_0+\rho_1)\bigr)=1$,
+so $K=K_c$ with $c=K_{00}-K_{01}=\frac w2\tr(\rho_0-\rho_1)^2\ge0$, and $K_{01}\ge0$ gives $c\le1$. With
+$\Pi=\frac12\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$, $K_c=\Pi+c\,(I-\Pi)$, whence the
+product rule; $K_c=I$ iff $c=1$, and $K_c^2=K_{c^2}$. (c) An effect $a+v\cdot r$ is nonnegative on the
+ball iff $a\ge|v|$, and it reaches $1$ only if $a+|v|\ge1$, so $a\ge\frac12$; in a complete family the
+constants $a$ sum to one, so at most two outcomes can each be certain for some state, and two antipodal
+states with the effects $\frac12(1\pm u\cdot r)$ attain it. The functions $1,r_1,\dots,r_s$ are
+independent. (d) A matrix that commutes with every permutation is $aI+bJ$, and
+$(aI+bJ)^2=a^2I+b\,(2a+mb)\,J$. This is a multiple of $I$ iff $b=0$, when nothing passes, or
+$b=-2a/m$; unitarity then gives $|a|=1$, and $aI+bJ=-a\,(\frac2mJ-I)$.
+\end{proof}
+
+So a least amount is not a least response. An amount can be discrete as the spectrum of a reading, as
+Planck's element of energy is. Planck's constant also enters as a period: two balanced coherent
+alternatives whose actions differ by $\Delta S$ interfere as $\frac12\bigl(1+\cos(\Delta S/\hbar)\bigr)$,
+which does not change when $\Delta S$ changes by $h$; and a charge $q$ in the presence of a magnetic
+pole of flux $\Phi$ must make $e^{iq\Phi/\hbar}=1$ \cite{Dirac1931}. Of the distinctions of (b), the one
+that carries something and can be kept is the perfect one, a single yes or no. But `one bit' does not
+say what the system is: by (c) the classical bit ($s=1$), the qubit ($s=3$) and a ball of every other
+dimension each carry exactly one. And by (d) the change at a unit has no free parameter: for two
+alternatives it is the passage of each into the other, and for $m$ it is one table, the reflection of
+Grover's search \cite{Grover1997}. Each unit of the
+literature is least relative to something declared:
+the divisions that are admitted, for the atom; the group, for the elementary particle, whose number, as
+a detector registers it, depends on the motion of the detector \cite{Unruh1976}; the standard, for the
+units of measurement, which fix $c$ by definition since 1983 and $h$, $e$ and $k$ since 2019
+\cite{CGPM1983Res1,CGPM2018Res1}. Of
+these units only the number of states that one measurement identifies is a function of the readings
+alone (SM, Proposition~11.6).
+
+\section{What they do not give: the law}\label{sec:law}
+
+\begin{theorem}[The quotient and the exchanges do not in general fix the law]\label{thm:law}
+\begin{enumerate}
+\item[(a)] Prepare a bit in $i$, step it $k$ times by $P_\eta=\Pi+\eta\,(I-\Pi)$,
+$\Pi=\frac12\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$, $0<\eta<1$, and read it in $j$:
+the reading is $\frac12\bigl(1+(2\delta_{ij}-1)\eta^k\bigr)$. For every $\eta$ no two preparations are
+identified, and the exchanges that keep every reading are the same two, the identity and the swap of
+both labels. Yet after one step the bit is found as prepared with probability $\frac23$ for
+$\eta=\frac13$ and $\frac34$ for $\eta=\frac12$.
+\item[(b)] On the paths of two bodies of equal mass, with $r=q_1-q_2$, the laws $\ddot r=-\kappa r$,
+$\kappa\ge0$, are all covariant under (\ref{eq:galileo}); their solutions are different invariant sets
+of paths, and at $|r|=1$, $\dot r=0$ the fact $\frac{d^2}{dt^2}|r|^2$ equals $-2\kappa$.
+\item[(c)] Let a group $G$ act on a quotient $Q$ and on a set $Z$ of outcomes. The covariant laws
+$F:Q\to Z$, $F(gx)=gF(x)$, are in one-to-one correspondence with the choices of one element of
+$Z^{G_x}$ for each orbit, $Z^{G_x}$ being the outcomes fixed by the stabilizer of a point $x$ of the
+orbit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Pi^2=\Pi$ gives $P_\eta^k=\Pi+\eta^k(I-\Pi)$. (b) Under (\ref{eq:galileo}) $r\mapsto Rr$, and
+$\frac{d^2}{dt^2}|r|^2=2|\dot r|^2+2\,r\cdot\ddot r$. (c) $F(x)=F(hx)=hF(x)$ for $h$ in the stabilizer;
+conversely $F(gx)=gz$ is well defined when $z$ is fixed by the stabilizer.
+\end{proof}
+
+By (c) the two statements fix a law only where they leave a single choice. In the examples they do
+not; among alternatives that nothing tells apart they do (Theorem~\ref{thm:unit}(d)). The theories of Section~\ref{sec:names} each hold a third thing, which the two statements did not
+provide: a law of change, with its constants. With it come the things against which a law of change is
+stated: a clock, a frame, and an apparatus that reads. In mechanics these are the force laws, the
+masses and $G$, with an inertial frame and a time; in the textbook form of quantum mechanics the
+Hamiltonian and $\hbar$, with an external time parameter and an apparatus beyond the cut; in the
+standard model the nineteen values; in the base cosmological model six parameters and the initial
+conditions \cite{Planck2018VI}. The nineteen numbers of Section~\ref{sec:names} are facts, and their values are handed. A
+constant is fixed by the readings exactly when different values of it give disjoint sets of readings
+(SM, Proposition~8.4); the two statements say that it is a fact and not which value it has.
+
+\section{A complete description}\label{sec:complete}
+
+In 1935 Einstein, Podolsky and Rosen asked whether the description of reality that quantum mechanics
+gives can be considered complete \cite{EPR1935}. Three things have been asked of a complete description
+(SM, Appendix~A). That nothing be missing: whatever is real is represented in it \cite{EPR1935}, no extension of it predicts better \cite{laplace1814,colbeck2011}, every possible
+observation is represented \cite{duhem1906,vanfraassen1980}. That nothing be added: it holds as little
+as possible that does not answer to the world, as Hertz asked of a picture of nature, granting that some
+empty relations always remain \cite{hertz1894,redhead1975}. And
+that nothing come from outside: no constant in it is free \cite{Einstein1949}.
+
+Read operationally, for a given set of tests, the first two become conditions on a description of the
+readings: it returns every reading, and it has no two elements with the same readings. In this sense
+Theorem~\ref{thm:names} says that a complete description is unique up to a change of names.
+Completeness so understood does not select among descriptions, because nothing is left to select: two
+complete descriptions give the same readings, and a description is a means, as a name is. The stronger
+senses of the first clause ask for more than the readings: a hidden variable can improve a prediction
+and return the same readings when it is not read. The third clause is of another kind. None of the
+theories of Section~\ref{sec:names} meets it, since each is handed its law and its constants; it is the
+subject of the last two sections.
+
+One more thing can be said in general. A description may stand between what is detected and what
+detects, and it may pass on only a record of what happened there.
+
+\begin{theorem}[What passes a record]\label{thm:record}
+In a theory whose states form a convex set and whose measurements respect mixtures, let a middle
+measure with finitely many outcomes $b$ and, on outcome $b$, present a state $s_b$:
+$M(x)=\sum_be_b(x)\,s_b$. A set $D$ of states passes unchanged through some such middle, $M(x)=x$ for
+$x\in D$, if and only if $D$ lies in the convex hull of finitely many states that one measurement tells
+apart perfectly.
+\end{theorem}
+
+\begin{proof}
+Let $T_{cb}=e_c(s_b)$, a stochastic matrix. If $M(x)=x$, then $q=e(x)$ satisfies $Tq=q$ and
+$x=\sum_bq_bs_b$. The fixed laws of $T$ are the mixtures of the stationary laws $\pi_\alpha$ of its
+closed classes, so $x$ is a mixture of the states $v_\alpha=\sum_b\pi_\alpha(b)s_b$; and the outcomes of
+$e$, grouped by class, tell the $v_\alpha$ apart perfectly, since $e(v_\alpha)=\pi_\alpha$ is supported
+in its class. Conversely, if $f_\alpha(v_\beta)=\delta_{\alpha\beta}$ for a measurement $f$, the middle
+$x\mapsto\sum_\alpha f_\alpha(x)v_\alpha$ fixes every mixture of the $v_\alpha$.
+\end{proof}
+
+In quantum theory of finite dimension, perfectly distinguishable states have orthogonal supports, so a
+set of states passes some such middle exactly when its members commute; these are also the sets that
+can be broadcast \cite{barnum2007}. Alternatives that are inserted coherently, in contrast, change
+nothing when their operators sum to the identity, $\sum_bE_b=I$, in every dimension. A middle that
+passes on only a record is complete exactly for a classical system, whose states form a simplex; for
+any other system a complete description must pass on more than the record.
+
+\section{The observing side}\label{sec:observer}
+
+The clock, the frame and the apparatus stand on one side, that of what observes, and a law of change is
+stated against them. Physics has taken parts of this side into the description one at a time. If a
+frame is itself a system, with settings forming an orbit $G/H$ of the exchanges, then the system
+together with its frame has the quotient
+\begin{equation}\label{eq:frame}
+(X\times G/H)/G\ \cong\ X/H ,
+\end{equation}
+so that with a complete frame, $H=\{1\}$, everything about the system is kept, relative to the frame, and
+no frame is supplied from outside \cite{BartlettRudolphSpekkens2007,Giacomini2019}. A clock can be taken
+inside: in the construction of Page and Wootters a stationary joint state of clock and system is chosen
+in which the reading conditioned on the clock evolves \cite{PageWootters1983}. An apparatus taken
+inside, by a unitary coupling to an independently prepared pointer, gives the same probabilities as the
+effects it realizes, wherever the boundary between system and apparatus is drawn \cite{vonNeumann1932}.
+Einstein regarded it as an inconsistency of relativity that rods and clocks enter as independent things
+and not as solutions of the equations \cite{Einstein1949}. One general result says when a fact is shared
+by all who observe.
+
+\begin{theorem}[One joint law for all, exactly on a tree]\label{thm:tree}
+Let finitely many records, each with finitely many values and at least two, be read in contexts, with
+laws that agree two by two wherever contexts overlap. Every such family of laws comes from one joint
+law if and only if the maximal contexts can be arranged as the nodes of a tree in which the contexts
+that contain any one record form a connected part \cite{vorobev1962,budroni2022}.
+\end{theorem}
+
+The proof is in the SM (Theorem~7.4). In the experiments of the theorems on Wigner's friend, observers
+are themselves measured by other observers who choose what to measure, and the contexts close into a
+cycle. One joint law of all the records then bounds certain combinations of the observed statistics,
+and the coherent description of the laboratories exceeds the bounds: $2\sqrt2$ against $2$ for the
+expression of Clauser, Horne, Shimony and Holt \cite{chsh1969,Brukner2018}; $\frac1{12}$ against $0$ for the
+probability that both outside tests succeed \cite{FrauchigerRenner2018}; $\frac{34}5$ (SM,
+Theorem~7.5) against $6$ for an inequality of Bong et al.\ that follows from weaker assumptions
+\cite{Bong2020}. A fact that holds for
+all observers at once, whoever measures whom, is more than agreement two by two provides.
+
+\section{What is open}\label{sec:open}
+
+In the theories of Section~\ref{sec:names} the two statements are applied to what is observed. The
+third thing, the law with its constants, the frame, the clock and the apparatus, is handed.
+Theorem~\ref{thm:law} shows that the two statements do not in general fix a law. What has not been
+settled is whether they can, when they are applied to the observing side as well and down to the
+smallest unit. A list of what that means is
+\begin{align*}
+&X=N=S,\quad p(x,n)=w_n\,\tr(\rho_x\rho_n),\quad\textstyle\sum_nw_n\rho_n=I
+ &&\text{what detects is of the same kind;}\\
+&n\equiv n'\iff p(C[n])=p(C[n'])\ \text{for all } C
+ &&\text{the first statement, for what detects;}\\
+&\text{frame, clock and apparatus are elements of } S
+ &&\text{with their roles as in Section~\ref{sec:observer};}\\
+&\text{the change of the whole is one of the exchanges}
+ &&\text{no clock outside;}\\
+&\text{the change is made of units, each with the rule of Theorem~\ref{thm:unit}(d)}
+ &&\text{the smallest unit.}
+\end{align*}
+The last condition matters. Without it the first four leave a law free: registers that contain their own
+clock, frame and pointer can satisfy them with a step $\cos\theta+i\sin\theta\,X$ between two
+alternatives, $X$ their exchange, for any angle $\theta$. With it, that step done twice must tell
+nothing apart, $\sin2\theta=0$, and the one step that passes anything is $\theta=\frac\pi2$: at a
+smallest unit no parameter is left. Whether the five conditions together fix a law of change with its
+constants for a whole family of systems, and whether such a family exists, is the open problem. A
+companion paper states such conditions as two definitions and gives their solution
+\cite{Chen2026Companion}.
+
+\section*{On the making of this paper}
+
+This paper is a summary and not a report of research. While working on a related problem
+\cite{Chen2026Companion} one of the authors (Y.C.) found that the questions of existence, of physical fact, of the
+completeness of a description and of the smallest unit run through the whole development of physics, and
+wished to have them set out in one place as a guide to thinking. Most of the work was done by
+artificial-intelligence systems. Y.C. gave the direction and suggestions on the line of thought.
+Claude Fable~5.2 (Anthropic) led the writing; Claude Opus~5.5 (Anthropic) searched and checked the
+literature; GPT Astra~6.2 (OpenAI) did the main mathematics and refereed the statements and proofs.
+
+\bibliographystyle{unsrtnat-nonote}
+\bibliography{REFS}
+
+\end{document}

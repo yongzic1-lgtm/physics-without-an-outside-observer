@@ -1,0 +1,562 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array}
+\usepackage[a4paper,left=17mm,right=17mm,top=15mm,bottom=16mm]{geometry}
+\usepackage[numbers,sort&compress,super]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{174D64}
+\colorlet{docnotelinkcolor}{ink}
+\definecolor{accent}{HTML}{B5532C}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.0ex plus .3ex}{.3ex}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{.6ex plus .2ex}{.6em}
+\setlength{\parindent}{1em}
+\setlength{\bibsep}{1pt}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\abovedisplayskip}{3pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{3pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{3pt plus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\jot}{2pt}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Fr}{F_{\rm ret}}
+\newcommand{\rv}{r_{\rm v}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1\mathbf 1^{\mathsf T}}
+\makeatletter\@secpenalty=0\makeatother
+\hypersetup{pdftitle={Born's rule with state-valued effects and the coupling constants of the four interactions},pdfauthor={Yongzi Chen}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Born's rule with state-valued effects\\[2pt] and the coupling constants of the four interactions\par}
+\vspace{6pt}Yongzi Chen\\[2pt]
+{\small Department of Physics and Materials, The Hong Kong Polytechnic University, Hong Kong, China}
+\end{center}
+
+\noindent\textbf{In Born's rule a measured system is described by a state and the measuring system by an effect. We add one requirement: that every effect be proportional to the state of a system of the same kind as the measured one, the measured system at an earlier time included, and that nothing else be given, so that whatever the rule does not distinguish has equal standing. It selects a four-component system with five anticommuting observables. Its comparison with its own earlier state is a non-backtracking walk on the sixteen states of a pair, whose zeta function has a single critical pole. The frame defined by the last steps of the walk has the real form $SU(2,2)$, a covering of the conformal group of a space-time of signature $(1,3)$, and the stabilizer $\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)$, under which the sixteen states form one generation of quarks and leptons with a right-handed neutrino. The strength with which two sources at rest act on each other is then a normalized probability. With the Fermi constant fixing the unit of energy, its four values reproduce the fine-structure constant, the strong coupling and Newton's constant within 0.2 standard uncertainties, and the unit of energy equals the proton rest energy to five parts in $10^8$. A direct numerical computation, which solves the requirement numerically and counts in generated histories, gives the same values.}
+
+\smallskip
+Born's rule assigns the probability $p=\Tr(\rho\mathsf F)$ to an outcome, where $\rho$ is the state of the measured system and $\mathsf F$ the effect that represents the apparatus.\cite{born} The apparatus is itself a quantum system, and the boundary between the two can be moved without changing the predictions; but wherever it is placed, an effect remains beyond it that the theory does not describe by a state. Relational quantum mechanics, quantum reference frames and the conditional-probability treatment of time treat frames and clocks as quantum systems within the description.\cite{rovelli,giacomini,pagewootters} Here we ask what follows if the same is required of the effect.
+
+The question bears on a second one. In the Standard Model and in general relativity the coupling constants are free parameters.\cite{codata,pdg} A coupling constant is the relative normalization of a source and of the field through which it is detected. If every effect is a state, the states that can detect a source, its own earlier states among them, form one complete set, and this normalization is fixed: the constants can be computed. Proofs are in Methods; a direct numerical computation is described in Methods 9 and Fig.~\ref{fig:circle}.
+
+\section{The requirement}
+A complete measurement is described by effects $\mathsf F_b\ge0$ with $\sum_b\mathsf F_b=I$ and probabilities $p_b=\Tr(\rho\,\mathsf F_b)$. As an operator every effect is proportional to a density operator, $\mathsf F_b=w_b\,\rho_b$ with $w_b\ge0$. We require that $\rho_b$ be the state of a physical system of the same kind as the measured one, a second such system or the measured system at an earlier time, and that the description contain nothing else. Then $p_b=w_b\Tr(\rho\,\rho_b)$, and for pure states the overlap is the one that a swap test measures,\cite{buhrman}
+\begin{equation}
+ \Tr(\rho_A\rho_B)=\Tr\bigl[P(\rho_A\otimes\rho_B)\bigr]=|\langle\psi_A|\psi_B\rangle|^2,\qquad P(a\otimes b)=b\otimes a .
+ \label{eq:change}
+\end{equation}
+Nothing outside the systems distinguishes what \eqref{eq:change} does not: such alternatives have equal standing. The Hilbert space, the time parameter, the reference frame and the normalization of a source, which the standard formulation takes as given, are to be fixed by this equal standing and by $\sum_bp_b=1$.
+
+\section{Consequences}
+\emph{Hilbert space.} With state and effect of equal standing, a pure effect (a bra) is again a state (a ket) of $\mathcal H$: there is an antiunitary map $\Theta$ of $\mathcal H$ onto itself, and $\Theta^2=\pm I$, since exchanging the roles twice changes no state.\cite{wigner} No state is distinguished by the probability of being found in its own conjugate; for $\dim\mathcal H\ge2$,
+\begin{equation}
+ |\langle\Theta v|v\rangle|^2\ \ \text{independent of}\ v\quad\Longrightarrow\quad\Theta^2=-I,\qquad\langle\Theta v|v\rangle=0 .
+ \label{eq:roles}
+\end{equation}
+The smallest projector that contains $v$ in both roles is $P_v$, on $\operatorname{span}\{v,\Theta v\}$. The two outcomes of this question have equal standing, so that the complementary one is of the same form:
+\begin{equation}
+ I-P_v=P_w\quad\Longrightarrow\quad\mathcal H=\mathbb C^4,\qquad 2P_v-I=\textstyle\sum_sy_s\gamma_s,\qquad \gamma_s\gamma_t+\gamma_t\gamma_s=2\delta_{st}I\quad(s,t=1,\dots,5),
+ \label{eq:answers}
+\end{equation}
+with $y$ a real unit vector: a four-component spinor with five Dirac matrices $\gamma_s$.\cite{dirac,kramers} A second system enters \eqref{eq:change} through the swap $P$. The earlier state of the same system enters in the role of an effect, that is with the conjugation $X\mapsto\Theta X^\dagger\Theta^{-1}$ of its factor, which maps $P$ to $E_\Omega=4|\Omega\rangle\langle\Omega|$; the singlet $\Omega$ is the unique pair state invariant under the common changes of basis that preserve $\Theta$.\cite{fierz,brauer} With the two cases of equal standing, the operator of a pair is, up to normalization and an additive constant,
+\begin{equation}
+ L=2(P+E_\Omega)=I\otimes I+\textstyle\sum_s\gamma_s\otimes\gamma_s,\qquad L|x\rangle=(6-2|x|)\,|x\rangle,\qquad |x\rangle=(\gamma_x\otimes I)\Omega ,
+ \label{eq:pair}
+\end{equation}
+where $\gamma_x$ is the product of the $\gamma_s$ in an even set $x$: the singlet ($L=6$), ten tensor states ($L=2$) and five vector states ($L=-2$). $6-L$ vanishes only on $\Omega$, where the two systems agree on every observable of \eqref{eq:answers}.
+
+\emph{Time.} Without an external time parameter, a system can be compared only with its own earlier state. The elementary change of the present is one observable $\gamma_t$ of \eqref{eq:answers}, which is also unitary; it takes the pair state of the present with the initial state from $|x\rangle$ to $(\gamma_t\otimes I)|x\rangle=\pm|x\triangle g_t\rangle$, where $g_t$ denotes the four directions other than $t$. Since $\gamma_t\gamma_t=I$, the same observable applied again at once restores the previous state and is not a step. A history is therefore a non-backtracking walk, with the step operator\cite{hashimoto}
+\begin{equation}
+ B_{(y,s),(x,t)}=[s\ne t]\,[y=x\triangle g_s]
+ \label{eq:step}
+\end{equation}
+on the eighty states $(x,t)$, a pair state and the last direction. The system is compared with itself by the histories that close. With a weight $u$ per step their generating function is the Ihara zeta function of the walk,\cite{ihara,bass}
+\begin{equation}
+ Z(u)=\det(I-uB)^{-1},\quad \det(I-uB)=(1-u^2)^{24}u^{16}\det\bigl[(6-L)+\chi(u)\bigr],\quad \chi(u)=(1-u)(1-4u)/u .
+ \label{eq:law}
+\end{equation}
+The four continuations of a step have equal standing and are complete:
+\begin{equation}
+ \textstyle\sum_{s\ne t}u=1\quad\Longrightarrow\quad u=\tfrac14,\qquad\chi=0 .
+ \label{eq:crit}
+\end{equation}
+It is the only zero of $\det(I-uB)$ in $|u|<1/2$, in the sector $L=6$: with probability one a history returns to complete agreement with its initial state (Fig.~\ref{fig:circle}a,b). We call \eqref{eq:law} at the point \eqref{eq:crit} the law of the walk; it replaces the evolution equation, with $L$ for the Hamiltonian and the number of steps for the time.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=pa, at={(0,0)}, width=6.5cm, height=2.75cm,
+  xmin=0, xmax=120, ymin=-3.6, ymax=7.6, ytick={-2,2,6}, yticklabels={vector,tensor,singlet},
+  xlabel={step}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, xlabel style={yshift=3pt},
+  title={\footnotesize\textbf{a}\ \ one system and its own earlier state}, title style={yshift=-5pt}]
+\addplot[ink!75, line width=.45pt] table[x=t,y=L]{direct/history.dat};
+\addplot[only marks, mark=*, mark size=1.5pt, accent] table[x=t,y=L, restrict expr to domain={\thisrow{L}}{5.5:6.5}]{direct/history.dat};
+\end{axis}
+\begin{axis}[name=pb, at={(6.15cm,-0.2cm)}, width=3.6cm, height=3.6cm,
+  axis equal image, xmin=-0.64, xmax=0.64, ymin=-0.64, ymax=0.64,
+  xtick={-0.5,-0.25,0,0.25,0.5}, xticklabels={$-\frac12$,,$0$,,$\frac12$}, ytick={-0.5,-0.25,0,0.25,0.5}, yticklabels={$-\frac12$,,$0$,,$\frac12$},
+  xlabel={$\operatorname{Re}u$}, ylabel={$\operatorname{Im}u$}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, xlabel style={yshift=3pt}, ylabel style={yshift=-6pt},
+  title={\footnotesize\textbf{b}\ \ zeros of the law}, title style={yshift=-5pt}]
+\draw[ink!30, line width=.4pt] (axis cs:0,0) circle [radius=0.5];
+\draw[accent, line width=.7pt] (axis cs:0,0) circle [radius=0.25];
+\addplot[only marks, mark=*, mark size=1.4pt, ink] table[x=re,y=im]{direct/zeros.dat};
+\addplot[only marks, mark=x, mark size=2.2pt, ink!60, line width=.5pt] table[x=are,y=aim, restrict expr to domain={\thisrow{d}}{0.5:3.5}]{direct/points.dat};
+\addplot[only marks, mark=*, mark size=2.0pt, accent] coordinates {(0.25,0) (0,0.25) (-0.25,0) (0,-0.25)};
+\node[font=\tiny, anchor=west, inner sep=1.5pt] at (axis cs:0.26,0.04) {$0|6$};
+\node[font=\tiny, anchor=south, inner sep=2pt] at (axis cs:0.02,0.26) {$1|5$};
+\node[font=\tiny, anchor=east, inner sep=1.5pt] at (axis cs:-0.26,0.04) {$2|4$};
+\node[font=\tiny, anchor=north, inner sep=2pt] at (axis cs:0.02,-0.26) {$3|3$};
+\node[font=\tiny, anchor=west, inner sep=1.5pt, ink!80] at (axis cs:0.14,0.52) {$\times10$};
+\node[font=\tiny, anchor=east, inner sep=1.5pt, ink!80] at (axis cs:-0.39,0.37) {$\times5$};
+\end{axis}
+\begin{axis}[name=pc, at={(11.2cm,0)}, width=6.5cm, height=2.75cm,
+  xmode=log, xmin=7e3, xmax=7e7, ymin=126, ymax=148, ytick={130,137.036,144}, yticklabels={130,137.036,144},
+  xlabel={steps counted}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, xlabel style={yshift=3pt},
+  title={\footnotesize\textbf{c}\ \ two systems: $1/\alpha$ from counts}, title style={yshift=-5pt}]
+\addplot[accent, line width=.6pt, domain=7e3:7e7, samples=2] {137.0359991771};
+\addplot[only marks, mark=*, mark size=1.1pt, ink, error bars/.cd, y dir=both, y explicit, error bar style={ink!70, line width=.4pt}, error mark options={ink!70, mark size=1.2pt, rotate=90}]
+  table[x=n,y=inv,y error=se]{direct/alpha_run.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The direct computation} (Methods 9). \textbf{a}, One history: the pair state of the present with the start; dots, complete agreement. \textbf{b}, The zeros of $\det(I-uB)$; the critical zero with the phase of the decomposition on every step (large points) and the least zero with it on the steps along $D$ only (crosses). \textbf{c}, $1/\alpha$ from the factors counted in two histories; line, $137.036$.}
+\label{fig:circle}
+\end{figure}
+
+\emph{Reference frame.} The states through which a history has just passed define a frame. Relative to itself, to one step earlier and to two steps earlier, the present is in the pair states
+\begin{equation}
+ \Omega,\qquad(\gamma_h\otimes I)\Omega,\qquad|hk\rangle:\qquad\text{a direction}\ h,\quad\text{a plane}\ F=\{h,k\},\quad\text{the three other directions}\ C .
+ \label{eq:frame}
+\end{equation}
+The frame acts on the six antisymmetric pair states, $\psi=\sum_a\xi_ae_a$ with $e_0=\Omega$ and $e_t=i(\gamma_t\otimes I)\Omega$, on which the overlap \eqref{eq:change} of the two members, $\Tr\rho_A^2=1/2-|\sum_a\xi_a^2|^2/4$, depends on a single quadratic form. A frame that singles out $d$ of the six directions, $\emptyset$, $\{h\}$, $F$ or $C$, is described by the real structure in which this form has opposite signs on the $d$ directions and on the other $6-d$. The norm-preserving map, scalar on the subspace $D$ and on its complement, that reverses the sign on $D$, with projector $P_D$, is
+\begin{equation}
+ q^\dagger q=I,\quad q^{\mathsf T}q=I-2P_D\quad\Longrightarrow\quad q=\pm q_D\ \ \text{or}\ \ \pm\bar q_D,\qquad q_D\equiv I-P_D+iP_D,\quad \det q_D=i^{\,d}:
+ \label{eq:split}
+\end{equation}
+the real forms $SO(6-d,d)$ of the rotations of the six directions, on the four components $SU(4)$, $SU^*(4)$, $SU(2,2)$ and $SL(4,\mathbb R)$. Only for $SU(2,2)$ do the rotations that preserve the decomposition have a central generator, the condition for unitary representations of positive energy.\cite{harishchandra,paneitz} This generator, $\gamma_h\gamma_k$, is conjugate to $i\gamma_h$, the generator of the system's own time: a step along $h$ is a quarter period of it, and a step along any other direction reverses it. The null directions of the form are a space-time of conformal signature $(1,3)$,\cite{penrose} and the shortest closed history is a rotation by $2\pi$, as for spin one half. With the frame kept, the critical zero stays at $|u|=1/4$ only if the phases of the steps amount to one common phase, up to a change of frame at each state;\cite{wielandt} it is that of $q_D$ on the whole frame, $\det q_D$:
+\begin{equation}
+ u_D=\tfrac14\,i^{\,d}\quad\text{or its conjugate},
+ \label{eq:points}
+\end{equation}
+four points on the circle $|u|=1/4$ (Fig.~\ref{fig:circle}b).
+
+\emph{A system at rest.} In the standard formulation a system at rest is a stationary state. Here it is a history that returns to its own earlier state. As an amplitude, a step preserves the norm, is undone by its repetition and treats its $n$ alternatives symmetrically. With $\mathbf 1$ the vector of ones,\cite{kottos,grover}
+\begin{equation}
+ X=x_0I+x_1\,\one,\quad X^\dagger X=I=X^2,\quad x_1\ne0\quad\Longrightarrow\quad X=\pm\bigl(\tfrac2n\,\one-I\bigr) :
+ \label{eq:normstep}
+\end{equation}
+up to sign, the amplitude $2/n$ goes to each alternative and $-(1-2/n)$ remains with the earlier state; $t_0=2/5$ and $r_0=3/5$ for the five directions, $\rv=1/3$ for the three of $C$. They are also the reciprocal and the ratios of the factors $5/2$, $3/2$, $1/2$ of \eqref{eq:law} at $u=-1/4$ (Methods 4). A history returns to $\Omega$ after $16$ steps on average; the first return, without and with the signs of the $\gamma_s$, has the generating functions
+\begin{equation}
+ \Fr(z)=\frac{z^4(1+z)}{16-8z-3z^2-3z^3},\qquad \Phi(z)=-\frac{z^4}{16+3z^2},\qquad z=4u;\qquad \Fr(1)=1,\quad \Fr'(1)=16 ,
+ \label{eq:returns}
+\end{equation}
+A system at rest keeps $h$, the direction of its time. Eliminating the six states that arrive at $\Omega$ or leave it along $h$ leaves $74$ states with a doubly stochastic walk at $u=1/4$; their four continuations are\cite{kac}
+\begin{equation}
+ M=74\times4=296\ \text{transitions of weight}\ \tfrac1M;\quad C_h=60\ \text{along}\ h,\quad C_j=59\ \text{along each other direction}.
+ \label{eq:rest}
+\end{equation}
+A history detects its own sources again at each return: between the two orientations of its time, \eqref{eq:returns} and $r_0$ give a fidelity $H$ per step, a sum $\cN$ of repeated returns and a norm $W_W$ of a return at one step:
+\begin{equation}
+ H=0.99997104933,\qquad\cN=0.0770830922,\qquad W_W=0.9996273562\qquad\text{(Methods 4)}.
+ \label{eq:orient}
+\end{equation}
+
+\emph{Normalization of sources.} In the standard theories a source and the field through which it is detected are normalized independently. Here a source is detected either by the system's own earlier state or by a second system. A source of strength $j$ on a set $T$ of transitions, $K=I-uB(j)$, shifts the critical zero $\zeta$ in the first case and contributes through the pole in the second, with a common denominator ($Kr=0=l^\dagger K$; subscripts denote derivatives):\cite{feshbach}
+\begin{equation}
+ \frac{d\zeta}{dj}=-\frac{l^\dagger K_jr}{l^\dagger K_\zeta r},\qquad\operatorname{Res}K^{-1}=\frac{r\,l^\dagger}{l^\dagger K_\zeta r} .
+ \label{eq:onenorm}
+\end{equation}
+For a system at rest, on its $M$ transitions, the shift of $\log\zeta$ and the residue for the uniform state on $T$ have the magnitude $|T|/M$ of \eqref{eq:rest}, and two sources on one transition each contribute the product $M^{-2}$ (Methods 5). The recurrence of a system and its interaction with another are thus normalized together,
+\begin{equation}
+ \sum_{b\,\in\,\text{own earlier states}}p_b\;+\sum_{b\,\in\,\text{other source}}p_b=1,\qquad p_b=w_b\Tr(\rho\,\rho_b),
+ \label{eq:norm}
+\end{equation}
+and on $n$ equal states \eqref{eq:change} gives the same state with $1/n$, different states with $1-1/n$. No coupling constant has appeared yet; \eqref{eq:normstep}--\eqref{eq:norm}, for one system and its own earlier state, fix all that the constants contain.
+
+\section{Results}
+\emph{Mass.} With a phase $\mu$ on each step at rest and $\kappa$ on each step of translation, the Klein--Gordon and Dirac equations hold at long wavelength, with the mass given by the phase of a step at rest:\cite{meyer}
+\begin{equation}
+ \cos\omega=\cos\mu\cos\kappa\quad\longrightarrow\quad E^2=m^2c^4+p^2c^2 .
+ \label{eq:mass}
+\end{equation}
+
+\emph{Fields.} Two systems compare their frames through a transport $U_{yx}=U_{xy}^{-1}$. The law is unchanged by a change of frame at each state, the gauge principle, and its response to the curvature $dA+A\wedge A$ of the transport is the corresponding field term (Methods 6). $L=6-2\hat N$, where $\hat N$ counts the occupied ones of five complex directions, is invariant under $\mathfrak u(5)$; the frame, $F\oplus C$, reduces its traceless part to $\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)$, under which the sixteen states are one generation, with a right-handed neutrino.\cite{georgi} Nine of its twelve generators preserve the direction $h$ that a system keeps; three change it. The four decompositions give four fields: for $3|3$ the eight rotations of $C$; for $2|4$ the ninth, the centre $Q=\hat n_k-\hat n_C/3$ of the occupations $\hat n$, with eigenvalues $0,\pm1/3,\pm2/3,\pm1$; for $1|5$ the three that change $h$, which are massive; for $0|6$ the whole frame, a spin connection and coframe obeying Einstein's equations.\cite{macdowell,einstein1915}
+
+\emph{Coupling constants.} Between two static unit sources the standard laws of massless exchange have the term $g/r$, for colour at short distance; the walk gives the residue of \eqref{eq:onenorm} times its static Green function, $1/r$ (Methods 6). By \eqref{eq:norm}, $g$ is the probability that two sources at rest exchanging a rotation of the frame are found in each other (Methods 7, Fig.~\ref{fig:circle}c); it depends on what the rotation does to $h$. If it preserves $h$, the source remains in a state that its own earlier state detects, and the second source, a system of the same kind, detects the same: the share $\mathsf s$ of the transitions on which the rotation acts, once; the amplitude $\mathsf a$ of \eqref{eq:normstep} that remains; both sources in the same one of $n$ states. The rotations of $C$ act at every step, on three directions; the central generator, which generates the time of the source, on five, at the transitions along $h$, on which that time advances. If it changes $h$, its exchange is a contact at one step, of which the earlier state detects nothing: one transition of each source, nothing remains, and the two are in different states. At $0|6$ no direction is kept, and the whole frame is passed on, with $t_0$ at each continuation, through an entire return. With $\mathsf m$ for the states and $\mathsf c$ for the returns \eqref{eq:orient},
+\begin{equation}
+\renewcommand{\arraystretch}{1.0}
+\begin{array}{@{}l@{\quad}l@{\qquad}r@{\ =\ }c@{\ \cdot\ }c@{\ \cdot\ }c@{\ \cdot\ }c@{}}
+ & \text{the rotation; what is detected} & g & \mathsf s & \mathsf a^2 & \mathsf m & \mathsf c\\
+ 3|3 & \text{preserves}\ h\text{: any step, on}\ C & \alpha_s^{\,2} & 1 & \rv^{\,2} & \tfrac18 & 1\\
+ 2|4 & \text{preserves}\ h\text{: a transition along}\ h & \alpha & \dfrac{C_h}M & r_0^{\,2} & \tfrac1{10} & \dfrac1{1-\delta}\\[1pt]
+ 1|5 & \text{changes}\ h\text{: one transition each} & G_F\mathcal E^2 & \dfrac1{M^2} & 1 & \tfrac9{10} & W_W\\[1pt]
+ 0|6 & \text{no direction kept: an entire return} & G\mathcal E^2 & 1 & \bigl(t_0^{\,48}\,\eta_0^{\,9}\bigr)^2 & 1 & 1
+\end{array}
+\label{eq:four}
+\end{equation}
+with $\mathcal E=\hbar/\Delta t$ the energy unit of a step of duration $\Delta t$, the $n=8$ rotations of $C$ and the $n=10$ tensor states, $\delta=\nu H/(1+M+\cN)$ with $\nu=r_0^2/[10\,\Fr'(1)]$, $\eta_0=5C_j/M$ and $48=3\Fr'(1)$ (Methods 7). At $3|3$ the sources meet on three directions, $(\det q_C)^2=-1$, and the product is the square of the coupling. The more the exchange requires of a source's own history (nothing, a transition along $h$, one particular transition, an entire return), the weaker the interaction. The constants enter the standard laws as
+\begin{equation}
+\begin{aligned}
+ &V_{3|3}=-\frac43\,\alpha_s\frac{\hbar c}r,\qquad V_{2|4}=\alpha\,\frac{\hbar c\,Q_1Q_2}r,\qquad \mathcal L_{1|5}=-\frac{G_F}{\sqrt2}\,\mathcal J^\mu\mathcal J^\dagger_\mu,\qquad V_{0|6}=-G\,\frac{m_1m_2}r;\\
+ &\Gamma=\int d^4x\sqrt{-g}\,\Bigl[\frac{R-2\Lambda}{16\pi G}-\frac{F_{\mu\nu}F^{\mu\nu}}{16\pi\alpha}-\frac{F^a_{\mu\nu}F^{a\mu\nu}}{16\pi\alpha_s}+\bar\psi\,i\gamma^\mu D_\mu\psi-\frac{G_F}{\sqrt2}\mathcal J^\mu\mathcal J^\dagger_\mu\Bigr],\qquad\Lambda=\frac3{\ell_c^2},
+\end{aligned}
+\label{eq:action}
+\end{equation}
+with $\ell_c$ the radius of curvature of the frame, the couplings in $D_\mu$, $\mathcal J^\mu$ the charged $V-A$ current and $\hbar=c=1$ in $\Gamma$ and in \eqref{eq:four}. $G_F$ fixes $\mathcal E$; $G/G_F$ is independent of it (Table~\ref{tab:values}).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\textbf{The four coupling constants} \eqref{eq:four}: computed; from factors counted in histories of $4\times10^7$ steps (Methods 9); measured (CODATA 2022, PDG; $\alpha_s$ at $M_Z$\cite{pdgqcd}). $\sigma$: combined standard uncertainty, for $\mathcal E$ that of $G_F$.}
+\label{tab:values}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Constant & Computed & Counted & Measured & (computed $-$ measured)/$\sigma$\\
+\midrule
+$\alpha_s$ & $0.1178511302$ & $0.1178(7)$ & $0.1180(9)$ & $-0.17$\\
+$\alpha(0)^{-1}$ & $137.0359991771$ & $136.995(148)$ & $137.035999177(21)$ & $+0.004$\\
+$G_F\mathcal E^2$ & $\mathcal E=0.93827214(24)$\,GeV & $0.93824(7)$\,GeV & $m_pc^2=0.93827208943(29)$\,GeV & $+0.20$\\
+$G/G_F$ & $5.7518485\cdot10^{-34}$ & $5.739(33)\cdot10^{-34}$ & $5.75185(13)\cdot10^{-34}$ & $+0.02$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+Equations \eqref{eq:roles}--\eqref{eq:mass} are statements about a finite system, proved in Methods; \eqref{eq:four} is \eqref{eq:norm} at the four decompositions. A second program solves the requirement numerically and counts in generated histories. Nothing is adjusted in the comparison with measurement. That $\mathcal E$ is the proton rest energy is derived in a longer account, with the masses and mixings;\cite{chen} here it is a comparison. Three values can be tested: $\alpha_s=72^{-1/2}$; $G=6.674303(3)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$ from $G_F$, forty times more precise than the CODATA value and $7.7$ standard uncertainties below the BIPM torsion-balance determination;\cite{quinn,quinnerratum} and $\alpha^{-1}=137.0359991771$, $4.9\sigma$ above the caesium atom-recoil value and $2.6\sigma$ below the rubidium one.\cite{parker,morel}
+
+\FloatBarrier
+\label{end-of-main}
+
+\section*{Methods}
+
+\paragraph{1. Hilbert space} \emph{Equation \eqref{eq:roles}.} With $\Theta v=J\bar v$ and $J$ unitary, $\langle\Theta v|v\rangle=v^{\mathsf T}J^\dagger v$ and $\Theta^2=J\bar J=\varepsilon I$, $J^{\mathsf T}=\varepsilon J$. For $\varepsilon=+1$ the form is symmetric: in the basis with $J=I$ it is $v^{\mathsf T}v$, of modulus $1$ on $(1,0,\dots)$ and, in dimension two or more, $0$ on $(1,i,0,\dots)/\sqrt2$. For $\varepsilon=-1$ it is antisymmetric and vanishes on every $v$; then $\mathcal H=\mathbb C^{2j}$, and the unitaries that commute with $\Theta$, $Sp(j)$, are transitive on the pure states.
+
+\emph{Equation \eqref{eq:answers}.} $P_v$ has rank $2$ and $I-P_v$ rank $2j-2$, so $j=2$. The traceless Hermitian operators that commute with $\Theta$ are then
+\begin{equation*}
+ \begin{pmatrix}r&w\\\bar w&-r\end{pmatrix},\qquad \begin{pmatrix}r&w\\\bar w&-r\end{pmatrix}^2=(r^2+|w|^2)I\qquad(r\in\mathbb R,\ w\in\mathbb H):
+\end{equation*}
+an $\mathbb R^5$ with an orthonormal basis of five anticommuting $\gamma_s$, $\gamma_1\cdots\gamma_5=\pm I$; $Sp(2)=Spin(5)$, and the sixteen even products $\gamma_x$ are a basis of the operators on $\mathbb C^4$.
+
+\emph{Equation \eqref{eq:pair}.} The operators that commute with every $g\otimes g$, $g\in Sp(2)$, are $\operatorname{span}\{I,P,E_\Omega\}$, with $\Omega=\frac12\sum_i|i\rangle\otimes\Theta|i\rangle$. The conjugation $X^\sharp=\Theta X^\dagger\Theta^{-1}$ of the second factor gives $(\mathrm{id}\otimes\sharp)P=E_\Omega$, so those invariant under it are $\operatorname{span}\{I,P+E_\Omega\}$, and
+\begin{equation*}
+ L=\textstyle\sum_{X\in\{I,\gamma_s\}}X\otimes X=2(P+E_\Omega),\qquad \tfrac12\Tr[L(\rho_A\otimes\rho_B)]=\Tr\rho_A\rho_B+\Tr\rho_A\Theta\rho_B\Theta^{-1}.
+\end{equation*}
+$(\gamma_t\otimes\gamma_t)|x\rangle=(-1)^{[t\in x]}|x\rangle$ gives $L=6-2|x|$, and $6I-L=\frac12\sum_t(\gamma_t\otimes I-I\otimes\gamma_t)^2\ge0$ vanishes only on $\Omega$, whose reduced states are $I/4$. With $\Gamma_a=\gamma_a\otimes I\otimes\sigma_x$ and $\Gamma_{5+a}=I\otimes\gamma_a\otimes\sigma_y$, $-i\sum_a\Gamma_a\Gamma_{5+a}=(L-I)\otimes\sigma_z$: the sixteen states are a Weyl spinor of $Spin(10)$, $L=6-2\hat N$, and its stabilizer in $\mathfrak{so}(10)$ is $\mathfrak u(5)$.
+
+\paragraph{2. Time} \emph{Equation \eqref{eq:step}.} For real unit vectors $y$, $y'$ the states $(\sum_sy_s\gamma_s\otimes I)\Omega$ and $(\sum_sy'_s\gamma_s\otimes I)\Omega$ have the overlap $y\cdot y'$: the steps that can be told apart are five orthogonal ones, $\gamma_t$. With the last direction remembered there are eighty states $(x,t)$, each with four continuations. The sixteen pair states with their links are the Clebsch graph, with adjacency matrix $\mathsf A$, $\operatorname{spec}\mathsf A=\{5,1^{(10)},(-3)^{(5)}\}$.
+
+\emph{Equation \eqref{eq:law}.} The count of the closed histories is the Born square of their amplitude,\cite{feynman} $\Tr B^\ell=\sum_w|\Tr\gamma(w)|^2$ over the words $w$ of length $\ell$ with no direction twice in succession, the last and the first included. A closed history has no first step, so $\log Z=\sum_\ell u^\ell\Tr B^\ell/\ell$, and
+\begin{equation*}
+ \det(I-uB)=(1-u^2)^{24}\det\bigl[(1+4u^2)I-u\mathsf A\bigr],\qquad(1+4u^2)I-u\mathsf A\ \simeq\ u\bigl[(6-L)+\chi(u)\bigr],
+\end{equation*}
+the unitary map $\frac14(-1)^{|x\cap x'|}$ sending $\mathsf A$ to $L-I$. Hence $\det(I-uB)=(1-u^2)^{24}k_0k_2^{10}k_4^{5}$ with $k_N(u)=1+4u^2-u(5-2N)$ and $k_0=(1-u)(1-4u)$.
+
+\emph{Equation \eqref{eq:crit}.} $B$ has the simple root $4$ and every other root of modulus $2$ or $1$. The null vector at $u=\frac14$ is uniform on the eighty states, and $k_0'(\frac14)=-3$. With the signs of the $\gamma_s$ kept, the adjacency matrix $\mathsf A_-$, of entries $\langle y|\gamma_s\otimes I|x\rangle$, has the square $5I$ and $\det(I-uB_-)=(1-u^2)^{24}(1+3u^2+16u^4)^8$.
+
+\paragraph{3. Reference frame} \emph{Equation \eqref{eq:frame}.} $L=6,-2,2$ on $\Omega$, $(\gamma_h\otimes I)\Omega$, $|hk\rangle$. For $a\ne b$, $(\gamma_a\gamma_b)^2=-I$ and $\gamma_a\gamma_b=\exp(\frac\pi2\gamma_a\gamma_b)$: two steps turn their plane by $\pi$, a quarter of the period $4\pi$, and four by $2\pi$, $\gamma_a\gamma_b\gamma_a\gamma_b=-I$. A step along $h$ commutes with $i\gamma_h$ and is a quarter period of it, $\gamma_h=-i\exp(\frac{i\pi}2\gamma_h)$; a step along any other direction anticommutes with it; and $\frac{I+i\gamma_k}{\sqrt2}(i\gamma_h)\frac{I-i\gamma_k}{\sqrt2}=\gamma_h\gamma_k$, a rotation of the six directions that takes the plane of $e_0$ and $e_h$ to $F$.
+
+\emph{Equation \eqref{eq:split}.} An antisymmetric pair state is a matrix $\Psi=-\Psi^{\mathsf T}$ with $\Tr\Psi\Psi^\dagger=1$. Its reduced state $\rho_A=\Psi\Psi^\dagger$ has the eigenvalues $\lambda_1,\lambda_1,\lambda_2,\lambda_2$, and the Pfaffian has $|\operatorname{Pf}\Psi|^2=\lambda_1\lambda_2$, so $\Tr\rho_A^2=\frac12-4|\operatorname{Pf}\Psi|^2$; on $\psi=\sum_a\xi_ae_a$, $|\operatorname{Pf}\Psi|=\frac14|\sum_a\xi_a^2|$. $SL(4,\mathbb C)$ keeps this form and acts on the six directions as $SO(6,\mathbb C)$, $SU(4)$ as $SO(6)$. An operator $q=\alpha I+\beta(I-2P_D)$ with $q^\dagger q=I$ and $q^{\mathsf T}q=I-2P_D$ is $\pm q_D$ or $\pm\bar q_D$. The decomposition $d|6-d$ is preserved by $\binom d2+\binom{6-d}2$ rotations and changed by $d(6-d)$: $15/0$, $10/5$, $7/8$, $6/9$. Conjugation by $q_D^2=I-2P_D$ is the Cartan involution of the real form $SO(6-d,d)$, whose fixed part is the rotations that preserve the decomposition; in $SL(4,\mathbb C)$ these real forms are $SU(4)$, $SU^*(4)$, $SU(2,2)$ and $SL(4,\mathbb R)$. On the real directions $q_De_a$ the projective null cone of the form is, for $d\ge1$, $(S^{d-1}\times S^{5-d})/\mathbb Z_2$, of conformal signature $(d-1,5-d)$: $(1,3)$ at $2|4$.
+
+\emph{Equation \eqref{eq:points}.} Adding or removing one of the six directions, $V_a=\varepsilon_a+\iota_a$ (exterior product and contraction), gives $\{V_a,V_b\}=2\delta_{ab}I$. In the four-dimensional representation $V_0V_t\mapsto-i\gamma_t=\exp(-i\frac\pi2\gamma_t)$ and $V_sV_t\mapsto\gamma_s\gamma_t$: a step along $t$ is the two changes along $e_0$ and $e_t$, a quarter period, and each direction of $D$ contributes the $i$ of $q_D$. With the phase of $\bar q_D$ or of $q_D$ on every step the root $4$ of $B$ becomes $4i^{\mp d}$ and the critical zero $\frac14i^{\pm d}$; with $S_4$ the cyclic shift of the four phases, $\det(I-uB\otimes S_4)=\prod_k\det(I-i^kuB)$. A matrix $\mathsf C$ with $|\mathsf C_{ab}|\le B_{ab}$ has a root of modulus $4$ only if $\mathsf C=\e^{i\theta}\mathsf DB\mathsf D^{-1}$ with $\mathsf D$ diagonal and unitary:\cite{wielandt} one common phase and a change of frame at each state. With the phase $i$ on the steps along $D$ only, the largest modulus of a root is $3.5195$ ($d=1$) and $3.3438$ ($d=2,3$).
+
+\paragraph{4. A system at rest} \emph{Equation \eqref{eq:normstep}.} The unitary matrices $X=x_0I+x_1\one$ are $\e^{i\alpha}[I+(\e^{i\beta}-1)\frac1n\one]$; $X^2=I$ with $x_1\ne0$ selects $\pm(\frac2n\one-I)$, the observable $2P-I$ of \eqref{eq:answers} for the projector $P=\frac1n\one$ on the symmetric combination of the alternatives; for $n=5$, $(\frac35)^2+4(\frac25)^2=1$. On the walk, with $R$ the reversal of a step, $U=t_0B-r_0R$ is unitary and $(U^2)_{aa}=r_0^2$: what $B$ does not pass on stays with the earlier state. The unitary step obeys the same law, $\det(I-wU)=(1-w^2)^{24}\det[(1+w^2)I-\frac{2w}5\mathsf A]$, so that on $|x\rangle$ its phase $\varphi$ has $\cos\varphi=(L-1)/5$, and $\cos^2\frac\varphi2=(5-|x|)/5$ is the fraction of the five observables on which the two systems agree (paragraph 1): $r_0$ on a tensor state, where $\sin^2\frac\varphi2=t_0$. At $w=-1$ the matrix of this law is $\frac85$ times that of \eqref{eq:law} at $u=-\frac14$, where $(k_0,k_2,k_4)=(\frac52,\frac32,\frac12)$: $t_0=1/k_0$, $r_0=k_2/k_0$, $\rv=k_4/k_2$. The same share is counted on the walk: of the $200$ transitions out of the ten tensor states $120$ arrive on tensor states, $12$ on each. After a step a system uniform on these transitions is on each tensor state with $\frac1{10}r_0$, and two such systems, a second system or the system's own earlier state, are in the same one with
+\begin{equation}
+ f=10\,\bigl(\tfrac{12}{200}\bigr)^2=\frac{r_0^2}{10}=\frac9{250}.
+ \label{eq:f}
+\end{equation}
+
+\emph{Equation \eqref{eq:returns}.} From $\Omega$ the first direction has probability $\frac15$ and each continuation $\frac14$. Summed over the histories that return to $\Omega$ for the first time after $\ell$ steps, $\Fr(z)=\sum_\ell f_\ell z^\ell$, and the same sum with the signs of the $\gamma_s$ is $\Phi$. $\Fr'(1)=16$ is the inverse of the stationary weight $\frac5{80}$ of the states that arrive at $\Omega$; $\Phi(\pm1)=-\frac1{19}$ and $\Phi(\pm i)=-\frac1{13}$.
+
+\emph{Equation \eqref{eq:rest}.} The five states that arrive at $\Omega$ and the state that leaves it along $h$ (block e) are eliminated from the other $74$ (block k). $B_{\rm ee}^2=0$, and
+\begin{equation*}
+ \cS_h(u)=I-uB_{\rm kk}-u^2B_{\rm ke}B_{\rm ek}-u^3B_{\rm ke}B_{\rm ee}B_{\rm ek},\qquad \det\cS_h(u)=\det(I-uB).
+\end{equation*}
+At $u=\frac14$, $I-\cS_h$ is doubly stochastic: each of the $74$ states has the weight $\frac1{74}$, and each of its four continuations, the $M=74\times4$ transitions, the weight $\frac1M$; $C_h=60$ are along $h$ and $C_j=59$ along each other direction, so $\eta_0=5C_j/M=\frac{295}{296}$. The walk from transition to transition, the passage through the eliminated states included, is a doubly stochastic matrix $\mathsf P$, with $r$ and $l$ uniform; a transition lasts $\frac{320}{296}$ steps on average. Between two recurrences of a transition the history passes every other transition once on average. The charge $Q$ of paragraph 6 obeys $Q(x\triangle g_t)+Q(x)=q_t(2[t\in x]-1)$, with $q_t$ the charge of the direction $t$ and $q_h=0$: a step along $h$ carries no charge and takes $Q$ to $-Q$.
+
+\emph{Equation \eqref{eq:orient}.} A step is a quarter period and four steps one period. A system that carries the phase of its decomposition takes up the four directions other than $h$ once each in a period, a quarter period apart, and $h$ again one mean return later:
+\begin{equation}
+ \tau_a=\bigl(0,\tfrac14,\tfrac12,\tfrac34;\ \tfrac34+\tfrac14\Fr'(1)\bigr)=\tfrac14(0,1,2,3,19),\qquad 19=|\Phi(1)|^{-1}.
+ \label{eq:spans}
+\end{equation}
+A tensor state $\{a,b\}$ is held for $\tau_{ab}=|\tau_a-\tau_b|$: ten intervals, $\frac14(1,1,1,2,2,3,16,17,18,19)$. The system finds itself in the same tensor state with $f$ once in a return, $f/\Fr'(1)$ a step; a term of first order carries the weight $\frac14$ of its step, so over $\tau_{ab}$ periods of four steps it enters with $\nu\tau_{ab}$, $\nu=f/\Fr'(1)=\frac9{4000}$. The two orientations $q_D$, $\bar q_D$ are the two roots of the reversal, $q^{\mathsf T}q=-1$ on a direction of $D$: what thins a held state in one, $\e^{-\nu\tau_{ab}}$, enhances it in the other. With the normalized distributions $p_\pm$ of the interval and $\langle\,\cdot\,\rangle$ the mean over the ten intervals,
+\begin{equation*}
+ p_\pm(\tau_{ab})=\frac{\e^{\mp\nu\tau_{ab}}}{10\,\langle\e^{\mp\nu\tau_{ab}}\rangle},\qquad H=\Bigl[\sum_{a<b}\sqrt{p_+p_-}\Bigr]^3=\bigl[\langle\e^{-\nu\tau_{ab}}\rangle\langle\e^{\nu\tau_{ab}}\rangle\bigr]^{-3/2},
+\end{equation*}
+a probability pairing the two orientations ($q^\dagger q=I$), the amplitude $\sqrt{p_+}$ of one with $\sqrt{p_-}$ of the other, on each of the three directions of $C$. One traversal of a step, in one orientation, carries $\sqrt H$. At $u=\frac i4$, the point of the direction $h$, the $j$-th repetition of a first return of length $\ell$ and sign $\varsigma$ has the weight $(-\varsigma)^j(i\sqrt H/4)^{j\ell}$; summed over the first returns that continue a history, $\cN=\sum_{j\ \mathrm{even}}\Fr(z_j)-\sum_{j\ \mathrm{odd}}\Phi(z_j)$ with $z_j=4(i\sqrt H/4)^j$, $j\ge1$; and a source at one of the $\ell$ steps of a first return has the norm of that return at one step,
+\begin{equation*}
+ W_W=\sum_\ell\frac{\ell f_\ell}{16}H^{\ell/2}=\frac{\sqrt H\,\Fr'(\sqrt H)}{16}.
+\end{equation*}
+
+\paragraph{5. Normalization of sources} \emph{Equation \eqref{eq:onenorm}.} A source of strength $j$ multiplies the weight of the steps on which it sits by $\e^{\,j}$. With $K$ split into retained states (block 1) and eliminated ones (block 2),
+\begin{equation*}
+ \cS=K_{11}-K_{12}K_{22}^{-1}K_{21},\qquad \det K=\det K_{22}\det\cS,\qquad \operatorname{Res}\cS^{-1}=\frac{r\,l^\dagger}{l^\dagger\cS_\zeta r},\qquad \frac{d\zeta}{dj}=-\frac{l^\dagger\cS_jr}{l^\dagger\cS_\zeta r},
+\end{equation*}
+with $\cS r=0=l^\dagger\cS$ at the zero: \eqref{eq:onenorm} holds for $K$ and for each such $\cS$. For a Hermitian kernel linear in the energy, $K(E)=E\,\mathcal C-\mathsf H$ with constant matrices $\mathcal C>0$ and $\mathsf H$, $\cS_E=\mathcal R^\dagger\mathcal C\mathcal R$ with $\mathcal R=(I,-K_{22}^{-1}K_{21})^{\mathsf T}$: the common denominator is the norm of the whole history, the eliminated part included. For a system at rest (paragraph 4) $r$ and $l$ are uniform on the $M$ transitions: a source $\e^{\,j}$ on a set $T$ of them moves the largest root $\lambda=1/\zeta$ of $\mathsf P$ by $d\log\lambda/dj=|T|/M$, which per step of the walk is $d\log u/dj=-|T|/320$; between two sources in the same uniform state $X_T=|T|^{-1/2}\sum_{a\in T}e_a$ the pole in the weight $z$ of a transition has the coefficient $\lim_{z\to1}(1-z)X_T^\dagger(I-z\mathsf P)^{-1}X_T=|T|/M$, one detection; and for sources on two different single transitions the double pole of $\partial_{j_1}\partial_{j_2}[-\log\det(I-z\mathsf P)]$ has the coefficient $M^{-2}$, two detections.
+
+\emph{Equation \eqref{eq:norm}.} Between a preparation $X$ and a detection $Y$,
+\begin{equation*}
+ \partial_s\partial_t\Bigl[-\log\det\begin{pmatrix}K&-sXX^\dagger\\-tYY^\dagger&K^\dagger\end{pmatrix}\Bigr]_{s=t=0}=\|Y^\dagger K^{-1}X\|_{\rm F}^2,
+\end{equation*}
+and at the zero, with $\sum_bY_bY_b^\dagger=I$, $p_b=\langle r|Y_bY_b^\dagger|r\rangle/\langle r|r\rangle=\Tr(\rho\,\mathsf F_b)$, which with $\mathsf F_b=w_b\rho_b$ is $w_b\Tr(\rho\rho_b)$: the complete detections of a source are its own earlier states and the second system. On $n$ equally weighted states, $\rho=I_n/n$, the same state has $\Tr[P(\rho\otimes\rho)]=\frac1n$ and different states have $1-\frac1n$.
+
+\paragraph{6. Mass and fields} \emph{Equation \eqref{eq:mass}.} $(\e^{-i\mu\gamma_h}\otimes I)\Omega=\cos\mu\,\Omega-i\sin\mu\,(\gamma_h\otimes I)\Omega$, and with a translation along another direction $t$, $\e^{-i\kappa\gamma_t}\e^{-i\mu\gamma_h}$ has $\cos\omega=\cos\mu\cos\kappa$. With $\Delta t$ and $\Delta x$ the duration and length of a step, $E=\hbar\omega/\Delta t$, $p=\hbar\kappa/\Delta x$, $mc^2=\hbar\mu/\Delta t$ and $c=\Delta x/\Delta t$; since $(\mu\gamma_h+\sum_t\kappa_t\gamma_t)^2=(\mu^2+|\kappa|^2)I$, this is $E^2=m^2c^4+p^2c^2$ at long wavelength, where the step is Dirac's equation $i\hbar\,\partial_t\psi=(mc^2\gamma_h+c\sum_{t\in C}p_t\gamma_t)\psi$, with the rest phase on the direction that the step keeps and the momentum on the three directions of $C$. The conjugation of paragraph 3 turns it into $(mc^2\gamma_h+iE\gamma_k+c\sum_{t\in C}p_t\gamma_t)\varphi=0$, $\varphi=\e^{i\pi\gamma_k/4}\psi$: the four components of the momentum are on the directions that the step reverses, the frequency on $k$ in the signature $(1,3)$ of the frame; the operator squares to $m^2c^4+p^2c^2-E^2$, and the rest energy is generated by $\gamma_h\gamma_k$. With $\mathsf A_\epsilon$ the adjacency matrix of steps displaced by $\epsilon$ along $v_t=\mathbf e_t-\frac15\mathbf 1$ ($\sum_tv_t=0$, $\sum_tv_t\otimes v_t=I$ on $\mathbb R^4$), $\Delta$ the Laplacian of $\mathbb R^4$ and $\psi$ uniform on the sixteen states,
+\begin{equation*}
+ (1+4u^2)\psi-u\mathsf A_\epsilon\psi=\tfrac{\epsilon^2}8\,(m^2-\Delta)\,\psi+O(\epsilon^3)\qquad\text{at}\quad u=\tfrac14-\tfrac{\epsilon^2m^2}{24}:
+\end{equation*}
+the distance of $u$ below the critical zero is the mass squared, and at the zero the static inverse of $-\Delta$, in three dimensions, is $1/4\pi r$.
+
+\emph{Transport.} Under $U_{xy}\mapsto g_xU_{xy}g_y^{-1}$ nothing in the law changes, and with a transport of dimension $d_U$, $\det(I-uB[U])=(1-u^2)^{24d_U}\det[(1+4u^2)I-u\mathsf A[U]]$. Around a least closed history, a square, the transport is $I-\epsilon^2F_{ab}+O(\epsilon^3)$ with $F=dA+A\wedge A$. Of the $40$ phases $\theta$ on the links between the sixteen states, the $15$ that are differences of frame phases drop out; on the law with the signs of the $\gamma_s$, $K_\theta=(1+4u^2)I-u\mathsf A_-[\theta]$ with the phase $\e^{i\theta}$ on each link, the $25$ circulations give
+\begin{equation*}
+ \log\frac{\det K_\theta}{\det K_0}=-\frac{\sigma(u)}2\sum_\square\Bigl(\sum_{\partial\square}\theta\Bigr)^2+O(\theta^4),\qquad \sigma=\frac2{[(\chi+5)^2-5]^2}=\tfrac1{200}\ (u=\pm\tfrac14),\ \ \tfrac1{98}\ (u=\pm\tfrac i4).
+\end{equation*}
+The static inverse of the law at its critical zero is $1/4\pi r$, so two sources with the residue $g$ of \eqref{eq:onenorm} between them have the static term $4\pi g\int\frac{d^3p}{(2\pi)^3}\frac{\e^{i\mathbf p\cdot\mathbf r}}{p^2}=\frac gr$, and with $A=\sqrt{4\pi g\sigma}\,\theta$ the field term is $-\int F_{\mu\nu}F^{\mu\nu}/16\pi g$, the normalization of the standard laws.
+
+\emph{The algebra.} $\mathbb C^5=F\oplus C$ leaves $\mathfrak u(2)\oplus\mathfrak u(3)$; its trace is $\hat N=(6-L)/2$ itself, and its traceless part is $\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)$; in the occupations $\hat n$ of the five directions, $Y=\frac{\hat n_F}2-\frac{\hat n_C}3$, $T_3=\frac{\hat n_k-\hat n_h}2$, $Q=T_3+Y$. Keeping $h$ leaves $\mathfrak u(3)$, with centre $i\operatorname{diag}(0,-3,1,1,1)\propto Q$. For Hermitian generators $T_a$ with $\operatorname{tr}T_aT_b=\delta_{ab}$, the displacements $T_ah$ of the unit vector along $h$ have the real Gram matrix $\operatorname{Re}[(T_ah)^\dagger T_bh]$ with eigenvalues $(\frac45,\frac12,\frac12,0^{(9)})$: three change $h$ and nine preserve it.
+
+\emph{The frame at $0|6$.} The ten rotations of $Sp(2)$ split at $h$ into six that preserve it and four that change it, $\mathfrak{so}(5)=\mathfrak{so}(4)\oplus\mathbb R^4$ with $[\mathbb R^4,\mathbb R^4]\subseteq\mathfrak{so}(4)$. The connection $\mathcal A=\frac14\omega^{ab}\gamma_a\gamma_b+\frac1{2\ell_c}\vartheta^a\gamma_h\gamma_a$, with spin connection $\omega^{ab}$, coframe $\vartheta^a$ and radius $\ell_c$, has curvature $\mathcal F\ni R^{ab}-\ell_c^{-2}\vartheta^a\wedge\vartheta^b$, and $\operatorname{tr}(\gamma_h\gamma_a\gamma_b\gamma_c\gamma_d)=4\epsilon_{abcd}$ gives, with $\mathcal R=\frac14R^{ab}\gamma_a\gamma_b$, $\operatorname{tr}[\gamma_h(\mathcal F\wedge\mathcal F-\mathcal R\wedge\mathcal R)]=-\ell_c^{-2}(R-6/\ell_c^2)\,\mathrm{vol}$: the Einstein--Hilbert action with $\Lambda\ell_c^2=3$. A lapse $N$ changes every step alike, $K(E,N)=K(E/N,1)$, so $dE/dN=E/N$: the gravitational charge is the whole rest energy.
+
+\paragraph{7. Coupling constants} Two sources at rest exchange a rotation of the frame. By \eqref{eq:onenorm} and \eqref{eq:norm} the constant for the decomposition $D$ is
+\begin{equation}
+ g_D=\bigl[\,\mathsf s_D\;\mathsf a_D^{\,2}\;\mathsf m_D\;\mathsf c_D\,\bigr]^{\mathsf p_D},
+ \label{eq:share}
+\end{equation}
+with $\mathsf s$ the weight \eqref{eq:onenorm} of the transitions that are detected, $\mathsf a$ the amplitude \eqref{eq:normstep} of each source, $\mathsf m$ the probability \eqref{eq:norm} of the same or of a different one of $n$ equal states, $\mathsf c$ the returns \eqref{eq:orient} of the source's own history, and $\mathsf p=\frac12$ where the product is an amplitude. Each factor has one of two forms, according to whether the source's own earlier state detects the exchange as well.
+
+\emph{The rotation preserves $h$} ($3|3$, $2|4$). The source remains in a state that its own earlier state detects, and the second source detects it in that same state, $X=Y$ in paragraph 5: one detection, $\mathsf s=|T|/M$ with $T$ the transitions on which the rotation acts; the part of \eqref{eq:normstep} that remains, $\mathsf a=1-\frac2{n'}$ with $n'$ the number of directions on which it acts; and, on the states among which the rotations carry a source, the two-source term $\mathcal T=\frac{\mathsf a}nI_n$, $\Tr\mathcal T^\dagger\mathcal T=\mathsf a^2\Tr[P(\rho\otimes\rho)]=\frac{\mathsf a^2}n$. In each factor the earlier state and the second source find the same: the shift and the residue of \eqref{eq:onenorm}, $f$ of \eqref{eq:f}, and the signed returns below.
+
+\emph{The rotation changes $h$} ($1|5$). The earlier state of a source keeps $h$ and detects nothing of the exchange; the sources are detected by each other alone, at one transition each, $X\ne Y$: two detections, $\mathsf s=M^{-2}$; nothing remains, $\mathsf a=1$; and $\mathcal T=\frac{\mathsf a}{\sqrt n}(I_n-\frac1n\one)$, $\Tr\mathcal T^\dagger\mathcal T=\mathsf a^2\Tr[(I-P)(\rho\otimes\rho)]=\mathsf a^2(1-\frac1n)$.
+
+\emph{No direction is kept} ($0|6$). The frame is passed on at each continuation, with the part $t_0$ of \eqref{eq:normstep} that goes to an alternative.
+
+The first two cases are the two signs of the conjugation twisted by the decomposition, $\Theta_D=\gamma_D\Theta$ with $\gamma_D$ the product of the $\gamma_s$ in $D$: $\Theta_D^2=+I$ at $F$ and $C$, where the unbroken rotations act within a state, and $\Theta_D^2=-I$ at $\{h\}$, where the broken rotations act between different states. The $n$ states are those among which the exchanged rotations carry a source: the rotations $\gamma_a\gamma_b$ of the five directions, applied to one member of $\Omega$, give the ten tensor states, on which the two cases share one complete sum, $\frac1{10}+\frac9{10}=1$; for the rotations of $C$ that preserve $F$ they are the eight generators of $\mathfrak{su}(3)$ themselves; the whole frame is one. The two sources contribute the bilinear product of their amplitudes on the set $S$ of directions on which they meet, $(\det q_S)^2=(-1)^{|S|}$: on tensor states ($|S|=2$) and on the whole frame ($|S|=0$) it equals the pairing with the conjugate, a probability; on $C$ ($|S|=3$) it is the square of an amplitude. With $W=t_0^{48}\eta_0^9$,
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & $3|3$ & $2|4$ & $1|5$ & $0|6$\\
+\midrule
+$\mathsf s$ \eqref{eq:onenorm} & $1$ & $C_h/M=\frac{15}{74}$ & $M^{-2}=1.1413440\cdot10^{-5}$ & $1$\\
+$\mathsf a$ \eqref{eq:normstep} & $\rv=\frac13$ & $r_0=\frac35$ & $1$ & $W=7.6851496\cdot10^{-20}$\\
+$n$, $\mathsf m$ \eqref{eq:norm} & $8$, same, $\frac18$ & $10$, same, $\frac1{10}$ & $10$, different, $\frac9{10}$ & $1$, $1$\\
+$\mathsf c$ \eqref{eq:orient} & $1$ & $(1-\delta)^{-1}=1.0000075736$ & $W_W=0.9996273562$ & $1$\\
+$\mathsf p$ & $\frac12$ & $1$ & $1$ & $1$\\
+$g_D$ & $\frac{\rv}{\sqrt8}=0.11785113$ & $\frac{C_hr_0^2}{10M(1-\delta)}=7.2973526\cdot10^{-3}$ & $\frac{9W_W}{10M^2}=1.0268269\cdot10^{-5}$ & $W^2=5.9061525\cdot10^{-39}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$3|3$.} The rotations of $C$ do not contain the generator of the source's time: they act on every transition and have no centre. With $\mathcal T_C=\frac{\rv}8I_8$ on the eight generators,
+\begin{equation*}
+ \alpha_s=\Bigl\langle\frac{I_8}{\sqrt8},\mathcal T_C\Bigr\rangle=\frac1{\sqrt{72}}=0.1178511302,\qquad \frac1{72}=\frac{-\Phi(1)}{4[1+\Phi(1)]}=\frac{-\Phi(i)}{6[1+\Phi(i)]},
+\end{equation*}
+the second form being the signed returns of one system, repeated: what a second source finds, the system's own earlier state finds. The number is compared with the strong coupling as it is quoted, in the $\overline{\rm MS}$ scheme with five flavours at the $Z$ mass; its dependence on scale is that of the standard theory.
+
+\emph{$2|4$.} The centre $\gamma_h\gamma_k$ is conjugate to the generator $i\gamma_h$ of the time of a system (paragraph 3). This time advances on the transitions along $h$, which commute with $i\gamma_h$ and carry no charge, and is reversed on the others: $T$ is the transitions along $h$, on which each source has the overlap $\sqrt{C_h/M}$ with the critical state. On the ten tensor states $\Tr\mathcal T^\dagger\mathcal T$ is $f$ of \eqref{eq:f}. The source at the comparison is a transition along $h$; between two recurrences its history passes each of the $M$ transitions once on average and repeats its returns at the point of $h$, with the norm $1+M+\cN$, and the comparison returned to this history, one step out and back, is $\nu H$:
+\begin{equation}
+ \cS_F=\begin{pmatrix}1&\sqrt{\nu H}\\\sqrt{\nu H}&1+M+\cN\end{pmatrix},\quad \mathsf c=(\cS_F^{-1})_{11}=\frac1{1-\delta},\qquad \frac1{\alpha(0)}=\frac{10M}{C_hr_0^2}\,(1-\delta)=137.0359991771 .
+ \label{eq:alpha}
+\end{equation}
+
+\emph{$1|5$.} The rotations that change $h$ are broken: the displacement of $h$ is their mass, and at low momentum they leave a contact at one step, $G_F/\sqrt2=g_w^2/8M_W^2$ at tree level in the coupling and mass of the $W$ of the standard theory. A current at one step is one transition of its source, and the contact lies at one step of a first return of that source, $\mathsf c=W_W$:
+\begin{equation*}
+ G_F\mathcal E^2=\frac9{10}\,\frac{W_W}{M^2}=1.0268268587\cdot10^{-5}.
+\end{equation*}
+
+\emph{$0|6$.} The frame of each source is transmitted along its history, with $t_0$ through each of the three continuations of a step that leave $F$, $3\Fr'(1)=48$ times in a mean return, and with $\eta_0$ on the transitions along $h$ of the system at rest, $C_h=60$ among the $320$ of the walk. A source is one history, and along one history the logarithm of the transmission through each of them changes almost surely at the rate $\bar v=\log t_0+\frac{60}{320}\log\eta_0$ per step; the mean of $t_0^{3\ell}$ over first returns of length $\ell$, which no one source has, is $\Fr(t_0^3)$ and would give $G\mathcal E^2=1.3\times10^{-12}$. A circulation $\theta$ on the links, with $\|\theta\|^2$ the sum of its squares, moves the critical zero by $\log4\zeta=\|\theta\|^2/48$ to second order (it lowers the largest root $\lambda$ of $\mathsf A$ by $\|\theta\|^2/16$, and $d\log\zeta/d\lambda=-\frac13$), so
+\begin{equation*}
+ W=\e^{48\bar v}=t_0^{48}\eta_0^{9}=7.685149637\cdot10^{-20},\qquad G\mathcal E^2=W^2=5.9061524938\cdot10^{-39}.
+\end{equation*}
+
+\paragraph{8. Numbers} The program EQUATIONS.py checks the identities and numbers of this article numerically, starting from five explicit matrices, and evaluates the constants at $100$ digits ($67$ checks). $G_F=1.1663787(6)\times10^{-5}$\,GeV$^{-2}$ gives $\mathcal E=0.93827214(24)$\,GeV; in \eqref{eq:four} $G_F\mathcal E^2$ and $G\mathcal E^2$ stand for $G_F\mathcal E^2/(\hbar c)^3$ and $G\mathcal E^2/\hbar c^5$. Data: CODATA 2022 ($\alpha(0)$, $G$, $G_F$, $m_p$) and the Particle Data Group ($\alpha_s$). Inverting the measured values, all else fixed, for the amplitude $\mathsf a$ of \eqref{eq:four}, with $r_0=1-t_0$ and $\rv=(1-2t_0)/(1-t_0)$, returns $t_0$ from three forces; inverting them for $M$ in $1+M+\cN$ alone ($\alpha$) and in $M^{-2}$ ($G_F$ with $\mathcal E=m_pc^2$), for the exponent of $\e^{48\bar v}$ and for $\alpha_s^{-2}$ returns the integers:
+\begin{gather}
+ G,\,G_F:\ t_0=0.399999998(94);\qquad \alpha:\ t_0=0.400000000000(46);\qquad \alpha_s:\ t_0=0.3998(9);
+ \label{eq:readback}\\
+ \alpha:\ M=296.000(6);\qquad G_F,\,m_pc^2:\ M=296.00002(8);\qquad G,\,G_F:\ 48.00000(1);\qquad \alpha_s:\ 72(1).
+ \label{eq:readcounts}
+\end{gather}
+
+\paragraph{9. Direct computation} The program DIRECT.py solves the requirement numerically, generates histories and counts in them the factors of \eqref{eq:four}, except the amplitudes of \eqref{eq:normstep}, the stiffness $48$ and, at $1|5$, the overlap $H$, which it computes from the matrices; the factors are composed as in Methods 4 and 7 ($58$ checks; Extended Data Table~\ref{tab:ed1}). \emph{The system.} $\Theta v=J\bar v$ is found by minimizing over $J$, in dimensions two to six, the spread of $|\langle\Theta v|v\rangle|^2$ over $400$ random states: it falls to $10^{-18}$ in the even dimensions, where $|J+J^{\mathsf T}|<10^{-3}$ and the nearest antisymmetric $J$ is taken, and stays above $10^{-3}$ in the odd ones (Extended Data Fig.~\ref{fig:ed1}a). The ranks of the two answers single out dimension four. The observables $2P_v-I$ of $300$ random states span five dimensions, and an orthonormal basis of them anticommutes to $10^{-14}$; everything else is computed in this basis. The operators invariant under $g\otimes g$ and under $\Theta$ on one factor, found as a null space, are $I$ and $L$. \emph{The law.} $B$ is built from the matrix elements of the $\gamma_s$, and its zeros are computed as eigenvalues (Fig.~\ref{fig:circle}b). Histories are generated one step at a time, each step one of four continuations with equal probability, for $4\times10^7$ steps (Fig.~\ref{fig:circle}a). The returns, the $296$ transitions with their weights, the norm of a return at one step and the repeated returns are counted in them (Extended Data Figs~\ref{fig:ed1}b, \ref{fig:ed2}a, \ref{fig:ed3}b,c); the dispersion, the shift and the residue under sources, and the static response on a torus of $80^3$ cells are computed from the matrices (Extended Data Figs~\ref{fig:ed2}b, \ref{fig:ed3}a). \emph{The constants.} The factors of \eqref{eq:four} are counted in two independent histories and composed (Fig.~\ref{fig:circle}c, Extended Data Fig.~\ref{fig:ed4}); the same quantities follow from the matrices to machine precision:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & counted in the histories & from the matrices & analytic (Methods 7)\\
+\midrule
+$\alpha_s$ & $0.1178(7)$ & $0.1178511302$ & $0.1178511302$\\
+$\alpha(0)^{-1}$ & $136.995(148)$ & $137.0359991771$ & $137.0359991771$\\
+$\mathcal E$ from $G_F$ (GeV) & $0.93824(7)$ & $0.938272138$ & $0.938272138$\\
+$G/G_F$ & $5.739(33)\cdot10^{-34}$ & $5.7518485\cdot10^{-34}$ & $5.7518485\cdot10^{-34}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+EQUATIONS.py and DIRECT.py, with their outputs, are available from the author.
+
+\FloatBarrier
+\section*{Extended Data}
+\setcounter{figure}{0}
+\renewcommand{\figurename}{Extended Data Fig.}
+\renewcommand{\theHfigure}{ED\arabic{figure}}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=ea, at={(0,0)}, width=7.9cm, height=4.0cm,
+  ymode=log, xmin=0, xmax=400, ymin=1e-20, ymax=3,
+  xlabel={iteration}, ylabel={spread of $|\langle\Theta v|v\rangle|^2$}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.98,0.6)}, anchor=east, row sep=-2pt}, legend cell align=left,
+  title={\footnotesize\textbf{a}\ \ the conjugation, solved for}, title style={yshift=-5pt}]
+\addplot[ink, line width=.6pt] table[x=it,y=n2]{direct/spread.dat}; \addlegendentry{$N=2$}
+\addplot[ink, line width=.6pt, densely dashed] table[x=it,y=n4]{direct/spread.dat}; \addlegendentry{$N=4$}
+\addplot[ink, line width=.6pt, dotted] table[x=it,y=n6]{direct/spread.dat}; \addlegendentry{$N=6$}
+\addplot[accent, line width=.6pt] table[x=it,y=n3]{direct/spread.dat}; \addlegendentry{$N=3$}
+\addplot[accent, line width=.6pt, densely dashed] table[x=it,y=n5]{direct/spread.dat}; \addlegendentry{$N=5$}
+\end{axis}
+\begin{axis}[name=eb, at={(8.95cm,0)}, width=7.9cm, height=4.0cm,
+  ymode=log, xmin=2, xmax=60, ymin=2e-3, ymax=0.2,
+  xlabel={length of the return (steps)}, ylabel={probability}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.98,0.95)}, anchor=north east}, legend cell align=left,
+  title={\footnotesize\textbf{b}\ \ returns to complete agreement}, title style={yshift=-5pt}]
+\addplot[accent, line width=.6pt] table[x=l,y=matrix, restrict expr to domain={\thisrow{l}}{3.5:60}]{direct/returns.dat}; \addlegendentry{from the matrix of the walk}
+\addplot[only marks, mark=*, mark size=1.0pt, ink] table[x=l,y=counted, restrict expr to domain={\thisrow{l}}{3.5:60}]{direct/returns.dat}; \addlegendentry{counted in a history}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The system and its returns.} \textbf{a}, The spread of $|\langle\Theta v|v\rangle|^2$ over $400$ random states, minimized over $J$ ($\Theta v=J\bar v$) in dimension $N$: it falls to $10^{-18}$ in the even dimensions, where $\Theta^2=-I$ within $10^{-3}$. \textbf{b}, The lengths of the returns to complete agreement, counted in a history of $4\times10^7$ steps and from the matrix of the walk; the mean is $16$.}
+\label{fig:ed1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=ea, at={(0,0)}, width=7.9cm, height=4.0cm,
+  xmin=0, xmax=297, ymin=0.975, ymax=1.025, ytick={0.98,1,1.02},
+  xlabel={transition}, ylabel={counted weight $\times M$}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.98,0.97)}, anchor=north east}, legend cell align=left,
+  title={\footnotesize\textbf{a}\ \ the $296$ transitions of a system at rest}, title style={yshift=-5pt}]
+\addplot[accent, line width=.5pt, domain=0:297, samples=2, forget plot] {1};
+\addplot[only marks, mark=*, mark size=0.9pt, accent] table[x=i,y=w, restrict expr to domain={\thisrow{h}}{0.5:1.5}]{direct/weights.dat}; \addlegendentry{along $h$ ($60$)}
+\addplot[only marks, mark=*, mark size=0.9pt, ink] table[x=i,y=w, restrict expr to domain={\thisrow{h}}{-0.5:0.5}]{direct/weights.dat}; \addlegendentry{along the other directions ($4\times59$)}
+\end{axis}
+\begin{axis}[name=eb, at={(8.95cm,0)}, width=7.9cm, height=4.0cm,
+  xmin=0, xmax=1.2, ymin=0, ymax=1.35,
+  xlabel={phase $\kappa$ of a step of translation}, ylabel={phase $\omega$ per step}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.03,0.97)}, anchor=north west}, legend cell align=left,
+  title={\footnotesize\textbf{b}\ \ mass: the phase of a step at rest}, title style={yshift=-5pt}]
+\addplot[accent, line width=.5pt, domain=0:1.2, samples=60] {sqrt(0.25+x*x)}; \addlegendentry{$\sqrt{\mu^2+\kappa^2}$, \ $\mu=0,\ \frac14,\ \frac12$}
+\addplot[accent, line width=.5pt, domain=0:1.2, samples=60, forget plot] {sqrt(0.0625+x*x)};
+\addplot[accent, line width=.5pt, domain=0:1.2, samples=2, forget plot] {x};
+\addplot[only marks, mark=*, mark size=0.9pt, ink] table[x=k,y=omega]{direct/dispersion.dat}; \addlegendentry{computed, $\cos\omega=\cos\mu\cos\kappa$}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{A system at rest.} \textbf{a}, The weights of its $296$ transitions, counted in a history of $4\times10^7$ steps, in units of $1/M$; $60$ are along $h$. \textbf{b}, The phase per step with $\mu$ on a step at rest and $\kappa$ on a step of translation, from the eigenvalues of the step.}
+\label{fig:ed2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=ea, at={(0,0)}, width=5.9cm, height=3.9cm,
+  xmode=log, ymode=log, xmin=3.6, xmax=22, ymin=0.1, ymax=0.75, xtick={4,8,16}, xticklabels={4,8,16}, ytick={0.1,0.2,0.4}, yticklabels={0.1,0.2,0.4},
+  xlabel={distance $r$ (steps)}, ylabel={static response}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.97,0.97)}, anchor=north east}, legend cell align=left,
+  title={\footnotesize\textbf{a}\ \ two sources at rest}, title style={yshift=-5pt}]
+\addplot[accent, line width=.5pt, domain=3.6:22, samples=30] {30/(4*pi*x)}; \addlegendentry{$\propto1/r$}
+\addplot[only marks, mark=*, mark size=1.0pt, ink] table[x=r,y=G]{direct/potential.dat}; \addlegendentry{computed, four directions}
+\end{axis}
+\begin{axis}[name=eb, at={(6.05cm,0)}, width=5.9cm, height=3.9cm,
+  xmin=0.36, xmax=1.03, ymin=0, ymax=1.08,
+  xlabel={fidelity $H$}, ylabel={$W_W(H)$}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.03,0.97)}, anchor=north west}, legend cell align=left,
+  title={\footnotesize\textbf{b}\ \ a return at one of its steps}, title style={yshift=-5pt}]
+\addplot[accent, line width=.5pt] table[x=H,y=matrix]{direct/sweepW.dat}; \addlegendentry{from the matrix}
+\addplot[only marks, mark=*, mark size=1.1pt, ink] table[x=H,y=counted]{direct/sweepW.dat}; \addlegendentry{counted}
+\end{axis}
+\begin{axis}[name=ec, at={(12.1cm,0)}, width=5.9cm, height=3.9cm,
+  xmin=0.36, xmax=1.03, ymin=0, ymax=0.09, ytick={0,0.04,0.08}, yticklabels={0,0.04,0.08}, scaled y ticks=false,
+  xlabel={fidelity $H$}, ylabel={$\mathcal N(H)$}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.03,0.97)}, anchor=north west}, legend cell align=left,
+  title={\footnotesize\textbf{c}\ \ the repeated returns}, title style={yshift=-5pt}]
+\addplot[accent, line width=.5pt] table[x=H,y=matrix]{direct/sweepN.dat}; \addlegendentry{from the matrix}
+\addplot[only marks, mark=*, mark size=1.1pt, ink, error bars/.cd, y dir=both, y explicit, error bar style={ink!70, line width=.4pt}] table[x=H,y=counted,y error=se]{direct/sweepN.dat}; \addlegendentry{counted}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Sources and returns.} \textbf{a}, The static response of the law at its critical zero on a torus of $80^3$ cells, in four directions, less the constant and the term in $r^2$ that the torus adds: $1/r$, with one coefficient within $1.5$ per cent. \textbf{b}, \textbf{c}, $W_W$ and $\cN$ over a sweep of $H$: counted in the histories, and from the matrix of the walk.}
+\label{fig:ed3}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=14.5cm, height=5.3cm,
+  ymode=log, xmin=0.4, xmax=4.6, ymin=1e-41, ymax=30, xtick={1,2,3,4}, xticklabels={colour,Coulomb,Fermi,Newton},
+  ytick={1e-40,1e-30,1e-20,1e-10,1}, ylabel={constant of the law}, axis line style={ink!70}, tick style={ink!70},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, fill=none, at={(0.03,0.05)}, anchor=south west}, legend cell align=left]
+\addplot[only marks, mark=square, mark size=3.0pt, ink!55, line width=.5pt] table[x=row,y=measured]{direct/ladder.dat}; \addlegendentry{measured}
+\addplot[only marks, mark=*, mark size=1.6pt, ink] table[x=row,y=computed]{direct/ladder.dat}; \addlegendentry{computed}
+\addplot[only marks, mark=x, mark size=3.0pt, accent, line width=.6pt] table[x=row,y=counted]{direct/ladder.dat}; \addlegendentry{counted in the histories}
+\node[font=\scriptsize, anchor=north, align=center] at (axis cs:1,3e-3) {any step, on $C$\\$\alpha_s=[\rv^2\cdot\frac18]^{1/2}$};
+\node[font=\scriptsize, anchor=north, align=center] at (axis cs:2,2e-4) {a transition along $h$\\$\alpha=\frac{C_h}M\cdot r_0^2\cdot\frac1{10}\cdot\frac1{1-\delta}$};
+\node[font=\scriptsize, anchor=north, align=center] at (axis cs:3,3e-7) {one transition\\$G_F\mathcal E^2=\frac1{M^2}\cdot\frac9{10}\cdot W_W$};
+\node[font=\scriptsize, anchor=south, align=center] at (axis cs:4,2e-37) {an entire return\\$G\mathcal E^2=[\,t_0^{48}\eta_0^{9}\,]^2$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The four constants} \eqref{eq:four}: computed, counted in histories generated step by step, and measured. Labels: what is detected of each source.}
+\label{fig:ed4}
+\end{figure}
+
+\begin{table}[H]
+\setcounter{table}{0}\renewcommand{\tablename}{Extended Data Table}\renewcommand{\theHtable}{ED\arabic{table}}
+\centering\scriptsize
+\caption{\textbf{Each equation solved in two ways}: analytically (Methods 1--7) and by the direct computation (Methods 9).}
+\label{tab:ed1}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lp{3.6cm}p{11.6cm}@{}}
+\toprule
+Equation & Analytic & Direct computation\\
+\midrule
+\eqref{eq:roles} & $\Theta^2=-I$ & least spread $5\times10^{-18}$, with $|J+J^{\mathsf T}|=4\times10^{-4}$; in the odd dimensions above $10^{-3}$\\
+\eqref{eq:answers} & $\mathcal H=\mathbb C^4$; five anticommuting $\gamma_s$ & rank of `no': $0,2,4$ in dimensions $2,4,6$; the observables span five dimensions and anticommute to $10^{-14}$\\
+\eqref{eq:pair} & $L$: $6$, $2^{(10)}$, $(-2)^{(5)}$ & three invariants under $g\otimes g$, two also under $\Theta$ on one factor ($I$ and $L$); eigenvalues $6,2,-2$ with multiplicities $1,10,5$\\
+\eqref{eq:law}, \eqref{eq:crit} & $u=\frac14$ & least zero $0.250000000000$, the next of modulus $0.500000$; $\Tr B^n=\sum|\Tr\gamma(w)|^2$ for $n\le7$\\
+\eqref{eq:split} & $q_D=I-P_D+iP_D$ & from random starts only $(\pm1,\pm i)$; $15,10,7,6$ rotations preserve the decomposition, a central one only at $2|4$\\
+\eqref{eq:points} & $u_D=\frac14i^{\,d}$ & modulus $0.2500$ for $d=0,\dots,3$; with the phase on the steps along $D$ only, roots of largest modulus $3.5195$, $3.3438$, $3.3438$\\
+\eqref{eq:normstep} & $(\frac25,\frac35)$, $(\frac23,\frac13)$; $f=\frac9{250}$ & $(0.400000,0.600000)$ and $(0.666667,0.333333)$, from random starts; counted $f=0.036014(49)$\\
+\eqref{eq:returns} & $\Fr'(1)=16$ & counted $15.995$ over $2.5\times10^6$ returns; from the matrix $16.000000$\\
+\eqref{eq:rest} & $M=296$, $C_h/M=\frac{60}{296}$ & counted: $296$ transitions, weights equal within $1.1$ per cent, share along $h$ $0.20269$ ($\frac{60}{296}=0.20270$)\\
+\eqref{eq:orient} & $H$, $\cN$, $W_W$ & $0.99997104933$, $0.0770830922$, $0.9996273562$ from the matrix; counted over a sweep of $H$ (Extended Data Fig.~\ref{fig:ed3})\\
+\eqref{eq:onenorm} & $|T|/M$ & shift $-d\log\zeta/dj$ on the transitions $0.202703$ and $0.003378$; residue $0.202703$; two transitions $1.1418\times10^{-5}$ ($M^{-2}=1.1413\times10^{-5}$)\\
+\eqref{eq:norm} & ten states: $\frac1{10}$, $\frac9{10}$ & counted: the same state $0.10006$, a different one $0.89994$\\
+\eqref{eq:mass} & $\cos\omega=\cos\mu\cos\kappa$ & to $2\times10^{-15}$ on the eigenvalues of the step\\
+\eqref{eq:four} & four constants & the table of Methods 9; Extended Data Fig.~\ref{fig:ed4}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{naturemagdoi}
+\begin{multicols}{2}
+\setlength{\bibsep}{0pt}
+\bibliography{REFS}
+\end{multicols}
+\end{document}

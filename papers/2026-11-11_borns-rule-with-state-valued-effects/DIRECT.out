@@ -1,0 +1,158 @@
+PART 0. THE INPUT: the constraint.
+  Every effect is the state of a system of the same kind, a system's own earlier state included;
+  all references have equal standing; probabilities are normalized.
+
+PART 1. SYSTEMS OF ONE KIND, SOLVED NUMERICALLY
+
+1.1 Roles. A state is taken to the effect it defines by an antiunitary map Theta = J K (K complex conjugation,
+    J unitary). Constraint: the probability |<Theta v|v>|^2 that a state is found in its own conjugate is the
+    same for every state. Solved by minimizing its spread over J, in dimensions 2 to 6, from random starts.
+    dimension 2: least spread found 2.53e-19 ; mean probability 1.22e-09 ; |J + J^T| = 1.2e-04 ; |J conj(J) + I| = 1.2e-04
+    dimension 3: least spread found 2.82e-02 ; mean probability 2.17e-01 ; |J + J^T| = 2.4e+00 ; |J conj(J) + I| = 2.4e+00
+    dimension 4: least spread found 4.91e-18 ; mean probability 3.12e-09 ; |J + J^T| = 3.5e-04 ; |J conj(J) + I| = 3.5e-04
+    dimension 5: least spread found 3.85e-03 ; mean probability 5.97e-02 ; |J + J^T| = 2.2e+00 ; |J conj(J) + I| = 2.2e+00
+    dimension 6: least spread found 5.69e-18 ; mean probability 2.86e-09 ; |J + J^T| = 5.0e-04 ; |J conj(J) + I| = 5.0e-04
+  [PASS] the spread vanishes in the even dimensions and in no odd one
+  [PASS] at every solution J is antisymmetric, that is Theta^2 = J conj(J) = -I, and the probability is zero for every state
+  [PASS] refined on that branch: Theta^2 = -I to machine precision in dimensions 2, 4, 6
+
+1.2 Answers. The answer "yes" of a system in the state v is the least projector that contains v and commutes
+    with Theta; the answer "no" must be an effect of the same kind.
+    dimension 2: rank of "yes" 2, rank of "no" 0
+    dimension 4: rank of "yes" 2, rank of "no" 2
+    dimension 6: rank of "yes" 2, rank of "no" 4
+  [PASS] "yes" has rank two and commutes with Theta; "no" has the same rank only in dimension four
+
+1.3 Observables. The two-valued observables 2 P_v - I of 300 random states span a real space; its dimension
+    and an orthonormal basis are computed.
+  [PASS] they span five dimensions
+  [PASS] an orthonormal basis is five anticommuting matrices of square one (largest residual 1.5e-14): Dirac's algebra
+  [PASS] every one of them commutes with Theta
+  [PASS] their product is the identity once the fifth is oriented
+
+1.4 Pair. The operators on two systems that are invariant under every common change of basis g commuting with
+    Theta, and under Theta applied to one factor, are computed as null spaces.
+  [PASS] the changes of basis that commute with Theta have ten generators
+  [PASS] the operators invariant under g x g are three-dimensional
+  [PASS] Theta on one factor maps this space to itself with eigenvalues +1, +1, -1: two invariant operators
+  [PASS] they are the identity and L = I x I + sum_s gamma_s x gamma_s (residuals 1.6e-15, 2.8e-15)
+    eigenvalues of L: [6, 2, -2] with multiplicities [1, 10, 5]
+  [PASS] L has the eigenvalues 6, 2, -2 with multiplicities 1, 10, 5
+  [PASS] complete agreement is one entangled state, in which each system alone is I/4
+  [PASS] no product state agrees completely: 6 - <L> is at least 4 on products (least found 4.075)
+  [PASS] the sixteen states (gamma_x x I) Omega, x an even product, are orthonormal; L = 6 - 2|x| on them
+
+1.5 Splitting. On the six antisymmetric states of a pair the form of eq. (1) is computed, and the map q that
+    keeps the norm and reverses the form on a part D is solved for from random starts.
+  [PASS] the six states are antisymmetric under the exchange of the two systems
+  [PASS] the form is xi_0^2 - sum_t xi_t^2 on these six directions
+    solutions (value off D, value on D): [((-1+0j), -1j), ((-1+0j), 1j), ((1+0j), -1j), ((1+0j), 1j)]
+  [PASS] q is +-1 off D and +-i on D: q_D = I - P_D + i P_D up to a sign and a conjugation; det q_D = i^d
+    splittings d|6-d, d = 0..3: rotations that keep it, that move it, central ones: [(15, 0, 0), (10, 5, 0), (7, 8, 1), (6, 9, 0)]
+  [PASS] four splittings keep 15, 10, 7, 6 rotations; only 2|4 has a central one
+
+PART 2. ONE SYSTEM AND ITS OWN EARLIER STATE
+
+2.1 The step and the law. One step is one two-valued observable gamma_s applied by the earlier state.
+  [PASS] gamma_s takes the pair state x to the single pair state x + g_s, g_s the four directions other than s, with a phase
+  [PASS] the phases are powers of i; the same observable twice returns the pair state (no comparison)
+  [PASS] the number of closed histories of n steps is the sum of the Born squares of their amplitudes, Tr B^n = sum |Tr gamma(w)|^2 (n = 2..7)
+    zeros of det(I - uB): the least in modulus is u = 0.250000000000 +0.0e+00i ; the next have modulus 0.500000
+  [PASS] the four continuations of a step are complete, 4u = 1, exactly at the only zero inside |u| < 1/2
+  [PASS] eliminating the last direction leaves the pair operator and one number: det(I - uB) = (1-u^2)^24 u^16 det[(6 - L) + chi(u)]
+
+2.2 The frame, and the splitting carried.
+  [PASS] the present with itself, with one step before and with two steps before: L = 6, -2, 2 (reference, direction h, plane F)
+  [PASS] a step is a quarter turn and the least closed history h k h k a full turn, -I; the rotation i gamma_h of the own time is the rotation gamma_h gamma_k of the plane
+  [PASS] the own time advances on the steps along h and is reversed by the others
+    d = 0: carried on every step, the zero is at u = +0.2500 -0.0000i (modulus 0.2500); with the phase only on the steps along the rotated directions the leading root is 4.0000
+    d = 1: carried on every step, the zero is at u = -0.0000 -0.2500i (modulus 0.2500); with the phase only on the steps along the rotated directions the leading root is 3.5195
+    d = 2: carried on every step, the zero is at u = -0.2500 +0.0000i (modulus 0.2500); with the phase only on the steps along the rotated directions the leading root is 3.3438
+    d = 3: carried on every step, the zero is at u = -0.0000 +0.2500i (modulus 0.2500); with the phase only on the steps along the rotated directions the leading root is 3.3438
+  [PASS] carried on every step the critical zero stays on |u| = 1/4, at the four points i^d/4 (up to conjugation)
+  [PASS] with the phase only on the steps along the rotated directions the root falls below 4: the four continuations are no longer complete
+
+2.3 The step that keeps the norm. X = p I + q 11^T on d alternatives with X^T X = I, solved from random starts.
+    d = 5: solutions (p, q) = [(-1.0, -0.0), (-1.0, 0.4), (1.0, -0.4), (1.0, 0.0)] ; the two with q != 0 transmit 0.400000 and return 0.600000
+    d = 3: solutions (p, q) = [(-1.0, -0.0), (-1.0, 0.666666667), (1.0, -0.666666667), (1.0, 0.0)] ; the two with q != 0 transmit 0.666667 and return 0.333333
+  [PASS] the step that keeps the norm transmits 2/d and returns 1 - 2/d: (t0, r0) = (0.4000, 0.6000), (t_v, r_v) = (0.6667, 0.3333)
+  [PASS] on the walk U = t0 B - r0 R (R the reversal of the last step) is unitary
+
+2.4 Histories, generated one step at a time: each step one complete measurement with four equal continuations.
+    one history of 40000000 steps (55 s)
+  [PASS] no step repeats the last direction, and the four others are taken equally often
+  [PASS] every return to complete agreement has the amplitude +1 or -1
+    returns counted: 2500763 ; mean length 15.9951 ; from the matrix of the walk 16.000000 ; signed sum counted -0.052595, from the matrix -0.052632
+  [PASS] every history returns (total probability 1.000000000); the mean return is 16 steps, counted within 0.1 per cent
+  [PASS] the lengths of the returns counted in the history follow those of the matrix (largest difference 3.3e-04)
+
+    A system at rest keeps h. Its present (the five states at complete agreement and the state that leaves it along h)
+    is set aside; the transitions between the other 74 states are counted in the history.
+    counted: 296 distinct transitions; share along h 0.202685, along another direction 0.199298; weights between 0.9913/M and 1.0106/M
+    from the matrix: 74 states, 296 transitions, 60 along h, 59 along each other direction
+  [PASS] the reduced walk is doubly stochastic: every one of its M = 296 transitions has the weight 1/M
+  [PASS] counted in the history: 296 transitions of equal weight within 2 per cent, the share along h within 4e-4 of 60/296
+
+2.5 Mass. A phase mu on a step at rest and a phase k on a step of translation, composed numerically.
+  [PASS] the phase per step obeys cos(omega) = cos(mu) cos(k) (largest difference 1.9e-15): E^2 = m^2 + p^2 at long wavelength
+  [PASS] on the chart the kernel of the law is m^2 + p^2 with u = 1/4 - eps^2 m^2/24 (found 1.360000 for m = 0.6, |p| = 1)
+    The static response of the law at its critical zero between two places of the chart (a torus of 80^3 cells).
+    number in front of 1/(4 pi r) in four directions: 30.211, 29.779, 29.928, 30.126
+  [PASS] the static response is 1/r, the same in every direction (spread 1.5 per cent)
+
+2.6 One norm. A source on transitions of the system at rest, found by its own earlier state or by another system.
+  [PASS] found by its own earlier state: a source on the transitions along h moves the zero by 0.202703 = 60/296; on one transition by 0.003378 = 1/296
+  [PASS] found by another system: between two sources, each the normalized state on the transitions along h, the residue of the pole is 0.202703 = 60/296
+  [PASS] two sources on one transition each give at the pole the product of their weights, 1/M^2 (found 1.1418e-05, 1/M^2 = 1.1413e-05)
+  [PASS] between two recurrences of one transition the history passes every other transition once on average
+  [PASS] between a preparation and a detection the two-source term is |Y^dag K^-1 X|^2
+
+2.7 Channels, and the two orientations of time.
+  [PASS] a system on the ten tensor states is on them after a step with the share 0.600000 = r0, on each alike; two such systems are then in the same one with f = 0.036000 = r0^2/10
+  [PASS] eq. (1) on n equal states: the same state with 1/n, different states with 1 - 1/n (ten states: 0.10 and 0.90)
+    times of the five directions (periods): 0, 1/4, 1/2, 3/4 and 3/4 + (mean return)/4 = 4.7500 ; 1/|signed sum of returns| = 19.0000 steps
+    ten intervals: mean 2.0000, variance 3.812500 ; fidelity of the two orientations on three directions H = 0.99997104933
+  [PASS] the fifth time, one mean return after the fourth, is 19 steps = 1/|Phi(1)|; the intervals have mean 2 and variance 61/16
+  [PASS] a source at one step of a return, placed uniformly along the history: the counted norm follows that of the matrix over a sweep of H
+  [PASS] the returns repeated at the phase of the own time: counted, they follow those of the matrix over the sweep
+    at the fidelity of the system itself: N(H) = 0.0770830922, W_W = 0.9996273562
+
+PART 3. TWO SYSTEMS: THE CONFIGURATIONS THAT DEFINE THE CONSTANTS, COUNTED
+
+3.1 Two charges at rest (Coulomb). Two histories; when both are on tensor states each takes its step; counted: how often
+    they are then in the same tensor state. With the share of the transitions along h and the return of the own history:
+    meetings counted 15625332 ; a system on tensor states stays on them with 0.599999 ; both in the same one with f = 0.036014 +- 4.9e-05
+    given that both stay: the same state 0.100057, a different one 0.899943
+    counted in the histories: 1/alpha = 136.995 +- 0.148
+    from the matrices:        1/alpha = 137.0359991771   (return of the own history: 1 + 7.57363e-06)
+  [PASS] the counted value agrees with that of the matrices within three standard errors
+
+3.2 Two static colour sources. Each is returned on the three directions of colour with r_v, on the same one of the
+    eight generators; the pairing on an odd set gives the amplitude. The same number, counted: the signed returns.
+    from the solved step: alpha_s = (r_v^2/8)^(1/2) = 0.1178511302 ; counted from the signed returns: 0.11781 +- 0.00075
+  [PASS] the two agree within three standard errors, and with the signed returns of the matrix
+
+3.3 A contact of two currents (Fermi). One transition of each source; different tensor states; the norm of the return
+    in which the contact lies.
+    counted: G_F E^2 = 1.026762e-05 +- 1.5e-09 ; from the matrices: 1.0268268587e-05
+    with G_F = 1.1663787(6)e-5 GeV^-2: E = 0.93824 +- 0.00007 GeV counted ; 0.938272138 GeV from the matrices
+  [PASS] the counted value agrees with that of the matrices within three standard errors
+
+3.4 Two masses at rest (Newton). The frame of each is transmitted through one return; the stiffness of the critical
+    zero against a transport that circulates is computed from the matrix of the sixteen states.
+    40 links, 25 circulations; the largest eigenvalue falls by |theta|^2/16.000000, the zero moves by |theta|^2/48.00000000 (by differences: 48.0000)
+  [PASS] the stiffness is 48 = 3 x 16: three continuations that leave the plane, sixteen steps of the mean return
+    logarithm of the transmission per step and direction along one history: counted -0.91694956 +- 5.9e-05 ; from the matrix -0.91692525
+    G E^2 = W^2: counted 5.8924e-39 (relative error 0.6 per cent) ; from the matrices 5.9061524938e-39
+  [PASS] the counted value agrees with that of the matrices within three standard errors
+
+PART 4. THE FOUR CONSTANTS: COUNTED, COMPUTED FROM THE MATRICES, MEASURED
+                     counted in the histories   from the matrices      measured
+  1/alpha(0)         136.995 +- 0.148           137.0359991771         137.035999177(21)
+  alpha_s            0.1178 +- 0.0007           0.1178511302           0.1180(9)
+  E from G_F [GeV]   0.93824 +- 0.00007         0.938272138            m_p c^2 = 0.93827208943(29)
+  G/G_F              5.7388e-34 +- 3.3e-36      5.7518485e-34          5.75185(13)e-34
+  [PASS] from the matrices: 1/alpha = 137.0359991771, alpha_s = 0.1178511302, E = 0.938272138 GeV, G/G_F = 5.7518485e-34
+  [PASS] E from G_F is the rest energy of the proton within 0.20 standard uncertainties
+
+SUMMARY: 58 of 58 checks pass ; run time 189 s

@@ -1,0 +1,103 @@
+sector,channel,quantity,value,unit,convention
+input,all,weak_contact_g1,1.02682685871915e-05,1,G_F times whole energy squared
+input,all,alpha,0.00729735256432685,1,infrared electromagnetic coupling
+input,all,W_mass,85.6549885341836,M,finite-system weak contact
+unit,all,electron_energy,0.51099895069,MeV,external SI conversion
+unit,all,whole_energy,938.272089420208,MeV,electron energy times solved ratio
+input,e,mass,0.00054461702149295,M,charged-lepton rest coordinate
+mixing,e,inaccessible_current_weight,5.93486080417795e-27,1,sum over heavy companions outside decay phase space
+input,mu,mass,0.112609526941594,M,charged-lepton rest coordinate
+mixing,mu,inaccessible_current_weight,4.45096350673247e-26,1,sum over heavy companions outside decay phase space
+input,tau,mass,1.89388511381731,M,charged-lepton rest coordinate
+mixing,tau,inaccessible_current_weight,4.43697124158254e-26,1,sum over heavy companions outside decay phase space
+width,e_to_lighter_lepton,Gamma_over_M,0,1,empty charged-daughter phase space
+kinematics,mu_e,phase_space_F,0.999812949173559,1,massive charged daughter
+kinematics,mu_e,largest_light_neutrino_mass_squared_over_parent_squared,2.25720352868079e-19,1,scale neglected in the massless-neutrino phase space
+mixing,mu_e,inaccessible_current_pair_weight,5.04444958715026e-26,1,one minus the product of accessible row norms
+correction,mu_e,delta_QED,-0.00419948606778979,1,one-loop photon-inclusive
+correction,mu_e,delta_W,1.03711435885186e-06,1,first propagator order before G_F convention
+kinematics,tau_e,phase_space_F,0.99999933844757,1,massive charged daughter
+kinematics,tau_e,largest_light_neutrino_mass_squared_over_parent_squared,7.98019911732437e-22,1,scale neglected in the massless-neutrino phase space
+mixing,tau_e,inaccessible_current_pair_weight,5.03045732200033e-26,1,one minus the product of accessible row norms
+correction,tau_e,delta_QED,-0.00420381549073086,1,one-loop photon-inclusive
+correction,tau_e,delta_W,0.00029332784827221,1,first propagator order before G_F convention
+kinematics,tau_mu,phase_space_F,0.972563554585742,1,massive charged daughter
+kinematics,tau_mu,largest_light_neutrino_mass_squared_over_parent_squared,7.98019911732437e-22,1,scale neglected in the massless-neutrino phase space
+mixing,tau_mu,inaccessible_current_pair_weight,8.88793474831501e-26,1,one minus the product of accessible row norms
+correction,tau_mu,delta_QED,-0.00398459442561362,1,one-loop photon-inclusive
+correction,tau_mu,delta_W,0.00029630876098823,1,first propagator order before G_F convention
+correction,all,G_mu_squared_over_G_F_squared,0.999998962886717,1,common conversion of Fael et al. Eq. 9
+width,mu_e,Gamma_over_M,3.20655003295469e-19,1,V-A contact tree
+inverse width,mu_e,M_times_partial_lifetime_over_hbar,3.1186165496334e+18,1,V-A contact tree
+inverse width,mu_e,partial_lifetime,2.18775632917113e-06,s,V-A contact tree
+width,tau_e,Gamma_over_M,4.31530461891302e-13,1,V-A contact tree
+inverse width,tau_e,M_times_partial_lifetime_over_hbar,2317333510170.34,1,V-A contact tree
+inverse width,tau_e,partial_lifetime,1.62564424737356e-12,s,V-A contact tree
+width,tau_mu,Gamma_over_M,4.19691077576684e-13,1,V-A contact tree
+inverse width,tau_mu,M_times_partial_lifetime_over_hbar,2382704930907.86,1,V-A contact tree
+inverse width,tau_mu,partial_lifetime,1.67150328043815e-12,s,V-A contact tree
+width,tau_e+tau_mu,Gamma_over_M,8.51221539467986e-13,1,V-A contact tree
+inverse width,tau_e+tau_mu,M_times_partial_lifetime_over_hbar,1174782302413.31,1,V-A contact tree
+inverse width,tau_e+tau_mu,partial_lifetime,8.24127422079214e-13,s,V-A contact tree
+width ratio,tau_mu/mu_e,Gamma_numerator_over_denominator,1308855.54026412,1,V-A contact tree
+width ratio,tau_e/mu_e,Gamma_numerator_over_denominator,1345778.04012516,1,V-A contact tree
+width ratio,tau_mu/tau_e,Gamma_numerator_over_denominator,0.972564197987951,1,V-A contact tree
+conditional fraction,tau_e,fraction_of_tau_e_plus_tau_mu,0.506954349582141,1,V-A contact tree
+conditional fraction,tau_mu,fraction_of_tau_e_plus_tau_mu,0.493045650417859,1,V-A contact tree
+width,mu_e,Gamma_over_M,3.19308417076562e-19,1,one-loop QED and leading relative W correction
+inverse width,mu_e,M_times_partial_lifetime_over_hbar,3.13176836725925e+18,1,one-loop QED and leading relative W correction
+inverse width,mu_e,partial_lifetime,2.19698252668311e-06,s,one-loop QED and leading relative W correction
+width,tau_e,Gamma_over_M,4.2984198943888e-13,1,one-loop QED and leading relative W correction
+inverse width,tau_e,M_times_partial_lifetime_over_hbar,2326436282563.76,1,one-loop QED and leading relative W correction
+inverse width,tau_e,partial_lifetime,1.63202997886692e-12,s,one-loop QED and leading relative W correction
+width,tau_mu,Gamma_over_M,4.18142207813635e-13,1,one-loop QED and leading relative W correction
+inverse width,tau_mu,M_times_partial_lifetime_over_hbar,2391530874696.34,1,one-loop QED and leading relative W correction
+inverse width,tau_mu,partial_lifetime,1.67769481250913e-12,s,one-loop QED and leading relative W correction
+width,tau_e+tau_mu,Gamma_over_M,8.47984197252515e-13,1,one-loop QED and leading relative W correction
+inverse width,tau_e+tau_mu,M_times_partial_lifetime_over_hbar,1179267259036.22,1,one-loop QED and leading relative W correction
+inverse width,tau_e+tau_mu,partial_lifetime,8.27273686482571e-13,s,one-loop QED and leading relative W correction
+width ratio,tau_mu/mu_e,Gamma_numerator_over_denominator,1309524.53944668,1,one-loop QED and leading relative W correction
+width ratio,tau_e/mu_e,Gamma_numerator_over_denominator,1346165.54544447,1,one-loop QED and leading relative W correction
+width ratio,tau_mu/tau_e,Gamma_numerator_over_denominator,0.972781203528957,1,one-loop QED and leading relative W correction
+conditional fraction,tau_e,fraction_of_tau_e_plus_tau_mu,0.506898584704263,1,one-loop QED and leading relative W correction
+conditional fraction,tau_mu,fraction_of_tau_e_plus_tau_mu,0.493101415295737,1,one-loop QED and leading relative W correction
+muon matching,mu_e,inverse_alpha_bar_at_muon,135.901241419804,1,two active leptons; Thomson coupling supplied by finite solver
+muon matching,mu_e,G_F,1.16637881971485e-05,GeV^-2,solved contact converted with the electron energy unit
+muon two-loop QED,photons,massless_daughter,1.95232964854626e-05,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,photons,finite_daughter_minus_massless,-7.8234818708221e-08,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,electron_loop_and_pairs,massless_daughter,1.76667099792902e-05,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,electron_loop_and_pairs,finite_daughter_minus_massless,-3.55994112147571e-07,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,muon_loop,massless_daughter,-1.998717536246e-07,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,muon_loop,finite_daughter_minus_massless,-3.88096850613902e-11,Gamma_0,Pak-Czarnecki Appendix A; MS coupling at m_mu
+muon two-loop QED,tau_loop,closed_tau_loop,-3.1947213383633e-09,Gamma_0,leptonic dispersion kernel through inverse s squared
+muon two-loop QED,all,finite_electron_mass_shift,-4.34267740540854e-07,Gamma_0,already included in two-loop QED total
+muon inclusive correction,mu_e,F_minus_one,-0.000187050826440549,Gamma_0,massive electron Born phase space
+muon inclusive correction,mu_e,QED_one_loop_MS,-0.00423375915602546,Gamma_0,virtual and real photons with full daughter mass
+muon inclusive correction,mu_e,QED_two_loop,3.65526722492489e-05,Gamma_0,"photons, electrons, pairs, muons and virtual tau"
+muon inclusive correction,mu_e,QED_three_loop,-2.34228443181819e-07,Gamma_0,published fermion terms and photonic approximation
+muon inclusive correction,mu_e,QED_three_loop_uncertainty,2.05589103550472e-08,Gamma_0,photonic mass-expansion extrapolation
+muon inclusive correction,mu_e,hadronic_two_loop,-2.34799504352142e-07,Gamma_0,external hadronic R(s) dispersion; published Eq. 16
+muon inclusive correction,mu_e,hadronic_two_loop_uncertainty,3.29158183671227e-09,Gamma_0,external spectral input
+muon inclusive correction,mu_e,hadronic_three_loop_estimate,2.7e-08,Gamma_0,published estimate; full spectra unavailable
+muon inclusive correction,mu_e,hadronic_three_loop_uncertainty,2.7e-08,Gamma_0,published 100 percent uncertainty
+muon inclusive correction,mu_e,three_loop_total_uncertainty,3.40955027235945e-08,Gamma_0,published continuum terms conditional on the matching
+muon precision,mu_e,total_Delta_q,-0.00438425731021676,1,two-loop leptonic QED
+muon precision,mu_e,Gamma_over_M,3.19308896246146e-19,1,two-loop leptonic QED
+muon precision,mu_e,partial_lifetime,2.19697922979031e-06,s,two-loop leptonic QED
+muon precision,mu_e,total_Delta_q,-0.00438449210972111,1,two-loop QED with external hadronic spectrum
+muon precision,mu_e,Gamma_over_M,3.19308820942424e-19,1,two-loop QED with external hadronic spectrum
+muon precision,mu_e,partial_lifetime,2.19697974791164e-06,s,two-loop QED with external hadronic spectrum
+muon precision,mu_e,total_Delta_q,-0.00438449153865994,1,three-loop leptonic QED
+muon precision,mu_e,Gamma_over_M,3.19308821125572e-19,1,three-loop leptonic QED
+muon precision,mu_e,partial_lifetime,2.19697974665151e-06,s,three-loop leptonic QED
+muon precision,mu_e,total_Delta_q,-0.00438469933816429,1,three-loop QED with external hadronic input and estimate
+muon precision,mu_e,Gamma_over_M,3.19308754481155e-19,1,three-loop QED with external hadronic input and estimate
+muon precision,mu_e,partial_lifetime,2.19698020519338e-06,s,three-loop QED with external hadronic input and estimate
+external direct comparison,mu_e,MuLan_lifetime,2.1969803e-06,s,MuLan 2011 and 2013 primary measurement
+external direct comparison,mu_e,MuLan_experimental_uncertainty,2.2e-12,s,experimental uncertainty alone
+external direct comparison,mu_e,calculated_minus_MuLan,-9.48066194405011e-14,s,three-loop QED including external hadronic spectrum and estimate
+external direct comparison,mu_e,relative_difference_from_MuLan,-4.31531494982096e-08,1,prediction uses finite g1 and lepton masses
+muon precision,mu_e,continuum_correction_uncertainty_in_lifetime,7.52370363533582e-14,s,QED and hadronic terms only
+muon precision,mu_e,SI_energy_calibration_uncertainty_in_lifetime,6.87901281120615e-16,s,CODATA 2022 electron energy only
+muon matching,mu_e,equivalent_G_mu_times_M_squared,1.02682632625112e-05,1,physical match g1=G_F M^2 expressed with explicit W propagator
+alternative matching,mu_e,partial_lifetime,2.19697792667603e-06,s,different hypothesis g1=G_mu M^2 at the same numeric g1

@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,mathtools}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ones}{\mathsf J}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cE}{\mathcal E}
+\emergencystretch=3em
+\hypersetup{pdftitle={A closed quantum description of a system and its detector: Supplementary Information},pdfauthor={Yongzi Chen}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A closed quantum description of a system and its detector\par}
+\vspace{4pt}{\large\bfseries Supplementary Information\par}
+\vspace{6pt}Yongzi Chen\\[2pt]
+{\small Department of Physics and Materials, The Hong Kong Polytechnic University, Hong Kong, China}
+\end{center}
+
+\noindent This document contains the definitions, statements and proofs behind the article. Section~S1 fixes the setting, the two rules and the hypothesis. Sections~S2 to~S5 treat one system, Section~S6 two systems, Section~S7 the independent test and Section~S8 the long-wavelength limit. Sections~S9 to~S11 describe the numerical solution, the formal verification with the second description, the sampling estimates and the comparison with experiment. The equations of the article are solved in four ways: in closed form (Sections~S2 to~S8), numerically from the two rules entered as two functions (Section~S9), in a second complete description (Sections~S1 and~S10) and by sampling (Section~S11). Equation, table and figure numbers without the prefix S are those of the article and its Methods.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section & Contents & Supports in the article\\
+\midrule
+S1 & setting, two rules, hypothesis; complete descriptions & `The problem'; `The description'; `Completeness'\\
+S2 & the role map and the state space & `The hypothesis'; equations (2) to (4); Table~1\\
+S3 & pair states and their graph & `Pair'; Fig.~1a\\
+S4 & one step and the stationarity condition & equations (5) to (7) and (11); Fig.~1b\\
+S5 & frames and sectors & equations (8) and (9); Table~1\\
+S6 & two systems & equations (10), (12) and (13); statements (i) to (iii)\\
+S7 & the independent test & Methods, `The independent test'\\
+S8 & the long-wavelength limit & the laws of Table~2\\
+S9 & numerical solution & Methods; Table~1\\
+S10 & formal verification; the second description & `Completeness'; Methods\\
+S11 & sampling estimates and comparison with experiment & Table~2; `Comparison with experiment'\\
+\bottomrule
+\end{tabular}\end{center}
+
+\input{SI_S1.tex}
+\input{SI_S2.tex}
+\input{SI_S3.tex}
+\input{SI_S4.tex}
+\input{SI_S5.tex}
+\input{SI_S6.tex}
+\input{SI_S7.tex}
+\input{SI_S8.tex}
+\input{SI_S9.tex}
+\input{SI_S10.tex}
+\input{SI_S11.tex}
+\end{document}

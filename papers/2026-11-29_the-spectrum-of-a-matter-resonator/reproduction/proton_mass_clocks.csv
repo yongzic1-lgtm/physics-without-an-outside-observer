@@ -1,0 +1,56 @@
+﻿group,coordinate,value,uncertainty,unit,detail
+finite mass source,integer,1836,,1,
+finite mass source,normalized log determinant,0.1527151219790258441972545352946685119083502033180437446319946470,,1,
+finite mass source,full displacement,-0.00004170990525671247289307637611023737193224751177487258435668891674,,1,
+finite mass source,static displacement,-0.00004170992723969820014636350417159793436539109555627197203512885650,,1,
+finite mass source,full sum,1836.152673412073769131724362,,1,
+finite mass source,full minus static sum,2.198298572725328712806136056E-11,,1,
+bare cyclotron,carbon/proton frequency ratio,0.5037763676701,1.65218037756172373686425475668364552961061074312848799E-11,1,Heisse et al. Eq. 23; independent statistical and systematic uncertainties here quoted in quadrature
+bare cyclotron,carbon/electron frequency ratio,0.00027436518589,5.8E-13,1,Farnham et al.; CODATA 1998 Eq. 31
+bare cyclotron,mass ratio from two clocks,1836.15266651242258307643479278164623701922985984131122,0.00000388204026005109061567683838601294001506799335448635564,1,common carbon ion mass cancels exactly
+bare cyclotron,model minus measured in experimental widths,1.77732602545561567368169392053666146954270814734258001,,1,
+bare cyclotron,electron clock predicted from the proton clock,0.000274365184859026863806231263008132888626561228324718494,8.99805556196762658764262327479192881980136572055699193E-15,1,
+one-electron carbon clock,binding energy/electron rest energy,0.000958892786604177899281313379350526664845604624472370735,,1,
+one-electron carbon clock,self-consistent bound electron g,2.00104159016926897144727541687836478148474804099909356,9.4E-12,1,
+one-electron carbon clock,bare carbon mass in electron units from spin and cyclotron,21868.6638503163200133311249211151718310521154895247842,,1,
+one-electron carbon clock,mass ratio from spin and bare cyclotron,1836.15267338512985720371862028595827721124152882754082,7.98173490735563678197163867317240053662143582980971573E-8,1,
+one-electron carbon clock,model minus measured in experimental and QED widths,0.337569616640303937276679947915669599575924915252756573,,1,
+one-electron carbon clock,proton clock uncertainty contribution,6.02182954949767279118433130210227585129738511616180972E-8,,1,
+one-electron carbon clock,carbon spin/cyclotron uncertainty contribution,5.16715670265016306512162285818893111449115915062259165E-8,,1,
+one-electron carbon clock,QED g uncertainty contribution,8.62581952691799425136715248627686996006330113213751164E-9,,1,
+one-electron carbon clock,recoil tabulation uncertainty envelope,4.58799227963524963608412255973806723604008518808999026E-10,,1,
+shared input,correlation of two carbon determinations from common proton measurement,0.0117030640119744229191552102391213529639084118790388063,,1,linear propagation with separate electron clocks; CODATA Table XXVI lists no D7-D15 correlation at its cutoff
+Rydberg-free optical combination,weight lambda,0.8703703703703702,,1,
+Rydberg-free optical combination,measured three-frequency ratio Z,4.02002533161453,,1,
+Rydberg-free optical combination,d ln Z/d ln (mp/me),0.056135555555555605,,1,
+Rydberg-free optical combination,linear d ln Z/d ln (md/mp),0.0,,1,for tabulated derivatives; rounding gives an absolute slope uncertainty <=0.00094
+Rydberg-free optical combination,log residual at Taylor origin,-3.57037037037037e-12,,1,
+Rydberg-free optical combination,log experimental minus finite-model ratio,-3.0223186542563403e-12,,1,
+Rydberg-free optical combination,experimental uncertainty if three runs are uncorrelated,3.3580502787157946e-12,,1,
+Rydberg-free optical combination,experimental standard deviation upper bound,5.526761266603171e-12,,1,
+Rydberg-free optical combination,correlated-QED standard deviation upper bound,8.481481481481481e-13,,1,
+Rydberg-free optical combination,radius standard deviation upper bound,5.233958993193102e-13,,1,
+Rydberg-free optical combination,all-correlation standard deviation upper bound,6.89830531407063e-12,,1,
+Rydberg-free optical combination,rounding envelope in log ratio,2.2331670528407687e-13,,1,
+Rydberg-free optical combination,optical mass ratio without a mass prior,1836.15267331321593,2.2563848561241513e-07,1,uncertainty field is an upper bound; finite precision of tabulated coefficients/offsets is separate
+Rydberg-free optical combination,rounding envelope in inferred mass ratio,7.304524937374671e-09,,1,
+Rydberg-free optical combination,fitted shift of log(md/mp),1.1588790801806896e-11,,1,
+H2+ single-line fit,experimental spin-averaged frequency,124487032442.73,0.95,kHz,
+H2+ single-line fit,mass ratio inverted from rounded original frequencies,1836.152673415578,,1,"free fit from experimental and tabulated NRQED frequencies, expansion origin is not a mass prior; last decimal in theory frequency implies 1.68e-9 uncertainty in the reconstructed origin shift"
+H2+ single-line fit,frequency predicted with mass source at external Rydberg/radius central values,124487032442.83449,1.0,kHz,input uncertainty only for molecular QED; radius and Rydberg nuisance separately
+H2+ single-line fit,published fitted mass ratio (no mass prior),1836.152673414,0.000000047,1,uses correlated external Rydberg constant and proton charge radius from CODATA 2018
+weak and optical clocks,predicted molecular cycles per muon lifetime,273495546.0782172,9.33652728873118,1,"finite g1=GF times whole mass squared, finite electromagnetic and lepton ratios; external continuum QED including hadronic terms"
+weak and optical clocks,observed molecular cycles per muon lifetime,273495557.88213867,273.8714713819588,1,MuLan and H2+ direct data
+weak and optical clocks,inferred whole/electron at fixed finite g1,1836.152695671069,0.0005167473490185876,1,g1 matching has no assigned model uncertainty; MuLan is also the source of the experimental Fermi constant
+"successive terms, bare cyclotron",integer,-0.1526665124225830764347927816,0.00000388204026005109061567683838601294001506799335448635564,1,finite minus measured / standard uncertainty = -39326.35990
+"successive terms, bare cyclotron",integer plus logarithm,0.00004860955644276776246221835376,0.00000388204026005109061567683838601294001506799335448635564,1,finite minus measured / standard uncertainty = 12.52165181
+"successive terms, bare cyclotron",integer plus logarithm plus pole,0.000006899651186055289569218353763,0.00000388204026005109061567683838601294001506799335448635564,1,finite minus measured / standard uncertainty = 1.777326025
+"successive terms, bare cyclotron",integer plus logarithm plus static displacement,0.000006899629203069562316218353763,0.00000388204026005109061567683838601294001506799335448635564,1,finite minus measured / standard uncertainty = 1.777320363
+"successive terms, one-electron carbon clock",integer,-0.1526733851298572037186202860,7.98173490735563678197163867317240053662143582980971573E-8,1,finite minus measured / standard uncertainty = -1912784.462
+"successive terms, one-electron carbon clock",integer plus logarithm,0.00004173684916864047863471404172,7.98173490735563678197163867317240053662143582980971573E-8,1,finite minus measured / standard uncertainty = 522.9044769
+"successive terms, one-electron carbon clock",integer plus logarithm plus pole,2.694391192800574171404172279E-8,7.98173490735563678197163867317240053662143582980971573E-8,1,finite minus measured / standard uncertainty = 0.3375696166
+"successive terms, one-electron carbon clock",integer plus logarithm plus static displacement,2.692192894227848871404172279E-8,7.98173490735563678197163867317240053662143582980971573E-8,1,finite minus measured / standard uncertainty = 0.3372942005
+"successive terms, H2+ single-line fit",integer,-0.152673414,4.7E-8,1,finite minus measured / standard uncertainty = -3248370.511
+"successive terms, H2+ single-line fit",integer plus logarithm,0.000041707979025844197255,4.7E-8,1,finite minus measured / standard uncertainty = 887.4038091
+"successive terms, H2+ single-line fit",integer plus logarithm plus pole,-1.926230868275638E-9,4.7E-8,1,finite minus measured / standard uncertainty = -0.04098363550
+"successive terms, H2+ single-line fit",integer plus logarithm plus static displacement,-1.948213854002891E-9,4.7E-8,1,finite minus measured / standard uncertainty = -0.04145135860

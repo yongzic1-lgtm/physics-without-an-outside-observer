@@ -1,0 +1,285 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array}
+\usepackage[a4paper,left=16mm,right=16mm,top=12mm,bottom=13mm]{geometry}
+\usepackage[numbers,sort&compress,super]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{B5462F}
+\colorlet{docnotelinkcolor}{ink}
+\titleformat{\section}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{0.7ex plus .3ex}{.6em}
+\setlength{\parindent}{1em}
+\setlength{\bibsep}{0.5pt}
+\renewcommand{\bibfont}{\scriptsize}
+\setlength{\abovedisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{3pt plus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}
+\setlength{\abovecaptionskip}{4pt}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ones}{\mathsf J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\emergencystretch=2em
+\hypersetup{pdftitle={A closed quantum description of a system and its detector},pdfauthor={Yongzi Chen}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries A closed quantum description of a system and its detector\par}
+\vspace{6pt}Yongzi Chen\\[2pt]
+{\small Department of Physics and Materials, The Hong Kong Polytechnic University, Hong Kong, China}
+\end{center}
+
+\noindent\textbf{Quantum theory assigns a state to a measured system but none to the detector, which enters from outside with a time parameter, a reference frame and coupling constants from experiment.\cite{born,vonNeumann1932,Tegmark2006} Absolute rest, absolute simultaneity and the gauge of a potential were external structures of this kind until two rules turned them into labels: what no measurement distinguishes is not part of the description, and the description is the same for every observer.\cite{Galileo1953,einstein1905,Einstein1916,Weyl1929} Here we apply both rules to the detector, with one hypothesis: it is a system of the same kind as the system it detects, a second such system or the system itself. The Born rule becomes the overlap of two states, the description is closed, and the state space, time, frame and couplings become unknowns of finitely many constraints with one solution: a four-dimensional state space, stationarity in place of time, a frame in four sectors, one with the conformal structure of space-time, and one coupling in each. Solved analytically and numerically with no measured input, and recovered from a second description that uses no state space, the four couplings agree with the strong coupling at the \mbox{\boldmath$Z$} mass, the fine-structure constant, and the Fermi and Newton constants in units of the proton mass within 0.2 standard uncertainties.\cite{codata,pdgqcd}}
+
+\medskip
+\section{The problem}
+A measurement involves two systems, and its outcome probabilities depend on both. The description does not treat them alike: in the Born rule,\cite{born}
+\begin{equation}
+ p_b=\Tr(\rho\,E_b),\qquad E_b\ge0,\qquad \textstyle\sum_bE_b=I ,
+ \label{eq:born}
+\end{equation}
+the measured system has a state $\rho$, and the detector has none. Its effects $E_b$ are supplied from outside, and with them the space on which they act, the time at which they are applied, the frame to which they refer and the strength of the coupling. Frames,\cite{BartlettRudolphSpekkens2007,giacomini} clocks\cite{pagewootters} and observers\cite{rovelli,FrauchigerRenner2018,Bong2020} have each been described as quantum systems, and operational axioms recover finite-dimensional quantum theory;\cite{Hardy2001,CDP2011} the law of evolution and the couplings have remained inputs. Two rules have removed such structures before; they are equations for an unknown $x$ of the description. \textbf{A1}:\cite{LeibnizClarke1717,Spekkens2005} elements of the description that no outcome probability distinguishes are identical, and an element on which no outcome probability depends is not part of the description: $\langle n_j,x\rangle=0$ for every such direction $n_j$. \textbf{A2}:\cite{einstein1905,Einstein1916} the description is the same for every observer: $g(x)=x$ for every relabelling $g$ that preserves all outcome probabilities.
+
+\section{The hypothesis}
+We assume that the detector is a system of the same kind as the system that it detects: a second such system, or the system itself. Each effect is then a state $\rho_b$ of such a system with a weight $\lambda_b>0$, and equation \eqref{eq:born} becomes
+\[
+ E_b=\lambda_b\,\rho_b,\qquad p_b=\lambda_b\Tr(\rho\,\rho_b),\qquad \textstyle\sum_b\lambda_b\,\rho_b=I ,
+\]
+the overlap of two states, in which the system and its detector enter alike. For pure states $v$ of the system and $w$ of the detector, in one space $\mathcal H=\mathbb C^n$, a detection is an outcome of the pair, its amplitude is linear in $v\otimes w$, and the overlap is
+\[
+ p(v,w)=|\langle\Theta w|v\rangle|^2 ,
+\]
+where $\Theta$ is antiunitary\cite{wigner} and takes the state $w$ of a detector to the state $\rho_b=|\Theta w\rangle\langle\Theta w|$ that it detects with certainty (Methods). Nothing in these expressions is supplied from outside, and the description is closed: it contains states and observables of systems of one kind and nothing else.
+
+\section{The description}
+With the detector inside, nothing is outside the two rules, and a description can be complete: it returns every outcome probability and has no surplus (A1), elements with the same probabilities being one, an element on which no probability depends absent. Complete descriptions differ only in names: a description is a set of tools, and we take those of quantum theory, changed only by the hypothesis. Its six elements, each with an unknown:
+\[
+\begin{array}{@{}l@{\ \ }l@{\quad\ }l@{\ \ }l@{}}
+\text{system, detector:}&\text{states }\rho,\ \rho_b\text{ on }\mathcal H=\mathbb C^n;\ \Theta&\text{change of a pair:}&\text{amplitudes }\Xi\text{ of a step};\ \text{distribution }\psi\\
+\text{measurement:}&P,\ I-P;\ \text{observable }2P-I&\text{frame:}&\text{a factor }c\text{ on marked observables}\\
+\text{pair:}&\text{states on }\mathcal H\otimes\mathcal H;\ \text{observables }X\otimes I&\text{two systems:}&\text{probability }\pi_d\text{ of detection by the other}
+\end{array}
+\]
+A1 and A2 are equations for each unknown (Table~\ref{tab:problem}), solved in four ways: numerically, with the two rules as two functions; in closed form; in a second description; by sampling. Each step below is one equation with its solution.
+
+\section{The result}
+\emph{System and detector.} No state is distinguished among the others (A2), so the amplitude $\langle\Theta v|v\rangle$ with which a state detects itself has the same modulus for all $v$. It is a quadratic form in $v$, zero on some state when $n\ge2$:
+\begin{equation}
+ |\langle\Theta v|v\rangle|=\mathrm{const}\quad\Longrightarrow\quad \langle\Theta v|v\rangle=0\ \ \text{for all }v,\qquad \Theta^2=-I\quad\text{($v$ and $\Theta v$ form a Kramers pair\cite{kramers})}.
+ \label{eq:theta}
+\end{equation}
+
+\emph{Measurement.} Which system is the detector is a label (A2), so an outcome $P$ that contains $v$ contains $\Theta v$; the smallest one, $P_v$, tests for $v$; its other outcome is of the same kind, $P_{v'}$ (A2); the observables are their differences:
+\begin{gather}
+ P\,\Theta=\Theta P\ \ \Longrightarrow\ \ P_v=|v\rangle\langle v|+|\Theta v\rangle\langle\Theta v|,\qquad\quad I=P_v+P_{v'}\ \ \Longrightarrow\ \ n=4 ,
+ \label{eq:dim}\\
+ P_v-P_{v'}=\textstyle\sum_sx_s\gamma_s\quad(x\in\mathbb R^5,\ |x|=1),\qquad \gamma_s\gamma_t+\gamma_t\gamma_s=2\delta_{st}I\quad(s,t=1,\dots,5):
+ \label{eq:clifford}
+\end{gather}
+five Dirac matrices\cite{dirac} (Pauli operators on two qubits), no two of which are jointly measurable.
+
+\emph{Pair.} On $\mathcal H\otimes\mathcal H$ the $\gamma_s\otimes\gamma_s$ commute; their joint eigenstates are sixteen pair states $|S\rangle$ (products of two Bell states), $S$ being the even subset of $\{1,\dots,5\}$ on which the eigenvalue is $-1$, and an observable $\gamma_t$ of one party takes $|S\rangle$ to $\pm|S\triangle\bar t\,\rangle$, with $\bar t$ the complement of $\{t\}$. With $\Omega=|\emptyset\rangle$ the antisymmetric state that defines $\Theta$, the words of one party's observables, applied to $\Omega$ and read by $\Omega$, respond to these sixteen of the $256$ dimensions of the pair only, and A1 removes the rest. The closed description is a network of two types of element, each fixed by the other: sixteen vertices, the pair states with their five values of $\gamma_s\otimes\gamma_s$, and five edges at each, the observables of one party, each joining two vertices. It is the Clebsch graph\cite{GodsilRoyle2001} (Fig.~\ref{fig:graph}a); every edge ends on a vertex, and nothing enters or leaves.
+
+\emph{Change of a pair.} No time is given. A change of the pair is the action of one observable, a step along an edge: with the amplitudes $\Xi_{st}$ at a vertex, from the edge of arrival $t$ to the edge $s$, one step is the operator
+\[
+ U=\Bigl[\textstyle\sum_s(\gamma_s\otimes I)\otimes|s\rangle\langle s|\Bigr]\,(I\otimes I\otimes\Xi)\qquad\text{on}\quad\mathcal H\otimes\mathcal H\otimes\mathbb C^5 ,
+\]
+which has the form of a quantum walk\cite{konnosato} and of the bond-scattering matrix of a network without leads.\cite{kottos} At a vertex of $m$ equivalent edges $\Xi$ commutes with every permutation $\pi$ of the edges (A2) and conserves probability; the scattering repeated at once changes no probability (A1); and some amplitude leads to another edge:
+\begin{equation}
+ \Xi\,\pi=\pi\,\Xi,\qquad \Xi^\dagger\Xi=I,\qquad \Xi^2\propto I,\qquad \Xi\not\propto I\quad\Longrightarrow\quad \Xi=\e^{i\varphi}\,\Xi_m,\qquad \Xi_m=\tfrac2m\,\ones-I ,
+ \label{eq:unit}
+\end{equation}
+the scattering matrix of a symmetric lossless junction,\cite{kottos,grover} with $\ones$ the all-ones matrix. The part reflected into the edge of arrival restores the pair state and is no step (A1); each of the four other edges is taken with probability $\frac14$. Nothing outside the closed network counts its steps: no probability would depend on a parameter that counts them, and A1 removes it.\cite{pagewootters} The distribution $\psi$ on the eighty arcs $|S\rangle\otimes|t\rangle$, an arc being a vertex with its edge of arrival, is therefore invariant under a step, as the standing wave of a lossless resonator is under a round trip. With $B$ the matrix of the $320$ transitions between arcs, $\frac14$ is the simple zero of least modulus of the determinant of the step:\cite{ihara,hashimoto,bass}
+\begin{gather}
+ \psi=\tfrac14B\,\psi\quad\Longrightarrow\quad \psi\ \text{uniform},
+ \label{eq:stationary}\\
+ \det(I-uB)=(1-u^2)^{24}\,\textstyle\prod_S\bigl[1-a_Su+4u^2\bigr],\qquad a_S=5-2|S|
+ \label{eq:law}
+\end{gather}
+(Fig.~\ref{fig:graph}b), with $a_S$ the value of $\sum_s\gamma_s\otimes\gamma_s$ on $|S\rangle$. This secular equation is one quadratic for each pair state, $1+4u^2=a_Su$: a distribution that a step of weight $u$ reproduces exists at its least zero only, $u=\frac14$, that of $\Omega$, and this condition stands where an equation of motion stands. A vertex is revisited after $N=16$ steps on average.\cite{kac}
+
+\emph{Frame.} No frame is given: only the steps of the system itself distinguish the five observables. An arc, with the transition into it, distinguishes its last edge $h$, its last two edges $\{h,k\}$ and the set $C$ of the three others; a frame marks one of these sets or none: $D=\emptyset$, $\{h\}$, $\{h,k\}$, $C$, with $d=0,1,2,3$ edges. The two parties overlap through the six antisymmetric pair states $e_0=\Omega$, $e_t=i(\gamma_t\otimes I)\Omega$: for a state $\xi=\sum_a\xi_ae_a$ their reduced states $\rho_1,\rho_2$ have $\Tr(\rho_1\rho_2)=1/2-|Q(\xi)|^2/4$, with $Q(\xi)=\sum_a\xi_a^2$.\cite{schliemann} The marking $q_D=I-P_D+cP_D$, a factor $c$ on the $e_t$ with $t\in D$, is subject to the conditions on a step (equation \eqref{eq:unit}): it conserves probability; it keeps $Q$ real, treating the two parties alike (A2), so that repeated it changes no probability; and it changes $Q$, or no probability would depend on it (A1). Each step carries the factor $\det q_D=c^{\,d}$, which moves the least zero of equation \eqref{eq:law}:
+\begin{gather}
+ |c|=1,\qquad c^2=\bar c^{\,2},\qquad c^2\ne1\quad\Longrightarrow\quad c=\pm i,\qquad Q\circ q_D=\textstyle\sum_{a\notin D}\xi_a^2-\sum_{a\in D}\xi_a^2 ,
+ \label{eq:frame}\\
+ \det(I-u\,c^{\,d}B)=0\ \ \text{at}\ \ u\,c^{\,d}=\tfrac14\quad\Longrightarrow\quad u_d=\tfrac14\,c^{-d},\qquad d=0,1,2,3 .
+ \label{eq:sectors}
+\end{gather}
+The $u_d$ define four sectors. For $d=2$ the real null directions of $Q\circ q_D$ form conformally compactified Minkowski space,\cite{dirac1936,penrose} and the rotations commuting with $q_D$ form $\mathfrak{so}(4)\oplus\mathfrak{so}(2)$, whose centre, generated by $\gamma_h\gamma_k$, defines an invariant causal orientation.\cite{harishchandra,vinberg,paneitz} With $\hat n_s=(I-\gamma_s\otimes\gamma_s)/2$ the vertices are the even-parity states of five fermionic modes, and under the mode mixings $\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)$ that preserve the split $\{h,k\}\,|\,C$ they are one generation of quarks and leptons with a right-handed neutrino,\cite{georgi,georgi1975,fritzsch} of electric charge $Q=\hat n_k-\sum_{a\in C}\hat n_a/3$.
+
+\emph{Two systems.} No coupling is given. A second system is of the same kind and differs from the first only by a transformation of the frame, from the set $R_d$ of the sector (Table~\ref{tab:values}). By the hypothesis every detection of a system, an arc $(\Omega,h)$ with its preceding edge $k$, is made by itself or by the other, on one of the $M$ transitions that do not start from its own arcs. The unknown is the probability $\pi_d$ that it is the other; it defines the coupling $g_d$: $\pi_d=g_d$ for $d\le2$ and $\pi_3=g_3^{\,2}$. A1 and A2 constrain it in three statements, each an equation with its solution.
+
+(i) A transformation that leaves unchanged what the frame distinguishes of an edge ($h$, $k$ or $C$) changes no probability along it (A1): $R_3$ leaves all $M$ transitions invariant, $R_2$ the $M_h$ along $h$, $R_1$ and $R_0$ none. One detection on a set $T$ has the coefficient $|T|/M$ of the pole of the law; two, on one transition each, $1/M^2$ of its double pole.
+
+(ii) In the frame $D$ the role map is $\Theta_D=\gamma_D\Theta$. Where transitions are invariant, $d=2,3$, $\Theta_D^2=+I$ and a system detects itself; nothing distinguishes its detection by the other from that (A1): one event, of probability $\mathsf a^2/n$, the overlap of two systems in the same one of $n$ equivalent states, with $\mathsf a=|1-2/n'|$ the amplitude kept among $n'$ equivalent edges. For $d=0,1$, $\Theta_D^2=-I$ and none does (equation \eqref{eq:theta}): two events, different states, $\mathsf a^2(1-1/n)$.
+
+(iii) One event has one probability (A1): $\mathsf a^2/n$ equals its value in the walk of one system, the probability $\frac9{250}$ that two walks from the ten vertices at distance two from $\Omega$ coincide after one step ($d=2$) and the sum $\frac1{72}$, for each own arc, of the repeated returns that never pass between two of the ten ($d=3$). Each equality has one solution among the $25$ pairs $(n',n)$ that the solution for one system offers, $(5,10)$ and $(3,8)$. The solution of (i) to (iii) is
+\begin{gather}
+ g_3^{\,2}=\bigl(\tfrac13\bigr)^2\,\tfrac18,\qquad
+ g_2=\frac{M_h}{M}\,\bigl(\tfrac35\bigr)^2\,\tfrac1{10}\,\frac1{1-\delta},\qquad
+ g_1=\frac1{M^2}\,\bigl(1-\tfrac1{10}\bigr)\,W,\qquad
+ g_0=\Bigl[\bigl(\tfrac25\bigr)^{3N}\bigl(5M_k/M\bigr)^{3NM_h/320}\Bigr]^2 .
+ \label{eq:four}
+\end{gather}
+Here $M_h/M$ and $1/M^2$ are the coefficients of (i); $\delta$, $W$ and the amplitude of $d=0$ belong to the walk of one system (equation~\eqref{eq:defs}). With $N=16$, $M=296$, $M_h=60$ and $M_k=59$: $g_3^{\,2}=1/72$, $g_2^{-1}=(3700/27)(1-\delta)$, $g_1=9W/(10M^2)$, $g_0=(2/5)^{96}(295/296)^{18}$; $\delta=7.6\times10^{-6}$, $1-W=3.7\times10^{-4}$. With a displacement on each edge, equation \eqref{eq:stationary} has the long-wavelength form $(\mu^2-\nabla^2)\psi=0$, in which the couplings carry their classical names (Methods, Table~\ref{tab:values}); $g_1$ and $g_0$ multiply $\cE^{-2}$, with $\cE=\hbar/\Delta t$ the energy of one step, the only dimensional quantity.
+
+\emph{Four ways to the solution} (Methods). Numerically: a program given A1 and A2 as two functions, equation \eqref{eq:born}, the form of a step and statements (i) to (iii), but no value of an unknown, closed form or measured number, returns the solution from random starts, the same for each of the forty choices of labels. In closed form: each step above is proved (Supplementary Information), those listed in Methods with a proof assistant,\cite{lean4,mathlib} and the closed forms agree with every digit that the program prints. In a second complete description (below): a program given only its table of readings returns equation \eqref{eq:law} and the four couplings. By sampling: counted fractions and returns of two walks of $4\times10^7$ steps give $g_3=0.1178(7)$, $g_2^{-1}=136.995(148)$, $\cE=0.93824(7)$\,GeV and $g_0/g_1=5.739(33)\times10^{-34}$.
+
+\emph{Completeness.} For a linear description, no surplus is an equation: its dimension equals the rank of its table of outcome probabilities. The solution satisfies it in every part (Table~\ref{tab:problem}): $16$ for a system with its detectors, $256$ for a pair, $16$ for the closed network and $80$ for its arcs. Two complete descriptions of the same probabilities differ by an invertible $G$, with $T'_a=GT_aG^{-1}$ for every operation $T_a$;\cite{kalman1963} no probability distinguishes them, and by A1 they are one. One with no state space and no operators has four bits and a sign: a pair state is four bits, an observable of one party one of five flips, $1000$, $0100$, $0010$, $0001$ or $1111$; the same flip twice, or the five once each, is nothing; and two different flips exchanged change the sign of the reading, which is $\pm1$ for a sequence that restores the bits and $0$ otherwise. Four relations fix five flips; the description built from its readings is the first one under a change of names $G$.
+
+\emph{Comparison with experiment.} With the measured Fermi constant, $g_1$ gives $\cE=0.93827214(24)$\,GeV, the proton rest energy within $0.2$ standard uncertainties, and $g_3$ is compared with the strong coupling at the $Z$ mass: two identifications (Table~\ref{tab:values}). One relation needs neither: $g_0/g_1$ and $g_2$ depend on the single quantity $H$ of equation \eqref{eq:defs}, and equation \eqref{eq:four} with the measured $G\hbar^2/(G_Fc^2)$ for $g_0/g_1$ gives $\alpha^{-1}=137.0359991771(18)$. Further tests: $g_2^{-1}$ lies $4.9$ standard uncertainties above the caesium recoil value and $2.6$ below the rubidium one;\cite{parker,morel} $G=6.674303(3)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$ from the measured $G_F$ lies $7.7$ standard uncertainties below the BIPM torsion-balance result.\cite{quinn,quinnerratum}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\textbf{The description and its solution.} Rank: of the table of outcome probabilities, equal to the dimension.}
+\label{tab:problem}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.105\textwidth}p{0.265\textwidth}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.05\textwidth}p{0.265\textwidth}@{}}
+\toprule
+Unknown & Constraints & Solution & Rank & Alternatives tried\\
+\midrule
+Role map $\Theta$ & $|\langle\Theta v|v\rangle|$ the same for all $v$ (A2) & $\Theta^2=-I$ & & $\Theta^2=+I$: every value in $[0,1]$\\
+Dimension $n$ & outcomes commute with $\Theta$; both outcomes of the same kind (A2) & $n=4$; five anticommuting $\gamma_s$ & $16$ & $n=2,3,5,6$: no solution\\
+Pair states & eigenstates of the commuting $\gamma_s\otimes\gamma_s$, closed under the $\gamma_t\otimes I$ & sixteen, five edges at each & $256$; $16$ & \\
+Step $\Xi$ & permutation symmetry (A2); unitary; $\Xi^2\propto I$ (A1); $\Xi\not\propto I$ & $\Xi_5=\frac25\ones-I$, up to a phase & & without $\Xi^2\propto I$: one free angle\\
+Distribution $\psi$ & invariant under a step (A1) & uniform; $u=\frac14$ & $80$ & \\
+Frame factor $c$ & $q_D$ unitary, $Q\circ q_D$ real (A2), $\ne Q$ (A1) & $c=\pm i$; $u_d=\frac14i^{\mp d}$ & & $c$ on the steps along $D$ only: spectral radius $3.52$, $3.34$, $3.34$, not $4$\\
+Couplings $g_d$ & statements (i) to (iii) (A1, A2) & equation \eqref{eq:four} & & the other $24$ pairs $(n',n)$; $m=3,7,9$ edges: no equality\\
+Labels & none & basis of $\mathcal H$; the five $\gamma_s$; phases of $\Omega$, $\Xi$; edges $h$, $k$; sign of $c$ & & all $40$ choices of $h$, $k$ and the sign of $c$: the same $g_d$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\textbf{The four couplings.} $R_d$: the frame transformations by which two systems differ, and their number. Law: Supplementary Definition~S8.8; $r$, their distance. Measured: CODATA 2022 and Particle Data Group.\cite{codata,pdg,pdgqcd} Row $d=1$: the unit $\cE$ from the measured $G_F$, $g_1=G_F\cE^2/(\hbar c)^3$. $\Delta/\sigma$: solved minus measured, in combined standard uncertainties.}
+\label{tab:values}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$d$ & $R_d$ & Law between two systems at rest & Solved & Measured & $\Delta/\sigma$\\
+\midrule
+$3$ & $\mathfrak{su}(3)$, $8$ & $V=-\frac43\,g_3\,\hbar c/r$ & $g_3=0.1178511302$ & $\alpha_s(M_Z)=0.1180(9)$ & $-0.17$\\
+$2$ & $\mathfrak u(1)$, $1$ & $V=g_2\,Q_1Q_2\,\hbar c/r$ & $g_2^{-1}=137.0359991771$ & $\alpha^{-1}=137.035999177(21)$ & $+0.004$\\
+$1$ & changing $h$, $3$ & contact, strength $g_1(\hbar c)^3/\cE^2$ & $\cE=0.93827214(24)$\,GeV & $m_pc^2=0.93827208943(29)$\,GeV & $+0.20$\\
+$0$ & $\mathfrak{so}(5)$, $10$ & $V=-g_0\,(\hbar c/\cE^2)\,m_1m_2c^4/r$ & $g_0/g_1=5.7518485\times10^{-34}$ & $G\hbar^2/(G_Fc^2)=5.751846(130)\times10^{-34}$ & $+0.02$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)},scale=0.39,line cap=round]
+ \coordinate (O) at (0,0);
+ \foreach \i in {0,...,4} {
+   \coordinate (A\i) at ({90+72*\i}:1.05);
+   \coordinate (P\i) at ({126+72*\i}:2.05);
+   \coordinate (Q\i) at ({162+72*\i}:2.85);
+ }
+ \foreach \i in {0,...,4} {
+   \pgfmathtruncatemacro{\ia}{mod(\i+1,5)}
+   \pgfmathtruncatemacro{\ib}{mod(\i+2,5)}
+   \pgfmathtruncatemacro{\im}{mod(\i+4,5)}
+   \pgfmathtruncatemacro{\in}{mod(\i+3,5)}
+   \draw[ink!45,line width=.3pt] (O)--(A\i);
+   \draw[ink!45,line width=.3pt] (A\i)--(P\i) (A\i)--(P\im) (A\i)--(Q\i) (A\i)--(Q\in);
+   \draw[ink!45,line width=.3pt] (P\i)--(P\ib) (P\i)--(Q\ib) (Q\i)--(Q\ia);
+ }
+ \foreach \i in {0,...,4} {
+   \fill[ink] (A\i) circle (2.6pt);
+   \fill[ink] (P\i) circle (2.2pt);
+   \fill[ink] (Q\i) circle (2.2pt);
+ }
+ \fill[accent] (O) circle (3.2pt);
+ \node[font=\scriptsize,anchor=west,inner sep=2pt] at (0.12,-0.28) {$\Omega$};
+ \node[font=\footnotesize\bfseries] at (-3.3,2.9) {a};
+\end{scope}
+\begin{scope}[shift={(6.6,0)},scale=2.0]
+ \draw[ink!60,line width=.3pt,->] (-0.66,0)--(0.70,0) node[font=\scriptsize,anchor=west,inner sep=1pt] {$\mathrm{Re}\,u$};
+ \draw[ink!60,line width=.3pt,->] (0,-0.60)--(0,0.64) node[font=\scriptsize,anchor=south,inner sep=1pt] {$\mathrm{Im}\,u$};
+ \draw[ink!45,line width=.3pt,dashed] (0,0) circle (0.5);
+ \draw[ink!45,line width=.3pt,dotted] (0,0) circle (0.25);
+ \foreach \x/\y in {0.125/0.4841,0.125/-0.4841,-0.375/0.3307,-0.375/-0.3307} {\fill[ink] (\x,\y) circle (0.55pt);}
+ \fill[accent] (0.25,0) circle (0.7pt);
+ \foreach \x/\y in {0/0.25,-0.25/0,0/-0.25} {\draw[accent,line width=.5pt] (\x,\y) circle (0.7pt);}
+ \node[font=\scriptsize,anchor=north west,inner sep=1.5pt] at (0.25,0) {$d=0$};
+ \node[font=\scriptsize,anchor=south west,inner sep=1.5pt] at (0,0.25) {$3$};
+ \node[font=\scriptsize,anchor=north east,inner sep=1.5pt] at (-0.25,0) {$2$};
+ \node[font=\scriptsize,anchor=north west,inner sep=1.5pt] at (0,-0.25) {$1$};
+ \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (0.37,0.34) {$|u|=\frac12$};
+ \node[font=\scriptsize,anchor=west,inner sep=1.5pt] at (0.14,0.50) {$\times10$};
+ \node[font=\scriptsize,anchor=east,inner sep=1.5pt] at (-0.39,0.35) {$\times5$};
+ \node[font=\footnotesize\bfseries] at (-0.72,0.62) {b};
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{The solution for one system.} \textbf{a}, The sixteen pair states and the forty edges $\gamma_t\otimes I$ (the Clebsch graph); $\Omega$ is the antisymmetric state. \textbf{b}, Zeros of $\det(I-uB)$ in the plane of the step weight $u$: one simple zero at $u=\frac14$ (filled) and conjugate pairs of multiplicity ten and five on $|u|=\frac12$ (dashed); open circles, the least zeros $u_d$ of $\det(I-u\,i^dB)$ on $|u|=\frac14$ (dotted).}
+\label{fig:graph}
+\end{figure}
+
+\smallskip
+\noindent{\normalsize\bfseries Methods}\par\nopagebreak\smallskip
+\footnotesize
+\titleformat{\paragraph}[runin]{\footnotesize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.2ex plus .3ex}{.5em}
+
+\paragraph{Solution in closed form: roles and state space} An amplitude linear in $v\otimes w$ is $\langle\Theta w|v\rangle=w^{\mathsf T}K^\dagger v$, with $\Theta w=K\bar w$. For every orthonormal basis $\{w_b\}$ of detector states the probabilities $|\langle\Theta w_b|v\rangle|^2$ sum to one for all unit $v$ exactly when $K$ is unitary, and the effects are then the states $E_b=|\Theta w_b\rangle\langle\Theta w_b|$, with $\lambda_b=1$; equivalently $\langle\Theta w|v\rangle=\sqrt n\,\langle\Omega|v\otimes w\rangle$ for a maximally entangled pair state $\Omega$. The amplitude $\langle\Theta v|v\rangle=v^{\mathsf T}K^\dagger v$ is a quadratic form and for $n\ge2$ vanishes on some unit vector; a constant modulus therefore forces $\langle\Theta v|v\rangle=0$, so that $K^{\mathsf T}=-K$, $\Theta^2=K\bar K=-I$ and $\Omega$ is antisymmetric. A projector that commutes with $\Theta$ has even rank, the smallest one containing $v$ is $P_v$, and $I=P_v+P_{v'}$, a measurement with the states $\rho_b=\frac12P_v$, $\frac12P_{v'}$ and the weights $\lambda_b=2$, gives $n=4$. For $n=4$ the traceless Hermitian operators $X$ that commute with $\Theta$ form a real space of dimension five in which $X^2=\frac14\Tr(X^2)\,I$: the operators $2P_v-I$ are its unit vectors, an orthonormal basis obeys \eqref{eq:clifford}, and two unit vectors that commute are equal or opposite.
+
+\paragraph{Pair states and the step} The product $\gamma_1\cdots\gamma_5$ is $\pm I$, so the set $S$ of the $s$ with eigenvalue $-1$ of $\gamma_s\otimes\gamma_s$ is even; each of the sixteen even sets occurs once, with $|S\rangle=(\gamma_S\otimes I)\Omega$ for the ordered product $\gamma_S$. Because $\gamma_t\gamma_s\gamma_t\gamma_s=-I$ for $s\ne t$, the signs of $(\gamma_t\otimes I)|S\rangle=\pm|S\triangle\bar t\,\rangle$ around a four-cycle, with edges $s,t,s,t$, multiply to $-1$. The eighty arcs $|S\rangle\otimes|t\rangle$ are a basis of $\mathcal H\otimes\mathcal H\otimes\mathbb C^5$, on which $U\,(|S\rangle\otimes|t\rangle)=\sum_s\pm\,\Xi_{st}\,|S\triangle\bar s\,\rangle\otimes|s\rangle$, with the sign of the edge: $U$ is unitary exactly when $\Xi$ is, and $|\Xi_{st}|^2$ is the probability of the edge $s$ after the edge $t$. A matrix commuting with the permutations of $m$ edges is $aI+b\,\ones$; $\Xi^2\propto I$ gives $2ab+mb^2=0$, and unitarity gives $|a|=1$: equation \eqref{eq:unit} for $b\ne0$. Without $\Xi^2\propto I$ the phase of $1+mb/a$ is free.
+
+\paragraph{The stationarity condition} Every row and every column of $B$ sums to four, and the walk on the arcs is irreducible and aperiodic; so the solution $\psi$ of \eqref{eq:stationary} is unique and uniform, and no eigenvalue of $B$ other than $4$ has modulus greater than $2$. By the identity of Ihara and Bass,\cite{ihara,bass} $\det(I-uB)=(1-u^2)^{24}\det[(1+4u^2)I-uA]$, and the adjacency matrix $A$ is $\sum_s\gamma_s\otimes\gamma_s$ in another basis, with the values $a_S=5$, $1$, $-3$ on $1$, $10$, $5$ pair states: equation \eqref{eq:law}, with the factors $(1-u)(1-4u)$, $(1-u+4u^2)^{10}$ and $(1+3u+4u^2)^5$. Let $F(z)=\sum_nf_nz^n$, with $f_n$ the probability that the walk \eqref{eq:stationary}, started on a uniformly chosen arc into $\Omega$, first returns to $\Omega$ after $n$ steps, and let $\Phi(z)$ be the same sum with each return weighted by the product of the signs along it. Then
+\begin{equation}
+ F(z)=\frac{z^4(1+z)}{16-8z-3z^2-3z^3},\qquad \Phi(z)=-\frac{z^4}{16+3z^2},\qquad F(1)=1,\quad F'(1)=N=16 .
+ \label{eq:returns}
+\end{equation}
+
+\paragraph{Frames} For a state $\xi=\sum_a\xi_ae_a$ the reduced states of the two parties are equal, with the eigenvalues $\frac14(1\pm\sqrt{1-|Q(\xi)|^2})$, each twice, so that $\Tr(\rho_1\rho_2)=\Tr\rho_1^2=\frac12-\frac14|Q(\xi)|^2$. For $D\ne\emptyset$, $q_D$ is unitary exactly when $|c|=1$, and $Q\circ q_D=\sum_{a\notin D}\xi_a^2+c^2\sum_{a\in D}\xi_a^2$ is real exactly when $c^2$ is real and differs from $Q$ exactly when $c^2\ne1$; $\det q_D=c^d$, and $c=-i$ replaces each $u_d$ by its complex conjugate. For $|c|=1$, $Q\circ q_D$ is real exactly when $Q\circ q_D^2=Q$: the marking repeated changes no probability. The marking of the complementary set of the six $e_a$ is $c\,\bar q_D$, and permutations of the $e_a$ preserve $Q$: up to names a marking is fixed by $d\le3$. The rotations of the six $e_a$ that commute with $q_D$ are those within the unmarked and within the marked ones, $\mathfrak{so}(6-d)\oplus\mathfrak{so}(d)$; for $d=2$ the centre is the rotation of the plane of $e_h$ and $e_k$, which $\frac12\gamma_h\gamma_k$ generates on both parties. With $T_3=\frac12(\hat n_k-\hat n_h)$ and $Y=\frac12(\hat n_h+\hat n_k)-\frac13\sum_{a\in C}\hat n_a$ the sixteen vertices are $(\mathbf3,\mathbf2)_{1/6}\oplus(\bar{\mathbf3},\mathbf1)_{-2/3}\oplus(\bar{\mathbf3},\mathbf1)_{1/3}\oplus(\mathbf1,\mathbf2)_{-1/2}\oplus(\mathbf1,\mathbf1)_{1}\oplus(\mathbf1,\mathbf1)_{0}$, with $Q=T_3+Y$.
+
+\paragraph{Two systems} All quantities are defined on the solution of one system. The own arcs of the system $(\Omega,h)$ are the arcs at its vertex and on its edge (A2), five into $\Omega$ and one at the other end of $h$; $M$ is the number of transitions that do not start from an own arc, $M_s$ the number of those along the edge $s$, and $N=1/\sum_t\psi(\Omega,t)$ for normalized $\psi$. Of the twelve mixings of the five modes that preserve the split $\{h,k\}\,|\,C$, without the common phase, $R_1$ are the three that change $h$, $R_2$ the one that leaves $h$ and changes $k$, the charge $Q$, and $R_3$ the eight that leave both; $R_0$ are the ten rotations $\gamma_s\gamma_t$ of the five observables. With the own arcs eliminated, the walk from transition to transition is doubly stochastic on the $M$ transitions; one detection on a set $T$ has the coefficient $|T|/M$ of the pole of its law, two detections on two transitions $1/M^2$ of its double pole. $\Theta_D=\gamma_D\Theta$, with $\gamma_D$ the product of the $\gamma_t$, $t\in D$, is the role map of the pair state $(\gamma_D\otimes I)\Omega$, antisymmetric for $d=0,1$ and symmetric for $d=2,3$ (Supplementary Section~S6). By the hypothesis the probabilities of the two detections sum to one; the second is
+\begin{equation}
+ \pi_d=\mathsf s_d\;\Tr\bigl(\Pi_{e}\,\mathcal T\otimes\mathcal T\bigr)\;\mathsf c_d,\qquad \Pi_{+}=P,\quad \Pi_{-}=I-P,\qquad \mathcal T=\tfrac{\mathsf a}n\,I_n ,
+ \label{eq:two}
+\end{equation}
+with $P$ the exchange of the two systems on the $n$ states: the trace is $\mathsf a^2/n$ for one event ($e=+$; $d=2,3$) and $\mathsf a^2(1-1/n)$ for two ($e=-$): for $d=1$, $(n',n)=(1,10)$, the single marked edge, with $\mathsf a=1$, and the ten vertices of $d=2$, the two sectors meeting on the same marked edges; for $d=0$ one state, on which the two cases are one, $\Pi=I$, with $\mathcal T=\e^{\ell}=(\frac25)^{3N}(5M_k/M)^{3NM_h/320}$, the amplitude of the frame through one return. Here $\mathsf s_d=1$, $M_h/M$, $1/M^2$, $1$ and $\mathsf c_d=1$, $1/(1-\delta)$, $W$, $1$ for $d=3,2,1,0$, with $\delta$ and $W$ of equation~\eqref{eq:defs}. The two systems meet on $0$, $2$, $2$ and $3$ marked edges, the dimension of the span of $D$ under $R_d$, each contributing the factor $c^2=-1$; for an odd number the probability is the square of the amplitude that enters the law, $\pi_3=g_3^{\,2}$. Started uniformly on the fifty arcs of the ten vertices at distance two from $\Omega$, the walk is on each of them after one step with probability $w=\frac3{50}$, and $f=10w^2$ is the probability that two such walks coincide; $\nu=f/N$. The four edges other than $h$, once each, are a step along $h$ ($\gamma_k\gamma_a\gamma_b\gamma_c=\pm\gamma_h$) and stand at the quarter turns $0,1,2,3$ of $c$; $h$ recurs one return later, at $x=3+N$, and the ten separations $\tau$ have the mean $N/2$. Then
+\begin{gather}
+ H=\Bigl[10\Big/\Bigl(\textstyle\sum_\tau\e^{-\nu\tau/4}\sum_\tau\e^{\nu\tau/4}\Bigr)^{1/2}\Bigr]^{3},\qquad
+ \mathcal N=\sum_{j\ge2\ \mathrm{even}}F(z_j)-\sum_{j\ge1\ \mathrm{odd}}\Phi(z_j),\quad z_j=4\bigl(\tfrac{i\sqrt H}4\bigr)^{j},\notag\\
+ \delta=\frac{\nu H}{1+M+\mathcal N},\qquad W=\frac{\sqrt H\,F'(\sqrt H)}{N} .
+ \label{eq:defs}
+\end{gather}
+$H$ is the cube of the overlap $\sum_\tau\sqrt{p_+p_-}$ of the normalized $p_\pm(\tau)\propto\e^{\mp\nu\tau/4}$ of the two orientations $c=\pm i$, whose sign is a label (A2); $\mathcal N$ sums the returns repeated $j$ times; $1+M+\mathcal N$ is the norm of what lies between two recurrences of a transition. Statement (iii) compares $\mathsf a^2/n$, for the $25$ pairs of $n'\le5$ equivalent edges and $n\in\{1,3,6,8,10\}$ equivalent states (one state; the rotations $\gamma_a\gamma_b$, $a,b\in C$; the rotations that leave $\gamma_h$ unchanged; the eight mixings within $C$; the ten vertices at distance two from $\Omega$), with $f$ at $d=2$ and with $\mathsf s/[6(1-\mathsf s)]$ at $d=3$, where $\mathsf s=-\Phi(i)$ is the probability of a first return that never passes between two of the ten. On the solution, $N=16$, $M=320-24=296$, $M_h=64-4=60$, $M_k=64-5=59$, $f=\frac9{250}$ and $\mathsf s=\frac1{13}$; $x=19$; $H=0.999971049329686$, $\mathcal N=0.0770830922403069$, $1/(1-\delta)=1.00000757362997$ and $W=0.999627356150369$. Hence $g_3=72^{-1/2}=0.117851130197758$, $g_2^{-1}=137.035999177086$, $g_1=1.02682685871911\times10^{-5}$ and $g_0=5.90615249377146\times10^{-39}$.
+
+\paragraph{The independent test} Six quantities that enter equations \eqref{eq:four} and \eqref{eq:defs} have each an expression through the walk of one system and one directly at a vertex: the weights transmitted and kept at a vertex, $\frac25$, $\frac35$ and $\frac13$; the coincidence after one step, $\frac9{250}$; the repeated returns, $\frac1{72}$; and the position $x=19$. For $m$ odd edges with step weight $1/(m-1)$ the two expressions agree for $m=5$ only. The shares $\mathsf s_d$, $1/(1-\delta)$, $W$ and the exponent of $d=0$ have second expressions: ratios of two rates at which the least zero of \eqref{eq:law} moves when transitions are weighted, an entry of the inverse of a two-by-two matrix, and means over one return (Supplementary Sections~S6 and~S7).
+
+\paragraph{Second description} For responses $s(w)=e\,T_{a_l}\cdots T_{a_1}x_0$ to words $w$, the least dimension of a description is the rank of the table $s(uv)$ over first parts $u$ and second parts $v$, and two descriptions of that dimension are related by one invertible $G$: $x_0'=Gx_0$, $e'=eG^{-1}$, $T'_a=GT_aG^{-1}$.\cite{kalman1963} The tables are $|\langle\Theta w|v\rangle|^2$ for states and detectors, its product form for a pair, and the responses to the words of the $\gamma_s\otimes I$ on $\Omega$, read by $\Omega$, without and with the step of the walk. The second description rests on four relations for letters $g_s$ and a sign $z$, which have a solution for five letters only; a letter is a flip, and the words, read by $z^\epsilon$ where they equal $1$ or $z$, have the same table on all words up to six letters. CHECK.py computes the ranks and $G$ and, given only this table as a function of a word, returns the same graph and couplings for the five matrices, the words in the $g_s$ and a random complex $G$ (Supplementary Sections~S1 and~S10).
+
+\paragraph{Numerical solution of the constraints; sampling} A program (CONSTRAINTS.py) receives equation \eqref{eq:born} on $\mathbb C^n$, the form of a step (the scattering matrix at a vertex, then the observable of the edge taken), and A1 and A2 as two functions, one returning the components of an unknown on which no probability may depend, the other its change under the relabellings that preserve all probabilities, and solves the resulting equations with general-purpose routines. Two numbers are entered by hand, the amplitude $\mathsf a=1$ kept at a vertex of one edge and the candidate $n=1$ of statement (iii). Dimensions two to six are tried, with a solution for four only. For two systems the equations of statements (i) to (iii) and of \eqref{eq:two}, \eqref{eq:defs}, with coefficients computed from the solution for one system, enter as $75$ residuals in $68$ unknowns, solved jointly from random starts; the starts that reach the solution agree to $3\times10^{-13}$, the Jacobian has full rank there, one pair $(n',n)$ keeps its weight at $d=2$ and one at $d=3$, and each of the forty choices of $h$, $k$ and the sign of $c$ gives the same couplings. A second program (CHECK.py) recomputes every statement and number of this article from five explicit matrices and evaluates \eqref{eq:four} with \eqref{eq:defs} to fifty digits, agreeing with every digit that the solver prints. A third (DIRECT.py) estimates the couplings from counted fractions and returns of two sampled walks (Supplementary Sections~S9 and~S11).
+
+\paragraph{Formal verification} Formalized in Lean~4 with Mathlib\cite{lean4,mathlib} and checked by its kernel are: equations \eqref{eq:theta} and \eqref{eq:dim} from the two requirements on $\Theta$ and on the outcomes; five explicit matrices with \eqref{eq:clifford}, their sixteen pair states and the graph; equations \eqref{eq:unit}, \eqref{eq:stationary}, \eqref{eq:law} and \eqref{eq:returns}, and $c=\pm i$ in \eqref{eq:frame}; the numbers $M$, $M_h$, $M_k$, $f$, $\mathsf s$ and $x$, and the selection of the pairs $(n',n)$; the independent test for every odd $m$; and the second description: generators with its four relations exist for $m=5$ only, and their classes modulo $z$, joined by the $g_t$, form the graph with the sign $-1$ around every four-cycle. Section~S10 of the Supplementary Information lists what is not formalized.
+
+\paragraph{Long-wavelength limit} Let the edge $t$ carry the displacement $\pm\epsilon v_t$, with opposite signs on successive steps, and with five vectors $v_t$ that span $\mathbb R^4$, are permuted by the relabellings of the edges and have $\sum_tv_t=0$ and $\sum_t|v_t|^2=4$. On a plane wave of wave vector $\mathbf p$ the largest eigenvalue of the step is $\lambda_\epsilon(\mathbf p)=4-\frac23\epsilon^2\mathbf p^2+O(\epsilon^4)$, so that $1-u\lambda_\epsilon(\mathbf p)=\frac16\epsilon^2(\mu^2+\mathbf p^2)+O(\epsilon^4)$ for $\frac14-u=\frac1{24}\epsilon^2\mu^2$; in the sector $d$, $|u|$ takes the place of $u$. A distribution constant along one direction obeys $(\mu^2-\nabla^2)\psi=0$ in the remaining three, with the response $\e^{-\mu r}/(4\pi r)$ between two points at rest; $\mu\ne0$ for $d=1$ only, where $R_1$ changes $h$, and the contact term of Table~\ref{tab:values} is its form $\mu^{-2}\delta(\mathbf x)$ beyond $1/\mu$. The factor $\frac43$ is the Casimir invariant of the triplet of $\mathfrak{su}(3)$, and $Q_{1,2}$ are the two charges (Supplementary Section~S8).
+
+\paragraph{Comparison with measurement} Measured values enter only the comparison:\cite{codata,pdg,pdgqcd} $G_F/(\hbar c)^3=1.1663787(6)\times10^{-5}$\,GeV$^{-2}$, $G=6.67430(15)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$, $\alpha^{-1}=137.035999177(21)$ at zero momentum transfer, $\alpha_s(M_Z)=0.1180(9)$ and $m_pc^2=0.93827208943(29)$\,GeV, and the three values of further tests (Supplementary Section~S11). The unit $\cE=[g_1(\hbar c)^3/G_F]^{1/2}$ has half the relative uncertainty of $G_F$. In equation \eqref{eq:defs} $W$ increases with $H$, up to $W=1$ at $H=1$, so the measured $G\hbar^2/(G_Fc^2)=5.751846(130)\times10^{-34}$, for $g_0/g_1=10M^2g_0/(9W)$, fixes $H=0.9999711(17)$, $0.02$ standard uncertainties from that computed.
+
+\paragraph{Data and code availability} The data are the measured values cited in Methods. The three programs, with their outputs, and the Lean sources are available from the author. \textbf{Competing interests.} The author declares no competing interests.
+
+\normalsize
+
+\renewcommand{\bibsection}{\smallskip\noindent{\normalsize\bfseries References}\par}
+\bibliographystyle{naturemagdoi}
+\begin{multicols}{2}\raggedcolumns
+\setlength{\bibsep}{0pt}\linespread{0.97}\selectfont
+\bibliography{REFS}
+\end{multicols}
+\end{document}

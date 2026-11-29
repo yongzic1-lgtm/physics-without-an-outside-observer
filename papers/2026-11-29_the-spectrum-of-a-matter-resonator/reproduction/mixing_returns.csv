@@ -1,0 +1,55 @@
+﻿origin,quantity,value,unit,uncertainty,detail
+internal return,mean return length,16,1,,16
+internal return,return length variance,156,1,,156
+internal return,mean conditional face variance,9,1,,9
+internal return,trace of comparison squared,96,1,,96
+internal return,singlet transmission,0.4,1,,2/5
+internal return,two-direction dipole,0.4375,1,,7/16
+central projector,k(identity),0.225,1,,9/40
+central projector,k(exchange),0.04166666666666666,1,,1/24
+central projector,k(five-cycle),0.01666666666666667,1,,1/60
+central projector,k(three-cycle),-0.025,1,,-1/40
+ordered quark current,s12,0.225,1,,9/40
+ordered quark current,s23,0.04166666666666666,1,,1/24
+ordered quark current,s13,0.00375,1,,3/800
+ordered quark current,delta_q (radians),1.158385885197509,1,,1.1583858851975093
+ordered quark current,J_q,3.135509175789811e-05,1,,ordered rephasing invariant
+ordered quark current,modulus 11,0.9743519125111124,1,,same finite records
+ordered quark current,modulus 12,0.2249984179631881,1,,same finite records
+ordered quark current,modulus 13,0.00375,1,,same finite records
+ordered quark current,modulus 21,0.2248656679980489,1,,same finite records
+ordered quark current,modulus 22,0.9734985077845484,1,,same finite records
+ordered quark current,modulus 23,0.04166637369688669,1,,same finite records
+ordered quark current,modulus 31,0.008589641536683705,1,,same finite records
+ordered quark current,modulus 32,0.04094346413433881,1,,same finite records
+ordered quark current,modulus 33,0.9991245421882855,1,,same finite records
+first-arrival alternative,modulus 11,0.9743519125111124,1,,same finite records
+first-arrival alternative,modulus 12,0.225,1,,same finite records
+first-arrival alternative,modulus 13,0.003653845363107202,1,,same finite records
+first-arrival alternative,modulus 21,0.2248656954997229,1,,same finite records
+first-arrival alternative,modulus 22,0.9735125985388626,1,,same finite records
+first-arrival alternative,modulus 23,0.04133569248890095,1,,same finite records
+first-arrival alternative,modulus 31,0.008588921548330238,1,,same finite records
+first-arrival alternative,modulus 32,0.04059828181230224,1,,same finite records
+first-arrival alternative,modulus 33,0.999138633994565,1,,same finite records
+ordered lepton current,modulus 11,0.8243295516701946,1,,same finite records
+ordered lepton current,modulus 12,0.5461980892892396,1,,same finite records
+ordered lepton current,modulus 13,0.1488235112473832,1,,same finite records
+ordered lepton current,modulus 21,0.318952645769268,1,,same finite records
+ordered lepton current,modulus 22,0.6483962116304999,1,,same finite records
+ordered lepton current,modulus 23,0.6912680829461172,1,,same finite records
+ordered lepton current,modulus 31,0.4677071733467427,1,,same finite records
+ordered lepton current,modulus 32,0.5303300858899106,1,,same finite records
+ordered lepton current,modulus 33,0.7071067811865476,1,,same finite records
+tree continuum,double ratio K over pion,0.200176965286856,1,,only the four mass coordinates; light-neutrino massless limit
+external radiative factors,double ratio K over pion,0.2004932630791323,1,,Cirigliano and Rosell table 2; common leading logarithm cancels
+exact two-body kinematics,double ratio fractional shift lower,-4.661690764634313e-19,1,,all nonnegative light-neutrino weights; envelope relative to the massless double ratio
+exact two-body kinematics,double ratio fractional shift upper,0,1,,all nonnegative light-neutrino weights; envelope relative to the massless double ratio
+archived axial source,f_pi/M G08,0.1391165707154493,1,,charged axial convention; G08 used comparison-informed eta
+tree continuum,pion beta over pion e2 G08,7.966448076347783e-05,1,,same charged hadron and same lepton; vector/axial residue remains
+external radiative factors,pion beta over pion e2 G08,8.410560801523241e-05,1,,if the finite residue is identified with the pure-QCD charged f_pi convention; common weak factors cancel
+archived axial source,f_pi/M A002,0.1388888888888889,1,,charged axial convention; G08 used comparison-informed eta
+tree continuum,pion beta over pion e2 A002,7.992588427327277e-05,1,,same charged hadron and same lepton; vector/axial residue remains
+external radiative factors,pion beta over pion e2 A002,8.438158422091302e-05,1,,if the finite residue is identified with the pure-QCD charged f_pi convention; common weak factors cancel
+direct experiments,double ratio K over pion,0.2015554115359689,1,0.00094528396,NA62 divided by PIENU
+direct experiment,pion beta over pion e2,8.422764227642275e-05,1,4.5990685e-07,PIBETA original yield ratio reconstructed using its quoted normalization; rounded published entries

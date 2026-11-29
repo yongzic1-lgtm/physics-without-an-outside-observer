@@ -1,0 +1,448 @@
+kind,case,composition,spin,record,end,family,point_1,point_2,step,visible_ends,compressed_exchange_rank,orbital_reading,registered_log4_over_rho,tested_log4_over_rho,source
+geometry,one of the 40 undirected edges,,,,,0,0,kabc,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,0,kabc,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,0,kabc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,0,habc,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,0,habc,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,0,habc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,0,hkbc,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,0,hkbc,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,0,hkbc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,0,hkac,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,0,hkac,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,0,hkac,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,0,hkab,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,0,hkab,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,0,hkab,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hk,habc,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hk,habc,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hk,habc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hk,kabc,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hk,kabc,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hk,kabc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hk,bc,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hk,bc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,hk,bc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hk,ac,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hk,ac,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,hk,ac,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hk,ab,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hk,ab,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,hk,ab,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ha,hkbc,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ha,hkbc,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ha,hkbc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ha,bc,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ha,bc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ha,bc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ha,kabc,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ha,kabc,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ha,kabc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ha,kc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ha,kc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ha,kc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ha,kb,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ha,kb,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ha,kb,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ka,bc,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ka,bc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ka,bc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ka,hkbc,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ka,hkbc,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ka,hkbc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ka,habc,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ka,habc,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ka,habc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ka,hc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ka,hc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ka,hc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ka,hb,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ka,hb,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ka,hb,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hb,hkac,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hb,hkac,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hb,hkac,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hb,ac,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hb,ac,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,hb,ac,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hb,kc,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hb,kc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,hb,kc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hb,kabc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hb,kabc,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hb,kabc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,kb,ac,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,kb,ac,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,kb,ac,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,kb,hkac,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,kb,hkac,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,kb,hkac,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,kb,hc,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,kb,hc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,kb,hc,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,kb,habc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,kb,habc,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,kb,habc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ab,kc,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ab,kc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ab,kc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ab,hc,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ab,hc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,2,ab,hc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ab,hkac,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ab,hkac,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ab,hkac,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ab,hkbc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ab,hkbc,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ab,hkbc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hkab,hc,h,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hkab,hc,h,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hkab,hc,h,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hkab,kc,k,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hkab,kc,k,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hkab,kc,k,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hkab,ac,a,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hkab,ac,a,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hkab,ac,a,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hkab,bc,b,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hkab,bc,b,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hkab,bc,b,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hc,kabc,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hc,kabc,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hc,kabc,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,kc,habc,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,kc,habc,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,kc,habc,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,ac,hkbc,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,ac,hkbc,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,ac,hkbc,c,2,2,,,,
+geometry,one of the 40 undirected edges,,,,,0,hkac,bc,c,0,0,,,,
+geometry,one of the 40 undirected edges,,,,,1,hkac,bc,c,1,0,,,,
+geometry,one of the 40 undirected edges,,,,,2,hkac,bc,c,2,2,,,,
+source geometry,T18,,,,,0,0,hkbc,a,1,0,member,,,THE_TEN 402-406; R282 section 107
+source geometry,T18,,,,,1,0,hkbc,a,1,0,member,,,THE_TEN 402-406; R282 section 107
+source geometry,T18,,,,,2,0,hkbc,a,2,2,member,,,THE_TEN 402-406; R282 section 107
+source geometry,T06/T07,,,,,0,hc,kabc,c,0,0,member and electric contact,,,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+source geometry,T06/T07,,,,,1,hc,kabc,c,1,0,member and electric contact,,,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+source geometry,T06/T07,,,,,2,hc,kabc,c,2,2,member and electric contact,,,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+source geometry,T24,,,,,0,ha,hkbc,h,0,0,counted middle end,,,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+source geometry,T24,,,,,1,ha,hkbc,h,1,0,counted middle end,,,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+source geometry,T24,,,,,2,ha,hkbc,h,2,2,counted middle end,,,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+source geometry,T29,,,,,0,hk,bc,a,0,0,member of locked pair plus rider,,,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+source geometry,T29,,,,,1,hk,bc,a,2,2,member of locked pair plus rider,,,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+source geometry,T29,,,,,2,hk,bc,a,2,2,member of locked pair plus rider,,,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+source geometry,T23,,,,,0,0,hk,face hk,1,0,two-step clock,,,THE_TEN 569-571; R282 section 107
+source geometry,T23,,,,,1,0,hk,face hk,2,2,two-step clock,,,THE_TEN 569-571; R282 section 107
+source geometry,T23,,,,,2,0,hk,face hk,2,2,two-step clock,,,THE_TEN 569-571; R282 section 107
+source geometry,neutral joining,,,,,0,0,hk,face hk,1,0,two-step face contact,,,THE_TEN 419-423 and 475-477
+source geometry,neutral joining,,,,,1,0,hk,face hk,2,2,two-step face contact,,,THE_TEN 419-423 and 475-477
+source geometry,neutral joining,,,,,2,0,hk,face hk,2,2,two-step face contact,,,THE_TEN 419-423 and 475-477
+source geometry,T26/T27/T30,,,,,0,kabc,habc,face hk,0,0,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+source geometry,T26/T27/T30,,,,,1,kabc,habc,face hk,0,0,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+source geometry,T26/T27/T30,,,,,2,kabc,habc,face hk,2,2,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+colour walk,0 received middle lines,,,,s,1,,,,,,distinct received middle points,-1.3322676295501888e-15,-1.3322676295501888e-15,R338 b22 colour_walk; FUSED middle face counted once
+colour walk,1 received middle lines,,,,s,1,,,,,,distinct received middle points,0.11728129946817897,0.11728129946817897,R338 b22 colour_walk; FUSED middle face counted once
+colour walk,2 received middle lines,,,,s,1,,,,,,distinct received middle points,0.21923961242811957,0.21923961242811957,R338 b22 colour_walk; FUSED middle face counted once
+colour walk,3 received middle lines,,,,s,1,,,,,,distinct received middle points,0.30606602898518903,0.30606602898518903,R338 b22 colour_walk; FUSED middle face counted once
+spectrum position,no one-end receipt in these source classes,uu,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uu,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ud,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ud,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,us,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,us,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T18,uc,0,P,u,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,uc,1,V,u,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,1.2591865413992376,1.2591865413992376,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,ub,0,P,u,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,ub,1,V,u,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,4.804450831275431,4.804450831275431,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,ut,0,P,u,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107; conditional sixth-end continuation
+spectrum position,T06/T07,ut,1,V,u,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,254.1346033829775,254.1346033829775,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dd,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,dd,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ds,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ds,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T18,dc,0,P,d,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,dc,1,V,d,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,1.260410421901146,1.260410421901146,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,db,0,P,d,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,db,1,V,d,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,4.805522853297736,4.805522853297736,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,dt,0,P,d,0,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107; conditional sixth-end continuation
+spectrum position,T06/T07,dt,1,V,d,0,hc,kabc,c,0,0,native hold and turn; no full middle exchange,254.13566685425405,254.13566685425405,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ss,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ss,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T18,sc,0,P,s,1,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,sc,1,V,s,1,hc,kabc,c,1,0,native hold and turn; no full middle exchange,1.3009496049284968,1.3009496049284968,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,sb,0,P,s,1,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107
+spectrum position,T06/T07,sb,1,V,s,1,hc,kabc,c,1,0,native hold and turn; no full middle exchange,4.84095665570701,4.84095665570701,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107
+spectrum position,T18,st,0,P,s,1,0,hkbc,a,1,0,registered reversed hold or boundary; no full middle exchange,,,THE_TEN 402-406; R282 section 107; conditional sixth-end continuation
+spectrum position,T06/T07,st,1,V,s,1,hc,kabc,c,1,0,native hold and turn; no full middle exchange,254.17081208350277,254.17081208350277,THE_TEN 452-461; R338 b22 held_and_turned; R282 section 107; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,cc,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cc,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cb,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cb,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ct,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ct,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,bb,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,bb,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,bt,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,bt,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,tt,0,P,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,tt,1,V,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,0 middle lines,uuu,3/2,C,,1,,,,,,whole colour root in the family base,-1.3322676295501888e-15,-1.3322676295501888e-15,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,uud,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,0 middle lines,uud,3/2,C,,1,,,,,,whole colour root in the family base,-1.3322676295501888e-15,-1.3322676295501888e-15,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,uus,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,1 middle lines,uus,3/2,C,s,1,,,,,,whole colour root in the family base,0.11728129946817897,0.11728129946817897,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,uuc,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uuc,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uub,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uub,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uut,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,uut,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,udd,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,0 middle lines,udd,3/2,C,,1,,,,,,whole colour root in the family base,-1.3322676295501888e-15,-1.3322676295501888e-15,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,uds,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uds,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,1 middle lines,uds,3/2,C,s,1,,,,,,whole colour root in the family base,0.11728129946817897,0.11728129946817897,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,udc,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udc,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udc,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,udt,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,udt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,udt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,uss,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,2 middle lines,uss,3/2,C,s,1,,,,,,whole colour root in the family base,0.21923961242811957,0.21923961242811957,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,usc,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T24,usc,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,usc,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,no one-end receipt in these source classes,usb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T24,usb,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,usb,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,no one-end receipt in these source classes,ust,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T24,ust,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T24,ust,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,ucc,1/2,a,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,2.3268639345206137,2.3268639345206137,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,ucc,3/2,C,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,2.3268639345206137,2.3268639345206137,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,ucb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ucb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ucb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,uct,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,uct,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,uct,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T29,ubb,1/2,a,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,9.066153467846808,9.066153467846808,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,ubb,3/2,C,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,9.066153467846808,9.066153467846808,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,ubt,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ubt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ubt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T29,utt,1/2,a,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,507.7103079799641,507.7103079799641,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,utt,3/2,C,u,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,507.7103079799641,507.7103079799641,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,0 middle lines,ddd,3/2,C,,1,,,,,,whole colour root in the family base,-1.3322676295501888e-15,-1.3322676295501888e-15,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,dds,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,1 middle lines,dds,3/2,C,s,1,,,,,,whole colour root in the family base,0.11728129946817897,0.11728129946817897,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,ddc,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ddc,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ddb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ddb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ddt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ddt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dss,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,2 middle lines,dss,3/2,C,s,1,,,,,,whole colour root in the family base,0.21923961242811957,0.21923961242811957,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,no one-end receipt in these source classes,dsc,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T24,dsc,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,dsc,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,no one-end receipt in these source classes,dsb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T24,dsb,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,dsb,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,no one-end receipt in these source classes,dst,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T24,dst,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T24,dst,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,dcc,1/2,a,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,2.328009148733552,2.328009148733552,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,dcc,3/2,C,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,2.328009148733552,2.328009148733552,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,dcb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,dcb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,dcb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,dct,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dct,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dct,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T29,dbb,1/2,a,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,9.067217062218052,9.067217062218052,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,dbb,3/2,C,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,9.067217062218052,9.067217062218052,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,dbt,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dbt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,dbt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T29,dtt,1/2,a,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,507.7113714512407,507.7113714512407,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,dtt,3/2,C,d,0,hk,bc,a,0,0,native turn; rider cannot carry both endpoints,507.7113714512407,507.7113714512407,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,3 middle lines,sss,3/2,C,s,1,,,,,,whole colour root in the family base,0.30606602898518903,0.30606602898518903,"R338 b22 three_of, Z; THE_TEN whole zero at C"
+spectrum position,T24,ssc,1/2,a,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,ssc,3/2,C,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,ssb,1/2,a,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,ssb,3/2,C,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,sst,1/2,a,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T24,sst,3/2,C,s,1,ha,hkbc,h,1,0,registered 2-line colour residue; no extra side event,0.21923961242811957,0.21923961242811957,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,scc,1/2,a,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,2.3659088465547766,2.451473496187347,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,scc,3/2,C,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,2.3659088465547766,2.451473496187347,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,scb,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,T24,scb,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,T24,scb,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107
+spectrum position,no one-end receipt in these source classes,sct,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T24,sct,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T24,sct,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,sbb,1/2,a,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,9.10236644635109,9.181262111451554,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,T29,sbb,3/2,C,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,9.10236644635109,9.181262111451554,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107
+spectrum position,no one-end receipt in these source classes,sbt,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,T24,sbt,1/2,a,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T24,sbt,3/2,C,s,1,ha,hkbc,h,1,0,registered 1-line colour residue; no extra side event,0.11728129946817897,0.11728129946817897,THE_TEN 574-577; R338 b22 colour_walk; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,stt,1/2,a,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,507.7465166804894,507.82540390876875,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,T29,stt,3/2,C,s,1,hk,bc,a,2,2,whole middle exchange and turn on same flag,507.7465166804894,507.82540390876875,THE_TEN 596-605; R338 b22 pair_held_one_turns; R282 section 107; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ccc,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ccb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,ccb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cct,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,cct,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,cbb,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cbb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,cbt,1/2,o,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,cbt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,cbt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ctt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ctt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,bbb,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources
+spectrum position,no one-end receipt in these source classes,bbt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,bbt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,btt,1/2,a,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,btt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+spectrum position,no one-end receipt in these source classes,ttt,3/2,C,,,,,,,,no additional orbital assignment,,,THE_TEN member receipt conditions; other terms use their own sources; conditional sixth-end continuation
+collective source,T26/T27/T30,uuc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,uuc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,uub,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,uub,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,uub,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,uub,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,uut,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,uut,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,uut,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,uut,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,udc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,udc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,udb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,udb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,udb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,udb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,udt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,udt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,udt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,udt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,usc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,usc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,usb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,usb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,usb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,usb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ust,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ust,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,ust,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ust,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ucc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ucb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ucb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ucb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ucb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,uct,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,uct,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,uct,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,uct,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ubb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ubt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ubt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,ubt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ubt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,utt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ddc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,ddc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ddb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ddb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ddb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ddb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ddt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ddt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,ddt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ddt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dsc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,dsc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dsb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,dsb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dsb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,dsb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dst,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dst,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,dst,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dst,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dcc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dcb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,dcb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dcb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,dcb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dct,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dct,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,dct,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dct,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dbb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,dbt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dbt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,dbt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dbt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,dtt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ssc,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,ssc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ssb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ssb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ssb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ssb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,sst,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sst,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,sst,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sst,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,scc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,scb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,scb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,scb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,scb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,sct,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sct,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,sct,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sct,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sbb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,sbt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sbt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,sbt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,sbt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,stt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ccc,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ccb,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ccb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,ccb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,ccb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,cct,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,cct,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,cct,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,cct,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,cbb,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T26/T27/T30,cbb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,cbt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,cbt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,cbt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,cbt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ctt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ctt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,bbb,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107
+collective source,T26/T27/T30,bbb,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107
+collective source,T23,bbt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,bbt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,bbt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,bbt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,btt,1/2,a,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,btt,1/2,a,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,btt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,btt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation
+collective source,T23,ttt,3/2,C,,,0,hk,face hk,,,two-step clock,,,THE_TEN 569-571; R282 section 107; conditional sixth-end continuation
+collective source,T26/T27/T30,ttt,3/2,C,,,kabc,habc,face hk,,,two-line mixed Green entry with origin grounded,,,THE_TEN 586-593 and 608-610; R282 section 107; conditional sixth-end continuation

@@ -1,0 +1,958 @@
+{
+  "additional_dimensionless_solution": {
+    "G_E_p_squared_over_hbar_c": "5.90615249377146107603667690592179147354828223916249121381038300971526639051e-39",
+    "G_F_E_p_squared": "0.0000102682685871910610683739784589639749873252450249339867751414879958530370719",
+    "G_F_m_e_squared": "0.00000000000304564752965436790427116553037351497774004818562273250624761572737283766179",
+    "G_m_e_squared_over_hbar_c": "1.75181030761659917979355830143881168399551388981371841859431544016195667043e-45",
+    "M_Planck_over_E_p": "13012108381480984587.9579987702130605837118627289010702672829412117599128876",
+    "alpha_0": "0.00729735256432683901719370234693057459516507077118464448976932067880869995506",
+    "alpha_0_inverse": "137.035999177086120120316577994648462698399541682817571384134456739104154596",
+    "alpha_s": "0.117851130197757920733474060350808173214139322948079006098056644832561039872",
+    "lambda_H": "0.129145908531323612555127456721828194732961620294632006256397798926942900202",
+    "m_H_over_v": "0.508224179927172714514440359697625153935570320676558199556809221633854380024",
+    "m_mu_over_m_e": "206.768283945476077763420528426541907918014660932132963854296158491173731226",
+    "m_p_over_m_e": "1836.15267341205178614599710817179049691397398481222248747265995951814035208",
+    "m_t_over_v": "0.701189465598754319068498791595139703813314556917556201174484931224436512358",
+    "m_tau_over_m_e": "3477.46221487097758615402454093699374525389743589235747440071385663971363648",
+    "m_tau_over_m_mu": "16.8181606410583243468296625819719274878185943666503249379156967800781925655",
+    "v_over_E_p": "262.418163062419418692887649734926841489927304712540510886125269457053599193",
+    "weak_angle_MSbar": "0.231249276720920695112464725961660817524480431185096047363621851712639879978",
+    "y_t": "0.991631652042901126219543477572672384048450689520278082542404875279514719086",
+    "y_t_squared": "0.983333333333333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "checks": [
+    {
+      "kind": "exact",
+      "name": "five Hermitian Clifford questions",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "alternating antiunitary partner squares to minus identity",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "sixteen orthonormal relations diagonalize the pair comparison",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "one comparison L = 2(P + E_Omega)",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "unique zero of the comparison defect",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "all six exterior addition/removal maps are adjoint",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "full 64-dimensional exterior Clifford relations",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "vertical pairs restrict to parallel rotations at every degree",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "division 0|6: equal half preserves norm and sign form",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "division 1|5: equal half preserves norm and sign form",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "division 2|4: equal half preserves norm and sign form",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "division 3|3: equal half preserves norm and sign form",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "native walk has four continuations and predecessors per record",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "primitive walk: fifth power strictly positive",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "signed adjacency squares to five times identity",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "exact Fourier reduction of all eighty records",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "Ihara-Bass factorization is an exact polynomial identity",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "one simple critical zero in the singlet grade",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "norm-preserving continuation U = t B - r R",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "local gauge conjugation preserves the critical normalized mode",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "strong return lumping on grade/memory class (2, 0)",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "strong return lumping on grade/memory class (2, 1)",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "strong return lumping on grade/memory class (4, 0)",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "strong return lumping on grade/memory class (4, 1)",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "complete first return and Kac mean",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "exact visit means and covariance",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "length variance agrees with counted visits",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "signed first return derived by a full-vector Krylov identity",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "direct signed and unsigned history counts equal both rational functions",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "hidden closing block is nilpotent",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "exact eliminated walk has the uniform critical mode on both sides",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "original retained departures and reconstructed own past",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "Schur derivative equals reconstructed whole-state norm exactly",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "two orientations have the same rest-zero norm equation",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "critical Green inverse on the orthogonal complement",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "one turn-to-singlet resistance on all ten turns",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "all circulation modes have vanishing first eigenvector term",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "exact curvature stiffness is the inverse of three mean returns",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "gap square is strictly convex and moments force only reversed endpoint vertices",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "unit-step span marks and independent signed-return endpoint agree",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "plane meeting is the exact directed-census contraction",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "single-arc turn covariance has nine contrast directions",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "signed return supplies the same moved share as the full vector action",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "full scalar-vector action retains its phase direction",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "invariant pair Gram has the same transmission as the norm-preserving step",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "native retained partners distinguish alternating and real endpoints",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "complete span overlap is normalized endpoint pairing",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "all retained repeated-return powers are positive exact rationals",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "uncontracted repeated completion lies below the per-repetition form and agrees at H=1",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "harmonic truncation bound is below arithmetic precision",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "completed source and completed own past have exactly one departure conversion",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "complete electric block equals its exact Schur expression",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "unremembered comparison step retains the plane's signed return",
+      "passed": true
+    },
+    {
+      "kind": "exact",
+      "name": "proton open volume and native Green response agree",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "one-history frame determinant equals the complete return transfer",
+      "passed": true
+    },
+    {
+      "kind": "100-digit computation",
+      "name": "one form g_D = [e_D^2 pi_D c_D]^(p_D) gives the four couplings evaluated separately",
+      "passed": true
+    }
+  ],
+  "finite_certificates": {
+    "arc_count": 320,
+    "axis_reflection": "1/3",
+    "axis_transmission": "2/3",
+    "c_L": "15/74",
+    "circulation_rank": 25,
+    "critical_resistance": "7/16",
+    "critical_step": "1/4",
+    "departures": 296,
+    "departures_by_axis": [
+      60,
+      59,
+      59,
+      59,
+      59
+    ],
+    "eta_0": "295/296",
+    "eta_h": "75/74",
+    "exterior_degree_dimensions": {
+      "0": 1,
+      "1": 6,
+      "2": 15,
+      "3": 20,
+      "4": 15,
+      "5": 6,
+      "6": 1
+    },
+    "exterior_dimension": 64,
+    "fullnorm_demonstrator": "16",
+    "gamma_matrices": [
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-I",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-I"
+        ],
+        [
+          "I",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "I",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "-I",
+          "0",
+          "0"
+        ],
+        [
+          "I",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "I"
+        ],
+        [
+          "0",
+          "0",
+          "-I",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "grade_factors": {
+      "0": "4*u**2 - 5*u + 1",
+      "2": "4*u**2 - u + 1",
+      "4": "4*u**2 + 3*u + 1"
+    },
+    "joint_return": "-x*y**2*z**4*(x*z + 1)/(3*x**2*y*z**3 + 3*x*y*z**2 + 8*x*z - 16)",
+    "law": "(u - 1)**25*(u + 1)**24*(4*u - 1)*(4*u**2 - u + 1)**10*(4*u**2 + 3*u + 1)**5",
+    "link_count": 40,
+    "meeting_f": "9/250",
+    "meeting_rate_nu": "9/4000",
+    "moved_share_from_signed_return": "3/13",
+    "pair_contraction_Gram": [
+      [
+        "1",
+        "-1/4",
+        "-1/4"
+      ],
+      [
+        "-1/4",
+        "1",
+        "-1/4"
+      ],
+      [
+        "-1/4",
+        "-1/4",
+        "1"
+      ]
+    ],
+    "pair_eigenvalues": {
+      "-2": 5,
+      "2": 10,
+      "6": 1
+    },
+    "pair_transfer": [
+      [
+        "4/5",
+        "-1/5",
+        "-1/5"
+      ],
+      [
+        "-1/5",
+        "4/5",
+        "-1/5"
+      ],
+      [
+        "-1/5",
+        "-1/5",
+        "4/5"
+      ]
+    ],
+    "pair_transfer_determinant": "2/5",
+    "partner": [
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "passage_weights": [
+      "69",
+      "4",
+      "1"
+    ],
+    "quarter_grade_factors": [
+      [
+        "0",
+        "1",
+        "2"
+      ],
+      [
+        "3/4 - 5*I/4",
+        "3/4 - I/4",
+        "3/4 + 3*I/4"
+      ],
+      [
+        "5/2",
+        "3/2",
+        "1/2"
+      ],
+      [
+        "3/4 + 5*I/4",
+        "3/4 + I/4",
+        "3/4 - 3*I/4"
+      ]
+    ],
+    "record_count": 80,
+    "reflection_r0": "3/5",
+    "relation_masks": [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      15,
+      17,
+      18,
+      20,
+      23,
+      24,
+      27,
+      29,
+      30
+    ],
+    "retained_records": 74,
+    "return_F": "z**4*(-z - 1)/(3*z**3 + 3*z**2 + 8*z - 16)",
+    "return_mean": "16",
+    "return_variance": "156",
+    "rotation_dimension": 13,
+    "scalar_moved_rank": 3,
+    "short_return_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 16,
+      "5": 96,
+      "6": 240,
+      "7": 960,
+      "8": 3792,
+      "9": 13344,
+      "10": 49584,
+      "11": 184704,
+      "12": 678288
+    },
+    "short_signed_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": -16,
+      "5": 0,
+      "6": 48,
+      "7": 0,
+      "8": -144,
+      "9": 0,
+      "10": 432,
+      "11": 0,
+      "12": -1296
+    },
+    "signed_krylov_rank": 7,
+    "signed_return_Phi": "-z**4/(3*z**2 + 16)",
+    "span_gaps": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/2",
+      "1/2",
+      "3/4",
+      "4",
+      "17/4",
+      "9/2",
+      "19/4"
+    ],
+    "span_marks": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4",
+      "19/4"
+    ],
+    "span_mean": "2",
+    "span_spacing_vertices": [
+      [
+        "16",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "11",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "11",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "1",
+        "16"
+      ]
+    ],
+    "span_squared_gap_sums": [
+      "1250",
+      "950",
+      "950",
+      "1250"
+    ],
+    "span_variance": "61/16",
+    "steps_per_retained_departure": "40/37",
+    "stiffness": "1/48",
+    "transmission_t0": "2/5",
+    "visit_covariance": [
+      [
+        "84",
+        "30"
+      ],
+      [
+        "30",
+        "12"
+      ]
+    ],
+    "visit_means": [
+      [
+        "10"
+      ],
+      [
+        "5"
+      ]
+    ],
+    "weak_covariance": [
+      [
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100",
+        "-1/100"
+      ],
+      [
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "-1/100",
+        "9/100"
+      ]
+    ]
+  },
+  "inherited_completion": {
+    "H": "0.999971049329686427215145544090901361982653747322485215048139265128709854512",
+    "M_minus": "1.00451984005666966031143527851949731926524002786067065921432300225764205833",
+    "M_plus": "0.995519711045334849978154330684355168264922295000094257840366549824911341238",
+    "N_H": "0.0770830922403068983708215753205536058414934770616986824545406172375466266595",
+    "a": "5/38",
+    "complete_past_tau_d_times_M_plus_1_plus_N": "321.164414153773304754995482784130328222531344299526160737788692559175726083",
+    "complete_source_nu_times_tau_d_times_H": "0.00243236201188302103917197564778867898860645506105469376633331172598875370016",
+    "electric_feedback": "0.00000757357261479912201416057959229922789523636862853314280261298491562862690350",
+    "first_harmonics": [
+      "1/13",
+      "1/6096",
+      "1/1047808",
+      "65/17044852736",
+      "1/68719280128",
+      "341/6007730461474816",
+      "1/4503599577038848",
+      "16385/18888889457531332591616"
+    ],
+    "harmonic_terms": 64,
+    "lepton_sources": [
+      {
+        "dimension": 10,
+        "grade": 2,
+        "source_expression": "held exterior comparison; signed contrast; complete grade spans"
+      },
+      {
+        "dimension": 5,
+        "grade": 4,
+        "source_expression": "held exterior comparison; signed contrast; complete grade spans"
+      }
+    ],
+    "one_history_log_rate": "-0.916925250246200167821586398354278247300906816155030531776143154694496274037",
+    "plane_comparison_step": "-1/5",
+    "plane_signed_return": "1/28",
+    "proton_complete_source": "stationary singlet comparison - log(det F0)/L(Omega) + V_vector(a) + V_not_h'(a)/mean_return",
+    "proton_stationary_phase": "1836",
+    "proton_unheld_volume": "-a**7",
+    "proton_vector_volume": "-a**5",
+    "scalar_susceptibility": "30/169",
+    "sources": [
+      "PRX/SI.tex eq:completeprotonsource and eq:gradesourcefunctional",
+      "SEATS/R208_PAPER.tex eq:alpha, eq:strong, eq:WW, eq:GF, eq:weakangle, eq:top, eq:G, eq:leptons",
+      "CARRIER/WHERE_THE_REWRITE_BROKE_2026-11-08.md"
+    ],
+    "tail_scope": "Bounds truncation only, uniformly for 0<=H<=1; decimal evaluations use the stated mpmath precision.",
+    "uniform_harmonic_tail_bound_decimal": "7.48758912622e-155",
+    "uniform_harmonic_tail_bound_exact": "1/13355433680216258829653813963056604541043899547855704341091828781832225889331072183923741976689688961175617671240445089717606406707212403657580392564654080",
+    "weak_return": "0.999627356150368896185171662956208480543876297894017983656440680271844106771",
+    "weak_return_expression": "sqrt(H)*F'(sqrt(H))/F'(1)",
+    "whole_departure_exponent": "9",
+    "whole_frame_transfer": "0.0000000000000000000768514963665084472897458949347020286716994080064691176565477731948859666423",
+    "whole_transmission_exponent": "48",
+    "y_t_squared_exact": "59/60"
+  },
+  "inputs": {
+    "finite_start": "Pauli chart of the five Clifford questions; the six-dimensional exterior carrier includes the scalar direction.",
+    "harmonic_terms": 64,
+    "precision_decimal_digits": 100,
+    "retained_breaking": "The accepted theory's two-plus-three split and a retained scalar vector; permutations of coordinate labels are gauge choices."
+  },
+  "intrinsic": {
+    "GF_E2": "0.0000102682685871910610683739784589639749873252450249339867751414879958530370719",
+    "G_E2": "5.90615249377146107603667690592179147354828223916249121381038300971526639051e-39",
+    "H": "0.999971049329686427215145544090901361982653747322485215048139265128709854512",
+    "N": "0.0770830922403068983708215753205536058414934770616986824545406172375466266595",
+    "W_weak": "0.999627356150368896185171662956208480543876297894017983656440680271844106771",
+    "alpha": "0.00729735256432683901719370234693057459516507077118464448976932067880869995506",
+    "alpha_inverse": "137.035999177086120120316577994648462698399541682817571384134456739104154596",
+    "alpha_s": "0.117851130197757920733474060350808173214139322948079006098056644832561039872",
+    "lambda_H": "0.129145908531323612555127456721828194732961620294632006256397798926942900202",
+    "mu_e": "206.768283945476077763420528426541907918014660932132963854296158491173731226",
+    "proton_e": "1836.15267341205178614599710817179049691397398481222248747265995951814035208",
+    "sin2theta_W": "0.231249276720920695112464725961660817524480431185096047363621851712639879978",
+    "tau_mu": "16.8181606410583243468296625819719274878185943666503249379156967800781925655",
+    "y_t": "0.991631652042901126219543477572672384048450689520278082542404875279514719086"
+  },
+  "one_form": [
+    {
+      "P_D": "swap",
+      "c_D": "1.00000000000000000000000000000000000000000000000000000000000000000000000000",
+      "e_D": "0.0000000000000000000768514963665084472897458949347020286716994080064691176565477731948859666423",
+      "g_D": "5.90615249377146107603667690592179147354828223916249121381038300971526639051e-39",
+      "meet_size": 0,
+      "n_D": 1,
+      "p_D": "1",
+      "pi_D": "1",
+      "point": "0|6"
+    },
+    {
+      "P_D": "I - swap",
+      "c_D": "1.00000000000000000000000000000000000000000000000000000000000000000000000000",
+      "e_D": "0.00337774885376358006171705767652934825131164791351760191081836645764881983515",
+      "g_D": "0.0000102682685871910610683739784589639749873252450249339867751414879958530370719",
+      "meet_size": 2,
+      "n_D": 10,
+      "p_D": "1",
+      "pi_D": "9/10",
+      "point": "1|5"
+    },
+    {
+      "P_D": "swap",
+      "c_D": "1.00000757362997423568950735865344911118928747605122905970912913005896999384",
+      "e_D": "0.270135101334448894631277313815078288824402382261911726318535398819071569381",
+      "g_D": "0.00729735256432683901719370234693057459516507077118464448976932067880869995506",
+      "meet_size": 2,
+      "n_D": 10,
+      "p_D": "1",
+      "pi_D": "1/10",
+      "point": "2|4"
+    },
+    {
+      "P_D": "swap",
+      "c_D": "1.00000000000000000000000000000000000000000000000000000000000000000000000000",
+      "e_D": "0.333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "g_D": "0.117851130197757920733474060350808173214139322948079006098056644832561039872",
+      "meet_size": 3,
+      "n_D": 8,
+      "p_D": "1/2",
+      "pi_D": "1/8",
+      "point": "3|3"
+    }
+  ],
+  "provenance": {
+    "native_conventions": "SEATS/R209/CHECK.py, readable finite construction sections; never imported or executed by this program.",
+    "source_expressions": [
+      "PRX/SI.tex eq:sourceoperations, eq:completeprotonsource, eq:gradesourcefunctional, eq:fullstatenorm, eq:W",
+      "SEATS/R208_PAPER.tex eq:alpha, eq:strong, eq:WW, eq:GF, eq:weakangle, eq:top, eq:G, eq:leptons",
+      "CARRIER/WHERE_THE_REWRITE_BROKE_2026-11-08.md"
+    ],
+    "status": "Finite carriers and reductions are computed here. Complete source expressions are inherited from accepted theory. Their simultaneous uniqueness from one global normalization object is not asserted by this program."
+  },
+  "schema": "round1532.finite_and_complete_sources.v1",
+  "scope": "Finite identities are constructed and checked exactly. Source-completion expressions are inherited explicitly; this program does not assert a new uniqueness theorem for their global assembly.",
+  "units": "All outputs are dimensionless. E_p is the proton rest-energy reference of the accepted source convention; no measured proton mass is used."
+}

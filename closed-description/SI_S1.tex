@@ -1,0 +1,139 @@
+\section{Setting and the two rules}\label{s1}
+
+This section fixes the setting, states the two rules and the hypothesis, and lists where each is used and how each statement of the article is supported.
+
+\subsection*{Setting}
+
+A system has a Hilbert space $\mathcal H=\mathbb C^n$ with $n\ge2$, and a pair of systems has $\mathcal H\otimes\mathcal H$. A state is a density operator $\rho$, and a unit vector $v$ stands for the pure state $|v\rangle\langle v|$; an effect is an operator $0\le E\le I$; a measurement is a family of effects with $\sum_bE_b=I$, and the probability of the outcome $b$ is $p_b=\Tr(\rho E_b)$, equation~(1) of the main text. A measurement is sharp when its effects are projectors, and two sharp measurements are jointly measurable when their projectors commute. Vectors $v,w\in\mathcal H$ are unit vectors unless stated otherwise; $\bar v$ is the complex conjugate of $v$ in a fixed orthonormal basis, $A^{\mathsf T}$ the transpose and $A^\dagger$ the adjoint. An antiunitary map is written $\Theta v=K\bar v$ with $K$ unitary. $\ones$ denotes a matrix all of whose entries are one, and $\triangle$ the symmetric difference of sets.
+
+\subsection*{The two rules and the hypothesis}
+
+\begin{definition}[The two rules]\label{s1:assumptions}
+\textbf{A1}. Elements of the description that no outcome probability distinguishes are identical, and an element on which no outcome probability depends is not part of the description: $\langle n_j,x\rangle=0$ for every such direction $n_j$ of an unknown $x$.
+
+\textbf{A2}. The description is the same for every observer: $g(x)=x$ for every relabelling $g$ that preserves all outcome probabilities.
+
+\textbf{Hypothesis}. The detector is a system of the same kind as the system that it detects, a second such system or the system itself: each effect is a state $\rho_b$ of such a system with a weight $\lambda_b>0$,
+\[
+ E_b=\lambda_b\,\rho_b,\qquad p_b=\lambda_b\Tr(\rho\,\rho_b),\qquad \textstyle\sum_b\lambda_b\,\rho_b=I .
+\]
+\end{definition}
+
+Each rule produces constraints on the unknowns: A1 removes an element (the component $\langle n_j,x\rangle$ of an unknown $x$ along a direction $n_j$; a parameter; a distinction between two expressions for one quantity), and A2 requires invariance of an unknown under a group of relabellings. The hypothesis fixes what the rules act on: a detector and the system that it detects are a pair of systems of one kind, and a second system is of the same kind as the first. In its equation the probability is the overlap of two states: an orthonormal basis $(w_b)$ of detector states gives $\rho_b=|\Theta w_b\rangle\langle\Theta w_b|$ with $\lambda_b=1$ (Proposition~\ref{s2:form}), the two outcomes of equation (3) give $\rho_b=\frac12P_v$, $\frac12P_{v'}$ with $\lambda_b=2$ (Proposition~\ref{s2:dim}), and for two systems every detection of a system is made by the system itself or by the other one (Section S6). The description is then closed: it contains states and observables of systems of one kind and nothing else. For one system it is the network of Section S3 with the step of Remark~\ref{s4:operator}, in which every edge ends on a pair state; nothing outside it counts the steps, which is the origin of the stationarity condition (Definition~\ref{s4:stat-def}). Table~\ref{s1:uses} lists each use.
+
+\begin{table}[h]
+\centering\small
+\caption{Where the hypothesis and each rule are used.}\label{s1:uses}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llp{0.66\textwidth}@{}}
+\toprule
+Rule & Section & Constraint that it produces\\
+\midrule
+hypothesis & S2 & the detector has a state vector; the detection amplitude is linear in the state of the pair\\
+A2 & S2 & no state is distinguished by its response to itself\\
+A2 & S2 & the projector of every outcome commutes with the role map $\Theta$; the two outcomes of the measurement that tests for a state are of the same kind\\
+A2 & S4 & the scattering matrix at a vertex commutes with the permutations of the edges\\
+A1 & S4 & the scattering repeated at once changes no probability, $\Xi^2\propto I$; a return along the edge of arrival is no new outcome\\
+A1 & S4 & no parameter counts the steps: the distribution on the arcs is invariant under a step\\
+A1 & S5 & an arc distinguishes its last edge, the edge before it and the set of the three others, and nothing within that set; a marking on which no probability depends is not part of the description\\
+A2 & S5 & a marking preserves all probabilities and treats the two parties alike\\
+hypothesis & S6 & the second system is of the same kind; a system is detected by itself or by the other\\
+A1 & S6 & a transformation that leaves an edge unchanged changes no probability on a transition along that edge (statement (i))\\
+A1, A2 & S6 & on an invariant transition the detection of a system by the other one and by itself are one event (statement (ii))\\
+A1 & S6 & two expressions for one probability agree (statement (iii))\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{What is proved, verified and computed}
+
+Table~\ref{s1:index} lists the statements of the article with the section that proves them and with three independent checks: the formal verification in Lean (Section~S10); the constraint solver, which receives the constraints and no part of the solution (Section~S9); and the program \texttt{CHECK.py}, which recomputes the statements and numbers of the article from five explicit matrices and from the closed forms (Section~S9).
+
+\begin{table}[h]
+\centering\small
+\caption{The statements of the article and their support. $\bullet$: the statement is formalized, returned by the solver, or recomputed by \texttt{CHECK.py}; $\circ$: a part of it, as specified in Section~S10 for the formal verification and below for the solver and for \texttt{CHECK.py}.}\label{s1:index}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.52\textwidth}cccc@{}}
+\toprule
+Statement & Proof & Lean & Solver & \texttt{CHECK.py}\\
+\midrule
+the hypothesis, $E_b=\lambda_b\rho_b$; the step operator $U$ & S2, S4 &  &  & $\bullet$\\
+$\Theta^2=-I$, equation (2) & S2 & $\bullet$ & $\bullet$ & $\bullet$\\
+$n=4$, equation (3) & S2 & $\bullet$ & $\bullet$ & $\bullet$\\
+the five observables, equation (4) & S2 & $\circ$ & $\bullet$ & $\bullet$\\
+sixteen pair states; the graph; the sign of a cycle of length four & S3 & $\bullet$ & $\circ$ & $\bullet$\\
+the scattering matrix, equation (5); the free angle & S4 & $\bullet$ & $\circ$ & $\bullet$\\
+stationary distribution; $\det(I-uB)$, equations (6), (7) & S4 & $\bullet$ & $\bullet$ & $\bullet$\\
+first returns $F$ and $\Phi$, equation (11) & S4 & $\bullet$ & $\circ$ & $\bullet$\\
+$c=\pm i$, equation (8) & S5 & $\circ$ & $\bullet$ & $\bullet$\\
+the four sectors, equation (9); the factor on the steps along $D$ only & S5 &  & $\bullet$ & $\bullet$\\
+the algebra $\mathfrak{so}(6-d)\oplus\mathfrak{so}(d)$ and its centre & S5 &  & $\bullet$ & $\bullet$\\
+quantum numbers of the sixteen pair states & S5 & $\circ$ & $\circ$ & $\circ$\\
+$M$, $M_h$, $M_k$, $f$, $\mathsf s$ and the positions $x$ & S4, S6 & $\bullet$ & $\bullet$ & $\bullet$\\
+statements (i) and (ii) & S6 &  & $\bullet$ & $\circ$\\
+the selection of $(n',n)$, statement (iii) & S6, S7 & $\bullet$ & $\bullet$ & $\bullet$\\
+the four couplings, equations (10), (12), (13) & S6 &  & $\bullet$ & $\bullet$\\
+the independent test & S7 & $\bullet$ & $\circ$ & $\circ$\\
+the long-wavelength form & S8 &  & $\circ$ & $\circ$\\
+the comparison with experiment, Table 2 & S11 &  &  & $\bullet$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Where the solver has $\circ$: it returns the sixteen pair states with their edges and signs and leaves the absence of triangles and the sign of a cycle of length four to \texttt{CHECK.py}; it imposes $\Xi^2\propto I$ and does not explore the free angle; it evaluates $F$ and $\Phi$ numerically at the arguments that it needs; of the quantum numbers it returns the charge $Q$; it evaluates the independent test for $m=3,5,7,9$; and it returns the long-wavelength form with its constant, without the static response. Where \texttt{CHECK.py} has $\circ$: of the quantum numbers it computes the charge $Q$; it recomputes statement (i) and takes the probabilities of statement (ii) in closed form; it evaluates the four equations of the independent test for $m=3,5,7,9,11$; and it computes the long-wavelength form with its constant, without the static response. It solves equation (8) on a grid of twenty-four values of $c$ on the unit circle, with the conditions put on the overlap of the two parties (Proposition~\ref{s5:names}).
+
+\subsection*{Complete descriptions}
+
+With the hypothesis the detector is described, and nothing is left outside the two rules. Let $p(x,n)$ be the outcome probabilities of the admitted experiments, with $x$ what is detected and $n$ what detects.
+
+\begin{definition}[A complete description]\label{s1:complete}
+A description assigns names $a(x)$ and $b(n)$ and has a table $h$ with $p(x,n)=h(a(x),b(n))$: it returns every outcome probability. It is complete if, in addition, it has no surplus: $a(x)=a(y)$ whenever $p(x,n)=p(y,n)$ for all $n$, and $b(n)=b(m)$ whenever $p(x,n)=p(x,m)$ for all $x$. By A1 elements that no outcome probability distinguishes are identical; a complete description is one in which this has been carried out for every element.
+\end{definition}
+
+\begin{proposition}[Complete descriptions differ by names]\label{s1:names}
+\textup{(a)} A complete description exists, and two of them differ by a bijection of the names. \textup{(b)} If $p(x,n)=\langle e_n,s_x\rangle$ with $s_x\in\mathbb R^k$ and $e_n$ in the dual space, then $k\ge\operatorname{rank}p$, and two such descriptions with $k=\operatorname{rank}p$ have $s'_x=Gs_x$ and $e'_n=e_nG^{-1}$ for one invertible $G$. \textup{(c)} If the probabilities are $s(w)=e\,T_{a_l}\cdots T_{a_1}x_0$ on words $w=a_1\cdots a_l$ of operations, the least $k$ is the rank of the table $H_{u,v}=s(uv)$ over first parts $u$ and second parts $v$, and two descriptions of that dimension have $x'_0=Gx_0$, $e'=eG^{-1}$ and $T'_a=GT_aG^{-1}$ for one invertible $G$.
+\end{proposition}
+
+\begin{proof}
+(a) Identify $x$ with $y$ when their rows of $p$ agree, and $n$ with $m$ when their columns agree; the table on these classes returns $p$, and a description is complete exactly when its names are these classes. (b) The rows of $p$ factor through $\mathbb R^k$, so $k\ge\operatorname{rank}p$. For $k=\operatorname{rank}p$ the $s_x$ span $\mathbb R^k$ and the $e_n$ separate its points, so $\sum_xc_xs_x=0$ exactly when $\sum_xc_xp(x,n)=0$ for all $n$, that is, exactly when $\sum_xc_xs'_x=0$. Hence $G:\sum_xc_xs_x\mapsto\sum_xc_xs'_x$ is well defined and invertible, and $\langle e'_n,Gs\rangle=\langle e_n,s\rangle$ on the span. (c) Every description factors $H$ through the states $T_ux_0$, so $k\ge\operatorname{rank}H$, and the row space of $H$ with the maps $h_u\mapsto h_{ua}$ is a description of dimension $\operatorname{rank}H$. Apply (b) to the states $T_ux_0$ and the effects $e\,T_v$: then $G\,T_a(T_ux_0)=T'_a(T'_ux'_0)=T'_aG\,(T_ux_0)$, and the $T_ux_0$ span.
+\end{proof}
+
+Part (c) is the uniqueness of minimal realizations (Kalman, J. SIAM Control Ser. A 1, 152 (1963)). No outcome probability distinguishes two complete descriptions, so by A1 they are one description under two sets of names, and every quantity that is a function of the outcome probabilities has the same value in each. The names of quantum theory, used in Sections S2 to S9, are one such set.
+
+\begin{proposition}[The description used is complete]\label{s1:tested}
+\textup{(i)} The table $|\langle\Theta w|v\rangle|^2$ over unit vectors $v,w\in\mathbb C^4$ has rank $16$, the dimension of the Hermitian operators on $\mathbb C^4$; the table $|\langle w_1\otimes w_2|v_1\otimes v_2\rangle|^2$ has rank $256$.
+\textup{(ii)} For the words $w$ in the operators $\gamma_s\otimes I$, applied to $\Omega$ and read by $\Omega$, the table of the amplitudes $\langle\Omega|(\gamma_v\gamma_u\otimes I)|\Omega\rangle$ and the table of their squares have rank $16$: the sixteen pair states with the five maps $|S\rangle\mapsto\pm|S\triangle\bar t\rangle$ are a complete description of these experiments.
+\textup{(iii)} For the walk of Section S4, started uniformly on the five arcs into $\Omega$ and read by the arrival at $\Omega$, the states reached and the effects each span $80$ dimensions, and the table has rank $80$.
+\textup{(iv)} The words in the letters $g_s$ of the second description, with $\prod_sg_s=1$ and read by $z^\epsilon$ where they equal $z^\epsilon$ and by $0$ otherwise, have the table of \textup{(ii)} with $z=-1$; the description built from this table is related to that of \textup{(ii)} by one invertible $G$.
+\end{proposition}
+
+\begin{proof}
+(i) $|\langle\Theta w|v\rangle|^2=\Tr(|v\rangle\langle v|\,|\Theta w\rangle\langle\Theta w|)$, the projectors $|v\rangle\langle v|$ span the Hermitian operators, the $\Theta w$ range over all unit vectors, and $\Tr(AB)$ is nondegenerate on the Hermitian operators; on $\mathbb C^4\otimes\mathbb C^4$ the products of such projectors span the Hermitian operators.
+(ii) $(\gamma_w\otimes I)\Omega=\pm|S\rangle$ for an even set $S$ (Section S3), and $\langle\Omega|S\rangle=\delta_{S\emptyset}$; the entry $(u,v)$ is the value at $\gamma_v\gamma_u$ of the function on the group of the thirty-two elements $\pm\gamma_S$ that is $\pm1$ on $\pm I$ and zero elsewhere. This function has a nonzero Fourier coefficient only in the representation on $\mathbb C^4$, so the table has rank $4^2=16$; the table of the squares is the indicator of equal pair states, of rank $16$.
+(iii) Every arc is reached (Lemma~\ref{s4:irreducible}). Two arcs $(S,t)$ and $(S',t')$ with $S\ne S'$ are separated by a word that leads from $(S,t)$ to $\Omega$, and two arcs $(S,t)$, $(S,t')$ with $t\ne t'$ by such a word from $(S,t')$ that begins with $t$, which has probability zero from $(S,t)$.
+(iv) By the relations a word in the $g_s$ equals $z^\epsilon$ times the product, in increasing order, of the letters that occur in it an odd number of times, $\epsilon$ counting the exchanges of two letters; it equals $1$ or $z$ exactly when none or all of the letters occur an odd number of times. The same holds for the $\gamma_s$ with $-1$ in the place of $z$, since $\gamma_1\cdots\gamma_5=I$ in the orientation of Section S9. Proposition~\ref{s1:names}(c) gives $G$.
+The ranks, the equality of the two tables on the $19531$ words of length at most six, and $G$ are computed by \texttt{CHECK.py}, Part 4.
+\end{proof}
+
+\begin{proposition}[The result is fixed by the table]\label{s1:readings}
+Let $s(w)=\langle\Omega|(\gamma_w\otimes I)|\Omega\rangle$ be the table of Proposition~\ref{s1:tested}\textup{(ii)}, as a function of the word $w$.
+\textup{(a)} Two words $u$, $u'$ have $s(uv)=\sigma\,s(u'v)$ for all $v$, with one sign $\sigma$, exactly when $(\gamma_u\otimes I)\Omega=\sigma(\gamma_{u'}\otimes I)\Omega$. The classes of words so defined are the sixteen pair states; the words of at most two letters meet every class, and the second parts $v$ of at most two letters separate the classes.
+\textup{(b)} The class of $ua$ depends only on the class of $u$ and on the letter $a$, with a sign: these are the five edges at each vertex with their signs. Another choice of the sign of each class changes no product of signs around a closed path.
+\textup{(c)} The graph, the walk of Section S4 with $F$ and $\Phi$, the quantities of Section S6 and the four couplings are functions of \textup{(a)} and \textup{(b)}, hence of the table alone.
+\end{proposition}
+
+\begin{proof}
+(a) $(\gamma_u\otimes I)\Omega=\sigma_u|S_u\rangle$ with $\sigma_u=\pm1$ (Section S3), so $s(uv)=\sigma_u\langle\Omega|(\gamma_v\otimes I)|S_u\rangle$, which is $\pm\sigma_u$ if the word $v$ leads from $S_u$ to $\emptyset$ and zero otherwise. Rows of words with $S_u=S_{u'}$ therefore agree up to the sign $\sigma_u\sigma_{u'}$, and rows with $S_u\ne S_{u'}$ have disjoint supports. Every even set is $S_u$ for a word of at most two letters: $\emptyset$ for the empty word, $\bar t$ for $u=t$, and $\bar t\triangle\bar s=\{s,t\}$ for $u=ts$; and $u$ read backwards leads from $S_u$ to $\emptyset$.
+(b) $(\gamma_a\gamma_u\otimes I)\Omega=\sigma_u(\gamma_a\otimes I)|S_u\rangle=\pm\sigma_u|S_u\triangle\bar a\rangle$. If the sign of the class $S$ is changed by $\varepsilon_S=\pm1$, the sign of the edge from $S$ along $a$ is multiplied by $\varepsilon_S\varepsilon_{S\triangle\bar a}$, and around a closed path every $\varepsilon_S$ occurs twice.
+(c) Sections S4 and S6 use the graph, the products of signs around closed paths, which enter through $\Phi$, and the two letters $h$ and $k$; they use nothing else of the description.
+\end{proof}
+
+Part 5 of \texttt{CHECK.py} is this proposition as a program. It receives a function $w\mapsto s(w)$ and nothing else, asks for the $3906$ words of at most five letters, and returns the sixteen classes, the five edges at each with the sign $-1$ around every four-cycle, equation (7), equation (11), $M$, $M_s$, $f$, $x$, the pairs of statement (iii) and the four couplings. The output is identical, to the fifty digits printed, for four descriptions: the five matrices of Section S9; another five observables, a rotation of the five; the words in the letters $g_s$; and the description $T'_a=GT_aG^{-1}$ of Proposition~\ref{s1:names}(c), built from the table of the letters and carried by a random complex $G$, in which no basis vector is a pair state. Each of the twenty choices of the letters $h$ and $k$ gives the same couplings.
+
+\paragraph{The same description in the simplest names.} With the matrices of Section S9 the $\gamma_s$ are five anticommuting Pauli operators on two qubits, $X\otimes I$, $Y\otimes I$, $Z\otimes X$, $Z\otimes Y$ and $-Z\otimes Z$, and the sixteen pair states, being the joint eigenstates of $X_1X_{1'}$, $Z_1Z_{1'}$, $X_2X_{2'}$ and $Z_2Z_{2'}$, are the products of two Bell states of the four qubits of the pair. A pair state is then a string of four bits, and an observable of one party changes the string by a fixed string, a flip. The five flips add up to zero and any four of them are independent, so that in suitable names they are $1000$, $0100$, $0010$, $0001$ and $1111$. With two rules for the reading of a sequence of flips, that the same flip twice is nothing and that two different flips exchanged change the sign, and with the reading $\pm1$ for a sequence that returns to its string and $0$ otherwise, this is the second description of the main text; Proposition~\ref{s1:readings} computes the whole result from it. In these names the law of the step is one quadratic. The step commutes with the sixteen translations of the strings, and on the sign pattern $D=\operatorname{diag}(\pm1)$ of the five flips that a character of the translations defines, with $k=0$, $2$ or $4$ signs $-1$ ($1$, $10$ and $5$ patterns), it is the matrix $D(\ones-I)$ of size five, for which
+\[
+ \det\bigl(I-uD(\ones-I)\bigr)=(1+u)^{4-k}(1-u)^{k-1}\,\bigl[1-(5-2k)u+4u^2\bigr]\quad(k=2,4),\qquad(1+u)^4(1-4u)\quad(k=0):
+\]
+vectors of sum zero on the flips of one sign are eigenvectors with the eigenvalues $-1$ and $+1$, and on the two vectors that are constant on each sign the matrix has the trace $5-2k$ and the determinant $4$. The product over the sixteen patterns is equation (7), and $1+4u^2=(5-2k)u$ has the zero $\frac14$ for $k=0$ only.
+
+The quantities of Section S6 are thus defined on the solution for one system, through the tables of (ii) and (iii); by Proposition~\ref{s1:names} they have the same values in every complete description.

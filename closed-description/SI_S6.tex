@@ -1,0 +1,622 @@
+\section{Two systems}\label{s6}
+
+This section states the definitions and requirements behind statements (i), (ii) and (iii) of the main text, proves
+what the statements assert, and derives the four couplings of equation (10) of the main text from the detection
+probability (12) and the quantities (13). Each Definition states an element of the description or a requirement of A1
+and A2; each Proposition and Lemma is proved. Section~\ref{s6:side} gives the four sectors in one expression. We use the graph, the walk and the first-return functions of Section S4 and the frames, sectors and mode
+mixings of Section S5. The edges are labelled by $1,\dots,5$; the arc $(S,t)$ is the vertex $|S\rangle$ with the edge
+of arrival $t$, and its four transitions lead, along the edges $s\neq t$, to the arcs $(S\triangle\bar s,s)$. By
+equation (6) of the main text the stationary distribution is $\psi=\frac1{80}$ on every arc.
+
+\subsection{The setting}
+
+\begin{definition}[A system and its own arcs]\label{s6:system}
+A system is specified by an arc $(\emptyset,h)$ into $\Omega$, written $(\Omega,h)$ in the main text, with its last
+edge $h$, together with an edge $k\neq h$, the preceding edge; $C=\{1,\dots,5\}\setminus\{h,k\}$. Its own arcs are
+the five arcs $(\emptyset,t)$, $t=1,\dots,5$, into $\Omega$ and the arc $(\bar h,h)$ at the other end of the edge $h$.
+$M$ is the number of transitions that do not start from an own arc, and $M_s$ the number of those along the edge $s$.
+The retained walk of the system consists of the transitions of the walk of equation (6) of the main text that do not
+start from an own arc.
+\end{definition}
+
+The own arcs are the orbit of $(\emptyset,h)$ under the exchanges of two arcs into $\Omega$ and of the two arcs on the edge $h$ (A2; Section S9): the five arcs at its vertex and the two on its edge, with $(\emptyset,h)$ in both. The $M$ transitions of the retained walk are those on which a detection of the system can
+take place. By Section S4, $M=296$, $M_h=60$ and $M_s=59$ for every $s\neq h$, in particular $M_k=59$; the mean number
+of steps between two visits to $\Omega$ is $N=1/\sum_t\psi(\emptyset,t)=16$; and $F(z)=\sum_nf_nz^n$ and
+$\Phi(z)=\sum_n\phi_nz^n$ are given by equation (11) of the main text, $f_n\ge0$ being the probability that the walk,
+started on a uniformly chosen arc into $\Omega$, first returns to $\Omega$ after $n$ steps, and $\phi_n$ the same
+probability with each return weighted by the product of the signs along it; $f_n=\phi_n=0$ for $n<4$, $F(1)=1$ and
+$F'(1)=N$.
+
+\begin{lemma}\label{s6:uniform}
+In the stationary walk every transition has probability $\frac1{320}$. Given that a transition does not start from an
+own arc, each of the $M$ such transitions has probability $1/M$.
+\end{lemma}
+
+\begin{proof}
+Every arc has probability $\frac1{80}$ and is left by each of its four transitions with probability $\frac14$
+(equation (6) of the main text). A uniform distribution conditioned on a subset is uniform on that subset.
+\end{proof}
+
+\subsection{The transformation sets and statement (i)}
+
+Let $\varepsilon_1,\dots,\varepsilon_5$ be the standard basis of $\mathbb C^5$, labelled by the edges, $E_{rs}$ the
+matrix units ($E_{rs}\varepsilon_t=\delta_{st}\varepsilon_r$), $V_{hk}=\operatorname{span}\{\varepsilon_h,\varepsilon_k\}$
+and $V_C=\operatorname{span}\{\varepsilon_a:a\in C\}$. On $\mathbb C^5$ act both the rotations of the five observables,
+through the coefficients $x$ of $\sum_rx_r\gamma_r$, and the mixings of the five modes $\hat n_s$ of Section S5. We write
+matrices in the basis order $(h,k,C)$ and use the inner product $\langle X,Y\rangle=\operatorname{Re}\Tr(X^\dagger Y)$.
+
+\begin{definition}[The sets $R_d$]\label{s6:Rd}
+$R_0$ is the real span of the ten rotations $\gamma_s\gamma_t$, $s<t$, acting on the observables by
+$A\mapsto[\gamma_s\gamma_t,A]$. By equation (4) of the main text $[\gamma_s\gamma_t,\gamma_r]=2\delta_{tr}\gamma_s
+-2\delta_{sr}\gamma_t$, so $\gamma_s\gamma_t$ acts on the coefficients as $2(E_{st}-E_{ts})$; this identifies $R_0$ with
+$\mathfrak{so}(5)$. Let $\mathfrak l$ be the real space of traceless skew-Hermitian $5\times5$ matrices $X$ with
+$XV_{hk}\subseteq V_{hk}$ and $XV_C\subseteq V_C$, the twelve mode mixings that preserve the split $\{h,k\}\,|\,C$
+(Section S5); $\mathfrak h=\{X\in\mathfrak l:X\varepsilon_h=0\}$ and $\mathfrak c=\{X\in\mathfrak h:X\varepsilon_k=0\}$. We
+define $R_3=\mathfrak c$, $R_2=\mathfrak h\ominus\mathfrak c$ and $R_1=\mathfrak l\ominus\mathfrak h$, where $\ominus$
+denotes the orthogonal complement in the larger space.
+\end{definition}
+
+In the words of the main text, $R_1$ is spanned by the three mixings that change $h$, $R_2$ by the charge $Q$, and
+$R_3$ by the eight mixings that act within $C$ (Lemma~\ref{s6:bases}).
+
+Equivalently, with the quadratic forms $b_h(X)=|X\varepsilon_h|^2$ and $b_k(X)=|X\varepsilon_k|^2$ on $\mathfrak l$: $R_1$ is the orthogonal complement of the null space $\mathfrak h$ of $b_h$, on which $b_h$ has the eigenvalues $\frac45,\frac12,\frac12$ relative to $\langle X,X\rangle$; $R_2$ is the orthogonal complement in $\mathfrak h$ of the null space $\mathfrak c$ of $b_k$, on which $b_k=\frac34\langle X,X\rangle$; and $R_3=\mathfrak c$.
+
+\begin{lemma}[The algebra of the sets $R_d$]\label{s6:bases}
+In the basis order $(h,k,C)$, with $\mathfrak{su}(3)$ acting on $V_C$:
+(a) $\dim\mathfrak l=12$, $\dim\mathfrak h=9$, and $R_3=\mathfrak c=0_2\oplus\mathfrak{su}(3)$, of dimension $8$;
+(b) $R_2=\mathbb R\hat Q$ with $\hat Q=i\operatorname{diag}(0,1,-\frac13,-\frac13,-\frac13)$, the mixing generated by
+the charge $Q=\hat n_k-\frac13\sum_{a\in C}\hat n_a$; $\mathfrak h=R_2\oplus R_3\cong\mathfrak u(1)\oplus\mathfrak{su}(3)$
+as Lie algebras, with centre $R_2$;
+(c) $R_1=\operatorname{span}_{\mathbb R}\{E_{kh}-E_{hk},\ i(E_{hk}+E_{kh}),\ i\operatorname{diag}(4,-1,-1,-1,-1)\}$: the two
+mixings of $h$ with $k$ and the phase of $h$ without the common phase.
+Thus $\mathfrak l=R_1\oplus R_2\oplus R_3$, an orthogonal sum of dimensions $3+1+8=12$.
+\end{lemma}
+
+\begin{proof}
+(a) An element of $\mathfrak l$ is $X=X_{hk}\oplus X_C$ with $X_{hk}\in\mathfrak u(2)$, $X_C\in\mathfrak u(3)$ and
+$\Tr X_{hk}+\Tr X_C=0$, so $\dim\mathfrak l=4+9-1=12$. If $X\varepsilon_h=0$, the column $h$ of $X$ vanishes and, $X$
+being skew-Hermitian, so does the row $h$: $X_{hk}=\operatorname{diag}(0,i\alpha)$ with $\alpha$ real and
+$i\alpha+\Tr X_C=0$, so $\dim\mathfrak h=1+9-1=9$. If also $X\varepsilon_k=0$, then $\alpha=0$ and
+$X_C\in\mathfrak{su}(3)$.
+(b) For $X=\operatorname{diag}(0,i\alpha)\oplus X_C\in\mathfrak h$ and $Y=0_2\oplus Y_C\in\mathfrak c$,
+$\langle X,Y\rangle=\operatorname{Re}\Tr(X_C^\dagger Y_C)$. The orthogonal complement of $\mathfrak{su}(3)$ in $\mathfrak
+u(3)$ is $\mathbb R\,iI_3$, since $\operatorname{Re}\Tr((iI_3)^\dagger Y_C)=\operatorname{Im}\Tr Y_C=0$ for
+$Y_C\in\mathfrak{su}(3)$ and $9-8=1$. Hence $X\in\mathfrak h\ominus\mathfrak c$ if and only if $X_C=i\beta I_3$, and
+$\alpha+3\beta=0$ gives $X=\alpha\hat Q$. On the pair states the diagonal mixing $i\operatorname{diag}(q_s)$ is generated
+by $\sum_sq_s\hat n_s$ (Section S5), which is $Q$ for $\hat Q$. Since $\hat Q$ is diagonal on $V_{hk}$ and scalar on
+$V_C$, it commutes with $\mathfrak h$; so $[\mathfrak h,\mathfrak h]=[\mathfrak c,\mathfrak c]\subseteq\mathfrak c$ and
+$\mathfrak h=\mathbb R\hat Q\oplus\mathfrak c$ as Lie algebras, with centre $\mathbb R\hat Q$, because $\mathfrak{su}(3)$
+has trivial centre.
+(c) Let $Z=\bigl(\begin{smallmatrix}i\mu&w\\-\bar w&i\kappa\end{smallmatrix}\bigr)\oplus Z_C\in\mathfrak l$.
+Orthogonality to $\mathfrak c$ gives $Z_C=i\lambda I_3$ as in (b); orthogonality to $\hat Q$ gives
+$\langle\hat Q,Z\rangle=\kappa-\lambda=0$; the trace gives $\mu+\kappa+3\lambda=0$. Hence
+$Z=-\lambda\,i\operatorname{diag}(4,-1,-1,-1,-1)+wE_{hk}-\bar wE_{kh}$, and $w=-1$ and $w=i$ give the first two elements.
+\end{proof}
+
+\begin{definition}[Invariant edges and transitions]\label{s6:invariant}
+For $Y\subseteq\{1,\dots,5\}$ let $\varepsilon_Y=\bigwedge_{y\in Y}\varepsilon_y$. A matrix $X$ leaves $Y$ unchanged if
+$\bigwedge_{y\in Y}\e^{\theta X}\varepsilon_y=\varepsilon_Y$ for every real $\theta$; a set of matrices leaves $Y$
+unchanged if each element does. An arc distinguishes its last edge $h$, the edge $k$ before it and the set $C$ of the
+three others (main text, `Frame'); accordingly we assign to the edge $s$ the set $Y(s)=\{h\}$, $\{k\}$ or $C$
+for $s=h$, $s=k$ or $s\in C$, and call a transition along $s$ invariant under $R_d$ if $R_d$ leaves $Y(s)$ unchanged.
+$M^{\mathrm{inv}}_d$ denotes the number of invariant transitions among the $M$.
+\end{definition}
+
+For a single edge the condition reads $X\varepsilon_t=0$: the edge, with its phase, is unchanged. For $X\in R_0$ it
+states that the observable is unchanged, since the action on the coefficients gives
+$[\sum_{s<u}\theta_{su}\gamma_s\gamma_u,\gamma_t]=\sum_r(X\varepsilon_t)_r\gamma_r$ for
+$X=\sum_{s<u}2\theta_{su}(E_{su}-E_{us})$. For $Y=C$ it states that the three edges of $C$ are taken into one another
+with determinant one (proof below). A transformation that leaves $Y(s)$ unchanged leaves unchanged all that an arc
+distinguishes of the edge $s$; this is the sense of statement (i).
+
+\begin{proposition}[Statement (i)]\label{s6:i}
+$R_3$ leaves $h$, $k$ and $C$ unchanged; $R_2$ leaves $h$ unchanged and neither $k$ nor $C$; $R_1$ and $R_0$ leave none
+of $h$, $k$, $C$ and no single edge. Hence $M^{\mathrm{inv}}_3=M=296$, $M^{\mathrm{inv}}_2=M_h=60$ and
+$M^{\mathrm{inv}}_1=M^{\mathrm{inv}}_0=0$.
+\end{proposition}
+
+\begin{proof}
+For $Y=\{t\}$, $\e^{\theta X}\varepsilon_t=\varepsilon_t$ for all $\theta$ if and only if $X\varepsilon_t=0$. For $Y=C$,
+the derivative of $\bigwedge_{a\in C}\e^{\theta X}\varepsilon_a$ at $\theta=0$ is $\sum_{a\in C}X_{aa}\,\varepsilon_C
++\sum_{r\notin C,\,a\in C}\pm X_{ra}\,\varepsilon_{(C\setminus\{a\})\cup\{r\}}$, and these trivectors are linearly
+independent; conversely, if $XV_C\subseteq V_C$, then $\bigwedge_{a\in C}\e^{\theta X}\varepsilon_a
+=\det(\e^{\theta X}|_{V_C})\,\varepsilon_C=\e^{\theta\Tr(X|_{V_C})}\varepsilon_C$. So $X$ leaves $C$ unchanged if and only if $XV_C\subseteq V_C$ and $\Tr(X|_{V_C})=0$. These conditions are
+linear in $X$, and it suffices to test the bases of Lemma~\ref{s6:bases} and the ten rotations.
+$R_3$: $X\varepsilon_h=X\varepsilon_k=0$, $XV_C\subseteq V_C$ and $\Tr(X|_{V_C})=\Tr X=0$.
+$R_2$: $\hat Q\varepsilon_h=0$, $\hat Q\varepsilon_k=i\varepsilon_k$, $\Tr(\hat Q|_{V_C})=-i$ and
+$\hat Q\varepsilon_a=-\frac i3\varepsilon_a$ for $a\in C$.
+$R_1$: $(E_{kh}-E_{hk})\varepsilon_h=\varepsilon_k$ and $(E_{kh}-E_{hk})\varepsilon_k=-\varepsilon_h$; the element
+$i\operatorname{diag}(4,-1,-1,-1,-1)$ moves every $\varepsilon_t$ and has trace $-3i$ on $V_C$.
+$R_0$: the rotation $\gamma_s\gamma_t$ maps $\varepsilon_t$ to $2\varepsilon_s$, so every edge is moved by some element,
+and $\gamma_h\gamma_a$ with $a\in C$ maps $\varepsilon_a$ to $\pm2\varepsilon_h\notin V_C$.
+Therefore all transitions are invariant under $R_3$, those along $h$ alone under $R_2$, and none under $R_1$ and $R_0$;
+the counts are $\sum_sM_s=M$ and $M_h$.
+\end{proof}
+
+\subsection{The detection probability and statement (ii)}
+
+By the hypothesis every detection of a system is made by the system itself or by the other system, and by equation (1)
+of the main text the two probabilities sum to one. $\pi_d$ is the probability of detection by the other system in the sector $d$, in
+which the two systems differ by a transformation of the frame drawn from $R_d$.
+
+\begin{definition}[One event or two: statement (ii)]\label{s6:ii}
+We require, as an instance of A1 and A2: if $M^{\mathrm{inv}}_d>0$, the detection of a system by the other on an
+invariant transition, which no outcome probability distinguishes from its detection by itself, is one event with it,
+and the two systems are in the same one of $n$ equivalent states; if $M^{\mathrm{inv}}_d=0$, the two detections are
+distinct events and the systems are in different states. We write $e_d=+$ in the first case and $e_d=-$ in the second.
+\end{definition}
+
+By Proposition~\ref{s6:i}, $e_3=e_2=+$ and $e_1=e_0=-$.
+
+\begin{definition}[Same and different states]\label{s6:Pi}
+Let $P$ be the exchange of the two systems on $\mathbb C^n\otimes\mathbb C^n$, $P(v\otimes w)=w\otimes v$, and
+$|1\rangle,\dots,|n\rangle$ an orthonormal basis of $\mathbb C^n$, $|pq\rangle=|p\rangle\otimes|q\rangle$. We require of the
+operators $\Pi_+$ (the same state) and $\Pi_-$ (different states): (a) they commute with $U\otimes U$ for every unitary
+$U$ on $\mathbb C^n$, the $n$ states being equivalent (A2); (b) $\Pi_++\Pi_-=I$; (c) $\langle pq|\Pi_+|pq\rangle=0$ for
+$p\neq q$; (d) $\langle pp|\Pi_-|pp\rangle=0$.
+\end{definition}
+
+\begin{lemma}\label{s6:Pilemma}
+The operators of Definition~\ref{s6:Pi} are $\Pi_+=P$ and $\Pi_-=I-P$. For $\mathcal T=\frac{\mathsf a}nI_n$,
+\begin{equation}\label{s6:eq:trace}
+ \Tr(\Pi_+\,\mathcal T\otimes\mathcal T)=\frac{\mathsf a^2}n,\qquad\Tr(\Pi_-\,\mathcal T\otimes\mathcal T)=\mathsf a^2\Bigl(1-\frac1n\Bigr).
+\end{equation}
+For $\mathsf a=1$ these are the probabilities that two systems in the uniform state on $n$ equivalent states are in the
+same one and in different ones.
+\end{lemma}
+
+\begin{proof}
+Let $X$ commute with every $U\otimes U$. For diagonal $U=\operatorname{diag}(\e^{i\theta_1},\dots,\e^{i\theta_n})$,
+$(U\otimes U)|pq\rangle=\e^{i(\theta_p+\theta_q)}|pq\rangle$, and the functions $\theta\mapsto\e^{i(\theta_p+\theta_q)}$
+coincide only for equal unordered pairs $\{p,q\}$; hence $X|pp\rangle=\alpha_p|pp\rangle$ and
+$X|pq\rangle=\beta_{pq}|pq\rangle+\kappa_{pq}|qp\rangle$ for $p\neq q$. The permutation matrices make $\alpha_p=\alpha$,
+$\beta_{pq}=\beta$ and $\kappa_{pq}=\kappa$ constant. For $n\ge2$ the unitary with $U|1\rangle=(|1\rangle+|2\rangle)/\sqrt2$,
+$U|2\rangle=(|2\rangle-|1\rangle)/\sqrt2$, applied to $|11\rangle$, gives $\alpha=\beta+\kappa$. So $X=\beta I+\kappa P$
+(for $n=1$, $P=I$), and conversely $I$ and $P$ commute with every $U\otimes U$. Now (c) gives $\Pi_+=\kappa P$, (b)
+gives $\Pi_-=I-\kappa P$, and (d) gives $\kappa=1$; $P$ and $I-P$ satisfy (a) to (d). Finally $\Tr(P\,A\otimes
+B)=\sum_{pq}A_{qp}B_{pq}=\Tr(AB)$, so $\Tr(P\,\mathcal T\otimes\mathcal T)=n(\mathsf a/n)^2$, and $\Tr(\mathcal
+T\otimes\mathcal T)=\mathsf a^2$. For a diagonal state $\rho$, $\Tr(P\,\rho\otimes\rho)=\sum_p\rho_{pp}^2$ is the
+probability that two independent systems in the state $\rho$ are in the same one of the $n$ states; for $\rho=I_n/n$ it
+is $1/n$.
+\end{proof}
+
+\begin{definition}[The kept amplitude]\label{s6:a}
+At a vertex of $n'$ equivalent edges the scattering matrix is $\Xi_{n'}=\frac2{n'}\ones-I$ (Section S4; $\Xi_1=1$). A
+system keeps its state there with the magnitude of its diagonal entries, $\mathsf a(n')=|1-2/n'|$: $\mathsf a(1)=1$,
+$\mathsf a(2)=0$, $\mathsf a(3)=\frac13$, $\mathsf a(4)=\frac12$, $\mathsf a(5)=\frac35$.
+\end{definition}
+
+\begin{definition}[The detection probability, equation (12)]\label{s6:pi}
+For $d=1,2,3$,
+\begin{equation}\label{s6:eq:pi}
+ \pi_d=\mathsf s_d\,\Tr\bigl(\Pi_{e_d}\,\mathcal T_d\otimes\mathcal T_d\bigr)\,\mathsf c_d,\qquad
+ \mathcal T_d=\frac{\mathsf a(n'_d)}{n_d}\,I_{n_d},
+\end{equation}
+with the following factors. (a) The fraction of the $M$ transitions on which the detection takes place: for $e_d=+$ the
+invariant ones, $\mathsf s_d=M^{\mathrm{inv}}_d/M$; for $d=1$ one transition of each system, $\mathsf s_1=1/M^2$.
+(b) The multiplicities: $(n'_1,n_1)=(1,10)$, the single marked edge and the ten vertices at distance two from $\Omega$;
+for $d=2,3$ the pair $(n'_d,n_d)$ is fixed by statement (iii) (Definition~\ref{s6:iii}). (c) The norm of the part of a
+system's own return that the interaction involves: $\mathsf c_3=1$, $\mathsf c_2=1/(1-\delta)$ and $\mathsf c_1=W$, with
+$\delta$ and $W$ of Definition~\ref{s6:dW}. For $d=0$ we define $\pi_0=\e^{2\ell}$, with $\ell$ of
+Definition~\ref{s6:ell}.
+\end{definition}
+
+The interaction involves none of the system's own return at $d=3$, the end of one step at $d=2$, one step at $d=1$, and
+every step at $d=0$, where the factor $\e^\ell$ enters once for each of the two systems. At $d=1$, $n'_1=|D|=1$ with $\mathsf a(1)=1$, and $n_1=n_2=10$: $V_1=V_2=V_{hk}$ (Lemma~\ref{s6:m}), and $\Pi_++\Pi_-=I$ gives $\frac1{10}+\frac9{10}=1$ on the ten. By Proposition~\ref{s6:i} and
+Lemma~\ref{s6:uniform}, $\mathsf s_3=1$, $\mathsf s_2=\frac{60}{296}$ and $\mathsf s_1=296^{-2}$ are probabilities of the
+retained walk. They have a second expression: if the entries of $B$ on a set $T$ of transitions are multiplied by $\e^j$, the largest eigenvalue $\lambda(j)$ has $d\log\lambda/dj=|T|/320$ at $j=0$, because the left and the right eigenvector of $B$ for the eigenvalue $4$ are uniform, $d\lambda/dj=\mathbf 1^{\mathsf T}B_T\mathbf 1/\mathbf 1^{\mathsf T}\mathbf 1=|T|/80$; the shares are the ratios of this rate for the invariant transitions (all $M$; the $M_h$ along $h$; one transition, for each of the two systems at $d=1$) to the rate for the $M$ transitions of the system (\texttt{CHECK.py}, Part 5). Further, by Lemma~\ref{s6:Pilemma} the trace in (\ref{s6:eq:pi}) is $\mathsf a(n'_d)^2/n_d$ for $d=2,3$ and
+$1-\frac1{10}=\frac9{10}$ for $d=1$.
+
+\begin{remark}[What is defined and what is proved]\label{s6:status}
+Definitions: the event type $e_d$ (Definition~\ref{s6:ii}), the requirements on $\Pi_\pm$ (Definition~\ref{s6:Pi}), the
+kept amplitude (Definition~\ref{s6:a}), the factors $\mathsf s_d$ and $\mathsf c_d$, the pair $(1,10)$ at $d=1$ and
+$\pi_0$ (Definition~\ref{s6:pi}), the quantities of the walk (Section~\ref{s6:walk}), the requirement (iii)
+(Definition~\ref{s6:iii}) and the exponent (Definition~\ref{s6:g}). Proved: the invariant transitions and their number
+(Proposition~\ref{s6:i}), hence $e_d$ and $\mathsf s_d$; $\Pi_+=P$, $\Pi_-=I-P$ and the trace (\ref{s6:eq:trace})
+(Lemma~\ref{s6:Pilemma}); the values of the quantities of the walk; the pairs $(5,10)$ and $(3,8)$
+(Proposition~\ref{s6:iiival}); the numbers of marked edges (Lemma~\ref{s6:m}); the couplings
+(Proposition~\ref{s6:thm}).
+\end{remark}
+
+\subsection{The quantities of the walk}\label{s6:walk}
+
+The neighbours of $\Omega$ are the five vertices $|\bar t\rangle$, and the ten vertices $|S\rangle$ with $|S|=2$ are at
+distance two from it: $(\gamma_s\gamma_t\otimes I)\Omega=\pm|\bar t\triangle\bar s\rangle=\pm|\{s,t\}\rangle$, so these are
+the images of $\Omega$ under the ten rotations.
+
+\begin{definition}[Coincidence after one step]\label{s6:f}
+Start the walk with probability $\frac1{50}$ on each of the fifty arcs $(S,t)$ with $|S|=2$ and take one step; let $w_S$
+be the probability that it is then at the vertex $|S\rangle$, $|S|=2$. We define $f=\sum_{|S|=2}w_S^2$, the probability
+that two independent such walks coincide on one of the ten vertices, and $\nu=f/N$.
+\end{definition}
+
+$f$ is the probability that two systems moved from $\Omega$ by uniformly chosen rotations $\gamma_s\gamma_t$, with
+uniformly chosen edges of arrival, are at the same one of the ten vertices one step later; $\nu$ is this probability
+per step of a return.
+
+\begin{proposition}\label{s6:fval}
+$w_S=\frac3{50}$ for each of the ten vertices, $f=\frac9{250}$ and $\nu=\frac9{4000}$.
+\end{proposition}
+
+\begin{proof}
+For $|S|=2$, $S\triangle\bar s$ is the two-element set $\{1,\dots,5\}\setminus(S\cup\{s\})$ if $s\notin S$ and has four
+elements if $s\in S$. A two-element set $S'$ is therefore reached exactly along the three edges $s\notin S'$, from
+$S=\{1,\dots,5\}\setminus(S'\cup\{s\})$, each from the four arcs $(S,t)$ with $t\neq s$, each with probability
+$\frac1{50}\cdot\frac14$. Hence $w_{S'}=\frac{12}{200}=\frac3{50}$, $f=10(\frac3{50})^2=\frac9{250}$ and $\nu=f/16$.
+\end{proof}
+
+\begin{definition}[Positions]\label{s6:x}
+Let the five edges at $\Omega$ stand at the positions $0,1,2,3$ and $x$, with $x$ real; the ten separations $\tau$ are
+the distances between the positions of the ten pairs of edges, counted with multiplicity, and do not depend on which
+edge stands at which position. We require that their mean be $N/2$.
+\end{definition}
+
+The positions are counted in steps along a return: the four edges other than $h$ stand at four consecutive steps and
+$h$ at $x$. A step is a quarter turn of the factor $c$ of equation (8) of the main text, and the constraint solver of
+Section S9 takes $0,1,2,3$ as the arguments of $c^0,c^1,c^2,c^3$ in units of a quarter turn. The requirement states
+that the ten separations add up to $5N=80$, the number of arcs.
+
+\begin{proposition}\label{s6:xval}
+The requirement holds exactly for $x=19$ and $x=-16$. These are mirror images under $p\mapsto3-p$, which maps
+$\{0,1,2,3\}$ onto itself, and both give the ten separations $1,1,1,2,2,3,16,17,18,19$.
+\end{proposition}
+
+\begin{proof}
+The six separations among $0,1,2,3$ add up to $10$, so the requirement reads $\sum_{a=0}^3|x-a|=5N-10=70$. On $[0,3]$
+the left-hand side is a convex function bounded by its values $6$ at the end points; for $x>3$ it is $4x-6$ and for
+$x<0$ it is $6-4x$. Hence $x=19$ or $x=-16$. The map $p\mapsto3-p$ preserves distances and sends the positions for
+$x=19$ to those for $x=-16$; for $x=19$ the separations are $1,1,1,2,2,3$ and $16,17,18,19$.
+\end{proof}
+
+\begin{definition}[The overlap $H$, equation (13)]\label{s6:H}
+$H=\bigl[10\big/\bigl(\sum_\tau\e^{-\nu\tau/4}\sum_\tau\e^{\nu\tau/4}\bigr)^{1/2}\bigr]^3$, the sums running over the ten
+separations.
+\end{definition}
+
+$H$ is the overlap, on the ten vertices and once for each edge of $C$, of the stationary distributions that detect and
+are detected when a source of rate $\nu$ acts, with the weight $\frac14$ of a step, over the $\tau$ steps of a
+separation: with $r_\tau=\e^{-\nu\tau/8}$ and $l_\tau=\e^{\nu\tau/8}$, $H^{1/3}=\sum_\tau l_\tau r_\tau/(\|l\|\,\|r\|)$.
+
+\begin{proposition}\label{s6:Hval}
+$H$ is the same for $x=19$ and $x=-16$, and $0.98<\e^{-27\nu/4}\le H<1$.
+\end{proposition}
+
+\begin{proof}
+$H$ depends only on the separations, which are the same (Proposition~\ref{s6:xval}). By the Cauchy--Schwarz inequality
+$10=\sum_\tau l_\tau r_\tau\le\|l\|\,\|r\|$, with equality only if $l$ and $r$ are proportional, that is only if all ten
+$\tau$ are equal; they are not, so $H<1$. Since $1\le\tau\le19$, $\sum_\tau\e^{-\nu\tau/4}\le10\,\e^{-\nu/4}$ and
+$\sum_\tau\e^{\nu\tau/4}\le10\,\e^{19\nu/4}$, so $H\ge\e^{-27\nu/4}=\e^{-243/16000}\ge1-\frac{243}{16000}>0.98$.
+\end{proof}
+
+\begin{definition}[Repeated returns, equation (13)]\label{s6:N}
+With $z_j=4(i\sqrt H/4)^j$, let $\mathcal N_j=F(z_j)$ for even $j$ and $\mathcal N_j=-\Phi(z_j)$ for odd $j$, and
+$\mathcal N=\sum_{j\ge1}\mathcal N_j$.
+\end{definition}
+
+$\mathcal N$ sums the returns repeated $j$ times, each repetition with the factor $c^2=-1$ of equation (8) and each step
+with the weight $\frac i4\sqrt H$ of the sector $d=1$: a first return of $n$ steps with the sign product $\varsigma$,
+which has probability $\frac454^{-n}$, contributes $\frac45(-\varsigma)^j(\frac i4\sqrt H)^{jn}$ when repeated $j$ times,
+and the sum over first returns is $\mathcal N_j$.
+
+\begin{proposition}\label{s6:Nval}
+Let $\zeta_j=|z_j|=4^{1-j}H^{j/2}$. Every $\mathcal N_j$ is real and positive, $\mathcal N_1=H^2/(16-3H)$, and
+$\mathcal N_j<\zeta_j^4/11\le256^{1-j}/11$ for $j\ge2$. Hence the series converges absolutely, it is unchanged when $i$
+is replaced by $-i$ in $z_j$, and
+\begin{equation}\label{s6:eq:tail}
+ 0<\mathcal N-\sum_{j=1}^J\mathcal N_j<\frac{256^{-J}}{10}\qquad(J\ge1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For odd $j$, $i^j=\pm i$ and $z_j=\pm i\zeta_j$; for even $j$, $z_j=\pm\zeta_j$. Also $\zeta_1^2=H<1$, $\zeta_j\le\frac14$
+for $j\ge2$ and $\zeta_j\le\frac1{16}$ for $j\ge3$. For odd $j$, $z_j^2=-\zeta_j^2$ and $\mathcal N_j=\zeta_j^4/(16-3\zeta_j^2)$;
+this is $\mathcal N_1$ for $j=1$, and $0<\mathcal N_j<\zeta_j^4/15$ for $j\ge3$. For even $j$ and $z_j=\zeta_j$,
+$0<\mathcal N_j=\zeta_j^4(1+\zeta_j)/(16-8\zeta_j-3\zeta_j^2-3\zeta_j^3)\le\frac54\zeta_j^4\big/\frac{881}{64}<\zeta_j^4/11$;
+for $z_j=-\zeta_j$, $0<\mathcal N_j=\zeta_j^4(1-\zeta_j)/(16+8\zeta_j-3\zeta_j^2+3\zeta_j^3)<\zeta_j^4/15$. The tail after
+$J$ terms is therefore positive and smaller than $\frac1{11}\sum_{j>J}256^{1-j}=\frac{256}{2805}\,256^{-J}<256^{-J}/10$.
+Replacing $i$ by $-i$ replaces $z_j$ by $\bar z_j$, and $F$, $\Phi$ have real coefficients, so the real number
+$\mathcal N_j$ is replaced by its complex conjugate, itself.
+\end{proof}
+
+\begin{definition}[The corrections $\delta$ and $W$, equation (13)]\label{s6:dW}
+$\delta=\nu H/(1+M+\mathcal N)$ and $W=\sqrt H\,F'(\sqrt H)/N$.
+\end{definition}
+
+$1+M+\mathcal N$ is the norm of what lies between two recurrences of a transition: the system itself, the $M$
+transitions and its repeated returns; $\delta$ is the probability, relative to this norm, that the system itself detects
+the transition again, with the rate $\nu$ and the overlap $H$ of a step out and back, and $1/(1-\delta)=\sum_{j\ge0}\delta^j$
+sums the repeated detections. $W$ is the mean of $(\sqrt H)^n$, the factor $\sqrt H$ on each of the $n$ steps of the
+return that contains a uniformly chosen step.
+
+\begin{proposition}\label{s6:dWval}
+$0<\delta<10^{-5}$, and $W=\sum_{n\ge4}(nf_n/N)H^{n/2}$ with $0<W<1$.
+\end{proposition}
+
+\begin{proof}
+$0<\nu H<\nu=\frac9{4000}$ and $1+M+\mathcal N>297$, so $0<\delta<\frac9{4000\cdot297}<10^{-5}$. The denominator of $F$
+has no zero in $|z|\le1$, since $|8z+3z^2+3z^3|\le14<16$ there; so the series of $F$ converges on a disc of radius
+greater than one and may be differentiated termwise at $\sqrt H$ and at $1$. Hence $W=\sum_nnf_nH^{n/2}/N$, a mean of the
+numbers $H^{n/2}\in(0,1)$ with the weights $nf_n/N\ge0$, which add up to $F'(1)/N=1$.
+\end{proof}
+
+\begin{definition}[Transfer of the frame]\label{s6:ell}
+\[
+ \e^\ell=\bigl(\tfrac25\bigr)^{3N}\bigl(5M_k/M\bigr)^{3NM_h/320},\qquad\text{that is}\qquad
+ \ell=3N\Bigl[\log\tfrac25+\tfrac{M_h}{320}\log\bigl(5M_k/M\bigr)\Bigr].
+\]
+\end{definition}
+
+At $d=0$ the frame is transferred at each vertex with the amplitude $\frac25$ of equation (5) on each of the three edges
+outside the plane of the last two steps, during the $N$ steps of a return, and each of the $M_h$ transitions along $h$,
+among the $320$ of the graph, carries in addition the factor $5M_k/M$, the fraction $M_k/M$ of a system's transitions on
+an edge other than $h$ relative to the $\frac15$ of five equivalent edges; $\ell/3N$ is the mean over the $320$
+transitions of the logarithm of the factor that a transition carries.
+
+\begin{proposition}\label{s6:ellval}
+$\e^\ell=(\frac25)^{48}(\frac{295}{296})^9$.
+\end{proposition}
+
+\begin{proof}
+$3N=48$, $5M_k/M=\frac{295}{296}$ and $3NM_h/320=48\cdot60/320=9$.
+\end{proof}
+
+\begin{definition}[Signed returns at $d=3$]\label{s6:s}
+$\mathsf s=-\Phi(i)$, the signed first-return weight at $z=4u_3=i$.
+\end{definition}
+
+$\mathsf s/[6(1-\mathsf s)]=\frac16\sum_{j\ge1}\mathsf s^j$ is the sum of the repeated signed returns per own arc, a
+system having six own arcs.
+
+\begin{proposition}\label{s6:sval}
+$\Phi(-i)=\Phi(i)$, $\mathsf s=\frac1{13}$ and $\mathsf s/[6(1-\mathsf s)]=\frac1{72}$. The divisor $6$ equals $5-z^2$ at
+$z=4u_3=\pm i$, and
+\begin{equation}\label{s6:eq:four-points}
+ \frac{-\Phi(z)}{(5-z^2)\,(1+\Phi(z))}=\frac1{72}\qquad\text{for every $z$ with $z^4=1$,}
+\end{equation}
+that is, at the four points $z=4u_d$ of equation (9) of the main text.
+\end{proposition}
+
+\begin{proof}
+$\Phi(\pm i)=-(\pm i)^4/(16+3(\pm i)^2)=-\frac1{13}$, and $\frac1{13}\big/(6\cdot\frac{12}{13})=\frac1{72}$. For $z^4=1$,
+$-\Phi(z)/(1+\Phi(z))=z^4/(16+3z^2-z^4)=1/(15+3z^2)$, and $(5-z^2)(15+3z^2)=75-3z^4=72$.
+\end{proof}
+
+\begin{remark}[$\mathsf s$ is a probability]\label{s6:sprob}
+After two steps from $\Omega$ the walk is on one of the ten vertices at distance two. From one of the ten it goes to its second neighbour among the five neighbours of $\Omega$ with probability $\frac14$, and from there to $\Omega$ with probability $\frac14$ or to another of the ten with probability $\frac34$. The first returns that never pass from one of the ten to another therefore have $4+2j$ steps with probability $\frac1{16}(\frac3{16})^j$, in all $\frac1{16}/(1-\frac3{16})=\frac1{13}$. Such a return is composed of $j+1$ four-cycles through $\Omega$, each with edges $s,t,s,t$, so its sign is $(-1)^{j+1}$ (Section S3) and its weight in $\Phi(i)$ is $i^{4+2j}(-1)^{j+1}=-1$ times its probability. Since $\Phi(z)=-\frac{z^4}{16}\sum_j(-\frac{3z^2}{16})^j$, the signed returns that do pass between two of the ten cancel at every length. Hence $\mathsf s=-\Phi(i)$ is the probability of a first return that never passes between two of the ten; \texttt{CHECK.py} (Part 5) counts these returns up to $200$ steps.
+\end{remark}
+
+The constraint solver of Section S9 receives the divisor in the form $5-z^2$ with $z=4u_3$; at $z=\pm1$ this form
+gives $4$, the number of transitions from an arc.
+
+\begin{remark}[Second expressions]\label{s6:second}
+Every factor of (\ref{s6:eq:pi}) other than $H$ has a second expression, computed by \texttt{CHECK.py} (Part 5). The shares $\mathsf s_d$ are ratios of two motions of the largest eigenvalue of $B$ (above). The events are probabilities of the walk: $\mathsf s/[6(1-\mathsf s)]$, the returns of Remark~\ref{s6:sprob} repeated, for each own arc; $f$, two walks from the ten on the same one of the ten after one step (Definition~\ref{s6:f}); $1-f/(\sum_Sw_S)^2=\frac9{10}$, two such walks both on the ten and on different ones; and $(\frac25)^2=(\frac35)^2-\frac15$ at $d=0$, an equality that holds for five edges only, $(m-2)^2-m=4$. The factor $1/(1-\delta)$ is the first entry of the inverse of $\bigl(\begin{smallmatrix}1&b\\b&1+M+\mathcal N\end{smallmatrix}\bigr)$ with $b^2=\nu H$, so that $1/g_2=(M/M_h)\,[1/f-H/(N(1+M+\mathcal N))]$. $W=\sum_n(nf_n/N)H^{n/2}$ is summed over the counted returns. And $\ell$ is the expectation, over one return, of the sum of the logarithms of the factors that its transitions carry: the mean of a sum over a return is $N$ times its stationary mean, so the $N$ steps and the mean over the $320$ transitions of Definition~\ref{s6:ell} are one expectation.
+\end{remark}
+
+\subsection{Statement (iii)}
+
+\begin{definition}[Candidate pairs and consistency: statement (iii)]\label{s6:iii}
+The candidate pairs are the $25$ pairs $(n',n)$ with $n'\in\{1,\dots,5\}$, a number of equivalent edges at a vertex,
+and $n\in\{1,3,6,8,10\}$, the numbers of equivalent states that the solution offers: $n=1$, a single state; $n=3$, the
+rotations $\gamma_a\gamma_b$ with $a,b\in C$; $n=6$, the rotations $\gamma_s\gamma_t$ with $s,t\neq h$, which leave
+$\gamma_h$ unchanged; $n=8$, the eight mixings of $R_3$ that act within $C$; $n=10$, the vertices at distance two from
+$\Omega$. We
+require, as an instance of A1, that the probability $\mathsf a(n'_d)^2/n_d$ of statement (ii) equal its expression in
+the walk of one system, the two expressions describing one quantity:
+\begin{equation}\label{s6:eq:iii}
+ \frac{\mathsf a(n'_2)^2}{n_2}=f,\qquad\frac{\mathsf a(n'_3)^2}{n_3}=\frac{\mathsf s}{6(1-\mathsf s)},\qquad
+ (n'_2,n_2),\ (n'_3,n_3)\ \text{candidate pairs}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Statement (iii)]\label{s6:iiival}
+Exactly one candidate pair satisfies each equality in (\ref{s6:eq:iii}): $(n'_2,n_2)=(5,10)$ and $(n'_3,n_3)=(3,8)$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{s6:fval} and~\ref{s6:sval} the right-hand sides are $\frac9{250}$ and $\frac1{72}$, both positive,
+so $\mathsf a(n')\neq0$, that is $n'\neq2$, and $n=\frac{250}9\mathsf a(n')^2$, respectively $n=72\,\mathsf a(n')^2$:
+\[
+\begin{array}{lccccc}
+\toprule
+n' & 1 & 2 & 3 & 4 & 5\\
+\midrule
+\mathsf a(n')^2 & 1 & 0 & \frac19 & \frac14 & \frac9{25}\\[2pt]
+\frac{250}9\mathsf a(n')^2 & \frac{250}9 & \text{--} & \frac{250}{81} & \frac{125}{18} & 10\\[2pt]
+72\,\mathsf a(n')^2 & 72 & \text{--} & 8 & 18 & \frac{648}{25}\\
+\bottomrule
+\end{array}
+\]
+Of these values only $10$ in the first row and $8$ in the second lie in $\{1,3,6,8,10\}$.
+\end{proof}
+
+At $d=2$ the two systems are thus in the same one of the ten vertices at distance two from $\Omega$, each keeping its
+state with $\frac35$ at a vertex of five edges; at $d=3$ they are in the same one of eight states, each keeping its state
+with $\frac13$ among the three edges of $C$. In each of the two sectors the other $24$ candidate pairs fail.
+
+\subsection{The constraints behind the factors}\label{s6:constraints}
+
+The factors of (\ref{s6:eq:pi}) are solutions of constraints that the two rules place on two systems. This subsection states the constraints and solves them; Table~\ref{s6:tab} lists them.
+
+\begin{lemma}[The walk from transition to transition]\label{s6:P}
+Let $\mathrm e$ denote the six own arcs and $\mathrm k$ the $74$ other arcs. Then $B_{\mathrm{ee}}^2=0$ and
+\[
+ \det(I-uB)=\det\mathcal S_h(u),\qquad\mathcal S_h(u)=I-uB_{\mathrm{kk}}-u^2B_{\mathrm{ke}}B_{\mathrm{ek}}-u^3B_{\mathrm{ke}}B_{\mathrm{ee}}B_{\mathrm{ek}} .
+\]
+At $u=\frac14$ the matrix $I-\mathcal S_h$ is doubly stochastic on the $74$ arcs. The walk from one of the $M$ transitions to the next, the passage through the own arcs included, has a doubly stochastic matrix $\mathsf P$ with the simple eigenvalue $1$. Its stationary distribution is uniform; a transition lasts $320/M$ steps on average; and between two recurrences of a transition the walk passes every other transition once on average, so that the mean recurrence time is $M$.
+\end{lemma}
+
+\begin{proof}
+From an arc into $\Omega$ the walk reaches the own arc $(\bar h,h)$ along $h$, and from there it leaves the own arcs, so $B_{\mathrm{ee}}^2=0$, $(I-uB_{\mathrm{ee}})^{-1}=I+uB_{\mathrm{ee}}$ and $\det(I-uB_{\mathrm{ee}})=1$; $\mathcal S_h$ is the Schur complement of the block $\mathrm e$ in $I-uB$. At $u=\frac14$ the entries of $I-\mathcal S_h$ are the probabilities that the walk, started on an arc of $\mathrm k$, is next on a given arc of $\mathrm k$: its columns sum to one because the walk leaves the own arcs with certainty, and its rows because the reversed walk has the same property, every row of $B$ summing to four as well. Each arc of $\mathrm k$ has four transitions of probability $\frac14$, so the uniform distribution on the $M=74\times4$ transitions is stationary for $\mathsf P$, and $\mathsf P$ is irreducible and aperiodic with the walk (Lemma~\ref{s4:irreducible}). In the stationary walk $M$ of the $320$ transitions do not start from an own arc (Lemma~\ref{s6:uniform}), which gives the mean duration. For an irreducible chain with stationary distribution $\pi$ the mean number of visits to $b$ between two visits to $a$ is $\pi_b/\pi_a$, here $1$.
+\end{proof}
+
+\begin{proposition}[One detection and two]\label{s6:poles}
+Let a source of strength $j$ on a transition multiply its weight in $\mathsf P$ by $\e^{\,j}$, and let $G(z)=(I-z\mathsf P)^{-1}$.
+\textup{(a)} For a source on a set $T$ of transitions the largest eigenvalue $\lambda(j)$ of $\mathsf P$ has $d\log\lambda/dj=|T|/M$ at $j=0$, and between two sources in the same uniform state $X_T=|T|^{-1/2}\sum_{a\in T}\epsilon_a$,
+\[
+ X_T^{\mathsf T}G(z)X_T=\frac{|T|/M}{1-z}+O(1)\qquad(z\to1).
+\]
+\textup{(b)} For sources $j_a$, $j_b$ on two different transitions $a$, $b$,
+\[
+ \partial_{j_a}\partial_{j_b}\bigl[-\log\det(I-z\mathsf P)\bigr]_{j=0}=G_{ab}G_{ba}=\frac{M^{-2}}{(1-z)^2}+O\bigl((1-z)^{-1}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The left and the right eigenvector of $\mathsf P$ for the eigenvalue $1$ are uniform (Lemma~\ref{s6:P}), so $d\lambda/dj=\mathbf 1^{\mathsf T}\mathsf P_T\mathbf 1/\mathbf 1^{\mathsf T}\mathbf 1=|T|/M$, with $\mathsf P_T$ the columns of $\mathsf P$ in $T$, and the residue of $G$ at $z=1$ is $\mathbf 1\mathbf 1^{\mathsf T}/M$, which gives (a). For (b) let $E_a$ be the diagonal matrix unit of the transition $a$; the derivative of $-\log\det(I-z\mathsf P\e^{\sum_cj_cE_c})$ with respect to $j_a$ is $\Tr[(I-z\mathsf P\e^{\sum_cj_cE_c})^{-1}z\mathsf PE_a\e^{j_a}]$, and its derivative with respect to $j_b$ at $j=0$, $b\ne a$, is $\Tr[Gz\mathsf PE_bGz\mathsf PE_a]=(G-I)_{ab}(G-I)_{ba}=G_{ab}G_{ba}$, since $Gz\mathsf P=G-I$.
+\end{proof}
+
+By the hypothesis a detection of a system is made by the system itself or by the other. If the two are one event, in one state, it lies on a set $T$ of transitions with the coefficient $|T|/M$ of (a); $T$ is the set of the transitions on which the frames of the two systems cannot be told apart, the invariant ones of Proposition~\ref{s6:i}: $\mathsf s_3=1$, $\mathsf s_2=M_h/M$. If they are two events, they lie on one transition of each system, with the coefficient $M^{-2}$ of (b): $\mathsf s_1=M^{-2}$. These are the shares of Definition~\ref{s6:pi}.
+
+For two events the share is $M^{-2}$ in the sector whose $R_d$ acts on the marked edge $h$, $d=1$, where $\mu\ne0$ (Section S8), and $1$ in the sector with no marked edge, $d=0$, where $\mu=0$ (Section~\ref{s6:side}).
+
+\begin{proposition}[The role map of a frame]\label{s6:thetaD}
+For a frame $D$ let $\gamma_D$ be the product of the $\gamma_t$, $t\in D$, and $\Theta_D=\gamma_D\Theta$. Then
+\[
+ \Theta_D^2=-(-1)^{d(d-1)/2}\,I:\qquad -I\ \ (d=0,1),\qquad +I\ \ (d=2,3).
+\]
+$\Theta_D$ is the role map that the pair state $(\gamma_D\otimes I)\Omega$ defines as $\Omega$ defines $\Theta$, $\langle\Theta_Dw|v\rangle=2\,\langle(\gamma_D\otimes I)\Omega|v\otimes w\rangle$, and this pair state is antisymmetric under the exchange of the two parties for $d=0,1$ and symmetric for $d=2,3$. For $d=0,1$, $\langle\Theta_Dv|v\rangle=0$ for every $v$; for $d=2,3$, $|\langle\Theta_Dv|v\rangle|$ takes every value in $[0,1]$.
+\end{proposition}
+
+\begin{proof}
+Every $\gamma_s$ commutes with $\Theta$ (Section S2), so $\Theta_D^2=\gamma_D^2\Theta^2=-\gamma_D^2$, and reversing the $d$ factors of $\gamma_D$ takes $d(d-1)/2$ exchanges, each with the sign $-1$: $\gamma_D^2=(-1)^{d(d-1)/2}I$. With $\langle\Theta w|v\rangle=2\langle\Omega|v\otimes w\rangle$ (Section S2, $n=4$) and $\gamma_D$ unitary, $2\langle(\gamma_D\otimes I)\Omega|v\otimes w\rangle=\langle\Theta w|\gamma_D^\dagger v\rangle=\langle\gamma_D\Theta w|v\rangle$. Writing $\Theta_Dw=K_D\bar w$ with $K_D$ unitary, $\Theta_D^2=K_D\bar K_D=\pm I$ is $K_D^{\mathsf T}=\pm K_D$; the pair state has the coefficient matrix $\frac12K_D$ (Proposition~\ref{s2:form}), and $\langle\Theta_Dv|v\rangle=v^{\mathsf T}K_D^\dagger v$ vanishes identically for an antisymmetric $K_D$, while for a symmetric unitary $K_D$ it has modulus one on some $v$ and, being a nonzero quadratic form in at least two variables, vanishes on another (Proposition~\ref{s2:theta}).
+\end{proof}
+
+This is the dichotomy of statement (ii) (Definition~\ref{s6:ii}), obtained as equation (2) of the main text was: where $\Theta_D^2=+I$ a system detects itself, its detection by itself and by the other are not distinguished (A1), and there is one event; where $\Theta_D^2=-I$ no state detects itself, and the two detections are two events in different states. The two criteria agree: $\Theta_D^2=+I$ exactly for the frames with invariant transitions, $d=2,3$.
+
+\begin{remark}[The third factor]\label{s6:norms}
+For $d=3$ the detection lies on all $M$ transitions, and $\mathsf c_3=1$.
+\textup{(a)} $d=2$. The detection lies on a transition along $h$. Between two recurrences of this transition the walk passes each of the $M$ transitions once on average (Lemma~\ref{s6:P}) and repeats its returns, with the norm $1+M+\mathcal N$; the comparison returned to this history, one step out and back, is $\nu H$. The transition and its history between two recurrences have the matrix $\bigl(\begin{smallmatrix}1&b\\b&1+M+\mathcal N\end{smallmatrix}\bigr)$, $b^2=\nu H$, and $\mathsf c_2=1/(1-\delta)$ is the first entry of its inverse (Remark~\ref{s6:second}): the history is eliminated as the own arcs are in Lemma~\ref{s6:P}.
+\textup{(b)} $d=1$. A detection at one step lies at one of the $n$ steps of a first return; the return that holds a step taken at random has $n$ steps with probability $nf_n/N$, and each of its steps carries $\sqrt H$: $\mathsf c_1=W$.
+\textup{(c)} $H$. The sign of $c$ is a label (A2), so the two orientations $c=\pm i$ enter alike. One of the ten vertices at distance two, $\{a,b\}$, is held for the separation $\tau_{ab}$; a source of rate $\nu$, with the weight $\frac14$ of a step, thins it by $\e^{-\nu\tau/4}$ in one orientation and enhances it by $\e^{\nu\tau/4}$ in the other. With the normalized distributions $p_\pm(\tau)\propto\e^{\mp\nu\tau/4}$ over the ten separations, $H=[\sum_\tau\sqrt{p_+p_-}\,]^3$, the overlap of the two orientations once for each edge of $C$; it does not change when the orientations are exchanged.
+\textup{(d)} $d=0$. A system is one walk, and along one walk the logarithm of the product of the factors that its steps carry grows almost surely at its stationary mean per step: this is $\ell/N$ of Definition~\ref{s6:ell}, and $\ell$ is the expectation over one return of Remark~\ref{s6:second}. The mean of $(\frac25)^{3n}$ over the first returns, $F((\frac25)^3)$, which is the value along no one walk, would give $g_0=1.3\times10^{-12}$.
+\end{remark}
+
+\begin{remark}[The quantities of the walk: conditions and solutions]\label{s6:reasons}
+\textup{(a)} $\nu$. The zero of $1-(1+f)F(z)$ lies at $\log z=-f/F'(1)+O(f^2)$; $\nu=f/N$ is its displacement per step to first order in $f$.
+\textup{(b)} The positions. $\gamma_k\gamma_a\gamma_b\gamma_c=\pm\gamma_h$, because the product of the five is $I$, and $c^4=1$: the four edges other than $h$ stand at $0,1,2,3$ and $h$ at $x=3+N$. The ten separations then add up to $5N=80$, and $x=-1/\Phi(1)$ (Remark~\ref{s6:more}).
+\textup{(c)} $H$. For every positive diagonal $D$ the change of names $B\mapsto DBD^{-1}$ (Section S1) preserves the zero and every probability and maps the right and the left eigenvector by $r\mapsto Dr$, $l\mapsto lD^{-1}$, so that each $l_ar_a$ is invariant. With $r_\tau^2=\e^{-\nu\tau/4}$ on a vertex held for $\tau$ steps, $l_\tau r_\tau=1$ gives $l_\tau^2=\e^{\nu\tau/4}$, and $H=[\,l\cdot r/(|l|\,|r|)\,]^3$, one factor for each edge of $C$.
+\textup{(d)} $\mathcal N$. For a first return of $n$ steps and sign $\varsigma$ let $Y=\varsigma(i\sqrt H/4)^n$; with the factor $c^2=-1$ for each repetition, $\sum_{j\ge1}(-Y)^j=-Y/(1+Y)$, and $\mathcal N=-\frac45\sum Y/(1+Y)$ over the first returns, which is Definition~\ref{s6:N}.
+\textup{(e)} $\delta$. The mean recurrence time of a transition is $M$ (Lemma~\ref{s6:P}); $1/(1-\delta)$ is the first entry of the inverse of $\bigl(\begin{smallmatrix}1&b\\b&1+M+\mathcal N\end{smallmatrix}\bigr)$, $b^2=\nu H$ (Remark~\ref{s6:norms}).
+\textup{(f)} $W$ and $\ell$. $W=zF'(z)/N$ at $z=\sqrt H$; $\ell=3N\bar v$, with $\bar v$ the mean over the $320$ transitions of $\log\frac25$, to which $\log(5M_k/M)$ is added on the $M_h$ transitions along $h$.
+\end{remark}
+
+\begin{remark}[The positions and the weight of an edge, in more than one expression]\label{s6:more}
+\textup{(a)} The positions $0,1,2,3$ of Definition~\ref{s6:x} are the four places of the frame factor on a step, the exponents $d$ of $c^{\,d}$ in equation (9) of the main text, a quarter turn apart; the fifth position is the same place one return later. It has three expressions: $x=3+N$; $x=1/|\Phi(1)|$, the signed first return at the real places (Proposition~\ref{s6:sval}); and the value for which the ten separations have the mean $N/2$ (Proposition~\ref{s6:xval}). All three are $19$, and the first and the third agree for $N=16$ only, since $4(3+N)+4=5N$. \textup{(b)} The factor $5M_k/M$ of Definition~\ref{s6:ell} is $1-1/M$: the own arc at the other end of $h$ has no transition along $h$ and one along every other edge, so that $M_h=M_k+1$ and $M=5M_k+1$. For $m$ edges, $mM_k/M=1-1/M$ in the same way (counted for $m=3,5,7,9$ by \texttt{CHECK.py}): the weight of an edge other than $h$, relative to that of one of $m$ equivalent edges, is the probability that a transition of the system is not a given one, the share $1/M$ of Proposition~\ref{s6:poles} that stands for each system at $d=1$. \textup{(c)} With Remark~\ref{s6:second} every quantity of equation (13) of the main text other than the ten separations themselves is thus given in two ways that agree; by A1 two expressions of one quantity are one, and this is what the description needs of its definitions (Section S1, `Complete descriptions').
+\end{remark}
+
+\begin{table}[h]
+\centering\small
+\caption{The unknowns of two systems, their constraints and their solutions.}\label{s6:tab}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.42\textwidth}p{0.3\textwidth}@{}}
+\toprule
+Unknown & Constraint & Solution\\
+\midrule
+transitions of a detection & a transformation that leaves an edge unchanged changes no probability on it (A1) & all $M$; the $M_h$ along $h$; none (Proposition~\ref{s6:i})\\
+one event or two & the role map of the frame, $\Theta_D=\gamma_D\Theta$ (A2); what is not distinguished is one (A1) & $\Theta_D^2=+I$, one, $d=2,3$; $\Theta_D^2=-I$, two, $d=0,1$ (Proposition~\ref{s6:thetaD})\\
+share $\mathsf s_d$ & stationarity of the walk on the transitions (A1): pole of its law for one event, double pole for two & $|T|/M$: $1$, $M_h/M$; $M^{-2}$ (Proposition~\ref{s6:poles})\\
+states of the event & $n$ equivalent states enter alike (A2); the amplitude kept at a vertex, equation (5) & $\mathcal T=\frac{\mathsf a}nI_n$; $\Pi_+=P$, $\Pi_-=I-P$ (Lemma~\ref{s6:Pilemma})\\
+pair $(n',n)$ & one event has one probability (A1) & $(5,10)$, $(3,8)$ (Proposition~\ref{s6:iiival})\\
+third factor $\mathsf c_d$ & the recurrences of the transition of the detection (Lemma~\ref{s6:P}); the two orientations enter alike (A2) & $1$, $1/(1-\delta)$, $W$ (Remark~\ref{s6:norms})\\
+$d=0$ & one walk has one rate (the ergodic theorem) & $\e^{2\ell}$ (Remark~\ref{s6:norms})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The exponent and the four couplings}
+
+\begin{definition}[Marked edges on which the two systems meet; the coupling]\label{s6:g}
+Let $D=\emptyset,\{h\},\{h,k\},C$ for $d=0,1,2,3$, let $V_d$ be the smallest subspace of $\mathbb C^5$ that contains
+$\varepsilon_t$ for every $t\in D$ and is invariant under $R_d$, the span of $D$ under $R_d$, and let $m_d=\dim V_d$, the
+number of marked edges on which the two systems meet. Each contributes the factor $c^2=-1$ of equation (8). We define
+the coupling $g_d>0$ by $\pi_d=g_d$ if $(c^2)^{m_d}=1$ and $\pi_d=g_d^{\,2}$ if $(c^2)^{m_d}=-1$: for an odd number the
+probability is the square of the amplitude that enters the law.
+\end{definition}
+
+\begin{lemma}\label{s6:m}
+$m_0=0$, $m_1=2$, $m_2=2$ and $m_3=3$. Hence $\pi_d=g_d$ for $d\le2$ and $\pi_3=g_3^{\,2}$.
+\end{lemma}
+
+\begin{proof}
+$V_0=\{0\}$. Every element of $R_1$, $R_2$ and $R_3$ maps $V_{hk}$ and $V_C$ into themselves (Lemma~\ref{s6:bases}), so
+$V_1\subseteq V_{hk}$, $V_2=V_{hk}$ and $V_3=V_C$. $V_1$ contains $\varepsilon_h$ and
+$(E_{kh}-E_{hk})\varepsilon_h=\varepsilon_k$, since the elements of $R_1$ take $h$ to $k$; so $V_1=V_{hk}$.
+\end{proof}
+
+\begin{proposition}[The four couplings]\label{s6:thm}
+For either solution $x$ of Proposition~\ref{s6:xval},
+\begin{equation}\label{s6:eq:four}
+ g_3^{\,2}=\bigl(\tfrac13\bigr)^2\tfrac18,\quad\;
+ g_2=\frac{M_h}M\bigl(\tfrac35\bigr)^2\tfrac1{10}\,\frac1{1-\delta},\quad\;
+ g_1=\frac1{M^2}\,\bigl(1-\tfrac1{10}\bigr)\,W,\quad\;
+ g_0=\Bigl[\bigl(\tfrac25\bigr)^{3N}\bigl(5M_k/M\bigr)^{3NM_h/320}\Bigr]^2,
+\end{equation}
+which is equation (10) of the main text; here $5M_k/M=\frac{295}{296}$ and $3NM_h/320=9$ (Proposition~\ref{s6:ellval}). To fifteen significant digits
+\begin{gather*}
+ H=0.999971049329686,\qquad\mathcal N=0.0770830922403069,\qquad\delta=7.57357261479912\times10^{-6},\\
+ 1/(1-\delta)=1.00000757362997,\qquad W=0.999627356150369,\\
+ g_3=72^{-1/2}=0.117851130197758,\qquad g_2^{-1}=137.035999177086,\\
+ g_1=1.02682685871911\times10^{-5},\qquad g_0=5.90615249377146\times10^{-39}.
+\end{gather*}
+In particular $g_3>g_2>g_1>g_0$: the more of its own return the interaction involves (Definition~\ref{s6:pi}), the
+smaller the coupling.
+\end{proposition}
+
+\begin{proof}
+$d=3$: $e_3=+$, $\mathsf s_3=1$, $(n'_3,n_3)=(3,8)$, $\mathsf a=\frac13$ and $\mathsf c_3=1$ give
+$\pi_3=(\frac13)^2\frac18$, and $m_3=3$ gives $\pi_3=g_3^{\,2}$. $d=2$: $e_2=+$, $\mathsf s_2=M_h/M$, $(n'_2,n_2)=(5,10)$,
+$\mathsf a=\frac35$, $\mathsf c_2=1/(1-\delta)$ and $m_2=2$. $d=1$: $e_1=-$, $\mathsf s_1=1/M^2$, $(n'_1,n_1)=(1,10)$,
+$\mathsf a=1$, the trace $\frac9{10}$, $\mathsf c_1=W$ and $m_1=2$. $d=0$: $\pi_0=\e^{2\ell}$,
+Proposition~\ref{s6:ellval} and $m_0=0$. The two solutions $x$ give the same separations, hence the same $H$,
+$\mathcal N$, $\delta$, $W$ and couplings. All expressions are finite closed forms except $\mathcal N$, for which
+$\mathcal N_1=0.0769181091542351$, $\mathcal N_2=1.64025051394\times10^{-4}$, $\mathcal N_3=9.54207493\times10^{-7}$
+and, by (\ref{s6:eq:tail}), $0<\mathcal N-\sum_{j\le8}\mathcal N_j<256^{-8}/10<6\times10^{-21}$. The evaluation to fifty
+significant digits by the program CHECK.py gives the values stated; the truncation changes none of the digits shown.
+\end{proof}
+
+\begin{corollary}[Labels]\label{s6:labels}
+The four couplings are the same for each of the forty choices of $h$, of $k\neq h$ and of the sign of $c$.
+\end{corollary}
+
+\begin{proof}
+$N$, $F$, $\Phi$ and $f$ are defined without reference to $h$ and $k$, and $M=296$, $M_h=60$ and $M_s=59$ for $s\neq h$
+hold for every $h$ (Section S4): a permutation of the edge labels is an automorphism of the graph that fixes $\Omega$ and
+maps the own arcs for $h$ onto those for its image. The proofs of Proposition~\ref{s6:i} and Lemma~\ref{s6:m} use only
+the split $\{h,k\}\,|\,C$, and the separations do not depend on which edge stands at which position. Replacing $c$ by
+$-c$ replaces each $u_d$ by its complex conjugate (equation (9) of the main text), hence $i$ by $-i$ in $z_j$ and in
+$\mathsf s=-\Phi(i)$, which changes neither $\mathcal N$ nor $\mathsf s$ (Propositions~\ref{s6:Nval} and~\ref{s6:sval}).
+\end{proof}
+
+The numerical solution of Section S9, which solves the constraints anew for each of the forty choices of $h$, of $k$ and
+of the sign of $c$, gives the same four couplings.
+
+\subsection{The four sectors side by side}\label{s6:side}
+
+Equation (12) of the main text and the case $d=0$ are one expression. Let $\mathsf t_d$ be the fraction of the $M$ transitions on which one detection lies, so that $\mathsf s_d=\mathsf t_d$ for one event and $\mathsf s_d=\mathsf t_d^{\,2}$ for two, one detection for each system. Then, for $d=0,1,2,3$,
+\begin{equation}\label{s6:eq:one}
+ \pi_d=\mathsf s_d\,\Tr\bigl(\Pi\,\mathcal T_d\otimes\mathcal T_d\bigr)\,\mathsf c_d,\qquad\mathcal T_d=\frac{\mathsf a_d}{n_d}\,I_{n_d},\qquad g_d=\pi_d^{\,1/k_d},
+\end{equation}
+with $\Pi=\Pi_{e_d}$ for $n_d>1$; on one state the exchange $P$ is the identity, the same state and different states are not two cases, and $\Pi=\Pi_++\Pi_-=I$ (Definition~\ref{s6:Pi}(b)); $k_d=2$ if the two systems meet on an odd number of marked edges and $k_d=1$ otherwise (Definition~\ref{s6:g}). For $d=0$ this is $\pi_0=\mathsf a_0^2=\e^{2\ell}$ with $\mathsf a_0=\e^\ell$, the amplitude with which the frame passes through one return, transmitted with $\frac25$ at every vertex (Definition~\ref{s6:ell}). Table~\ref{s6:four} lists the entries of (\ref{s6:eq:one}) for the four frames; every entry is obtained above, and \texttt{CHECK.py} computes the four couplings by one function of the frame $D$ whose lines are the rows of the table.
+
+\begin{table}[h]
+\centering\small
+\caption{The four sectors side by side.}\label{s6:four}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+ & $d=0$, $D=\emptyset$ & $d=1$, $D=\{h\}$ & $d=2$, $D=\{h,k\}$ & $d=3$, $D=C$\\
+\midrule
+transformations $R_d$ & the ten rotations $\gamma_s\gamma_t$ & the three mixings that change $h$ & the one that leaves $h$ and changes $k$, $\hat Q$ & the eight that leave $h$ and $k$\\
+transitions left invariant, of $M$ & none & none & the $M_h$ along $h$ & all\\
+$\Theta_D^2$; events & $-I$; two & $-I$; two & $+I$; one & $+I$; one\\
+response at rest (Section S8) & $1/r$ & contact, $\mu\ne0$ & $1/r$ & $1/r$\\
+transitions of one detection, $\mathsf t_d$ & every one: $1$ & one: $1/M$ & those along $h$: $M_h/M$ & all: $1$\\
+amplitude of each system, $\mathsf a_d$ & $\frac25$ transmitted at every vertex of a return: $\e^\ell$ & kept on one edge: $1$ & kept among five: $\frac35$ & kept among three: $\frac13$\\
+states; trace over $\mathsf a_d^2$ & one; $1$ & different ones of ten; $\frac9{10}$ & the same one of ten; $\frac1{10}$ & the same one of eight; $\frac18$\\
+what recurs; $\mathsf c_d$ & every step, in $\mathsf a_0$; $1$ & one step of a return; $W$ & a transition along $h$; $1/(1-\delta)$ & nothing; $1$\\
+marked edges on which the two meet; $k_d$ & $0$; $1$ & $2$; $1$ & $2$; $1$ & $3$; $2$\\
+$\pi_d$ & $\e^{2\ell}$ & $M^{-2}\cdot\frac9{10}\cdot W$ & $\frac{M_h}M\cdot\frac9{250}\cdot\frac1{1-\delta}$ & $\frac19\cdot\frac18$\\
+$g_d$ & $5.906\times10^{-39}$ & $1.0268\times10^{-5}$ & $1/137.036$ & $0.11785$\\
+\bottomrule
+\end{tabular}
+\end{table}

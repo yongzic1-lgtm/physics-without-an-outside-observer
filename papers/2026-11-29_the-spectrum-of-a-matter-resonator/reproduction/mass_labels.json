@@ -1,0 +1,599 @@
+{
+  "register": {
+    "C B_c(2S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[B_c(2S)]"
+    },
+    "C K59": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ucc;\\ C]"
+    },
+    "C K60": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[scc;\\ a]"
+    },
+    "C K61": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[scc;\\ C]"
+    },
+    "C K62": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ccc;\\ C]"
+    },
+    "C K70": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ssb;\\ C]"
+    },
+    "C K71": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ubb;\\ a]"
+    },
+    "C K72": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ubb;\\ C]"
+    },
+    "C K73": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[sbb;\\ a]"
+    },
+    "C K74": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[sbb;\\ C]"
+    },
+    "C K75": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[bbb;\\ C]"
+    },
+    "C K76": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ucb;\\ o]"
+    },
+    "C K77": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ucb;\\ a]"
+    },
+    "C K78": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ucb;\\ C]"
+    },
+    "C K79": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[scb;\\ o]"
+    },
+    "C K80": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[scb;\\ a]"
+    },
+    "C K81": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[scb;\\ C]"
+    },
+    "C K82": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ccb;\\ a]"
+    },
+    "C K83": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[ccb;\\ C]"
+    },
+    "C K84": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[cbb;\\ a]"
+    },
+    "C K85": {
+      "kind": "three-end baryon forecast",
+      "quantity": "m[cbb;\\ C]"
+    },
+    "C Upsilon(2S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\Upsilon(2S)]"
+    },
+    "C Upsilon(3S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\Upsilon(3S)]"
+    },
+    "C chi_b0(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b0}(1P)]"
+    },
+    "C chi_b0(2P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b0}(2P)]"
+    },
+    "C chi_b1(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b1}(1P)]"
+    },
+    "C chi_b1(2P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b1}(2P)]"
+    },
+    "C chi_b1(3P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b1}(3P)]"
+    },
+    "C chi_b2(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b2}(1P)]"
+    },
+    "C chi_b2(2P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b2}(2P)]"
+    },
+    "C chi_b2(3P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{b2}(3P)]"
+    },
+    "C chi_c0(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{c0}(1P)]"
+    },
+    "C chi_c1(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{c1}(1P)]"
+    },
+    "C chi_c2(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\chi_{c2}(1P)]"
+    },
+    "C eta_b(2S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\eta_b(2S)]"
+    },
+    "C eta_c(2S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\eta_c(2S)]"
+    },
+    "C h_b(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[h_b(1P)]"
+    },
+    "C h_b(2P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[h_b(2P)]"
+    },
+    "C h_c(1P)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[h_c(1P)]"
+    },
+    "C psi(2S)": {
+      "kind": "excited heavy-pair mass",
+      "quantity": "m[\\psi(2S)]"
+    },
+    "G001": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\pi^0]"
+    },
+    "G002": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\pi^\\pm]"
+    },
+    "G003": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\rho\\ (\\mathrm{pole})]"
+    },
+    "G005": {
+      "kind": "meson rest energy",
+      "quantity": "m[K^\\pm]"
+    },
+    "G006": {
+      "kind": "meson rest energy",
+      "quantity": "m[K^{*\\pm}]"
+    },
+    "G007": {
+      "kind": "meson rest energy",
+      "quantity": "m[D^0]"
+    },
+    "G008": {
+      "kind": "meson rest energy",
+      "quantity": "m[D^{*0}]"
+    },
+    "G009": {
+      "kind": "meson rest energy",
+      "quantity": "m[B^\\pm]"
+    },
+    "G010": {
+      "kind": "meson rest energy",
+      "quantity": "m[B^*]"
+    },
+    "G011": {
+      "kind": "meson rest energy",
+      "quantity": "m[K^0]"
+    },
+    "G012": {
+      "kind": "meson rest energy",
+      "quantity": "m[K^{*0}]"
+    },
+    "G013": {
+      "kind": "meson rest energy",
+      "quantity": "m[D^\\pm]"
+    },
+    "G015": {
+      "kind": "meson rest energy",
+      "quantity": "m[B^0]"
+    },
+    "G016": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\eta]"
+    },
+    "G017": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\phi]"
+    },
+    "G018": {
+      "kind": "meson rest energy",
+      "quantity": "m[D_s]"
+    },
+    "G019": {
+      "kind": "meson rest energy",
+      "quantity": "m[D_s^*]"
+    },
+    "G020": {
+      "kind": "meson rest energy",
+      "quantity": "m[B_s]"
+    },
+    "G021": {
+      "kind": "meson rest energy",
+      "quantity": "m[B_s^*]"
+    },
+    "G022": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\eta_c]"
+    },
+    "G024": {
+      "kind": "meson rest energy",
+      "quantity": "m[B_c]"
+    },
+    "G025": {
+      "kind": "meson rest energy",
+      "quantity": "m[B_c^*]"
+    },
+    "G026": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\eta_b]"
+    },
+    "G028": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Delta]"
+    },
+    "G029": {
+      "kind": "baryon rest energy",
+      "quantity": "m[p]"
+    },
+    "G030": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma^+]"
+    },
+    "G031": {
+      "kind": "baryon rest energy",
+      "quantity": "m[n]"
+    },
+    "G032": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma^*]"
+    },
+    "G033": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma^0]"
+    },
+    "G034": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Lambda]"
+    },
+    "G035": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma_c^*]"
+    },
+    "G036": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma_c]"
+    },
+    "G037": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Lambda_c]"
+    },
+    "G038": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma_b^*]"
+    },
+    "G039": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma_b]"
+    },
+    "G040": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Lambda_b]"
+    },
+    "G041": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi^*]"
+    },
+    "G042": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi^0]"
+    },
+    "G043": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_c^*]"
+    },
+    "G044": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_c']"
+    },
+    "G045": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_c]"
+    },
+    "G046": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_b^*]"
+    },
+    "G047": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_b']"
+    },
+    "G048": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_b]"
+    },
+    "G049": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi_{cc}^{++}]"
+    },
+    "G050": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Sigma^-]"
+    },
+    "G051": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Xi^-]"
+    },
+    "G052": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Omega^-]"
+    },
+    "G053": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Omega_c^*]"
+    },
+    "G054": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Omega_c]"
+    },
+    "G055": {
+      "kind": "baryon rest energy",
+      "quantity": "m[\\Omega_b]"
+    },
+    "G056": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\omega]"
+    },
+    "G057": {
+      "kind": "meson rest energy",
+      "quantity": "m[\\eta']"
+    },
+    "G058": {
+      "kind": "hadron mass difference",
+      "quantity": "m_\\Delta-\\overline m_N"
+    },
+    "G059": {
+      "kind": "hadron mass difference",
+      "quantity": "m_{\\Sigma^*}-\\overline m_\\Sigma"
+    },
+    "G060": {
+      "kind": "hadron mass difference",
+      "quantity": "m_{\\Xi^*}-\\overline m_\\Xi"
+    },
+    "G061": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\rho\\ (\\mathrm{pole})]-m[\\pi^0]"
+    },
+    "G062": {
+      "kind": "hadron mass difference",
+      "quantity": "m[K^{*\\pm}]-m[K^\\pm]"
+    },
+    "G063": {
+      "kind": "hadron mass difference",
+      "quantity": "m[K^{*0}]-m[K^0]"
+    },
+    "G064": {
+      "kind": "hadron mass difference",
+      "quantity": "m[D^{*0}]-m[D^0]"
+    },
+    "G066": {
+      "kind": "hadron mass difference",
+      "quantity": "m[D_s^*]-m[D_s]"
+    },
+    "G067": {
+      "kind": "hadron mass difference",
+      "quantity": "m[B^*]-m[B^\\pm]"
+    },
+    "G068": {
+      "kind": "hadron mass difference",
+      "quantity": "m[B_s^*]-m[B_s]"
+    },
+    "G071": {
+      "kind": "hadron mass difference",
+      "quantity": "m[B_c^*]-m[B_c]"
+    },
+    "G072": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Sigma_c^*]-m[\\Sigma_c]"
+    },
+    "G073": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Sigma_b^*]-m[\\Sigma_b]"
+    },
+    "G074": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Xi_c^*]-m[\\Xi_c']"
+    },
+    "G075": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Xi_b^*]-m[\\Xi_b']"
+    },
+    "G076": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Omega_c^*]-m[\\Omega_c]"
+    },
+    "G078": {
+      "kind": "hadron mass difference",
+      "quantity": "m[n]-m[p]"
+    },
+    "G079": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Sigma^0]-m[\\Sigma^+]"
+    },
+    "G080": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Sigma^-]-m[\\Sigma^0]"
+    },
+    "G081": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Sigma^-]-m[\\Sigma^+]"
+    },
+    "G082": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\Xi^-]-m[\\Xi^0]"
+    },
+    "G083": {
+      "kind": "hadron mass difference",
+      "quantity": "m[\\pi^\\pm]-m[\\pi^0]"
+    },
+    "G084": {
+      "kind": "hadron mass difference",
+      "quantity": "m[K^0]-m[K^\\pm]"
+    },
+    "G085": {
+      "kind": "hadron mass difference",
+      "quantity": "m[K^{*0}]-m[K^{*\\pm}]"
+    },
+    "G086": {
+      "kind": "hadron mass difference",
+      "quantity": "m[D^\\pm]-m[D^0]"
+    },
+    "G088": {
+      "kind": "hadron mass difference",
+      "quantity": "m[B^0]-m[B^\\pm]"
+    },
+    "G089": {
+      "kind": "hadron mass difference",
+      "quantity": "m_{\\Sigma^{*-}}-m_{\\Sigma^{*+}}"
+    },
+    "G090": {
+      "kind": "hadron mass difference",
+      "quantity": "m_{\\Sigma^{*0}}-m_{\\Sigma^{*+}}"
+    },
+    "G091": {
+      "kind": "hadron mass difference",
+      "quantity": "m_{\\Xi^{*-}}-m_{\\Xi^{*0}}"
+    }
+  },
+  "configurations": {
+    "bb/P": "eta_b(1S)",
+    "bb/V": "Upsilon(1S)",
+    "bbb/C": "Omega_bbb-",
+    "cb/P": "B_c",
+    "cb/V": "B_c*",
+    "cbb/C": "Omega_cbb*0",
+    "cbb/a": "Omega_cbb0",
+    "cc/P": "eta_c(1S)",
+    "cc/V": "J/psi(1S)",
+    "ccb/C": "Omega_ccb*+",
+    "ccb/a": "Omega_ccb+",
+    "ccc/C": "Omega_ccc++",
+    "db/P": "B0",
+    "db/V": "B*0",
+    "dbb/C": "Xi_bb- (C)",
+    "dbb/a": "Xi_bb- (a)",
+    "dc/P": "D+-",
+    "dc/V": "D*+-",
+    "dcb/C": "Xi_bc0 (C)",
+    "dcb/a": "Xi_bc0 (a)",
+    "dcb/o": "Xi_bc0 (o)",
+    "dcc/C": "Xi_cc+ (C)",
+    "dcc/a": "Xi_cc+ (a)",
+    "dd/P": "eta",
+    "dd/V": "omega",
+    "ddb/C": "Sigma_b*-",
+    "ddb/a": "Sigma_b-",
+    "ddc/C": "Sigma_c*0",
+    "ddc/a": "Sigma_c0",
+    "ddd/C": "Delta-",
+    "dds/C": "Sigma*-",
+    "dds/a": "Sigma-",
+    "ds/P": "K0",
+    "ds/V": "K*0",
+    "dsb/C": "Xi_b*-",
+    "dsb/a": "Xi_b'-",
+    "dsb/o": "Xi_b-",
+    "dsc/C": "Xi_c*0",
+    "dsc/a": "Xi_c'0",
+    "dsc/o": "Xi_c0",
+    "dss/C": "Xi*-",
+    "dss/a": "Xi-",
+    "sb/P": "B_s",
+    "sb/V": "B_s*",
+    "sbb/C": "Omega_bb*-",
+    "sbb/a": "Omega_bb-",
+    "sc/P": "D_s",
+    "sc/V": "D_s*",
+    "scb/C": "Omega_cb*",
+    "scb/a": "Omega_cb'",
+    "scb/o": "Omega_cb",
+    "scc/C": "Omega_cc*+",
+    "scc/a": "Omega_cc+",
+    "ss/P": "eta'",
+    "ss/V": "phi",
+    "ssb/C": "Omega_b*-",
+    "ssb/a": "Omega_b",
+    "ssc/C": "Omega_c*",
+    "ssc/a": "Omega_c",
+    "sss/C": "Omega-",
+    "ub/P": "B+-",
+    "ub/V": "B*+",
+    "ubb/C": "Xi_bb*",
+    "ubb/a": "Xi_bb",
+    "uc/P": "D0",
+    "uc/V": "D*0",
+    "ucb/C": "Xi_cb*",
+    "ucb/a": "Xi_cb'",
+    "ucb/o": "Xi_cb",
+    "ucc/C": "Xi_cc*",
+    "ucc/a": "Xi_cc++",
+    "ud/P": "pi+-",
+    "ud/V": "rho+- (Breit-Wigner count)",
+    "udb/C": "Sigma_b*0",
+    "udb/a": "Sigma_b0",
+    "udb/o": "Lambda_b",
+    "udc/C": "Sigma_c*+",
+    "udc/a": "Sigma_c+",
+    "udc/o": "Lambda_c",
+    "udd/C": "Delta0",
+    "udd/a": "n",
+    "uds/C": "Sigma*0",
+    "uds/a": "Sigma0",
+    "uds/o": "Lambda",
+    "us/P": "K+-",
+    "us/V": "K*+-",
+    "usb/C": "Xi_b*0",
+    "usb/a": "Xi_b'0",
+    "usb/o": "Xi_b0",
+    "usc/C": "Xi_c*+",
+    "usc/a": "Xi_c'+",
+    "usc/o": "Xi_c+",
+    "uss/C": "Xi*0",
+    "uss/a": "Xi0",
+    "uu/P": "pi0",
+    "uu/V": "rho0 (pole)",
+    "uub/C": "Sigma_b*+",
+    "uub/a": "Sigma_b+",
+    "uuc/C": "Sigma_c*++",
+    "uuc/a": "Sigma_c++",
+    "uud/C": "Delta+",
+    "uud/a": "p",
+    "uus/C": "Sigma*+",
+    "uus/a": "Sigma+",
+    "uuu/C": "Delta++"
+  }
+}

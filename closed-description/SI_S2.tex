@@ -1,0 +1,172 @@
+\section{The role map and the state space}\label{s2}
+This section proves the statements of the main text on the detection amplitude and the state space of one system: equations (2), (3) and (4), and the rows `Role map $\Theta$' and `Dimension $n$' of Table~1.
+Throughout, $\mathcal H=\mathbb C^n$ with $n\ge2$, and $\langle x|y\rangle$ is conjugate-linear in $x$.
+Coordinates refer to the standard basis $(f_j)$ of $\mathbb C^n$; $\bar v$ is the vector of complex-conjugate coordinates of $v$, and $\bar K$, $K^{\mathsf T}$, $K^\dagger$ are the conjugate, the transpose and the adjoint of a matrix $K$; $\sigma_1,\sigma_2,\sigma_3$ are the Pauli matrices.
+A state is a unit vector of $\mathcal H$. The pair state of a system in the state $v$ and a detector in the state $w$ is $v\otimes w$, and $\mathsf P(x\otimes y)=y\otimes x$ is the exchange of the two systems.
+
+\begin{definition}[Detection amplitude]\label{s2:amp}
+A detection amplitude is a map $A:\mathcal H\times\mathcal H\to\mathbb C$ of the form $A(v,w)=\Lambda(v\otimes w)$, with $\Lambda$ a linear functional on $\mathcal H\otimes\mathcal H$.
+For states $v$ and $w$, $|A(v,w)|^2$ is the probability that the detector in the state $w$ detects the system in the state $v$.
+We require that, for an orthonormal basis $(w_b)$ of detector states, these probabilities are the outcome probabilities of a measurement as in equation (1) of the main text: $\sum_b|A(v,w_b)|^2=1$ for every state $v$.
+A pair state is maximally entangled if both of its reduced states are $I/n$.
+\end{definition}
+
+\begin{proposition}[Form of the amplitude]\label{s2:form}
+Let $A$ be a detection amplitude.
+\par\textup{(a)} $A$ is bilinear, and there is exactly one complex $n\times n$ matrix $K$ with $A(v,w)=w^{\mathsf T}K^\dagger v=\langle\Theta w|v\rangle$ for all $v,w$, where $\Theta w=K\bar w$.
+\par\textup{(b)} For every orthonormal basis $(w_b)$ and every $v$, $\sum_b|A(v,w_b)|^2=\|K^\dagger v\|^2$.
+The requirement of Definition~\ref{s2:amp} therefore holds, for one and then for every orthonormal basis, exactly when $K$ is unitary, that is, exactly when $\Theta$ is antiunitary.
+Then $|A(v,w_b)|^2=\langle v|E_b|v\rangle$ with the rank-one projectors $E_b=|\Theta w_b\rangle\langle\Theta w_b|$, and $\sum_bE_b=I$: the effects are the states $\rho_b=E_b$ of the hypothesis, with the weights $\lambda_b=1$, and $|A(v,w_b)|^2=\Tr(|v\rangle\langle v|\,\rho_b)$ is the overlap of two states.
+\par\textup{(c)} $A(v,w)=\sqrt n\,\langle\Omega|v\otimes w\rangle$ with $\Omega=n^{-1/2}\sum_{i,j}K_{ij}\,f_i\otimes f_j$, and $\Omega=n^{-1/2}\sum_j\Theta f'_j\otimes f'_j$ for every orthonormal basis $(f'_j)$.
+The partial traces of $|\Omega\rangle\langle\Omega|$ are $KK^\dagger/n$ and $(K^\dagger K)^{\mathsf T}/n$: $\Omega$ is a maximally entangled pair state exactly when $K$ is unitary, and every maximally entangled pair state arises in this way from one unitary $K$.
+\par\textup{(d)} $(W\otimes W)\Omega=\Omega$ for every unitary $W$ with $W\Theta=\Theta W$.
+\end{proposition}
+\begin{proof}
+\textup{(a)} With $v=\sum_iv_if_i$ and $w=\sum_jw_jf_j$, linearity of $\Lambda$ gives $A(v,w)=\sum_{i,j}a_{ij}v_iw_j$ with $a_{ij}=\Lambda(f_i\otimes f_j)$.
+This is bilinear and equals $w^{\mathsf T}K^\dagger v$ exactly when $K_{ij}=\bar a_{ij}$; and $w^{\mathsf T}K^\dagger v=(K\bar w)^\dagger v=\langle K\bar w|v\rangle$.
+\par\textup{(b)} $\langle\Theta w_b|v\rangle=\langle\bar w_b|K^\dagger v\rangle$, and $(\bar w_b)$ is an orthonormal basis, so Parseval's identity gives the sum.
+It equals one for every state $v$ exactly when $K^\dagger$ is isometric, that is, $KK^\dagger=I$.
+The map $\Theta$ is antilinear, and $\langle\Theta x|\Theta y\rangle=x^{\mathsf T}K^\dagger K\bar y$ equals $\langle y|x\rangle=x^{\mathsf T}\bar y$ for all $x,y$ exactly when $K^\dagger K=I$.
+For unitary $K$ the vectors $\Theta w_b$ form an orthonormal basis, so the $E_b$ sum to $I$.
+\par\textup{(c)} $\langle\Omega|v\otimes w\rangle=n^{-1/2}\sum_{i,j}\bar K_{ij}v_iw_j=n^{-1/2}A(v,w)$.
+Since $\Theta w=\sum_j\overline{\langle f'_j|w\rangle}\,\Theta f'_j$, we have $\langle\Theta w|v\rangle=\sum_j\langle f'_j|w\rangle\langle\Theta f'_j|v\rangle=\sqrt n\,\langle\Omega'|v\otimes w\rangle$ for $\Omega'=n^{-1/2}\sum_j\Theta f'_j\otimes f'_j$; the vectors $v\otimes w$ span $\mathcal H\otimes\mathcal H$, so $\Omega'=\Omega$.
+For a vector $\chi=\sum_{i,j}C_{ij}f_i\otimes f_j$ the partial traces of $|\chi\rangle\langle\chi|$ are $CC^\dagger$ and $C^{\mathsf T}\bar C=(C^\dagger C)^{\mathsf T}$.
+For $C=K/\sqrt n$ both are $I/n$ exactly when $K$ is unitary, and a maximally entangled pair state has $CC^\dagger=I/n$, so that $K=\sqrt n\,C$ is unitary.
+\par\textup{(d)} By \textup{(c)}, $(W\otimes W)\Omega=n^{-1/2}\sum_j\Theta(Wf_j)\otimes Wf_j=\Omega$, since $(Wf_j)$ is an orthonormal basis.
+\end{proof}
+
+\begin{remark}[Phase of $\Omega$]\label{s2:phase}
+The amplitudes $A$ and $\e^{i\varphi}A$, $\varphi\in\mathbb R$, give the same probabilities; they correspond to $K,\Theta,\Omega$ and $\e^{-i\varphi}K,\e^{-i\varphi}\Theta,\e^{-i\varphi}\Omega$, and $(\e^{-i\varphi}\Theta)^2=\Theta^2$. This phase is the label `phase of $\Omega$' of Table~1, and every statement below holds for both choices.
+\end{remark}
+
+\noindent By the requirement of Definition~\ref{s2:amp} and Proposition~\ref{s2:form}\textup{(b)}, from here on $K$ is unitary and $\Theta$ is antiunitary.
+
+\begin{definition}[Self-response]\label{s2:self}
+The self-response of a state $v$ is $A(v,v)=\langle\Theta v|v\rangle$, the amplitude of its detection by a detector in the same state.
+We require, as an instance of A2 of the main text, that no state is distinguished by its self-response: $|\langle\Theta v|v\rangle|$ has the same value for every state $v$.
+\end{definition}
+
+\begin{proposition}[Equation (2)]\label{s2:theta}
+The requirement of Definition~\ref{s2:self} holds exactly when $\langle\Theta v|v\rangle=0$ for every $v$.
+Each of the conditions $K^{\mathsf T}=-K$, $\Theta^2=-I$ and $\mathsf P\Omega=-\Omega$ is equivalent to it, and it implies that $n$ is even.
+For every even $n$ it is satisfied by $K$ block diagonal with the blocks $-i\sigma_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+\end{proposition}
+\begin{proof}
+The self-response $q(v)=v^{\mathsf T}K^\dagger v$ is a quadratic form, and it vanishes on some state: for linearly independent $x,y$, either $q(y)=0$, or $\zeta\mapsto q(x+\zeta y)$ is a polynomial of degree two with a complex root $\zeta_0$, and $x+\zeta_0y\neq0$.
+A constant value of $|q|$ on states is therefore zero, and $q(cv)=c^2q(v)$ gives $q=0$; conversely $q=0$ satisfies the requirement.
+Since $(K^\dagger)^{\mathsf T}=\bar K$, the symmetric matrix $K^\dagger+\bar K$ satisfies $x^{\mathsf T}(K^\dagger+\bar K)y=q(x+y)-q(x)-q(y)$ and $x^{\mathsf T}(K^\dagger+\bar K)x=2q(x)$, so $q=0$ exactly when $K^\dagger=-\bar K$, or, after complex conjugation, $K^{\mathsf T}=-K$.
+Next, $\Theta^2v=K\overline{K\bar v}=K\bar Kv$, and for unitary $K$ the condition $K\bar K=-I$ reads $\bar K=-K^\dagger$, which is again $K^{\mathsf T}=-K$.
+Further, $\mathsf P\Omega=n^{-1/2}\sum_{i,j}K_{ji}f_i\otimes f_j$, which is $-\Omega$ exactly when $K^{\mathsf T}=-K$.
+If $K^{\mathsf T}=-K$, then $\det K=\det K^{\mathsf T}=(-1)^n\det K$ with $\det K\neq0$, so $n$ is even. The block matrix of the last statement is real, orthogonal and antisymmetric.
+\end{proof}
+
+\begin{definition}[Outcomes]\label{s2:outcomes}
+A sharp measurement with two outcomes is a pair of nonzero orthogonal projectors $P$, $P'$ with $P+P'=I$; its observable is $P-P'$.
+An outcome $P$ contains the state $v$ if $Pv=v$.
+We require, as in the main text (A2), that an outcome that contains a state $v$ contains $\Theta v$.
+We require further, by A2, that the two outcomes of the measurement that tests for a state $v$ be of the same kind: the first is the smallest outcome that contains $v$, and the second is the smallest outcome that contains some state $v'$.
+\end{definition}
+
+\begin{proposition}[Equation (3)]\label{s2:dim}
+Let $\Theta^2=-I$, and let $P$ be an orthogonal projector with range $R$.
+\par\textup{(a)} $P$ obeys the requirement of Definition~\ref{s2:outcomes} exactly when $\Theta R\subseteq R$, that is, when $P\Theta=\Theta P$; then also $\Theta R^\perp\subseteq R^\perp$.
+\par\textup{(b)} For a state $v$, $\Theta v$ is a state orthogonal to $v$, and $P_v=|v\rangle\langle v|+|\Theta v\rangle\langle\Theta v|$ is a projector of rank two that commutes with $\Theta$; it is the smallest such projector that contains $v$.
+\par\textup{(c)} A nonzero projector that commutes with $\Theta$ is a sum of mutually orthogonal projectors $P_{v_1},\dots,P_{v_r}$, so its rank $2r$ is even.
+The minimal ones are exactly the $P_v$, and $P_v=P_u$ for every state $u$ in the range of $P_v$.
+\par\textup{(d)} A sharp measurement with two outcomes that commute with $\Theta$ exists exactly when $n\ge4$.
+Both of its outcomes are minimal, $I=P_v+P_{v'}$, exactly when $n=4$, and then $v'$ is any state orthogonal to $v$ and $\Theta v$.
+The second requirement of Definition~\ref{s2:outcomes} therefore gives $n=4$, which is equation (3).
+In the equation of the hypothesis these two outcomes are the states $\rho_b=\frac12P_v$, $\frac12P_{v'}$ with the weights $\lambda_b=2$, and $\sum_b\lambda_b=n$.
+\end{proposition}
+\begin{proof}
+\textup{(a)} Since $\Theta(cv)=\bar c\,\Theta v$, the requirement is $\Theta R\subseteq R$. If $P\Theta=\Theta P$ and $Pv=v$, then $P\Theta v=\Theta v$.
+Conversely let $\Theta R\subseteq R$. For $r\in R$ put $r'=-\Theta r\in R$, so that $\Theta r'=r$; for $x\in R^\perp$, $\langle r|\Theta x\rangle=\langle\Theta r'|\Theta x\rangle=\langle x|r'\rangle=0$.
+Thus $\Theta R^\perp\subseteq R^\perp$, and for $y=r+x$ we obtain $\Theta Py=\Theta r=P\Theta y$.
+\par\textup{(b)} $\Theta$ is isometric and $\langle\Theta v|v\rangle=0$ by Proposition~\ref{s2:theta}, so $v,\Theta v$ are orthonormal and $P_v$ is the projector onto their span $L_v$.
+Since $\Theta(\alpha v+\beta\Theta v)=\bar\alpha\,\Theta v-\bar\beta\,v$, $\Theta L_v\subseteq L_v$, and \textup{(a)} applies. A projector that commutes with $\Theta$ and contains $v$ contains $\Theta v$, hence $L_v$.
+\par\textup{(c)} Let $\Theta R\subseteq R\neq\{0\}$ and let $v\in R$ be a state. Then $L_v\subseteq R$, and the argument of \textup{(a)} with $L_v$ in place of $R$ shows $\Theta(R\cap L_v^\perp)\subseteq R\cap L_v^\perp$.
+Induction on $\dim R$ gives $R=L_{v_1}\oplus\dots\oplus L_{v_r}$, so $P$ is minimal exactly when $r=1$. For a state $u\in L_v$, $L_u\subseteq L_v$ and both have dimension two.
+\par\textup{(d)} By \textup{(c)} the ranks of $P$ and $P'$ are even and at least two, so $n=\operatorname{rank}P+\operatorname{rank}P'\geq4$, with equality exactly when both are minimal.
+For even $n\geq4$ the projectors $P_v$ and $I-P_v$ form such a measurement, since $I-P_v$ commutes with $\Theta$ and has rank $n-2\geq2$.
+For $n=4$, $I-P_v=P_{v'}$ for every state $v'$ in its range, which is the orthogonal complement of $v$ and $\Theta v$, by \textup{(c)}.
+By Proposition~\ref{s2:theta} the dimensions that admit $\Theta$ are the even ones, and among them both outcomes are minimal for $n=4$ only.
+\end{proof}
+
+\begin{proposition}[Equation (4)]\label{s2:clifford}
+Let $n=4$ and $\Theta^2=-I$, and let $V$ be the real vector space of traceless Hermitian operators that commute with $\Theta$, with $(X,Y)=\frac14\Tr(XY)$.
+\par\textup{(a)} Let $v$ be a state and $v'$ a state orthogonal to $v$ and $\Theta v$. In the orthonormal basis $(v,\Theta v,v',\Theta v')$ the Hermitian operators that commute with $\Theta$ are the matrices $\left(\begin{smallmatrix}a\,I&Z\\Z^\dagger&d\,I\end{smallmatrix}\right)$ of $2\times2$ blocks, with $a,d\in\mathbb R$ and $Z$ in the real span $\mathbb H$ of $I$, $i\sigma_1$, $i\sigma_2$, $i\sigma_3$, a copy of the quaternions on which the adjoint is the quaternionic conjugation.
+These are the $2\times2$ Hermitian matrices over the quaternions, a real space of dimension six. $V$, where $d=-a$, has dimension five, and $(\,\cdot\,,\cdot\,)$ is a Euclidean inner product on $V$.
+\par\textup{(b)} $X^2=(X,X)\,I=\frac14\Tr(X^2)\,I$ for every $X\in V$.
+\par\textup{(c)} The unit vectors of $V$ are exactly the observables $2P_v-I=P_v-P_{v'}$ of Proposition~\ref{s2:dim}\textup{(d)}, and $P\mapsto2P-I$ maps the minimal projectors $P_v$ one-to-one onto the unit sphere $S^4$ of $V$.
+\par\textup{(d)} $XY+YX=2(X,Y)\,I$ for $X,Y\in V$. Five Hermitian operators $\gamma_1,\dots,\gamma_5$ that commute with $\Theta$ obey equation (4) exactly when they form an orthonormal basis of $V$; the observables of \textup{(c)} are then the operators $\sum_sx_s\gamma_s$ with $x$ a unit vector of $\mathbb R^5$.
+\par\textup{(e)} Two unit vectors $X$, $Y$ of $V$ commute only if $Y=X$ or $Y=-X$.
+\end{proposition}
+\begin{proof}
+\textup{(a)} The basis is orthonormal by Proposition~\ref{s2:dim}\textup{(a)}, \textup{(b)}, and in it $\Theta x=J\bar x$ with $J$ block diagonal with the blocks $-i\sigma_2$.
+An operator $X$ commutes with $\Theta$ exactly when $XJ=J\bar X$, that is, when each $2\times2$ block $Z$ of $X$ satisfies $Z\sigma_2=\sigma_2\bar Z$.
+Comparing entries, this means $Z=\left(\begin{smallmatrix}p&q\\-\bar q&\bar p\end{smallmatrix}\right)$ with $p,q\in\mathbb C$, which is the real span $\mathbb H$; the adjoint changes the signs of the coefficients of $i\sigma_1,i\sigma_2,i\sigma_3$, and $Z\in\mathbb H$ is Hermitian exactly when $q=0$ and $p\in\mathbb R$.
+This gives the form stated, with $1+1+4$ real parameters, and $\Tr X=2(a+d)$. On Hermitian operators $\Tr(XY)$ is real and symmetric, and $\Tr(X^2)=\sum_{i,j}|X_{ij}|^2>0$ for $X\neq0$.
+\par\textup{(b)} Let $X\in V$ and $Xw=\mu w$ with $w\neq0$; then $\mu$ is real and $X\Theta w=\Theta Xw=\mu\,\Theta w$.
+The eigenspace of $\mu$ is therefore mapped into itself by $\Theta$, and it has even dimension by Proposition~\ref{s2:dim}\textup{(a)}, \textup{(c)}.
+In dimension four $X$ is either a multiple of $I$, which is zero since $\Tr X=0$, or it has two eigenvalues with eigenspaces of dimension two, which are $\mu$ and $-\mu$ since $\Tr X=0$. In both cases $X^2=\mu^2I$ and $\Tr(X^2)=4\mu^2$.
+\par\textup{(c)} By \textup{(b)} a unit vector is $X=2P-I$, with $P$ the projector of rank two onto its eigenspace of eigenvalue $1$; $P$ commutes with $\Theta$, so $P=P_v$ by Proposition~\ref{s2:dim}\textup{(c)}.
+Conversely $2P_v-I$ is Hermitian, commutes with $\Theta$, has trace zero and square $I$; $P=(I+X)/2$ recovers $P$ from $X$, and $2P_v-I=P_v-(I-P_v)=P_v-P_{v'}$.
+\par\textup{(d)} Expanding $(X+Y)^2=(X+Y,X+Y)\,I$ with \textup{(b)} gives $XY+YX=2(X,Y)\,I$, so an orthonormal basis obeys equation (4).
+Conversely, if the $\gamma_s$ obey equation (4), then for $t\neq s$, $\Tr\gamma_s=\Tr(\gamma_s\gamma_t\gamma_t)=-\Tr(\gamma_t\gamma_s\gamma_t)=-\Tr\gamma_s$, so $\gamma_s\in V$, and $(\gamma_s,\gamma_t)=\frac18\Tr(\gamma_s\gamma_t+\gamma_t\gamma_s)=\delta_{st}$; five orthonormal vectors form a basis of $V$.
+\par\textup{(e)} If $XY=YX$, then $XY=(X,Y)\,I$ by \textup{(d)}, so $Y=X^2Y=(X,Y)\,X$, and $Y^2=I$ gives $(X,Y)=\pm1$.
+\end{proof}
+
+\begin{lemma}[Ordered products]\label{s2:products}
+Let $\gamma_1,\dots,\gamma_5$ be Hermitian $4\times4$ matrices obeying equation (4), and $[5]=\{1,\dots,5\}$.
+For $S\subseteq [5]$ let $\gamma_S$ be the product of the $\gamma_s$ with $s\in S$ in increasing order, $\gamma_\emptyset=I$, and let $\iota(S,T)$ be the number of pairs $(s,t)\in S\times T$ with $s>t$.
+\par\textup{(a)} $\gamma_S\gamma_T=(-1)^{\iota(S,T)}\gamma_{S\triangle T}$ for all $S,T\subseteq [5]$.
+\par\textup{(b)} The sixteen $\gamma_S$ with $|S|$ even form an orthonormal basis of the complex $4\times4$ matrices for the inner product $\frac14\Tr(X^\dagger Y)$, and $\Tr\gamma_S=0$ for even $S\neq\emptyset$. A matrix that commutes with $\gamma_1,\dots,\gamma_5$ is a multiple of $I$.
+\par\textup{(c)} $\gamma_1\gamma_2\cdots\gamma_5=\epsilon I$ with $\epsilon\in\{1,-1\}$, and $\gamma_{[5]\setminus S}=\epsilon\,(-1)^{\iota(S,[5])}\gamma_S$ for every $S\subseteq [5]$.
+\end{lemma}
+\begin{proof}
+\textup{(a)} In $\gamma_S\gamma_T$ move the factors of $\gamma_T$ to the left in increasing order of their index.
+The factor $\gamma_t$ passes exactly the factors $\gamma_s$ of $\gamma_S$ with $s>t$, each passage giving the sign $-1$ by equation (4), and if $t\in S$ it then meets $\gamma_t$, with $\gamma_t^2=I$. The result is $(-1)^{\iota(S,T)}\gamma_{S\triangle T}$.
+\par\textup{(b)} The $\gamma_S$ are unitary, and by \textup{(a)} $\gamma_S^\dagger=\gamma_S^{-1}=\pm\gamma_S$ and $\gamma_S^\dagger\gamma_T=\pm\gamma_{S\triangle T}$.
+For even $U\neq\emptyset$ and $u\in U$, $\gamma_u$ anticommutes with the $|U|-1$ other factors of $\gamma_U$, so $\gamma_u\gamma_U\gamma_u=-\gamma_U$ and $\Tr\gamma_U=-\Tr\gamma_U=0$.
+Hence $\frac14\Tr(\gamma_S^\dagger\gamma_T)=\delta_{ST}$ for even $S,T$, and sixteen orthonormal matrices form a basis. A matrix that commutes with the $\gamma_s$ commutes with all $\gamma_S$, hence with every matrix, and is a multiple of $I$.
+\par\textup{(c)} $\gamma_{[5]}$ commutes with each $\gamma_s$, which anticommutes with four of its factors, so $\gamma_{[5]}$ is a multiple of $I$ by \textup{(b)}; and $\gamma_{[5]}^2=(-1)^{\iota([5],[5])}I=(-1)^{10}I$ by \textup{(a)}.
+Finally $\epsilon\gamma_S=\gamma_S\gamma_{[5]}=(-1)^{\iota(S,[5])}\gamma_{[5]\setminus S}$ by \textup{(a)}.
+\end{proof}
+
+\begin{proposition}[Uniqueness of the five observables]\label{s2:unique}
+Let $(\gamma_s)$ and $(\gamma'_s)$ be two sets of five Hermitian $4\times4$ matrices obeying equation (4).
+A unitary $U$ with $\gamma'_s=U\gamma_sU^\dagger$ for $s=1,\dots,5$ exists exactly when $\gamma'_1\cdots\gamma'_5=\gamma_1\cdots\gamma_5$, and it is then unique up to a factor of modulus one.
+If all ten matrices commute with $\Theta$, this factor can be chosen so that $U\Theta=\Theta U$. Both signs of the product occur, since replacing $\gamma_5$ by $-\gamma_5$ reverses it.
+For example, $\gamma_1=\sigma_1\otimes I$, $\gamma_2=\sigma_2\otimes I$, $\gamma_3=\sigma_3\otimes\sigma_1$, $\gamma_4=\sigma_3\otimes\sigma_2$, $\gamma_5=-\sigma_3\otimes\sigma_3$ obey equation (4), have $\gamma_1\cdots\gamma_5=I$, and commute with $\Theta v=K\bar v$ for the unitary antisymmetric $K=\sigma_1\otimes\sigma_2$.
+\end{proposition}
+\begin{proof}
+Conjugation by $U$ preserves products, so the condition is necessary. Conversely let both products be $\epsilon I$.
+For $t\in [5]$ and even $S$, $S\triangle\{t\}=[5]\setminus(S\triangle\bar t)$ with $\bar t=[5]\setminus\{t\}$, so Lemma~\ref{s2:products} gives
+\begin{equation}\label{s2:eq:step}
+\gamma_t\gamma_S=\sigma(S,t)\,\gamma_{S\triangle\bar t},\qquad \sigma(S,t)=\epsilon\,(-1)^{\iota(\{t\},S)+\iota(S\triangle\bar t,[5])},
+\end{equation}
+and the same equation with the same signs for the $\gamma'_s$. For a $4\times4$ matrix $X$ let $W_X=\sum_S\gamma'_SX\gamma_S^\dagger$, summed over the even $S$.
+Since $(\gamma_t\gamma_S)^\dagger=\gamma_S^\dagger\gamma_t$ and $S\mapsto S\triangle\bar t$ permutes the even sets, $\gamma'_tW_X\gamma_t=\sum_S\sigma(S,t)^2\,\gamma'_{S\triangle\bar t}X\gamma_{S\triangle\bar t}^\dagger=W_X$.
+A linear map $X\mapsto Y_1XY_2$ has the trace $\Tr Y_1\,\Tr Y_2$, so $X\mapsto W_X$ has the trace $\sum_S\Tr\gamma'_S\,\overline{\Tr\gamma_S}=16$ by Lemma~\ref{s2:products}\textup{(b)}, and $W=W_X\neq0$ for some $X$.
+From $\gamma'_tW=W\gamma_t$ and its adjoint $W^\dagger\gamma'_t=\gamma_tW^\dagger$, $W^\dagger W$ commutes with every $\gamma_t$, so $W^\dagger W=cI$ with $c=\frac14\Tr(W^\dagger W)>0$, and $U=c^{-1/2}W$ is unitary with $\gamma'_tU=U\gamma_t$.
+If $U_1$ is another such unitary, $U^\dagger U_1$ commutes with every $\gamma_t$ and is therefore a multiple of $I$, of modulus one.
+If all ten matrices commute with $\Theta$, then $\gamma_tU^\dagger\Theta U=U^\dagger\gamma'_t\Theta U=U^\dagger\Theta\gamma'_tU=U^\dagger\Theta U\gamma_t$, so the linear unitary $\Theta^{-1}U^\dagger\Theta U$ commutes with every $\gamma_t$ and is a multiple of $I$.
+Hence $U^\dagger\Theta U=\mu\Theta$ with $|\mu|=1$, and $U_1=\e^{i\alpha}U$ with $\e^{2i\alpha}=\mu$ satisfies $U_1^\dagger\Theta U_1=\e^{-2i\alpha}\mu\Theta=\Theta$.
+In the example, equation (4) and the product follow from $\sigma_j\sigma_k+\sigma_k\sigma_j=2\delta_{jk}I$ and $\sigma_1\sigma_2=i\sigma_3$; $K^{\mathsf T}=\sigma_1\otimes\sigma_2^{\mathsf T}=-K$, and $K\bar\gamma_sK^\dagger=\gamma_s$ follows from $\sigma_1\bar\sigma_j\sigma_1=\sigma_1,\sigma_2,-\sigma_3$ and $\sigma_2\bar\sigma_j\sigma_2=-\sigma_j$ for $j=1,2,3$.
+\end{proof}
+
+\begin{proposition}[The alternatives of Table~1]\label{s2:alternatives}
+\textup{(a)} If $\Theta$ is antiunitary and $\Theta^2=I$, the self-response $|\langle\Theta v|v\rangle|$ takes every value in $[0,1]$ as $v$ ranges over the states. By Proposition~\ref{s2:theta} the requirement of Definition~\ref{s2:self} fails for every antiunitary $\Theta$ with $\Theta^2\neq-I$.
+\par\textup{(b)} For $n=3$ and $n=5$ no antiunitary $\Theta$ obeys Definition~\ref{s2:self}.
+For $n=2$ such a $\Theta$ exists, but the only nonzero projector that commutes with it is $I$, so no sharp measurement with two outcomes obeys Definition~\ref{s2:outcomes}.
+For $n=6$ such $\Theta$ and such measurements exist, but in each of them one outcome has rank four and contains a projector $P_v$, so that $I=P_v+P_{v'}$ has no solution.
+\end{proposition}
+\begin{proof}
+\textup{(a)} By the Cauchy--Schwarz inequality $|\langle\Theta v|v\rangle|\leq1$, and the value $0$ is taken since a quadratic form vanishes on some state (proof of Proposition~\ref{s2:theta}).
+For a state $v$, $x=v+\Theta v$ satisfies $\Theta x=x$; if $x=0$, then $\Theta(iv)=-i\Theta v=iv$. Normalizing gives a state $x$ with $\Theta x=x$ and $\langle\Theta x|x\rangle=1$.
+The states form a connected sphere and $v\mapsto|\langle\Theta v|v\rangle|$ is continuous, so every value in $[0,1]$ is taken.
+\par\textup{(b)} Odd $n$ is excluded and every even $n$ admits $\Theta$, by Proposition~\ref{s2:theta}.
+For $n=2$ a nonzero projector that commutes with $\Theta$ has even rank, at least two, by Proposition~\ref{s2:dim}\textup{(c)}; it is $I$, and then $P'=I-P=0$.
+For $n=6$ the ranks of the two outcomes are even, at least two, and sum to six, so one of them is four, and it is a sum of two projectors $P_v$ by Proposition~\ref{s2:dim}\textup{(c)}.
+The measurement $P_v$, $I-P_v$ exists for $n=6$, and Proposition~\ref{s2:dim}\textup{(d)} gives one for $n=4<6$.
+\end{proof}

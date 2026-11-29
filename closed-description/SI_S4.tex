@@ -1,0 +1,263 @@
+\section{One step and the stationarity condition}\label{s4}
+
+We use the notation of Sections S2 and S3: the observables $\gamma_1,\dots,\gamma_5$ on $\mathcal H=\mathbb C^4$; the sixteen pair states $|S\rangle$, $S$ an even
+subset of $[5]=\{1,\dots,5\}$, with the symmetric difference $\triangle$; $\bar t=[5]\setminus\{t\}$; $\Omega=|\emptyset\rangle$, and we write $\Omega$ also for the vertex
+$\emptyset$; the adjacency matrix $A$ of the sixteen vertices; and the signs $\sigma(S,t)=\pm1$ defined by $(\gamma_t\otimes I)|S\rangle=\sigma(S,t)|S\triangle\bar t\rangle$. The edge $t$ joins $S$ and $S\triangle\bar t$.
+Since $(\gamma_t\otimes I)^2=I$, $\sigma(S\triangle\bar t,t)\,\sigma(S,t)=1$, so each edge carries one sign. $\ones$ is the all-ones matrix, $\mathbf 1$ the vector of ones,
+and $[P]$ is $1$ if the condition $P$ holds and $0$ otherwise.
+
+\begin{proposition}[Equation (5) of the main text]\label{s4:unit}
+Let $m\ge2$ and $\Xi\in M_m(\mathbb C)$. \textup{(i)} $\Xi$ commutes with every permutation matrix if and only if $\Xi=aI+b\ones$ with $a,b\in\mathbb C$.
+\textup{(ii)} Such a $\Xi$ is unitary if and only if
+\begin{equation}\label{s4:family}
+ \Xi=\e^{i\varphi_0}\bigl[I+(\e^{i\theta}-1)\tfrac1m\ones\bigr],\qquad \varphi_0,\theta\in\mathbb R,\qquad \e^{i\varphi_0}=a,\quad \e^{i\theta}=1+mb/a .
+\end{equation}
+Up to the phase $\e^{i\varphi_0}$ this is a one-parameter family with the free angle $\theta$. \textup{(iii)} A unitary $\Xi$ that commutes with every permutation matrix,
+has $\Xi^2\propto I$ and is not proportional to $I$ (equivalently $b\ne0$: the amplitude between different edges is nonzero) is $\Xi=\e^{i\varphi}\,\Xi_m$ with
+$\Xi_m=\frac2m\ones-I$ and $\varphi\in\mathbb R$, and every such matrix has these four properties. The entries of $\Xi_m$ are $\frac2m$ off the diagonal and $-(1-\frac2m)$ on
+it: the edge of arrival is kept with an amplitude of magnitude $1-\frac2m$.
+\end{proposition}
+
+\begin{proof}
+For a permutation $\pi$ let $U_\pi e_j=e_{\pi(j)}$. Then $U_\pi\Xi U_\pi^{-1}=\Xi$ reads $\Xi_{\pi(i)\pi(j)}=\Xi_{ij}$ for all $i,j$. The permutations act transitively on the
+pairs $(i,i)$ and on the pairs $(i,j)$ with $i\ne j$, so $\Xi$ has one value $x$ on the diagonal and one value $b$ off it, $\Xi=(x-b)I+b\ones$; conversely $I$ and $\ones$
+commute with every $U_\pi$. This is (i). Let $\Pi=\frac1m\ones$, the orthogonal projector onto the constant vectors. Then $\Xi=a(I-\Pi)+(a+mb)\Pi$, so $\Xi$ is unitary if
+and only if $|a|=|a+mb|=1$, which is \eqref{s4:family}. In \eqref{s4:family}, $\Xi^2=\e^{2i\varphi_0}[(I-\Pi)+\e^{2i\theta}\Pi]$ is proportional to $I$ if and only if
+$\e^{2i\theta}=1$, that is $(a+mb)^2=a^2$, or $2ab+mb^2=0$. For $\e^{i\theta}=1$, $\Xi=\e^{i\varphi_0}I$; for $\e^{i\theta}=-1$, $\Xi=\e^{i\varphi_0}(I-2\Pi)=-\e^{i\varphi_0}\,\Xi_m$.
+Conversely $\Xi_m$ is real and symmetric, commutes with the permutation matrices, and $\Xi_m^2=I$ because $\ones^2=m\ones$.
+\end{proof}
+
+\begin{definition}[Arcs and the walk]\label{s4:walk}
+An arc $(S,t)$ is a vertex $S$ together with its edge of arrival $t$: the system has reached $|S\rangle$ from $|S\triangle\bar t\rangle$ along $t$. There are $16\cdot5=80$ arcs.
+At the vertex of the arc $(S,t)$ the system leaves on the edge $s$, to the arc $(S\triangle\bar s,s)$, with the amplitude $(\Xi_5)_{st}$ and, by equation (1) of the main
+text, the probability $|(\Xi_5)_{st}|^2$. For $s=t$ it returns to the vertex $S\triangle\bar t$ that it occupied before its arrival, and the two consecutive steps along $t$
+act on the pair states as $(\gamma_t\otimes I)^2=I$, so that no outcome probability distinguishes them from the absence of both steps. By A1 we identify the return along
+the edge of arrival with no step, and accordingly we define the walk as the Markov chain on the arcs that moves from $(S,t)$ to $(S\triangle\bar s,s)$, $s\ne t$, with the
+probability of $s$ under $\Xi_5$ conditioned on a change of edge, $p(s\,|\,t)=|(\Xi_5)_{st}|^2/\sum_{r\ne t}|(\Xi_5)_{rt}|^2$. Each such move is a transition. We define the
+$80\times80$ matrix $B$ by $B_{(S',s),(S,t)}=[s\ne t]\,[S'=S\triangle\bar s]$, the column labelling the initial arc.
+\end{definition}
+
+\begin{remark}[The step as one operator; the closed network]\label{s4:operator}
+Let $(\varepsilon_t)$ be the standard basis of $\mathbb C^5$, labelled by the edges. By Proposition~\ref{s3:pairs} the eighty vectors $|S\rangle\otimes\varepsilon_t$, one for each arc $(S,t)$, form an orthonormal basis of
+$\mathcal H\otimes\mathcal H\otimes\mathbb C^5$. For a $5\times5$ matrix $\Xi$ the operator of the main text is
+\[
+ U=\Bigl[\textstyle\sum_s(\gamma_s\otimes I)\otimes\varepsilon_s^{\vphantom\dagger}\varepsilon_s^\dagger\Bigr]\,(I\otimes I\otimes\Xi),\qquad
+ U\,(|S\rangle\otimes\varepsilon_t)=\textstyle\sum_s\sigma(S,s)\,\Xi_{st}\,|S\triangle\bar s\rangle\otimes\varepsilon_s ,
+\]
+the second equation by Proposition~\ref{s3:edges}. The first factor of $U$ is unitary, so $U^\dagger U=I\otimes I\otimes\Xi^\dagger\Xi$, and $U$ is unitary exactly when $\Xi$ is. For $\Xi=\Xi_5$ the
+entries of $U$ are the amplitudes of Definition~\ref{s4:walk} with the signs of the edges; with the matrix $\ones-I$ in the place of $\Xi$ they are $\sigma(S,s)$ on the $320$
+transitions and zero elsewhere, with squares $B$. The network is closed: the pair states are a basis of $\mathcal H\otimes\mathcal H$ and each $\gamma_t\otimes I$ maps a pair state
+to a pair state, so every edge ends on a vertex, and $U$ maps the span of the arcs onto itself. $U$ has the form of the Grover walk on the graph (Konno and Sato, Quantum Inf.
+Process. 11, 341 (2012)) and of the bond-scattering matrix of a network without leads (Kottos and Smilansky, Phys. Rev. Lett. 79, 4794 (1997)), with the signs $\sigma$ on the
+edges.
+\end{remark}
+
+\begin{lemma}[The transition probabilities]\label{s4:quarter}
+For $\Xi_m$, $m\ge2$, a change of edge has the probability $1-(1-\frac2m)^2=\frac{4(m-1)}{m^2}$, and given a change of edge each of the $m-1$ other edges has the
+probability $\frac{4/m^2}{4(m-1)/m^2}=\frac1{m-1}$. For $m=5$ the walk has the transition matrix $\frac14B$. The matrix $B$ has $320$ entries equal to $1$, the others
+being $0$; every column and every row of $B$ sums to $4$.
+\end{lemma}
+
+\begin{proof}
+The probabilities follow from the entries of $\Xi_m$ in Proposition~\ref{s4:unit}. From the arc $(S,t)$ there is one transition for each $s\ne t$: four entries in each
+column and $80\cdot4=320$ in all. The arc $(S',s)$ is reached exactly from the four arcs $(S'\triangle\bar s,t)$ with $t\ne s$: four entries in each row.
+\end{proof}
+
+\begin{lemma}[Connectivity]\label{s4:irreducible}
+\textup{(i)} The graph is connected and not bipartite. \textup{(ii)} The walk is irreducible and aperiodic: for any two arcs $a,b$ there is $n\ge1$ with $(B^n)_{ba}>0$,
+and $(B^4)_{aa}>0$ and $(B^5)_{aa}>0$ for every arc $a$.
+\end{lemma}
+
+\begin{proof}
+A word $(s_1,\dots,s_n)$ of edges is admissible after the arc $(S,t)$ if $s_1\ne t$ and $s_{j+1}\ne s_j$; it leads to the arc $(S\triangle\bar s_1\triangle\dots\triangle\bar s_n,s_n)$,
+and $(B^n)_{ba}$ is the number of admissible words of length $n$ that lead from $a$ to $b$. (i) Since $\bar s\triangle\bar t=\{s,t\}$ and every even set is a disjoint union
+of pairs, every vertex is joined to $\emptyset$. The word $(1,2,3,4,5)$ from $\emptyset$ visits $\{2,3,4,5\}$, $\{1,2\}$, $\{4,5\}$, $\{1,2,3,4\}$ and returns to $\emptyset$, a cycle of
+length five; hence the graph is not bipartite. (ii) Let $a=(S,t)$ and $b=(S',r)$. By (i) there is a word with $\bar s_1\triangle\dots\triangle\bar s_n=S\triangle S'\triangle\bar r$; append $r$.
+Wherever two consecutive letters are equal, or the first letter equals $t$, insert a square $(p,q,p,q)$ with $p\ne q$, both different from that letter. Since
+$\bar p\triangle\bar q\triangle\bar p\triangle\bar q=\emptyset$, the endpoint and the last letter $r$ are unchanged, and the new word is admissible after $a$ and leads to $b$. At $a=(S,t)$
+the words $(s,t,s,t)$ with $s\ne t$ and $(t+1,t+2,t+3,t+4,t)$, with labels modulo five, are admissible and lead back to $a$, because every element of $[5]$ lies in
+exactly four of the sets $\bar s$. Since $\gcd(4,5)=1$, the walk is aperiodic.
+\end{proof}
+
+\begin{definition}[The stationarity condition]\label{s4:stat-def}
+The description is closed (Section S1), and nothing outside it counts the steps of the walk: no outcome probability depends on their number. By A1 the number of steps is not
+part of the description, and the distributions on the arcs before and after a step, which no outcome probability then distinguishes, are identical: $\psi=\frac14B\psi$ with
+$\psi\ge0$, $\psi\ne0$. For a step of weight $u\in\mathbb C$ in the place of $\frac14$ the condition reads $\psi=uB\psi$, and $\det(I-uB)=0$ is its secular equation. In the
+program of Section S9 the condition enters through the function for A2, with the step as the relabelling.
+\end{definition}
+
+\begin{proposition}[Equation (6) of the main text]\label{s4:stationary}
+For $u\in\mathbb C$ the condition $\psi=uB\psi$ has a solution $\psi\ge0$, $\psi\ne0$, if and only if $u=\frac14$. For $u=\frac14$ every real solution is constant; hence
+$\psi=\frac14B\psi$, $\psi\ge0$, $\sum_a\psi_a=1$ has the unique solution $\psi_a=\frac1{80}$, and the eigenvalue $1$ of $\frac14B$ has a one-dimensional eigenspace.
+\end{proposition}
+
+\begin{proof}
+The columns of $B$ sum to four, so summing $\psi=uB\psi$ over the arcs gives $\sum_a\psi_a=4u\sum_a\psi_a$, and $\sum_a\psi_a>0$ forces $u=\frac14$. The rows sum to four, so
+constant vectors solve $\psi=\frac14B\psi$. Let $\psi$ be a real solution and $\psi_b=\max_a\psi_a$. Then $\psi_b=\frac14\sum_aB_{ba}\psi_a$ is the mean of the values of $\psi$ on
+the four arcs from which $b$ is reached, so all four equal $\psi_b$. Repeating the argument, $\psi_a=\psi_b$ on every arc from which $b$ can be reached, which by
+Lemma~\ref{s4:irreducible} is every arc. Real and imaginary parts of a complex solution are real solutions.
+\end{proof}
+
+\begin{lemma}[The adjacency spectrum]\label{s4:characters}
+For even $T$ let $\chi_T(S)=(-1)^{|S\cap T|}$. Then $\sum_S\chi_T(S)\chi_{T'}(S)=16\,\delta_{TT'}$ and $A\chi_T=(5-2|T|)\chi_T$. Hence $A$ has the eigenvalues $5$, $1$, $-3$ with the
+multiplicities $1$, $10$, $5$, with the orthonormal eigenvectors $\frac14\chi_T$.
+\end{lemma}
+
+\begin{proof}
+$\chi_T\chi_{T'}=\chi_U$ with $U=T\triangle T'$. If $U\ne\emptyset$, then $U\ne[5]$ since $|U|$ is even; take $x\in U$ and $y\notin U$. Translation by the even set $\{x,y\}$ permutes the
+vertices and reverses the sign of $\chi_U$, so $\sum_S\chi_U(S)=0$. Next $(A\chi_T)(S)=\sum_t\chi_T(S\triangle\bar t)=\chi_T(S)\sum_t(-1)^{|T\cap\bar t|}$, and $|T\cap\bar t|=|T|-[t\in T]$ with $|T|$
+even, so the sum is $(5-|T|)-|T|$. There are $1$, $10$, $5$ even sets of sizes $0$, $2$, $4$.
+\end{proof}
+
+\begin{proposition}[Equation (7) of the main text]\label{s4:law}
+For every $u\in\mathbb C$ the identity of Ihara and Bass for this graph holds,
+\begin{equation}\label{s4:ihara}
+ \det(I-uB)=(1-u^2)^{24}\det\bigl((1+4u^2)I-uA\bigr)=(1-u^2)^{24}(1-u)(1-4u)(1-u+4u^2)^{10}(1+3u+4u^2)^{5} .
+\end{equation}
+The zeros are $u=\frac14$, simple; $u=\frac18(1\pm i\sqrt{15})$, each of multiplicity ten, and $u=\frac18(-3\pm i\sqrt7)$, each of multiplicity five, all four of modulus
+$\frac12$; $u=1$ of multiplicity $25$; and $u=-1$ of multiplicity $24$. Thus $u=\frac14$, the value of Proposition~\ref{s4:stationary}, is the zero of least modulus and is simple.
+Equivalently, $B$ is invertible, $4$ is a simple eigenvalue of $B$, and every other eigenvalue of $B$ has modulus $2$ or $1$. The main text writes the last product over the sixteen pair states, $\prod_S[1-a_Su+4u^2]$ with $a_S=5-2|S|$, the value of $\sum_s\gamma_s\otimes\gamma_s$ on $|S\rangle$ and an eigenvalue of $A$: $(1-u)(1-4u)$ for $S=\emptyset$, $1-u+4u^2$ for the ten sets of two elements and $1+3u+4u^2$ for the five of four.
+\end{proposition}
+
+\begin{proof}
+For an arc $a=(S,t)$ let $\mathrm h(a)=S$ be its head, $\mathrm o(a)=S\triangle\bar t$ its tail and $\bar a=(S\triangle\bar t,t)$ the reverse arc. Let $H$ and $G$ be the
+$16\times80$ matrices $H_{va}=[\mathrm h(a)=v]$ and $G_{va}=[\mathrm o(a)=v]$, and $R$ the permutation matrix of $a\mapsto\bar a$. Then $(G^{\mathsf T}H)_{ba}=[\mathrm o(b)=\mathrm h(a)]$,
+and among these arcs $b$ only $\bar a$ is excluded by $B$, so $B=G^{\mathsf T}H-R$. The graph has no loops and no multiple edges, since the five sets $\bar t$ are distinct and
+nonempty; hence $HG^{\mathsf T}=A$. Moreover $HR=G$ and $GG^{\mathsf T}=5I$. Let $u^2\ne1$. Since $R$ is a product of forty disjoint transpositions, $\det(I+uR)=(1-u^2)^{40}$
+and $(I+uR)^{-1}=(I-uR)/(1-u^2)$. With $\det(I-XY)=\det(I-YX)$ for rectangular $X,Y$ (the two block eliminations of $\bigl(\begin{smallmatrix}I&X\\Y&I\end{smallmatrix}\bigr)$),
+\[
+ \det(I-uB)=\det(I+uR)\det\bigl(I-u(I+uR)^{-1}G^{\mathsf T}H\bigr)=(1-u^2)^{40}\det\Bigl(I-\tfrac{u}{1-u^2}H(I-uR)G^{\mathsf T}\Bigr),
+\]
+and $H(I-uR)G^{\mathsf T}=A-5uI$, so $\det(I-uB)=(1-u^2)^{24}\det\bigl((1-u^2+5u^2)I-uA\bigr)$. Both sides of the first equality in \eqref{s4:ihara} are polynomials, so it
+holds also for $u=\pm1$. By Lemma~\ref{s4:characters}, $\det((1+4u^2)I-uA)=(1-5u+4u^2)(1-u+4u^2)^{10}(1+3u+4u^2)^5$, and $1-5u+4u^2=(1-u)(1-4u)$. The roots of
+$4u^2-u+1$ and of $4u^2+3u+1$ are the stated pairs of complex conjugates; their product is $\frac14$, so their modulus is $\frac12$. The value $\frac14$ is not a zero of the other
+factors. The polynomial $\det(I-uB)=\prod_\lambda(1-u\lambda)$ over the eigenvalues $\lambda$ of $B$ has degree $80$, so no eigenvalue vanishes, and its zeros are the $1/\lambda$.
+\end{proof}
+
+\begin{corollary}[The Ihara zeta function]\label{s4:zeta}
+A closed walk of length $n\ge1$ is a sequence of arcs $(a_1,\dots,a_n)$ with transitions $a_j\to a_{j+1}$ for $j<n$ and $a_n\to a_1$; it is primitive if it is not a
+repetition of a shorter closed walk, and $[c]$ is the class of $c$ under cyclic shifts. For $|u|<\frac14$ the product $\zeta(u)=\prod_{[c]}(1-u^{|c|})^{-1}$ over the classes
+of primitive closed walks converges absolutely, and $\zeta(u)=\det(I-uB)^{-1}$: equation (7) of the main text is the reciprocal of the Ihara zeta function of the graph
+(Ihara, J. Math. Soc. Japan 18, 219 (1966); Hashimoto, Adv. Stud. Pure Math. 15, 211 (1989); Bass, Int. J. Math. 3, 717 (1992)).
+\end{corollary}
+
+\begin{proof}
+$\Tr B^n$ is the number of closed walks of length $n$. Each is the $r$-fold repetition of a unique primitive closed walk of length $\ell=n/r$, and a class of primitive
+closed walks of length $\ell$ contains $\ell$ closed walks. Every column of $B^n$ sums to $4^n$, so $\Tr B^n\le80\cdot4^n$. For $|u|<\frac14$ all eigenvalues $\lambda$ of $B$ have
+$|u\lambda|<1$ (Proposition~\ref{s4:law}), and with absolute convergence throughout,
+\[
+ -\log\det(I-uB)=-\sum_\lambda\log(1-u\lambda)=\sum_{n\ge1}\frac{u^n}n\Tr B^n=\sum_{[c]}\sum_{r\ge1}\frac{u^{r|c|}}r=-\sum_{[c]}\log\bigl(1-u^{|c|}\bigr) .
+\]
+Exponentiating gives the claim.
+\end{proof}
+
+\begin{lemma}[Mean return time]\label{s4:kac}
+Let $P$ be an irreducible matrix on a finite set $X$, $P_{yx}\ge0$ the probability of the transition $x\to y$, with every column and every row summing to one. Let
+$\emptyset\ne Y\subseteq X$ and start the chain on the uniform distribution on $Y$. Then the time $\tau\ge1$ of the first return to $Y$ is finite with probability one, and its
+mean is $|X|/|Y|$.
+\end{lemma}
+
+\begin{proof}
+Let $E=X\setminus Y$; if $E=\emptyset$, $\tau=1$. By irreducibility a path of at most $|E|$ transitions leads from each $x\in E$ to $Y$, so there is $\delta>0$ with
+$\mathbf 1_E^{\mathsf T}P_{EE}^{|E|}\le(1-\delta)\mathbf 1_E^{\mathsf T}$ entrywise, and $\sum_nP_{EE}^n$ converges to $(I-P_{EE})^{-1}$. With $\mu=\mathbf 1_Y/|Y|$,
+$\Pr(\tau>n)=\mathbf 1_E^{\mathsf T}P_{EE}^{n-1}P_{EY}\mu$ for $n\ge1$, which tends to $0$, and $\mathbb E\tau=\sum_{n\ge0}\Pr(\tau>n)=1+\mathbf 1_E^{\mathsf T}(I-P_{EE})^{-1}P_{EY}\mu$.
+The rows of $P$ sum to one, so $P_{EY}\mathbf 1_Y+P_{EE}\mathbf 1_E=\mathbf 1_E$, that is $(I-P_{EE})^{-1}P_{EY}\mathbf 1_Y=\mathbf 1_E$. Hence $\mathbb E\tau=1+|E|/|Y|=|X|/|Y|$.
+\end{proof}
+
+\begin{corollary}[$N=16$]\label{s4:N}
+For every vertex $v$, the walk started on a uniformly chosen arc into $v$ returns to $v$ with probability one, and the mean number of steps until its first return is
+$N=80/5=16$. This equals $1/\sum_t\psi(v,t)$ for the normalized solution $\psi$ of Proposition~\ref{s4:stationary}.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{s4:kac} applies to $P=\frac14B$ by Lemmas~\ref{s4:quarter} and~\ref{s4:irreducible}, with $|X|=80$ and $Y$ the five arcs into $v$.
+\end{proof}
+
+\begin{definition}[First returns]\label{s4:returns-def}
+Start the walk on a uniformly chosen arc into $\Omega$. Its edges form a word $w=(s_1,\dots,s_n)$ with $s_{j+1}\ne s_j$, through the vertices $S_0=\emptyset$,
+$S_j=S_{j-1}\triangle\bar s_j$. The word returns to $\Omega$ if $S_n=\emptyset$, and it is a first return if moreover $S_j\ne\emptyset$ for $0<j<n$. Its sign is the product of the signs
+of its edges, $\sigma(w)=\prod_{j=1}^n\sigma(S_{j-1},s_j)$. Let $f_n$ be the probability of a first return after $n$ steps, and $\phi_n$ the sum of the probabilities of the first
+returns of length $n$, each multiplied by its sign. We define $F(z)=\sum_{n\ge1}f_nz^n$ and $\Phi(z)=\sum_{n\ge1}\phi_nz^n$.
+\end{definition}
+
+\begin{lemma}[Words that return]\label{s4:words}
+\textup{(i)} A word $w$ of length $n$ with $s_{j+1}\ne s_j$ has the probability $p(w)=1/(5\cdot4^{n-1})$. \textup{(ii)} If $w$ returns to $\Omega$, then
+$\gamma_{s_n}\cdots\gamma_{s_1}=\sigma(w)I$. \textup{(iii)} For an even permutation $\pi$ of $[5]$, the word $\pi w=(\pi(s_1),\dots,\pi(s_n))$ returns to $\Omega$, or is a first
+return, exactly when $w$ is, and $\sigma(\pi w)=\sigma(w)$.
+\end{lemma}
+
+\begin{proof}
+(i) The first edge differs from the uniformly chosen edge of arrival, so it is each given edge with probability $\frac45\cdot\frac14=\frac15$; each later edge has probability
+$\frac14$ (Lemma~\ref{s4:quarter}). (ii) Iterating $(\gamma_t\otimes I)|S\rangle=\sigma(S,t)|S\triangle\bar t\rangle$ gives $(\gamma_{s_n}\cdots\gamma_{s_1}\otimes I)\Omega=\sigma(w)\Omega$. An element
+$x$ lies in $\bar s_j$ unless $s_j=x$, so $S_n=\emptyset$ means that every letter occurs a number of times of the parity of $n$. Exchanging adjacent distinct letters
+($\gamma_x\gamma_y=-\gamma_y\gamma_x$) and cancelling adjacent equal letters ($\gamma_x^2=I$) reduces $\gamma_{s_n}\cdots\gamma_{s_1}$ to $\pm I$ for even $n$ and to
+$\pm\gamma_1\gamma_2\gamma_3\gamma_4\gamma_5=\pm I$ (Lemma~\ref{s2:products}) for odd $n$. It is therefore a multiple of $I$, and its action on $\Omega$ identifies the multiple as $\sigma(w)$.
+(iii) The map $S\mapsto\pi(S)$ fixes $\emptyset$ and sends $S\triangle\bar t$ to $\pi(S)\triangle\overline{\pi(t)}$, so the vertices of $\pi w$ are the images of those of $w$. The exchanges and
+cancellations that reduce $w$, applied at the same positions to $\pi w$, give the same signs and leave $I$ for even $n$ and $\gamma_{\pi(1)}\cdots\gamma_{\pi(5)}=
+\operatorname{sgn}(\pi)\,\gamma_1\cdots\gamma_5$ for odd $n$. Hence $\sigma(\pi w)=\sigma(w)$ when $\pi$ is even.
+\end{proof}
+
+\begin{proposition}[Equation (11) of the main text]\label{s4:returns}
+As formal power series and as rational functions,
+\begin{equation}\label{s4:FPhi}
+ F(z)=\frac{z^4(1+z)}{16-8z-3z^2-3z^3},\qquad \Phi(z)=-\frac{z^4}{16+3z^2} .
+\end{equation}
+Both series converge absolutely, with their derivatives, on a disc of radius greater than one, and equal \eqref{s4:FPhi} on the closed unit disc. In particular $F(1)=1$,
+$F'(1)=16$, $\Phi(\pm1)=-\frac1{19}$ and $\Phi(\pm i)=-\frac1{13}$: the walk returns to $\Omega$ with probability one, and the mean length of its first return is $16$.
+\end{proposition}
+
+\begin{proof}
+Treat the unsigned case together with the signed one by setting $\sigma\equiv1$ there. Let $R(z)=\sum_wp(w)\sigma(w)z^{|w|}$ over the words $w$ that return to $\Omega$,
+including the empty word with $p=\sigma=1$. For a letter $r$ let $X_r(z)=\sum_{w'}4^{-|w'|}\sigma(w')z^{|w'|}$ over the words $w'$ that return to $\Omega$ and are empty or have
+the first letter $\ne r$, and let $Y_x(z)$ be the same sum over the nonempty such words with the first letter $x$. By Lemma~\ref{s4:words}(iii) and the transitivity of the even
+permutations on $[5]$, $Y_x=Y$ is the same for every $x$; with Lemma~\ref{s4:words}(i), $X_r=1+4Y$ and $R=1+5\cdot\frac45Y=X_r$. A nonempty word that returns to $\Omega$ is
+uniquely $w=w_1w'$ with $w_1$ a first return, ending with a letter $r$, and $w'$ a word that returns to $\Omega$ and is empty or has the first letter $\ne r$; then
+$p(w)=p(w_1)4^{-|w'|}$ and $\sigma(w)=\sigma(w_1)\sigma(w')$. Summing over $w_1$ and $w'$ gives $R=1+F\,R$ in the unsigned case and $R=1+\Phi\,R$ in the signed case.
+
+Let $A_\sigma$ be the signed adjacency matrix, $(A_\sigma)_{S\triangle\bar t,S}=\sigma(S,t)$, which is the matrix of $\sum_t\gamma_t\otimes I$ in the orthonormal basis $|S\rangle$; by
+equation (4) of the main text $A_\sigma^2=5I$, $A_\sigma$ is real and symmetric, and its diagonal vanishes. For $A_*=A$ or $A_\sigma$ let $A^{(n)}_{S'S}$ be the number of words of
+length $n$ with $s_{j+1}\ne s_j$ from $S$ to $S'$, each counted with the product of the entries of $A_*$ along it. Appending an edge to such a word of length $n$ gives either
+such a word of length $n+1$ or a reversal of the last edge; the reversals have weight $\sigma^2=1$ and arise from the words of length $n-1$ in $5$ ways for $n=1$ and in
+$4$ ways for $n\ge2$. Hence $A^{(0)}=I$, $A^{(1)}=A_*$, $A_*A^{(1)}=A^{(2)}+5I$ and $A_*A^{(n)}=A^{(n+1)}+4A^{(n-1)}$ for $n\ge2$; multiplying the series by $(1+4u^2)I-uA_*$ gives
+\[
+ \textstyle\sum_{n\ge0}A^{(n)}u^n=(1-u^2)\bigl((1+4u^2)I-uA_*\bigr)^{-1}.
+\]
+By Lemma~\ref{s4:words}(i), $R(z)=1+\sum_{n\ge1}A^{(n)}_{\emptyset\emptyset}z^n/(5\cdot4^{n-1})=\frac15+\frac45V(\frac z4)$, with $V(u)$ the $(\emptyset,\emptyset)$ entry of the last
+display. For $A_*=A$, Lemma~\ref{s4:characters} gives $V(u)=\frac1{16}(1-u^2)\sum_T\bigl(1+4u^2-(5-2|T|)u\bigr)^{-1}$, and
+\[
+ R(z)=\frac{4-3z}{16(1-z)}+\frac{16-z^2}{8(4-z+z^2)}+\frac{16-z^2}{16(4+3z+z^2)}=\frac{16-8z-3z^2-3z^3}{(1-z)(4-z+z^2)(4+3z+z^2)} .
+\]
+Since $(1-z)(4-z+z^2)(4+3z+z^2)=16-8z-3z^2-3z^3-z^4-z^5$, $F=1-1/R$ is the first expression in \eqref{s4:FPhi}. For $A_*=A_\sigma$,
+$((1+4u^2)I-uA_\sigma)^{-1}=((1+4u^2)I+uA_\sigma)/(1+3u^2+16u^4)$, so $V(u)=(1-u^2)(1+4u^2)/(1+3u^2+16u^4)$, $R(z)=(16+3z^2)/(16+3z^2+z^4)$, and $\Phi=1-1/R$ is the
+second expression. For $|z|\le1$, $|8z+3z^2+3z^3|\le14<16$, so the zeros of the denominator of $F$ have modulus greater than one; those of $16+3z^2$ have modulus
+$4/\sqrt3$. The Taylor series of the two rational functions, which are the series $F$ and $\Phi$, therefore converge absolutely with their derivatives on a disc of radius
+greater than one. Substitution gives the stated values, with $F(1)=\sum_nf_n$ and $F'(1)=\sum_nnf_n$, in agreement with Corollary~\ref{s4:N}.
+\end{proof}
+
+\begin{definition}[Own arcs and the retained walk]\label{s4:own}
+Let $h$ be an edge at $\Omega$, the last edge of the system specified by the arc $(\Omega,h)$ in Section S6. Its own arcs are the five arcs $(\Omega,t)$ into $\Omega$ and the
+arc $(\bar h,h)$ at the other end of $h$; we write $O$ for them and $K$ for the other arcs. A transition $(a,s)$ is an arc $a=(S,t)$ with an edge $s\ne t$, the move from $a$
+to $(S\triangle\bar s,s)$, and it is along $s$. Let $\mathcal M$ be the set of transitions that do not start from an own arc, $M=|\mathcal M|$, and $M_s$ the number of those along
+$s$. With $P=\frac14B$ in blocks, the retained step is $P_K=P_{KK}+P_{KO}(I-P_{OO})^{-1}P_{OK}$, the probability $(P_K)_{ba}$ that the first arc of $K$ reached after $a\in K$
+is $b$. The chain $P_{\mathcal M}$ of transitions on $\mathcal M$ moves from $(a,s)$ to $(b,r)$ with the probability $(P_{\mathcal M})_{(b,r),(a,s)}=\frac14\pi_s(b\,|\,a)$ if $r$ differs from the edge of
+arrival of $b$, and $0$ otherwise, where $\pi_s(b\,|\,a)$ is the probability that the first arc of $K$ reached after the transition $(a,s)$ is $b$.
+\end{definition}
+
+\begin{lemma}[The retained walk]\label{s4:retained}
+$|K|=74$, $M=296$, $M_h=60$ and $M_s=59$ for $s\ne h$. The retained step $P_K$ and the chain $P_{\mathcal M}$ of transitions are doubly stochastic and irreducible. Each transition of
+$\mathcal M$ has the stationary weight $1/296=\frac1{74}\cdot\frac14$, and the mean number of transitions between two occurrences of a given transition is $M=296$.
+\end{lemma}
+
+\begin{proof}
+Each of the $74$ arcs of $K$ starts four transitions, so $M=296$. For each $s$, the $64$ arcs whose edge of arrival is not $s$ start a transition along $s$; among them are
+the four own arcs $(\Omega,t)$, $t\ne s$, and for $s\ne h$ also $(\bar h,h)$. Hence $M_h=64-4$ and $M_s=64-5$. Since $(\Omega,t)\to(\bar s,s)$ and $(\bar h,h)\to(\{h,s\},s)$, the
+only transitions between own arcs are $(\Omega,t)\to(\bar h,h)$, $t\ne h$; so $P_{OO}^2=0$, $(I-P_{OO})^{-1}=I+P_{OO}$, and the walk leaves $O$ after at most two steps. The
+columns and rows of $P$ sum to one, so $\mathbf 1_K^{\mathsf T}P_{KO}+\mathbf 1_O^{\mathsf T}P_{OO}=\mathbf 1_O^{\mathsf T}$ and $P_{OK}\mathbf 1_K+P_{OO}\mathbf 1_O=\mathbf 1_O$, that is
+$\mathbf 1_K^{\mathsf T}P_{KO}(I-P_{OO})^{-1}=\mathbf 1_O^{\mathsf T}$ and $(I-P_{OO})^{-1}P_{OK}\mathbf 1_K=\mathbf 1_O$. Hence $\mathbf 1_K^{\mathsf T}P_K=\mathbf 1_K^{\mathsf T}P_{KK}+\mathbf 1_O^{\mathsf T}P_{OK}
+=\mathbf 1_K^{\mathsf T}$ and $P_K\mathbf 1_K=P_{KK}\mathbf 1_K+P_{KO}\mathbf 1_O=\mathbf 1_K$. For $P_{\mathcal M}$, $\sum_{(b,r)}(P_{\mathcal M})_{(b,r),(a,s)}=\sum_b\pi_s(b\,|\,a)=1$, and since
+$\frac14\sum_s\pi_s(b\,|\,a)=(P_K)_{ba}$, $\sum_{(a,s)}(P_{\mathcal M})_{(b,r),(a,s)}=\sum_a(P_K)_{ba}=1$. Given $(a,s)$ and $(b,r)$ in $\mathcal M$, Lemma~\ref{s4:irreducible} gives a path of the walk that
+takes the transition $(a,s)$, reaches $b$ and then takes $r$; the transitions of $\mathcal M$ along it form a path of $P_{\mathcal M}$ from $(a,s)$ to $(b,r)$, and its arcs in $K$ form a path of
+$P_K$. The uniform distribution is stationary for a doubly stochastic matrix, and by the argument of Proposition~\ref{s4:stationary} it is the only stationary distribution of an
+irreducible one; for $P_{\mathcal M}$ it gives each transition the weight $1/296$. Lemma~\ref{s4:kac}, applied to $P_{\mathcal M}$ on $X=\mathcal M$ with a single transition as $Y$,
+gives the mean recurrence $296$.
+\end{proof}

@@ -18,7 +18,7 @@ $$
 
 The divisions put this variable at $1/4,i/4,-1/4,-i/4$. The first return, the transport round a closed path, and the response to a source give the quantities used in the article. The programs construct the matrices, count the transitions and returns, and evaluate those quantities. The Lean development gives the mathematical statements and their proofs. The electron mass sets the laboratory mass unit.
 
-**November 2026.** The folder [`closed-description`](closed-description) holds the programs of the manuscript *A closed quantum description of a system and its detector*, with their outputs. The folder [`term-paper-AP40025`](term-paper-AP40025) holds a course paper on the EPR paradox and Bell's inequality that uses it.
+**Papers of November 2026.** [`papers/README.md`](papers/README.md) lists every paper of this work with its source and programs: the three posted on alphaXiv (11, 17 and 23 November 2026), the manuscript *A closed quantum description of a system and its detector* ([`closed-description`](closed-description), with its Lean proofs), the manuscript *The spectrum of a matter resonator*, and a course paper on the EPR paradox and Bell's inequality ([`term-paper-AP40025`](term-paper-AP40025)).
 
 ## Start with the article
 
@@ -133,7 +133,8 @@ lake env lean Comparison/System/Audit/Axioms.lean
 | `docs/INPUTS.md` | Input values and sources; finite quantities and conventions |
 | `docs/PROOFS.md` | Proof statements, scope and dependencies |
 | `lean/` | The complete Lean development |
-| `closed-description/` | The programs and outputs of the manuscript *A closed quantum description of a system and its detector* (November 2026) |
+| `papers/` | The papers of November 2026 with their sources and programs; index in `papers/README.md` |
+| `closed-description/` | The manuscript *A closed quantum description of a system and its detector* (November 2026), its programs, outputs and Lean proofs |
 | `term-paper-AP40025/` | A course paper on the EPR paradox and Bell's inequality, with its sources and check |
 | `CITATION.cff` | How to cite this repository |
 | `LICENSE`, `LICENSE-CC-BY-4.0.md` | MIT for the programs and the Lean development; CC BY 4.0 for the article, documents, data and outputs |

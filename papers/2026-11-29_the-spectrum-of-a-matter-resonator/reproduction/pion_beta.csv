@@ -1,0 +1,34 @@
+﻿origin,channel,quantity,value,unit,quoted_uncertainty,convention,reference
+finite model,inputs,m_pi_plus,0.148752572081788,M,,full M/e; G001/G002/G005 and two lepton grades,
+finite model,inputs,m_pi_zero,0.143857038999398,M,,full M/e; G001/G002/G005 and two lepton grades,
+finite model,inputs,m_K_plus,0.526155378193685,M,,full M/e; G001/G002/G005 and two lepton grades,
+finite model,inputs,m_e,0.00054461702149295,M,,full M/e; G001/G002/G005 and two lepton grades,
+finite model,inputs,m_mu,0.112609526941593,M,,full M/e; G001/G002/G005 and two lepton grades,
+finite model,inputs,V_ud_abs,0.974351912511112,1,,"R23 R13 R12, finite charged current",
+finite model,inputs,g1,1.02682685871915e-05,1,,G_F times M squared,
+finite model,pi_beta,C_squared,2,1,,six-end charged dyad to normalized neutral difference,
+external calibration,inputs,electron_rest_energy,0.51099895069,MeV,,sets rates in seconds only,https://physics.nist.gov/cuu/pdf/wall_2022.pdf
+model with external unit,pi_beta,charged_neutral_pion_mass_difference,4.59334205404033,MeV,,model mass gap times the electron-based energy unit,https://physics.nist.gov/cuu/pdf/wall_2022.pdf
+tree continuum,pi_beta,invariant_phase_I,7.37437183650515e-08,1,,full massive q² integral; f+=f0=1,https://arxiv.org/abs/hep-ph/0209226
+independent tree check,pi_beta,rest_frame_phase_I,7.37437183650514e-08,1,,positron energy and opening-angle tensor integral,https://arxiv.org/abs/hep-ph/0209226
+tree continuum,pi_beta,Gamma_over_M,2.70921819255768e-25,1,,"point current, inclusive over accessible light neutrinos",https://arxiv.org/abs/hep-ph/0209226
+tree continuum,mu_e,Gamma_over_M,3.20655003295463e-19,1,,"massive charged daughter, massless light-neutrino kinematics",https://arxiv.org/abs/hep-ph/0110047
+tree continuum,pi_beta / mu_e,width_ratio,8.44901269187841e-07,1,,common Fermi normalization and energy unit cancel,https://arxiv.org/abs/hep-ph/0209226
+tree with external unit,pi_beta,partial_rate,0.386195326198842,s^-1,,electron-calibrated whole energy; no pion lifetime,https://physics.nist.gov/cuu/pdf/wall_2022.pdf
+external continuum input,pi_beta,radiative_correction,0.03403,1,0.00011,"photon-inclusive correction, equation (17)",https://doi.org/10.1103/rg2q-m515
+external continuum input,pi_beta,f_plus_zero,0.999993,1,,leading isospin-breaking correction,https://doi.org/10.1103/rg2q-m515
+external continuum input,pi_beta,lambda_plus,0.036,1,0.003,linear t slope at f_minus=0,https://doi.org/10.1103/rg2q-m515
+external continuum applied,pi_beta,phase_I_including_slope,7.37455164140769e-08,1,,same solved masses; f_+(0) factored out,https://doi.org/10.1103/rg2q-m515
+external continuum applied,mu_e,radiative_correction,-0.00419948606778979,1,,inclusive one-loop QED for a massive electron in Fermi theory,https://arxiv.org/abs/hep-ph/0110047
+external continuum applied,pi_beta,Gamma_over_M,2.80144197222768e-25,1,,"CHV radiative, slope and f_+(0) corrections on the model masses",https://doi.org/10.1103/rg2q-m515
+external continuum and unit,pi_beta,partial_rate,0.399341699115864,s^-1,4.2482e-05,electron calibration; quoted error propagates only the published radiative factor,https://doi.org/10.1103/rg2q-m515
+external continuum applied,pi_beta / mu_e,width_ratio,8.77346735133515e-07,1,,CHV photon-inclusive numerator divided by the massive one-loop QED muon rate; higher-order muon QED omitted,https://doi.org/10.1103/rg2q-m515 | https://arxiv.org/abs/hep-ph/0110047
+tree continuum,pi_e2 / pi_mu2,width_ratio,0.000128334595635737,1,,same-parent axial matrix element and flavour weight cancel,https://arxiv.org/abs/0707.4464
+external continuum applied,pi_e2 / pi_mu2,width_ratio,0.00012352193068074,1,,Cirigliano-Rosell table 2 rounded corrections; fully photon inclusive,https://arxiv.org/abs/0707.4464
+tree continuum,K_e2 / K_mu2,width_ratio,2.56896298956777e-05,1,,same-parent axial matrix element and flavour weight cancel,https://arxiv.org/abs/0707.4464
+external continuum applied,K_e2 / K_mu2,width_ratio,2.4765314944016e-05,1,,"Cirigliano-Rosell table 2 rounded corrections; inner bremsstrahlung included, structure-dependent photons excluded",https://arxiv.org/abs/0707.4464
+external experiment,pi_beta,branching_fraction,1.036e-08,1,6.4031e-11,PIBETA measured branching fraction; independent errors in quadrature,https://doi.org/10.1103/PhysRevLett.93.181803
+external experiment,pi_beta,partial_rate,0.3988,s^-1,0.0023,experimental rate re-evaluated from PIBETA using updated normalization; CMS eq. (13),https://arxiv.org/abs/1911.04685
+external experiment,pi_beta / mu_e,width_ratio,8.7615574364e-07,1,5.0531e-09,experimental pion partial rate times MuLan positive-muon lifetime,https://arxiv.org/abs/1911.04685 | https://doi.org/10.1103/PhysRevD.87.052003
+external experiment,pi_e2 / pi_mu2,width_ratio,0.00012344,1,2.9833e-07,"PIENU, statistical and systematic errors in quadrature",https://doi.org/10.1103/PhysRevLett.115.071801
+external experiment,K_e2 / K_mu2,width_ratio,2.488e-05,1,1e-07,"NA62, full 2007-2008 sample",https://arxiv.org/abs/1212.4012

@@ -1,0 +1,30 @@
+-- the modules are added by the Lean seat as they build
+import Problem.Tables
+import Problem.Graph
+import Problem.Fixed
+import Problem.VertexDet
+import Problem.FirstSteps
+import Problem.OneSpace
+import Problem.PairDefs
+import Problem.Pair
+import Problem.LineStates
+import Problem.Phases
+import Problem.Family
+import Problem.System
+import Problem.Clifford
+import Problem.Charges
+import Problem.Main
+-- the second seat (LC6): the words, the determinant of order eighty, the returns, Theorems 0 and 2
+import Problem.Words
+import Problem.WordsGroup
+import Problem.WordsSort
+import Problem.Det80a
+import Problem.Det80
+import Problem.WordsFive
+import Problem.WordsRep
+import Problem.WordsExact
+import Problem.WordsSign
+import Problem.Unit
+import Problem.Names
+import Problem.Returns
+import Problem.WordsMain

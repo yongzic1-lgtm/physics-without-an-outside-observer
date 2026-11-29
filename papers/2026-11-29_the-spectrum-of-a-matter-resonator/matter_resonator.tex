@@ -1,0 +1,95 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,geometry,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=24mm,right=24mm,top=22mm,bottom=22mm,headheight=15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small What returns in a matter resonator}
+\rhead{\small Yongzi Chen}\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}\raggedbottom
+\newcommand{\heading}[1]{\par\addvspace{7pt}\noindent{\large\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\me}{m_{\rm e}}
+\hypersetup{pdftitle={What returns in a matter resonator},pdfauthor={Yongzi Chen}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\fontsize{23}{26}\selectfont\bfseries What returns in a matter resonator\par}
+\vspace{6pt}\noindent Yongzi Chen\par
+\noindent{\small Department of Physics and Materials, The Hong Kong Polytechnic University, Hong Kong, China}\par\medskip
+\noindent\textbf{Abstract.}
+A matter wave is usually defined through its response to a detector. If both are systems of the same kind, an elementary transition can also compare a closed system with itself. We calculate on a finite geometry how often a transition recurs, what the two ends transmit, and which charge and spin states return under the same turn. A charged whole and its elementary transition give a dimensionless joint mean of \(1836.152673412\). Its three possible terminal readings specify more than that mean. We solve the common-orbital two- and three-end comparisons and test the proposed assignment of energies to them against four measured spin intervals.
+
+\heading{Which part of a wave can meet itself?}
+An encounter can distinguish two descriptions only through a change in its probabilities. The laws also apply when the detector is the same system across a distinction. In the elementary reciprocal binary solution each system carries five anticommuting distinctions \(\gamma_j^2=I\). The two systems record an even set of disagreements. There are sixteen possible sets. A step on line \(j\) reverses the other four signs. The five lines through a point and the incoming line together give 80 directed arrivals.
+
+The unitary change is \(U=R(2VV^\dagger-I)\), where \(V\) spreads a point over its five incident directions with amplitude \(1/\sqrt5\), and \(R\) follows a line with its Clifford sign. The two factors square to one. Their product retains a phase that is accessible when paths meet again: reversing the order of two distinct lines reverses the sign of the path. An encounter of two histories that carry the same number of updates reads \(U\otimes\overline U\). A common phase cancels.
+
+There is an exact comparison between one history and two. The probability of taking a specified continuation and first returning to the point with reversed sign is \(a=5/38\). For two histories let \(P\) be the spectral projection at relative phase \(-1\). Its matrix between neighbouring point agreements has magnitude \(c=1/20\). At a turn from \(k\) to \(h\), exactly 48 ordered arrival pairs have opposite amplitudes on just \(o\) and \(F=\{h,k\}\). In units of \(c\), their contribution to the point inverse is \(-\Sigma(s)bb^\dagger\), where \(b=|F\rangle-|o\rangle\) and
+\[
+ \Sigma(s)=\frac{3(38/5-s)}{(9-s)(38/5-s)-1/4}.
+\]
+The source vanishes exactly at \(s_*=1/a\). Its 80 possible two-point supports all give the same result. If the question retains every support coherently at once, the sixteen points see ten poles. The Supplementary Information gives their full inverse and residues.
+
+\newpage
+\heading{An elementary transition and the charged whole}
+What does a system receive on returning to the same turn \(e=(o,k\to h)\)? Take one distinguishable continuation as its unit. Three reciprocal contractions meet on the sixteen actual points: identity, minus the exchange of the two systems, and minus four times the projector onto agreement. Their normalized Gram matrix is \(I-\mathbf1\mathbf1^T/5\) in three dimensions. Its eigenvalues are \(1,1,2/5\). If \(A\) joins neighbouring points, the unit receiving vector belonging to \(2/5\) is
+\[
+ g_o=(A-I)|o\rangle/\sqrt6 .
+\]
+It has one negative component on its own point, five positive components on its neighbours and zero on the ten remaining points. The same vector determines both counting and transmission.
+
+In fact \(6\langle g_x,g_y\rangle=6-2|x\triangle y|\). This is the Gram matrix of six signs, the constant sign and the five individual answers. A step on \(s\) fixes two signs, the constant one and \(s\) itself. Its fixed plane and that of \(h\) share \(1+[s=h]\) signs. Counting the five directions and these shared signs gives weight \(6+[s=h]\). Among the 296 departures outside the system's own six arrivals, 60 use \(h\). Uniform recurrence of \(e\) gives total mean count \(6\cdot296+60=1836\). The current \(b\) of the same turn has \(|\langle b,g_o\rangle|^2=1/6\), and thus reads log transmission \(\log(5/2)/6\).
+
+The signed first returns of the five neighbours give \(-a^5\) on their alternating product. The three other directions give an opening of magnitude \(a^3\) on \(b\). With \(L=5I-A\), the closed equation for this opening is
+\[
+ s=-a^5-a^6 b^\dagger(L-sI)^{-1}b,\qquad
+ b^\dagger(L-sI)^{-1}b=\frac{3}{2(4-s)}+\frac{1}{2(8-s)} .
+\]
+Its unique negative root is \(-0.00004170990526\ldots\). On a return to \(e\) the calibrated current and its log transmission have a common spectral resolution. Adding these terminal responses to the count in the same unit gives
+\[
+ {\cal M}=1836+\tfrac16\log(5/2)+s=1836.152673412073769\ldots .
+\]
+For a fixed four-step return the count is 13. The three terminal values occur with probabilities \(3/4,3/20,1/10\) and have variance \(0.20989747\). Thus replacing every terminal record by the same offset preserves the mean and changes a specified return statistic. In the mass assignment the elementary transition supplies the electron unit and the charged whole supplies the proton energy. That assignment uses one common energy calibration for the count and terminal responses. Molecular spectroscopy gives \(1836.152673414(47)\) [1]. The measured ratio was known when the mass assignment was developed.
+
+There is a separate check of the energy unit. In the \(0\mid6\) return both participants carry the whole frame, whereas in the \(1\mid5\) return each carries a marked transition. With \(m_{\rm e}{\cal M}\) as the step energy their dimensionless residues give \(G_N=g_0/(m_{\rm e}{\cal M})^2\) and \(G_F=g_1/(m_{\rm e}{\cal M})^2\). Using the electron energy to set units yields \(6.7088342\,10^{-39}\) and \(1.16637882\,10^{-5}\ {\rm GeV}^{-2}\), respectively. The hypothesis here is that both comparisons use the charged whole as their energy scale (Supplementary Sections~4 and~18).
+
+\newpage
+\heading{The whole set of charge and spin answers}
+Consider one common spatial orbital, with three internal levels, two sides \(h,k\) of an actual turn and two spin states at an end. On three ends the alternating contraction of the three remaining directions leaves the other labels symmetric. Thus all magnetic states belong to \(\operatorname{Sym}^3(\mathbb C^3\otimes\mathbb C^2\otimes\mathbb C^2)\), of dimension 364. The two-side charges are \(-1/3,2/3\), so the charge is the number \(n\) on \(k\) less one. For an end and its conjugate there are 144 oriented magnetic states. Grouping magnetic states and identifying conjugate pair labels gives 42 pair multiplets, 56 triple quartets and 70 triple doublets. These 168 entries count the entire specified ground orbital.
+
+A question about the entire triple can now be solved without isolating one constituent. Let \(Jh=k,\ Jk=-h\) on the two sides and let \(H=(I+J)/\sqrt2\) be their actual half rotation. Requiring the three individual halves to agree with the half rotation of the whole gives
+\[
+  H^{\otimes3}\psi=(I+J^{\otimes3})\psi/\sqrt2 .
+\]
+At fixed \(n\) the squared difference between the two sides is the projector onto total side spin \(3/2\), multiplied by \(\binom3n\). This follows by resolving the two eigenphases of \(J\). The fixed-charge states that pass and their physical spins are therefore
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}\toprule
+Charge & All magnetic states & Closed doublets & Closed quartets\\\midrule
+\(-1\) &56&0&0\\
+\(0\)  &126&19&8\\
+\(+1\) &126&19&8\\
+\(+2\) &56&0&0\\\bottomrule
+\end{tabular}\end{center}
+The word \emph{closed} here specifies the displayed comparison. At one internal level it leaves one doublet at each middle charge, including the charge-\(+1\), spin-\(1/2\) whole. For the elementary turn the negative unit charge occurs at the unique corner \(\bar k\) of the \(h,k\) square (Supplementary Section~4).
+
+The nineteen doublets are distinguishable further. Ask each of the three pairs whether its two ends are antisymmetric in both side and spin. The probability averaged over the pairs equals \(1/2,1/4,0\) on ten, eight and one of the doublets respectively. It vanishes on every quartet. To compute it, multiply the two singlet projectors \((I-P_{ij})/2\) on each pair. Exchanging both side and spin is the same as exchanging the two levels on the symmetric triple. The sum of the three level exchanges has eigenvalues \(3,0,-3\), which gives the three fractions. The same state can therefore answer questions about charge, physical spin and its own internal pairing. None of these measurements uses the energy assigned to a row of a particle table.
+
+\newpage
+\heading{A three-end comparison that tests the energy law}
+Three ends carrying \(U,V,W\) on their own colour directions return to the alternating state with amplitude \([xyz]\det(xU+yV+zW)/6\). If two ends carry the same word, this reduces to \(\tr(W^\dagger U)/3\). When each carries a different word the comparison can resolve more. Take quarter turns \(A,B\) in two incident colour planes. All three pair traces vanish for both \((AB,BA,I)\) and \((AB,(AB)^{-1},I)\). The triple return probabilities are \(1/36\) and \(1/4\). Thus an actual three-end encounter can supply information unavailable in the three pair probabilities.
+
+The static contact gives another precise distinction. For a marked third end, its three neighbouring edge currents have Gram matrix \((7I+5\mathbf1\mathbf1^T)/32\). The alternating state gives weight \(2/3\) at \(7/32\) and \(1/3\) at \(11/16\). A single contact has mean \(3/8\); the coherent second moment is \(97/512\). Retaining a singlet agreement in between gives \((3/8)^2=72/512\). The earlier choice to insert \(3/8\) in a rest energy used a measured mass in comparing 960 candidates. The two moments specify a fresh internal test of what that substitution does.
+
+There is a measured test of carrying two-end exchange energies unchanged into three different ends. Write \(D_{ijQ}\) for the gap between the quartet and the upper doublet. In the pair-additive energy law the gap from the quartet to the spin-one component of the two light ends is the mean of \(D_{iiQ}\) and \(D_{jjQ}\). It follows, allowing arbitrary Hermitian mixing of the doublets, that \(D_{jjQ}\ge 2D_{ijQ}-D_{iiQ}\). The same law transfers the ratio of repeated-end gaps from \(c\) to \(b\) with factor \(\kappa=v_bR_b/(v_cR_c)=1.13997951\). Eliminating the light-end strength gives
+\[
+ D_{dsb}\le \tfrac12 D_{ddb}\left(1+\frac{D_{ssc}}{\kappa D_{ddc}}\right)
+            =18.696\ {\rm MeV}.
+\]
+The right side uses three measured gaps. In the same daughter channel LHCb measures \(D_{dsb}=20.61\ {\rm MeV}\) [2--5]. This ordering tests a physical assignment: changing the energy unit or the names of the ends preserves the discrepancy. The measured intervals exclude this transfer of two-end energies to three different ends under the stated spin assignments. The compound return itself remains accessible through its three-end probability.
+
+\medskip\noindent{\small\bfseries References}\par\smallskip
+{\footnotesize\noindent
+1. Alighanbari, S. et al. High-accuracy laser spectroscopy of \(\mathrm H_2^+\) and the proton--electron mass ratio. \emph{Nature} \textbf{644}, 69--75 (2025). \href{https://doi.org/10.1038/s41586-025-09306-2}{doi:10.1038/s41586-025-09306-2}.\par\noindent
+2. LHCb Collaboration. Observation of new baryons in the \(\Xi_b^-\pi^+\pi^-\) and \(\Xi_b^0\pi^+\pi^-\) systems. \emph{Phys. Rev. Lett.} \textbf{131}, 171901 (2023).\par\noindent
+3. LHCb Collaboration. Observation of two resonances in the \(\Lambda_b^0\pi^\pm\) systems and precise measurement of \(\Sigma_b^\pm\) and \(\Sigma_b^{*\pm}\) properties. \emph{Phys. Rev. Lett.} \textbf{122}, 012001 (2019).\par\noindent
+4. Belle Collaboration. Measurements of the masses and widths of the \(\Sigma_c(2455)^{0/++}\) and \(\Sigma_c(2520)^{0/++}\) baryons. \href{https://doi.org/10.1103/PhysRevD.89.091102}{\emph{Phys. Rev. D} \textbf{89}, 091102 (2014)}.\par\noindent
+5. Belle Collaboration. Study of \(\Omega_c^0\) and \(\Omega_c^{*0}\) baryons at Belle. \href{https://doi.org/10.1016/j.physletb.2008.12.062}{\emph{Phys. Lett. B} \textbf{672}, 1--5 (2009)}.\par}
+\end{document}

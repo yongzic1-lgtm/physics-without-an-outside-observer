@@ -1,0 +1,71 @@
+\section{Sampling estimates and comparison with experiment}\label{s11}
+
+\subsection{Sampled walks}\label{s11:walks}
+
+The program \texttt{DIRECT.py} estimates the four couplings from walks generated one step at a time. Every number of this subsection is taken from its output \texttt{DIRECT.out}; the run checks $52$ statements, all of which hold, in $74$\,s on one processor core. The program computes $K$, the five observables, $\Omega$, the pair states and $B$ by its own methods (the role map, for example, by minimizing the variance of $|\langle\Theta v|v\rangle|^2$ over unitary $K$ in the dimensions two to six); it receives the expressions of equations (10), (12) and (13), with $(n',n)=(3,8)$ at $d=3$, $n=10$ at $d=1$ and the position $x=3+N$ entered, and no measured value before its last block.
+
+\begin{definition}[Sampled walk]\label{s11:walk}
+A sampled walk of $T=4\times10^7$ steps starts at a uniformly drawn vertex with a uniformly drawn edge of arrival. At each step the next edge $s$ is drawn uniformly from the four edges other than the edge of arrival, the vertex $S$ becomes $S\triangle\bar s$, and the sign of $(\gamma_s\otimes I)|S\rangle$ on $|S\triangle\bar s\rangle$ is multiplied into the sign of the walk. Two independent walks are generated. A return is a stretch of the first walk between two consecutive visits to $\Omega$; it has a length $l$ and a sign.
+\end{definition}
+
+The first walk has $2500763$ returns, of mean length $15.9951$ ($N=16$ from the matrices) and mean sign $-0.052595$ ($\Phi(1)=-0.052632$ from the matrices); the distribution of the lengths below $l=60$ agrees with that of the matrices to $3.3\times10^{-4}$. The transitions of the first walk that do not start from an own arc are $296$ distinct transitions, with observed weights between $0.9913/M$ and $1.0106/M$; the fraction along $h$ is $0.202685$ ($M_h/M=0.202703$) and that along $k$ is $0.199298$ ($M_k/M=0.199324$). The estimators below use the counted fractions and returns together with three quantities computed from the matrices and not counted: the transmitted amplitude $\frac25$ of $\Xi_5$, returned by a least-squares solve of the step; the overlap $H$ in the estimator for $d=1$; and the factor $3N=48$ in $\ell=3N\bar v$, with $N=1/\sum_t\psi(\Omega,t)=16$ from the stationary distribution $\psi$ computed from $B$.
+
+\begin{enumerate}
+\item[$d=3$.] With $\hat\Phi(1)$ the mean sign of the counted returns, $\hat g_3=[-\hat\Phi(1)/(4(1+\hat\Phi(1)))]^{1/2}$; the standard error follows from that of the mean sign. By equation~\eqref{s6:eq:four-points} the expression $-\Phi(z)/[(5-z^2)(1+\Phi(z))]$ has the value $\frac1{72}$ at each of the four points $z^4=1$. Statement (iii) writes it at $z=i$, as $\mathsf s/[6(1-\mathsf s)]$ with $\mathsf s=-\Phi(i)=\frac1{13}$; the sampled walk is the walk at $z=1$, where the divisor is $4$ and $\Phi(1)=-\frac1{19}$, so that the program counts $\Phi(1)$.
+\item[$d=2$.] At the $15625332$ steps at which both walks are on the ten vertices at distance two from $\Omega$, each takes its step; a walk remains on the ten with the fraction $0.599999$, and after the step both are on the same one of the ten with the fraction $\hat f=0.036014\pm4.9\times10^{-5}$ (from $399$ blocks of $10^5$ steps); given that both remain, they are on the same vertex with the fraction $0.100057$ and on different ones with $0.899943$. The estimator is $\hat\pi_2=\hat\phi'(\vartheta_h)\,\hat f\,(1-\hat\delta)^{-1}$, with $\hat\phi'(\vartheta_h)$ the counted fraction of the transitions not starting from an own arc that go along $h$ ($\vartheta_h$ and $\phi'$ as in Section~\ref{s9:two}), $\hat\delta=\hat\nu\hat H/(1+\hat M+\hat{\mathcal N})$, $\hat\nu=\hat f/\hat N$, $\hat N$ the mean length of the returns, $\hat H$ from the positions $0,1,2,3$ and $3+\hat N$, $\hat M$ the number of distinct transitions not starting from an own arc in the first $2\times10^6$ steps, and $\hat{\mathcal N}$ the mean over the counted returns of $\sum_{j=1}^{12}\mathcal N_j$, $\mathcal N_j=z_j^{\,l}$ for $j$ even and $-\sigma z_j^{\,l}$ for $j$ odd, with $\sigma$ the sign of the return and $z_j=4(i\sqrt{\hat H}/4)^j$. Its relative uncertainty is the relative standard deviation of $\hat\phi'(\vartheta_h)\hat f$ over $39$ blocks of $10^6$ steps divided by $\sqrt{40}$.
+\item[$d=1$.] $\hat\pi_1=(1-\hat p)\,\hat W/\hat M^2$, with $\hat p=0.100057$ the fraction above, which estimates $\frac1{10}$, $\hat M=296$, and $\hat W$ the mean of $H^{l/2}$ over $2\times10^7$ times drawn uniformly between the first and the last return of the first walk, $l$ being the length of the return that contains the time. Its relative uncertainty is that of $1-\hat p$.
+\item[$d=0$.] $\hat\pi_0=\e^{2\hat\ell}$, $\hat\ell=48\,\hat{\bar v}$ and $\hat{\bar v}=\log\frac25+\hat q_h\log(5\hat c_k)$, with $\hat q_h$ the fraction of all steps that are transitions along $h$ not starting from an own arc, which estimates $\frac{M_h}{320}$, and $\hat c_k$ the fraction along $k$ of the transitions that do not start from an own arc, which estimates $\frac{M_k}M$. The standard error of $\hat{\bar v}$ is taken from $39$ blocks of $10^6$ steps; that of $\hat\pi_0$ is $96$ times it, relative.
+\end{enumerate}
+
+\begin{remark}\label{s11:sizebiased}
+A time drawn uniformly along a long walk lies in a return of length $l$ with the probability $lf_l/N$, so that the mean of $H^{l/2}$ tends to $\sum_llf_l\sqrt H^{\,l}/N=\sqrt H\,F'(\sqrt H)/N=W$. The program places the fifth position at $3+\hat N$; at $N=16$ this is the position $x=19$ fixed in Methods by the mean separation $\frac N2$. The mean of the lengths, $\hat N$, enters $\hat H$, $\hat\nu$ and $\hat\delta$.
+\end{remark}
+
+\begin{center}\footnotesize
+\textbf{Table S11.1.} The four couplings estimated from the sampled walks, with their statistical uncertainties, and solved.\\[2pt]
+\begin{tabular}{@{}llll@{}}
+\toprule
+$d$ & Quantity & Sampled walks & Solved\\
+\midrule
+$3$ & $g_3$ & $0.11781\pm0.00075$ & $0.1178511302$\\
+$2$ & $g_2^{-1}$ & $136.995\pm0.148$ & $137.0359991771$\\
+$1$ & $g_1$ & $(1.026762\pm0.00015)\times10^{-5}$ & $1.0268268587\times10^{-5}$\\
+$1$ & $\cE$ with the measured $G_F$ & $0.93824\pm0.00007$\,GeV & $0.938272138$\,GeV\\
+$0$ & $\bar v$ & $-0.91694956\pm5.9\times10^{-5}$ & $-0.91692525$\\
+$0$ & $g_0$ & $5.8924\times10^{-39}$ ($0.6\%$) & $5.9061524938\times10^{-39}$\\
+$0$ & $g_0/g_1$ & $(5.7388\pm0.033)\times10^{-34}$ & $5.7518485\times10^{-34}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The program checks that the estimates of $g_3$, $g_2^{-1}$, $g_1$ and $g_0$ lie within three standard errors of the solved values. Its summary prints the four results as $0.1178\pm0.0007$, $136.995\pm0.148$, $0.93824\pm0.00007$\,GeV and $(5.7388\pm0.033)\times10^{-34}$, that is $g_3=0.1178(7)$, $g_2^{-1}=136.995(148)$, $\cE=0.93824(7)$\,GeV and $g_0/g_1=5.739(33)\times10^{-34}$.
+
+\subsection{Comparison with experiment}\label{s11:experiment}
+
+The measured values are those of Methods, `Comparison with measurement', from CODATA 2022 and the Particle Data Group: $G_F/(\hbar c)^3=1.1663787(6)\times10^{-5}$\,GeV$^{-2}$, $G=6.67430(15)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$, $\alpha^{-1}=137.035999177(21)$, $\alpha_s(M_Z)=0.1180(9)$ and $m_pc^2=0.93827208943(29)$\,GeV. The three further determinations cited in the main text enter \texttt{CHECK.py} as $\alpha^{-1}=137.035999046(27)$ (caesium recoil), $\alpha^{-1}=137.035999206(11)$ (rubidium recoil) and $G=6.67554(16)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$ (BIPM torsion balance), with the exact values $c=299792458$\,m\,s$^{-1}$, $\hbar=6.62607015\times10^{-34}/(2\pi)$\,J\,s and $1$\,GeV$=1.602176634\times10^{-10}$\,J. The solved values are those of Table~S9.3, and every number of this subsection is printed in \texttt{CHECK.out}. A deviation is the solved minus the measured value in units of the combined standard uncertainty; the solved couplings carry none, and $\cE$ carries that of $G_F$. The fine-structure constant is that at zero momentum transfer.
+
+\begin{definition}[The two identifications]\label{s11:ident}
+The unit is fixed by $g_1=G_F\cE^2/(\hbar c)^3$, that is $\cE=[g_1(\hbar c)^3/G_F]^{1/2}$. The coupling $g_0$ enters $V=-g_0(\hbar c/\cE^2)\,m_1m_2c^4/r=-Gm_1m_2/r$, that is $G/(\hbar c^5)=g_0/\cE^2$. The coupling $g_3$ is compared with $\alpha_s$ at the $Z$ mass.
+\end{definition}
+
+\noindent Then $g_0/g_1=[G/(\hbar c^5)]/[G_F/(\hbar c)^3]=G\hbar^2/(G_Fc^2)$, a pure number independent of $\cE$. With the constants above, the measured $G$ gives $G/(\hbar c^5)=6.708830746\times10^{-39}$\,GeV$^{-2}$, and the uncertainties combine in quadrature: $\sigma_G/G=2.24743\times10^{-5}$ and $\sigma_{G_F}/G_F=5.14413\times10^{-7}$ give $2.248\times10^{-5}$, so that $G\hbar^2/(G_Fc^2)=5.751846(130)\times10^{-34}$. For $\cE$ the relative uncertainty is $\frac12\sigma_{G_F}/G_F=2.572\times10^{-7}$; that of $m_pc^2$ does not change the deviation at the digits shown.
+
+\begin{center}\footnotesize
+\textbf{Table S11.2.} The four deviations of Table~2 of the main text, from \texttt{CHECK.out}.\\[2pt]
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$d$ & Solved & Measured & Solved $-$ measured & $\Delta/\sigma$\\
+\midrule
+$3$ & $g_3=0.117851130198$ & $\alpha_s(M_Z)=0.1180(9)$ & $-1.488698\times10^{-4}$ & $-0.165$\\
+$2$ & $g_2^{-1}=137.03599917708612$ & $\alpha^{-1}=137.035999177(21)$ & $8.612\times10^{-11}$ & $+0.0041$\\
+$1$ & $\cE=0.93827213757$\,GeV & $m_pc^2=0.93827208943(29)$\,GeV & $4.814\times10^{-8}$\,GeV & $+0.199$\\
+$0$ & $g_0/g_1=5.751848468\times10^{-34}$ & $G\hbar^2/(G_Fc^2)=5.751846(130)\times10^{-34}$ & & $+0.0185$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The uncertainty of $\cE$ is $2.41\times10^{-7}$\,GeV, so that $\cE=0.93827214(24)$\,GeV, and $\cE$ differs from $m_pc^2$ by $5.13\times10^{-8}$ of its value. The deviation for $d=0$ is computed from the unrounded measured ratio; its uncertainty is $1.3\times10^{-38}$. Rounded, the deviations are $-0.17$, $+0.004$, $+0.20$ and $+0.02$.
+
+\emph{Three values.} (a) The fine-structure constant: $g_2^{-1}=137.03599917708612$ exceeds the caesium value by $1.31086\times10^{-7}$, that is $1.31086\times10^{-7}/2.7\times10^{-8}=4.86$ standard uncertainties, and lies below the rubidium value by $2.89139\times10^{-8}$, that is $2.89139\times10^{-8}/1.1\times10^{-8}=2.63$ standard uncertainties. (b) Newton's constant from the measured $G_F$: $G/(\hbar c^5)=(g_0/g_1)\,G_F/(\hbar c)^3=6.708833538\times10^{-39}$\,GeV$^{-2}$, that is $G=6.6743028\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$ with the relative uncertainty $5.1\times10^{-7}$ of $G_F$, $\sigma_G=3.4\times10^{-17}$: $G=6.674303(3)\times10^{-11}$\,m$^3$\,kg$^{-1}$\,s$^{-2}$. The CODATA uncertainty $1.5\times10^{-15}$ is $43.7$ times larger, and the value lies $0.02$ CODATA uncertainties from the CODATA value. It lies below the BIPM result by $1.2372\times10^{-14}$, that is $1.2372\times10^{-14}/1.6\times10^{-15}=7.73$ standard uncertainties of that result. (c) The strong coupling: $g_3=72^{-1/2}=0.117851$ at the $Z$ mass, against the world average $0.1180(9)$, whose relative uncertainty is $0.0009/0.1180=0.76\%$.
+
+\emph{A relation without the two identifications.} By equations (10) and (13), $g_0/g_1=(10M^2/9)\,g_0/W$ with $W=\sqrt H\,F'(\sqrt H)/N$, and $g_2^{-1}=(M/M_h)\,f^{-1}\,(1-\delta)$ with $\delta=\nu H/(1+M+\mathcal N)$: the ratio and $g_2$ depend on $H$ alone. Since $F(z)=\sum_nf_nz^n$ with $f_n\ge0$, the function $zF'(z)/N=\sum_nnf_nz^n/N$ increases on $[0,1]$, from $0$ to $F'(1)/N=1$; a given ratio $g_0/g_1\ge(10M^2/9)\,g_0=5.749705077\times10^{-34}$ therefore fixes one value of $H$ in $(0,1]$. With the measured $G\hbar^2/(G_Fc^2)=5.751846(130)\times10^{-34}$ in the place of the computed $g_0/g_1$: $W=0.999627772$, $\sqrt H=0.99998554(87)$, that is $H=0.9999711(17)$, and $g_2^{-1}=137.0359991771(18)$, the uncertainty being that of the measured ratio. The value $\sqrt H=0.99998552456$ computed from equation (13) lies $0.019$ standard uncertainties from the value so fixed. This relation among $G$, $G_F$ and $\alpha$ uses neither the unit $\cE$ nor the positions that enter $H$; it is the last statement of \texttt{CHECK.out}.

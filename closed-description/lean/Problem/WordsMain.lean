@@ -1,0 +1,270 @@
+import Mathlib
+import Problem.WordsExact
+import Problem.WordsRep
+import Problem.WordsSign
+import Problem.Det80
+import Problem.Returns
+
+/-!
+# The main theorem on the words: `Problem.words_main`
+
+Seat LC6. Hypotheses: `m ≥ 2` letters `g` and one word `z` of a group `G` with the page's (E1)-(E4)
+(corrected copy): `g_s g_s = 1`; `g_s g_t = z g_t g_s` for `s ≠ t`, `z ≠ 1`; `g_1 ⋯ g_m ∈ {1, z}`;
+for every word `x` and every `s`, `x x = 1` and `x g_s = g_s x` imply `x ∈ {1, z, g_s, z g_s}`.
+
+Conclusion: `m = 5`, and for the five letters (`FiveFacts`): the words are the universal group `U 5`
+divided by `{1, z^e ω}` for one `e` (an explicit homomorphism `ψ` and an isomorphism); they are 32;
+(E4) holds (for `m = 5` it follows from (E1)-(E3)); only `1` and `z` commute with every letter; every
+answer `g_s x g_s x⁻¹` is `1` or `z`; two words have the same five answers iff they are `x` and `x` or
+`z x` (the sixteen points); the answer sets are the even sets, all occur, and the line `s` moves them by
+`g_s = [5] ∖ {s}`: an explicit isomorphism of the points and lines with the first seat's graph
+`Problem.Graph.G` (`vtx`); a line is the pairs of points that it joins (two lines never join the same
+pair; no line fixes a point); around every square the sign is `z`. Besides: the two quotients differ by
+the sign of one letter; no two of the eighty flags have the same row or column of `B`; the
+representation by the first seat's matrices `γ_s` is an injective homomorphism of the 32 words; the
+whole determinant of order eighty and its zeros.
+-/
+
+namespace Problem.Words
+
+open Polynomial
+
+section Facts
+
+variable {G : Type*} [Group G]
+
+open Classical in
+/-- The lines whose answer on `x` is `z`. -/
+noncomputable def ansSet (z : G) (g : Fin 5 → G) (x : G) : Finset (Fin 5) :=
+  Finset.univ.filter fun s => g s * x * g s * x⁻¹ = z
+
+/-- What Theorem 1 says about five letters `g` with (E1)-(E3) and their words `W`. -/
+structure FiveFacts (z : G) (g : Fin 5 → G) : Prop where
+  /-- The words are `U 5 ⧸ {1, z^e ω}`: a homomorphism `ψ : U 5 →* G`, `z ↦ z`, `g_s ↦ g_s`, onto the
+  words, with kernel exactly `{1, z^e ω}`. -/
+  words : ∃ (e : ZMod 2) (ψ : U 5 →* G), ψ zU = z ∧ (∀ s, ψ (gU s) = g s) ∧
+    ψ.range = Subgroup.closure (Set.range g) ∧ ∀ y, ψ y = 1 ↔ (y = 1 ∨ y = nU e)
+  iso : ∃ e : ZMod 2, Nonempty (Subgroup.closure (Set.range g) ≃* U 5 ⧸ NU e)
+  card : Nat.card (Subgroup.closure (Set.range g)) = 32
+  E4 : PageE4 z g
+  center : ∀ x ∈ Subgroup.closure (Set.range g), (∀ s, x * g s = g s * x) → x = 1 ∨ x = z
+  answer : ∀ x ∈ Subgroup.closure (Set.range g), ∀ s,
+    g s * x * g s * x⁻¹ = 1 ∨ g s * x * g s * x⁻¹ = z
+  points : ∀ x ∈ Subgroup.closure (Set.range g), ∀ y ∈ Subgroup.closure (Set.range g),
+    (∀ s, g s * x * g s * x⁻¹ = g s * y * g s * y⁻¹) ↔ (y = x ∨ y = z * x)
+  even : ∀ x ∈ Subgroup.closure (Set.range g), Even (ansSet z g x).card
+  occur : ∀ S : Finset (Fin 5), Even S.card →
+    ∃ x ∈ Subgroup.closure (Set.range g), ansSet z g x = S
+  graph : ∀ x ∈ Subgroup.closure (Set.range g), ∀ s,
+    ansSet z g (g s * x) = symmDiff (ansSet z g x) (Problem.Graph.g s)
+  /-- The explicit isomorphism with the first seat's graph: `x ↦ S(x)`, the answer set. -/
+  vtx : ∃ S : Subgroup.closure (Set.range g) → Problem.Graph.Vtx,
+    (∀ x, (S x).1 = ansSet z g x.1) ∧
+    (∀ x y, S x = S y ↔ (y.1 = x.1 ∨ y.1 = z * x.1)) ∧
+    Function.Surjective S ∧
+    (∀ x s, S ⟨g s * x.1, Subgroup.mul_mem _ (Subgroup.subset_closure ⟨s, rfl⟩) x.2⟩ =
+      Problem.Graph.step (S x) s)
+  lines : ∀ x ∈ Subgroup.closure (Set.range g), ∀ s t, s ≠ t →
+    g s * x ≠ g t * x ∧ g s * x ≠ z * (g t * x)
+  no_fixed : ∀ x ∈ Subgroup.closure (Set.range g), ∀ s, g s * x ≠ x ∧ g s * x ≠ z * x
+  square : ∀ s t, s ≠ t → g t * g s * g t * g s = z
+
+end Facts
+
+section Transfer
+
+variable {H : Type*} [Group H] {φ : U 5 →* H} {e : ZMod 2}
+
+theorem SU_z (y : U 5) : SU (zU * y) = SU y := by
+  ext s
+  simp only [SU, Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [D_ans_z]
+
+theorem IsModel.ansSet_eq (hM : IsModel φ e) (y : U 5) :
+    ansSet (φ zU) (fun s => φ (gU s)) (φ y) = SU y := by
+  ext s
+  simp only [ansSet, SU, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact hM.ans_eq_z_iff y s
+
+theorem IsModel.SU_eq_iff (hM : IsModel φ e) (y y' : U 5) :
+    SU y = SU y' ↔ (φ y' = φ y ∨ φ y' = φ zU * φ y) := by
+  constructor
+  · intro hS
+    have f1 := D_SU_fiber e y
+    have f2 := D_SU_fiber e y'
+    rw [← hS] at f2
+    rw [← hM.eq_iff, ← hM.eq_iff] at f1 f2
+    have hz2 : φ zU * φ zU = 1 := by rw [← map_mul, rel_U.zz, map_one]
+    rcases f1 with f1 | f1 <;> rcases f2 with f2 | f2
+    · left
+      rw [← f1, ← f2]
+    · right
+      rw [← f1, ← f2, map_mul]
+    · right
+      rw [← f1, ← f2, map_mul, ← mul_assoc, hz2, one_mul]
+    · left
+      rw [← f1, ← f2]
+  · rintro (h | h)
+    · rw [← hM.SH_eq, ← hM.SH_eq, h]
+    · rw [← hM.SH_eq, ← hM.SH_eq, h, ← map_mul, hM.SH_eq, hM.SH_eq, SU_z]
+
+/-- **All of `FiveFacts` for a model** `ψ` whose image is the group generated by its letters. -/
+theorem IsModel.fiveFacts (hM : IsModel φ e)
+    (hrange : φ.range = Subgroup.closure (Set.range fun s => φ (gU s))) :
+    FiveFacts (φ zU) (fun s => φ (gU s)) := by
+  have hW : ∀ x ∈ Subgroup.closure (Set.range fun s => φ (gU s)), ∃ y, φ y = x := by
+    intro x hx
+    rw [← hrange] at hx
+    exact MonoidHom.mem_range.1 hx
+  have hWmem : ∀ y, φ y ∈ Subgroup.closure (Set.range fun s => φ (gU s)) := by
+    intro y
+    rw [← hrange]
+    exact MonoidHom.mem_range.2 ⟨y, rfl⟩
+  have hk : φ.ker = NU e := by
+    ext y
+    rw [MonoidHom.mem_ker, mem_NU]
+    exact hM.ker y
+  have heven : ∀ x ∈ Subgroup.closure (Set.range fun s => φ (gU s)),
+      Even (ansSet (φ zU) (fun s => φ (gU s)) x).card := by
+    intro x hx
+    obtain ⟨y, rfl⟩ := hW x hx
+    rw [hM.ansSet_eq]
+    exact D_SU_even y
+  have hgraph : ∀ x ∈ Subgroup.closure (Set.range fun s => φ (gU s)), ∀ s,
+      ansSet (φ zU) (fun s => φ (gU s)) (φ (gU s) * x) =
+        symmDiff (ansSet (φ zU) (fun s => φ (gU s)) x) (Problem.Graph.g s) := by
+    intro x hx s
+    obtain ⟨y, rfl⟩ := hW x hx
+    rw [← map_mul, hM.ansSet_eq, hM.ansSet_eq, D_SU_step]
+  refine
+    { words := ⟨e, φ, rfl, fun s => rfl, hrange, hM.ker⟩
+      iso := ⟨e, ⟨((QuotientGroup.quotientMulEquivOfEq hk).symm.trans
+        ((QuotientGroup.quotientKerEquivRange φ).trans (MulEquiv.subgroupCongr hrange))).symm⟩⟩
+      card := by
+        rw [← hrange]
+        exact hM.card_range
+      E4 := hM.pageE4
+      center := ?_
+      answer := ?_
+      points := ?_
+      even := heven
+      occur := ?_
+      graph := hgraph
+      vtx := ?_
+      lines := ?_
+      no_fixed := ?_
+      square := fun s t hst => square_sign (rel_U.map φ) hst }
+  · intro x hx hc
+    obtain ⟨y, rfl⟩ := hW x hx
+    exact hM.center y hc
+  · intro x hx s
+    obtain ⟨y, rfl⟩ := hW x hx
+    exact hM.answer y s
+  · intro x hx x' hx'
+    obtain ⟨y, rfl⟩ := hW x hx
+    obtain ⟨y', rfl⟩ := hW x' hx'
+    exact hM.points y y'
+  · intro S hS
+    exact ⟨φ ⟨0, ind S⟩, hWmem _, by rw [hM.ansSet_eq, D_SU_rep S hS]⟩
+  · refine ⟨fun x => ⟨ansSet (φ zU) (fun s => φ (gU s)) x.1, heven x.1 x.2⟩, fun x => rfl,
+      ?_, ?_, ?_⟩
+    · intro x x'
+      obtain ⟨y, hy⟩ := hW x.1 x.2
+      obtain ⟨y', hy'⟩ := hW x'.1 x'.2
+      rw [Subtype.ext_iff]
+      show ansSet (φ zU) (fun s => φ (gU s)) x.1 = ansSet (φ zU) (fun s => φ (gU s)) x'.1 ↔ _
+      rw [← hy, ← hy', hM.ansSet_eq, hM.ansSet_eq]
+      exact hM.SU_eq_iff y y'
+    · intro T
+      refine ⟨⟨φ ⟨0, ind T.1⟩, hWmem _⟩, ?_⟩
+      apply Subtype.ext
+      show ansSet (φ zU) (fun s => φ (gU s)) (φ ⟨0, ind T.1⟩) = T.1
+      rw [hM.ansSet_eq, D_SU_rep T.1 T.2]
+    · intro x s
+      apply Subtype.ext
+      show ansSet (φ zU) (fun s => φ (gU s)) (φ (gU s) * x.1) =
+        symmDiff (ansSet (φ zU) (fun s => φ (gU s)) x.1) (Problem.Graph.g s)
+      exact hgraph x.1 x.2 s
+  · intro x hx s t hst
+    obtain ⟨y, rfl⟩ := hW x hx
+    exact hM.lines y s t hst
+  · intro x hx s
+    obtain ⟨y, rfl⟩ := hW x hx
+    exact hM.no_fixed y s
+
+end Transfer
+
+/-- **Five letters with (E1)-(E3)** (no (E4) needed): all of `FiveFacts`. -/
+theorem five_facts {G : Type*} [Group G] (z : G) (g : Fin 5 → G) (hE1 : ∀ s, g s * g s = 1)
+    (hE2 : ∀ s t, s ≠ t → g s * g t = z * (g t * g s)) (hz : z ≠ 1)
+    (hE3 : omega g = 1 ∨ omega g = z) : FiveFacts z g := by
+  have hrel : Rel z g := rel_of (by norm_num) hE1 hE2
+  have h01 : (0 : Fin 5) ≠ 1 := by decide
+  have hzmem : z ∈ Subgroup.closure (Set.range g) := by
+    rw [z_eq_word hE1 hE2 h01]
+    have hmem : ∀ i, g i ∈ Subgroup.closure (Set.range g) := fun i =>
+      Subgroup.subset_closure ⟨i, rfl⟩
+    exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (hmem 0) (hmem 1))
+      (Subgroup.mul_mem _ (hmem 0) (hmem 1))
+  obtain ⟨ψ, hψz, hψg, hψω, hψr⟩ : ∃ ψ : U 5 →* G, ψ zU = z ∧ (∀ s, ψ (gU s) = g s) ∧
+      ψ (omega gU) = omega g ∧ ψ.range = Subgroup.closure (Set.range g) :=
+    ⟨phiHom hrel, phi_zU hrel, phi_gU hrel, phi_omega hrel, range_phiHom hrel hzmem⟩
+  obtain ⟨e, hn⟩ : ∃ e : ZMod 2, ψ (nU e) = 1 := by
+    rcases hE3 with h | h
+    · refine ⟨0, ?_⟩
+      rw [nU, zp_zero, one_mul, hψω, h]
+    · refine ⟨1, ?_⟩
+      rw [nU, zp_one, map_mul, hψω, h, hψz, hrel.zz]
+  have hM : IsModel ψ e := isModel_of ψ e (by rw [hψz]; exact hz) hn
+  have hg : g = fun s => ψ (gU s) := funext fun s => (hψg s).symm
+  subst hψz
+  subst hg
+  exact hM.fiveFacts hψr
+
+end Problem.Words
+
+namespace Problem
+
+open Polynomial Problem.Words
+
+/-- **The main theorem on the words.** For `m ≥ 2` letters `g` and one word `z` of any group with the
+page's (E1)-(E4): `m = 5`, and all of `FiveFacts` for the five letters; besides, the two groups of
+words differ by the sign of one letter; no two of the eighty flags have the same row or the same column
+of `B`; the five matrices `γ_s` of the first seat with `z ↦ −1` represent the 32 words of
+`U 5 ⧸ {1, z ω}` by an injective homomorphism; the whole determinant of order eighty with its
+zeros; and the generating functions `F`, `Φ` of the first returns to `Ω` of the walk, without and
+with the signs of the words (`Problem.Returns`). -/
+theorem words_main {G : Type*} [Group G] {m : ℕ} (hm : 2 ≤ m) (z : G) (g : Fin m → G)
+    (hE1 : ∀ s, g s * g s = 1)
+    (hE2 : ∀ s t, s ≠ t → g s * g t = z * (g t * g s)) (hz : z ≠ 1)
+    (hE3 : omega g = 1 ∨ omega g = z)
+    (hE4 : ∀ x ∈ Subgroup.closure (Set.range g), ∀ s, x * x = 1 → x * g s = g s * x →
+      x = 1 ∨ x = z ∨ x = g s ∨ x = z * g s) :
+    ∃ h5 : m = 5,
+      FiveFacts z (fun s : Fin 5 => g (Fin.cast h5.symm s)) ∧
+      (∃ σ : U 5 ⧸ NU 0 ≃* U 5 ⧸ NU 1, σ (mkQ 0 zU) = mkQ 1 zU ∧
+        σ (mkQ 0 (gU 0)) = mkQ 1 zU * mkQ 1 (gU 0) ∧
+        ∀ s : Fin 5, s ≠ 0 → σ (mkQ 0 (gU s)) = mkQ 1 (gU s)) ∧
+      (∀ x y : Problem.Graph.Flag, (∀ w, Problem.Graph.B x w = Problem.Graph.B y w) → x = y) ∧
+      (∀ x y : Problem.Graph.Flag, (∀ w, Problem.Graph.B w x = Problem.Graph.B w y) → x = y) ∧
+      (Function.Injective repQ ∧ (∀ s, repQ (mkQ 1 (gU s)) = Pair.γ s) ∧
+        repQ (mkQ 1 zU) = -1) ∧
+      (1 - (X : ℤ[X]) • Problem.Det80.BX).det =
+        (1 - X ^ 2) ^ 24 * (1 - X) * (1 - 4 * X) * (1 - X + 4 * X ^ 2) ^ 10 *
+          (1 + 3 * X + 4 * X ^ 2) ^ 5 ∧
+      (let P := ((1 - (X : ℤ[X]) • Problem.Det80.BX).det).map (Int.castRingHom ℂ);
+        P.IsRoot (1 / 4) ∧ P.rootMultiplicity (1 / 4) = 1 ∧
+          (∀ w : ℂ, P.IsRoot w → w = 1 / 4 ∨ ‖w‖ = 1 / 2 ∨ ‖w‖ = 1) ∧
+          (∀ w : ℂ, P.IsRoot w → w ≠ 1 / 4 → 1 / 4 < ‖w‖)) ∧
+      Problem.Returns.F * (16 - 8 * PowerSeries.X - 3 * PowerSeries.X ^ 2 - 3 * PowerSeries.X ^ 3) =
+        PowerSeries.X ^ 4 * (1 + PowerSeries.X) ∧
+      ∀ e : ZMod 2, Problem.Returns.Phi e * (16 + 3 * PowerSeries.X ^ 2) = -PowerSeries.X ^ 4 := by
+  have h5 : m = 5 := m_eq_five hm hE1 hE2 hz hE3 hE4
+  subst h5
+  refine ⟨rfl, five_facts z g hE1 hE2 hz hE3, sign_unique, B_rows_distinct, B_cols_distinct,
+    ⟨rep_lift_injective, fun s => ?_, ?_⟩, Problem.Det80.det80, Problem.Det80.det80_zeros,
+    Problem.Returns.F_identity, Problem.Returns.Phi_identity⟩
+  · rw [repQ_mk, rho_g]
+  · rw [repQ_mk, rho_z]
+
+end Problem

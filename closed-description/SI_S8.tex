@@ -1,0 +1,170 @@
+\section{The long-wavelength limit}\label{s8}
+When each step carries a small displacement, the stationarity condition on a plane wave takes, at second order in the
+displacement, the form $\mu^2+\mathbf p^2$. This section defines the displacements and the lattice with two sheets on
+which the walk lifts, proves this form with its constants (Proposition~\ref{s8:wave}), gives the static response in three
+dimensions (Lemma~\ref{s8:green}), and states how Table~2 of the main text writes the law between two systems at rest
+(Definition~\ref{s8:law}). The graph, the arcs and the matrix $B$ are those of Sections S3 and S4.
+
+\begin{definition}[Displacements]\label{s8:disp}
+The displacements are five vectors $v_1,\dots,v_5$ of the Euclidean space $\mathbb R^4$ that span it, have $\sum_tv_t=0$,
+and are permuted by the relabellings of the edges: for every permutation $\pi$ of the five edges there is an orthogonal
+map $O_\pi$ with $O_\pi v_t=v_{\pi(t)}$. Their scale is fixed by $\sum_t|v_t|^2=4$; a step along the edge $t$ moves the
+system by $\epsilon v_t$ or $-\epsilon v_t$ (Definition~\ref{s8:lift}), with $\epsilon>0$.
+\end{definition}
+
+\begin{lemma}\label{s8:gram}
+Displacements exist, $v_s\cdot v_t=\delta_{st}-\frac15$, and $\sum_tv_tv_t^{\mathsf T}=I_4$, so that
+$\sum_t(\mathbf p\cdot v_t)^2=|\mathbf p|^2$ for $\mathbf p\in\mathbb R^4$. The integer relations $\sum_tn_tv_t=0$,
+$n\in\mathbb Z^5$, are exactly those with $n_1=\dots=n_5$.
+\end{lemma}
+
+\begin{proof}
+The products obey $v_{\pi(s)}\cdot v_{\pi(t)}=O_\pi v_s\cdot O_\pi v_t=v_s\cdot v_t$ for every permutation $\pi$, so
+$v_s\cdot v_t=a\,\delta_{st}+b$; $\sum_tv_t=0$ gives $a+5b=0$ and $\sum_t|v_t|^2=4$ gives $a=1$. With
+$V=(v_1\,\cdots\,v_5)$, $V^{\mathsf T}V=I-\frac15\ones$ is the
+orthogonal projector onto the complement of $\mathbf 1=(1,\dots,1)$ in $\mathbb R^5$; the $4\times4$ matrix $VV^{\mathsf T}$
+has the same nonzero eigenvalues, so $VV^{\mathsf T}=I_4$, and $\ker V=\mathbb R\mathbf 1$ since $V$ has rank four.
+Conversely, for an isometry $V$ of $\mathbf 1^\perp$ onto $\mathbb R^4$ the vectors $v_t=V(e_t-\frac15\mathbf 1)$ are
+displacements, with $O_\pi=VP_\pi V^{\mathsf T}$ for the permutation matrix $P_\pi$.
+\end{proof}
+
+\begin{definition}[The lattice with two sheets]\label{s8:lift}
+The two sheets are $\mathcal L_0=\{\epsilon\sum_tn_tv_t:\ n\in\mathbb Z^5,\ \sum_tn_t=0\}$ and
+$\mathcal L_1=\epsilon v_1+\mathcal L_0$. The lifted graph has the vertices $(S,\mathbf x)$, $S$ a vertex of the graph and
+$\mathbf x\in\mathcal L_0\cup\mathcal L_1$; for $\mathbf x\in\mathcal L_0$ the edge $t$ joins $(S,\mathbf x)$ and
+$(S\triangle\bar t,\mathbf x+\epsilon v_t)$. Its arcs $((S,\mathbf x),t)$ are its vertices with an edge of arrival, and the
+lifted step $\tilde B$ has entry $1$ from $((S,\mathbf x),t)$ to $((S',\mathbf x'),s)$ whenever $s\ne t$ and
+$(S',\mathbf x')$ is the other end of the edge $s$ at $(S,\mathbf x)$.
+\end{definition}
+
+\begin{lemma}\label{s8:sheets}
+The sheets are disjoint, and for $\mathbf x\in\mathcal L_1$ the edge $t$ joins $(S,\mathbf x)$ and
+$(S\triangle\bar t,\mathbf x-\epsilon v_t)\in\mathcal L_0$; every vertex has one edge of each label, a step along $t$
+moves the system by $\epsilon v_t$ from $\mathcal L_0$ and by $-\epsilon v_t$ from $\mathcal L_1$, a step followed by its
+return along the same edge restores the position, and $(S,\mathbf x)\mapsto S$ maps $\tilde B$ onto $B$. For
+$\mathbf p\in\mathbb R^4$ and functions $\phi_0,\phi_1$ on the arcs of the graph, the plane wave
+$\psi((S,\mathbf x),t)=\phi_a(S,t)\,\e^{i\mathbf p\cdot\mathbf x}$, $\mathbf x\in\mathcal L_a$, has $\tilde B\psi$ equal to
+the plane wave of $B_{\mathbf p}(\phi_0,\phi_1)$, where
+\begin{equation}
+B_{\mathbf p}=\begin{pmatrix}0&D_{\mathbf p}B\\ \bar D_{\mathbf p}B&0\end{pmatrix},\qquad
+D_{\mathbf p}(S,t)=\e^{i\epsilon\,\mathbf p\cdot v_t}\ \text{(diagonal)}.
+\label{s8:Bp}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $v_t-v_1\in\epsilon^{-1}\mathcal L_0$, $\mathbf x+\epsilon v_t\in\mathcal L_1$ for $\mathbf x\in\mathcal L_0$ and
+$\mathcal L_1=\epsilon v_t+\mathcal L_0$ for every $t$, which gives the edges at $\mathcal L_1$. A point of
+$\mathcal L_0\cap\mathcal L_1$ would give an integer relation with coefficient sum $-1$, which Lemma~\ref{s8:gram}
+excludes. The predecessors of $((S',\mathbf x'),s)$ are the arcs $((S,\mathbf x),t)$, $t\ne s$, at the other end of the
+edge $s$: $S=S'\triangle\bar s$ and $\mathbf x=\mathbf x'+\epsilon v_s$ for $\mathbf x'\in\mathcal L_0$,
+$\mathbf x=\mathbf x'-\epsilon v_s$ for $\mathbf x'\in\mathcal L_1$. Hence $(\tilde B\psi)((S',\mathbf x'),s)$ is
+$\e^{i\mathbf p\cdot\mathbf x'}\e^{i\epsilon\mathbf p\cdot v_s}(B\phi_1)(S',s)$ on $\mathcal L_0$ and
+$\e^{i\mathbf p\cdot\mathbf x'}\e^{-i\epsilon\mathbf p\cdot v_s}(B\phi_0)(S',s)$ on $\mathcal L_1$.
+\end{proof}
+
+\begin{proposition}[The long-wavelength form]\label{s8:wave}
+Let $Z_\epsilon(\mathbf p)=\sum_t\e^{i\epsilon\mathbf p\cdot v_t}$. There is $\delta_0>0$ such that for
+$\epsilon|\mathbf p|<\delta_0$ the following hold.
+(i) $B_{\mathbf p}$ has exactly one eigenvalue $\lambda_\epsilon(\mathbf p)$ of real part greater than $3$, the largest
+eigenvalue of the step on the plane wave; it is simple and real, and it is the larger root of
+$\lambda^2-|Z_\epsilon(\mathbf p)|\lambda+4=0$. Since the sheets alternate, $-\lambda_\epsilon(\mathbf p)$ is also an
+eigenvalue; it belongs to $u$ near $-\frac14$.
+(ii) $\lambda_\epsilon(\mathbf p)=4-\frac23\epsilon^2|\mathbf p|^2+O(\epsilon^4)$.
+(iii) If $\frac14-u=\frac1{24}\epsilon^2\mu^2$ with $\mu\ge0$, then $1-u\lambda_\epsilon(\mathbf p)=\frac16\epsilon^2
+(\mu^2+|\mathbf p|^2)+O(\epsilon^4)$.
+(iv) The remainders are uniform for $\mathbf p$ and $\mu$ in bounded sets. Hence, for $\psi\in L^2(\mathbb R^4)$ whose Fourier
+transform $\hat\psi$ vanishes for $|\mathbf p|>P$, with $\epsilon P<\delta_0$, the operator $\mathcal W_\epsilon$ that
+multiplies $\hat\psi(\mathbf p)$ by $6\epsilon^{-2}(1-u\lambda_\epsilon(\mathbf p))$ obeys $\|\mathcal W_\epsilon
+\psi-(\mu^2-\nabla^2)\psi\|\le C_P\,\epsilon^2\|\psi\|$: on the branch $\lambda_\epsilon$ the stationarity condition
+$u\lambda_\epsilon=1$ has the long-wavelength form $(\mu^2-\nabla^2)\psi=0$ of the main text. On momenta orthogonal to a unit vector $\mathbf e$,
+the momenta of a distribution constant along $\mathbf e$, the limiting symbol $\mu^2+|\mathbf p|^2$ is that of
+$\mu^2-\nabla^2$ in the three remaining directions.
+(v) In the sector $d$, where a step carries the weight $u\,i^d$, the condition on the branch is $u\,i^d\lambda_\epsilon
+(\mathbf p)=1$, that is $|u|\lambda_\epsilon(\mathbf p)=1$ with $u=|u|\,i^{-d}$: (iii) and (iv) hold with $|u|$ in place
+of $u$, and $\mu^2=24\epsilon^{-2}(\frac14-|u|)$.
+\end{proposition}
+
+\begin{proof}
+(i) By equation (7) of the main text, $B$ has the simple eigenvalue $4$ and its other eigenvalues have modulus $2$ or $1$.
+The map $(\phi_0,\phi_1)\mapsto(\phi_0+\phi_1,\phi_0-\phi_1)$ conjugates $B_{\mathbf 0}$ to $B\oplus(-B)$, so
+$B_{\mathbf 0}$ has the simple eigenvalues $\pm4$ and all others of modulus at most $2$; conjugation by
+$\operatorname{diag}(I,-I)$ takes $B_{\mathbf p}$ to $-B_{\mathbf p}$. The eigenvalues of
+$B_{\mathbf p}$ depend continuously on $\epsilon\mathbf p$, which gives $\delta_0$ such that exactly one of them, counted
+with multiplicity, has real part greater than $3$. The functions independent of $S$ form a subspace invariant under $B$
+and $D_{\mathbf p}$, on which $(B\phi)(t)=y-\phi(t)$ with $y=\sum_t\phi(t)$. With $w_t=\e^{i\epsilon\mathbf p\cdot v_t}$,
+the eigenvalue equations there, $\lambda\phi_0(t)=w_t(y_1-\phi_1(t))$ and $\lambda\phi_1(t)=\bar w_t(y_0-\phi_0(t))$, are
+solved for each root $\lambda$ of $\lambda^2-|Z_\epsilon|\lambda+4=0$ with $\lambda^2\ne1$ by $y_0=\lambda Z_\epsilon$,
+$y_1=\lambda^2+4$, $\phi_0(t)=(\lambda w_ty_1-y_0)/(\lambda^2-1)$ and $\phi_1(t)=(\lambda\bar w_ty_0-y_1)/(\lambda^2-1)$:
+the sums of $\phi_0$ and $\phi_1$ are $y_0$ and $y_1$ because $\lambda|Z_\epsilon|=\lambda^2+4$, and $|w_t|=1$ gives the
+equations. As $\epsilon\mathbf p\to0$, $|Z_\epsilon|\to5$ and the larger root, real once $|Z_\epsilon|\ge4$, tends to $4$;
+it is therefore $\lambda_\epsilon(\mathbf p)$.
+
+(ii) With $\xi_t=\mathbf p\cdot v_t$, $|Z_\epsilon|^2=\sum_{s,t}\cos(\epsilon(\xi_s-\xi_t))$, and
+$\sum_{s,t}(\xi_s-\xi_t)^2=10\sum_t\xi_t^2-2(\sum_t\xi_t)^2=10|\mathbf p|^2$ by Lemma~\ref{s8:gram}. Since
+$|\cos y-1+\frac12y^2|\le\frac1{24}y^4$, $|Z_\epsilon|^2=25-5\epsilon^2|\mathbf p|^2+O(\epsilon^4|\mathbf p|^4)$ and
+$|Z_\epsilon|=5-\frac12\epsilon^2|\mathbf p|^2+O(\epsilon^4|\mathbf p|^4)$. The larger root of $\lambda^2-\zeta\lambda+4=0$
+is analytic in $\zeta$ near $5$, with the value $4$ and the derivative $\lambda/(2\lambda-\zeta)=\frac43$ there.
+
+(iii) $u\lambda_\epsilon=(1-\frac16\epsilon^2\mu^2)(1-\frac16\epsilon^2|\mathbf p|^2+O(\epsilon^4))$.
+
+(iv) The remainders in (ii) and (iii) are bounded by a constant times $\epsilon^4(|\mathbf p|^2+\mu^2)^2$ on bounded sets,
+and $\mu^2+|\mathbf p|^2$ is the Fourier multiplier of $\mu^2-\nabla^2$ on $\e^{i\mathbf p\cdot\mathbf x}$; Plancherel's
+theorem bounds the operator norm by the supremum of the difference of the multipliers on $|\mathbf p|\le P$.
+
+(v) The matrix $u\,i^dB_{\mathbf p}$ has the eigenvalue $u\,i^d\lambda_\epsilon(\mathbf p)$ on the branch, which equals
+$|u|\lambda_\epsilon(\mathbf p)$ for $u=|u|\,i^{-d}$.
+\end{proof}
+
+\begin{lemma}[The static response]\label{s8:green}
+For $\mu\ge0$ let $G_\mu(\mathbf x)=\e^{-\mu r}/(4\pi r)$ on $\mathbb R^3$, $r=|\mathbf x|$. Then
+$(\mu^2-\nabla^2)G_\mu=\delta$ in the sense of distributions, and $G_\mu$ is the only fundamental solution that is a
+locally integrable function tending to zero at infinity; $G_0=1/(4\pi r)$. For $\mu>0$, $\int G_\mu=\mu^{-2}$, and for
+every twice continuously differentiable $\vartheta$ whose Hessian has norm at most $K$,
+$|\int G_\mu\vartheta-\mu^{-2}\vartheta(0)|\le3K\mu^{-4}$: on functions that vary slowly on the scale $1/\mu$, $G_\mu$ acts
+as the contact term $\mu^{-2}\delta$.
+\end{lemma}
+
+\begin{proof}
+For $r>0$, $\nabla^2G_\mu=r^{-1}(rG_\mu)''=\mu^2G_\mu$. For a smooth $\vartheta$ of compact support, Green's identity on
+$r>\eta$ gives $\int_{r>\eta}G_\mu(\mu^2-\nabla^2)\vartheta=\int_{r=\eta}(G_\mu\partial_r\vartheta-\vartheta\,\partial_r
+G_\mu)\,dA$. The first term is $O(\eta)$, and since $-4\pi\eta^2\partial_rG_\mu(\eta)=\e^{-\mu\eta}(1+\mu\eta)\to1$ the
+second tends to $\vartheta(0)$; $G_\mu$ is locally integrable, so $(\mu^2-\nabla^2)G_\mu=\delta$. If $G'$ is a second
+such fundamental solution, $G'-G_\mu$ is locally integrable and bounded outside a ball, hence tempered, and its Fourier
+transform vanishes when multiplied by $\mu^2+|\mathbf k|^2$; so it is supported in the zeros of $\mu^2+|\mathbf k|^2$,
+which are none for $\mu>0$ and the origin for $\mu=0$. A distribution supported in a point is a finite sum of
+derivatives of $\delta$ (H\"ormander, \emph{The Analysis of Linear Partial Differential Operators I}, Theorem~2.3.4); so
+$G'-G_\mu$ is a polynomial that tends to zero at infinity, and $G'=G_\mu$. Next, $\int G_\mu=\int_0^\infty r\e^{-\mu r}dr=\mu^{-2}$, and with
+$\mathbf x=\mathbf y/\mu$, $\int G_\mu\vartheta=\mu^{-2}\int(4\pi|\mathbf y|)^{-1}\e^{-|\mathbf y|}\vartheta(\mathbf y/\mu)
+\,d^3y$. The linear term of the Taylor expansion of $\vartheta$ at $0$ integrates to zero, and the remainder, at most
+$\frac12K|\mathbf y|^2\mu^{-2}$, contributes at most $\frac12K\mu^{-4}\int_0^\infty r^3\e^{-r}dr=3K\mu^{-4}$.
+\end{proof}
+
+\begin{lemma}[The factor $\frac43$]\label{s8:casimir}
+For every basis $T_1,\dots,T_8$ of the traceless Hermitian $3\times3$ matrices with $\Tr(T_aT_b)=\frac12\delta_{ab}$,
+$\sum_aT_a^2=\frac43I$: the quadratic Casimir invariant of the triplet of $\mathfrak{su}(3)$ is $\frac43$.
+\end{lemma}
+
+\begin{proof}
+Such bases are related by real orthogonal matrices, which leave $\sum_aT_a^2$ unchanged. For a unitary $U$ the
+$UT_aU^\dagger$ form such a basis, so $U(\sum_aT_a^2)U^\dagger=\sum_aT_a^2$ for every $U$, and $\sum_aT_a^2$ is a
+multiple of $I$; the trace, $8\cdot\frac12=4$, gives the multiple $\frac43$.
+\end{proof}
+
+\begin{definition}[The law between two systems at rest]\label{s8:law}
+Two systems at rest are described by a distribution constant along one direction, with the two systems at the separation
+$\mathbf x\in\mathbb R^3$, $r=|\mathbf x|$, in the remaining three (Proposition~\ref{s8:wave}(iv)). Table~2 of the main text
+writes the law between them in the sector $d$ as follows: for $d=3,2,0$, where $\mu=0$, as the coupling $g_d$ times a
+factor of the two systems times $\hbar c$ times the static response $4\pi G_0=1/r$ of Lemma~\ref{s8:green}; for $d=1$,
+where the elements of $R_1$ act on the marked edge $h$ and $\mu\ne0$, as a contact term, the form $\mu^{-2}\delta$ that $G_\mu$
+takes on longer scales (Lemma~\ref{s8:green}), of strength $g_1(\hbar c)^3/\cE^2$:
+\[
+V_3=-\tfrac43\,g_3\,\frac{\hbar c}r,\qquad V_2=g_2\,Q_1Q_2\,\frac{\hbar c}r,\qquad
+V_1=g_1\,\frac{(\hbar c)^3}{\cE^2}\,\delta(\mathbf x),\qquad V_0=-g_0\,\frac{\hbar c}{\cE^2}\,\frac{m_1m_2c^4}r .
+\]
+Here $\frac43$ is the quadratic Casimir invariant of the triplet of the $\mathfrak{su}(3)$ of the eight mixings within $C$
+(Lemma~\ref{s8:casimir}); $Q_1,Q_2$ are the values of the charge $Q=\hat n_k-\frac13\sum_{a\in C}\hat n_a$ of the two
+systems (Section S5); for $d=0$ the energies $m_1c^2$, $m_2c^2$ of the two systems stand in place of the charges; and
+$\cE=\hbar/\Delta t$, the energy of one step, is the only dimensional quantity of the solution, so that $g_1$ and $g_0$ are
+pure numbers that multiply $\cE^{-2}$.
+\end{definition}

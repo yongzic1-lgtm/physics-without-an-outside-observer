@@ -1,0 +1,169 @@
+content,end_labels,relative_roles,spin,record,charge_e,conjugate_charge_e,baseline_source_m_over_M,baseline_observable,shared_middle_source_m_over_M,transverse_middle_source_m_over_M,current_time_block_eigenvalues,magnetic_degeneracy,detail_table
+uu,k0 k0,end and conjugate,0,P,0,0,0.1438570389993974,coupled-sector mode in the historical ordering,,,,1,configurations.csv
+uu,k0 k0,end and conjugate,1,V,0,0,0.8091637371021286,neutral vector face parameter sqrt(Re(z^2)) in the opening convention,,,,3,configurations.csv
+ud,k0 h0,end and conjugate,0,P,1,-1,0.148752572081788,rest level,,,,1,configurations.csv
+ud,k0 h0,end and conjugate,1,V,1,-1,0.8262207330628755,charged Breit-Wigner count,,,,3,configurations.csv
+us,k0 h1,end and conjugate,0,P,1,-1,0.5261553781936902,rest level,,,,1,configurations.csv
+us,k0 h1,end and conjugate,1,V,1,-1,0.9504332227660945,rest level,,,,3,configurations.csv
+uc,k0 k1,end and conjugate,0,P,0,0,1.987569564631408,rest level,,,,1,configurations.csv
+uc,k0 k1,end and conjugate,1,V,0,0,2.138860592764839,rest level,,,,3,configurations.csv
+ub,k0 h2,end and conjugate,0,P,1,-1,5.6265863615932,rest level,,,,1,configurations.csv
+ub,k0 h2,end and conjugate,1,V,1,-1,5.673552418028423,resolved rest level,,,,3,configurations.csv
+ut,k0 k2,end and conjugate,0,P,0,0,254.956327249849,"sixth-end conditional closed source, reversed one holder and rider",,,1,1,sixth_pairs.csv
+ut,k0 k2,end and conjugate,1,V,0,0,255.003246354825,"sixth-end conditional closed source, aligned one holder and rider",,,1,3,sixth_pairs.csv
+dd,h0 h0,end and conjugate,0,P,0,0,0.5839135934099702,coupled-sector mode in the historical ordering,,,,1,configurations.csv
+dd,h0 h0,end and conjugate,1,V,0,0,0.8341232393603973,coupled-sector mode in the historical ordering,,,,3,configurations.csv
+ds,h0 h1,end and conjugate,0,P,0,0,0.5303510464202743,rest level,,,,1,configurations.csv
+ds,h0 h1,end and conjugate,1,V,0,0,0.9542791304714247,rest level,,,,3,configurations.csv
+dc,h0 k1,end and conjugate,0,P,-1,1,1.992714372875714,rest level,,,,1,configurations.csv
+dc,h0 k1,end and conjugate,1,V,-1,1,2.142551141909818,real part of open-channel pole,,,,3,configurations.csv
+db,h0 h2,end and conjugate,0,P,0,0,5.627048927697651,rest level,,,,1,configurations.csv
+db,h0 h2,end and conjugate,1,V,0,0,5.676798356738511,resolved rest level,,,,3,configurations.csv
+dt,h0 k2,end and conjugate,0,P,-1,1,254.960995019125,"sixth-end conditional closed source, reversed one holder and rider",,,1,1,sixth_pairs.csv
+dt,h0 k2,end and conjugate,1,V,-1,1,255.006466913908,"sixth-end conditional closed source, aligned one holder and rider",,,1,3,sixth_pairs.csv
+ss,h1 h1,end and conjugate,0,P,0,0,1.020791809083284,coupled-sector mode in the historical ordering,,,,1,configurations.csv
+ss,h1 h1,end and conjugate,1,V,0,0,1.08653741453491,rest level,,,,3,configurations.csv
+sc,h1 k1,end and conjugate,0,P,-1,1,2.097784686465996,rest level,,,,1,configurations.csv
+sc,h1 k1,end and conjugate,1,V,-1,1,2.251104936675449,rest level,,,,3,configurations.csv
+sb,h1 h2,end and conjugate,0,P,0,0,5.720089992508593,rest level,,,,1,configurations.csv
+sb,h1 h2,end and conjugate,1,V,0,0,5.772606423140067,rest level,,,,3,configurations.csv
+st,h1 k2,end and conjugate,0,P,-1,1,255.053578832837,"sixth-end conditional closed source, reversed one holder and rider",,,1,1,sixth_pairs.csv
+st,h1 k2,end and conjugate,1,V,-1,1,255.101504067158,"sixth-end conditional closed source, aligned one holder and rider",,,1,3,sixth_pairs.csv
+cc,k1 k1,end and conjugate,0,P,0,0,3.18003854610993,real part of open-channel pole,,,,1,configurations.csv
+cc,k1 k1,end and conjugate,1,V,0,0,3.300641729661924,real part of open-channel pole,,,,3,configurations.csv
+cb,k1 h2,end and conjugate,0,P,1,-1,6.687405623799267,rest level,,,,1,configurations.csv
+cb,k1 h2,end and conjugate,1,V,1,-1,6.753058219438598,rest level,,,,3,configurations.csv
+ct,k1 k2,end and conjugate,0,P,0,0,256.01321201394,"sixth-end conditional closed source, reversed two holders",,,1,1,sixth_pairs.csv
+ct,k1 k2,end and conjugate,1,V,0,0,256.080245735217,"sixth-end conditional closed source, aligned two holders",,,1,3,sixth_pairs.csv
+bb,h2 h2,end and conjugate,0,P,0,0,10.01580662421974,real part of open-channel pole,,,,1,configurations.csv
+bb,h2 h2,end and conjugate,1,V,0,0,10.08279187696265,real part of open-channel pole,,,,3,configurations.csv
+bt,h2 k2,end and conjugate,0,P,-1,1,259.337967773033,"sixth-end conditional closed source, reversed two holders",,,1,1,sixth_pairs.csv
+bt,h2 k2,end and conjugate,1,V,-1,1,259.404998732509,"sixth-end conditional closed source, aligned two holders",,,1,3,sixth_pairs.csv
+tt,k2 k2,end and conjugate,0,P,0,0,508.659984518379,"sixth-end conditional closed source, reversed two holders; heavy diagonal independent of the three-light joined block",,,2,1,sixth_pairs.csv
+tt,k2 k2,end and conjugate,1,V,0,0,508.727018239656,"sixth-end conditional closed source, aligned two holders",,,2,3,sixth_pairs.csv
+uuu,k0 k0 k0,three ends,3/2,C,2,-2,1.310532843771891,charge member at fixed family arithmetic mean,,,,4,configurations.csv
+uud,k0 k0 h0,three ends,1/2,a,1,-1,1,rest level,,,,2,configurations.csv
+uud,k0 k0 h0,three ends,3/2,C,1,-1,1.311114548691163,charge member at fixed family arithmetic mean,,,,4,configurations.csv
+uus,k0 k0 h1,three ends,1/2,a,1,-1,1.26760923361758,rest level,,,,2,configurations.csv
+uus,k0 k0 h1,three ends,3/2,C,1,-1,1.473617119191266,resolved rest level,,,,4,configurations.csv
+uuc,k0 k0 k1,three ends,1/2,a,2,-2,2.614793695607691,charge member of specified spin relation,,,,2,configurations.csv
+uuc,k0 k0 k1,three ends,3/2,C,2,-2,2.683798069122945,charge member of specified spin relation,,,,4,configurations.csv
+uub,k0 k0 h2,three ends,1/2,a,1,-1,6.195715213218895,charge member of specified spin relation,,,,2,configurations.csv
+uub,k0 k0 h2,three ends,3/2,C,1,-1,6.216290428909269,charge member of specified spin relation,,,,4,configurations.csv
+uut,k0 k0 k2,three ends,1/2,a,2,-2,255.5409221731116,sixth-end shared-history static source with retained spin pair,,,1,2,sixth_triples.csv
+uut,k0 k0 k2,three ends,3/2,C,2,-2,255.5413310022513,sixth-end shared-history static source with retained spin pair,,,1,4,sixth_triples.csv
+udd,k0 h0 h0,three ends,1/2,a,0,0,1.00137841956462,rest level,,,,2,configurations.csv
+udd,k0 h0 h0,three ends,3/2,C,0,0,1.312791897447735,charge member at fixed family arithmetic mean,,,,4,configurations.csv
+uds,k0 h0 h1,three ends,1/2,o,0,0,1.189082477767319,rest level,,,,2,configurations.csv
+uds,k0 h0 h1,three ends,1/2,a,0,0,1.271106236862279,rest level,,,,2,configurations.csv
+uds,k0 h0 h1,three ends,3/2,C,0,0,1.475499227672518,resolved rest level,,,,4,configurations.csv
+udc,k0 h0 k1,three ends,1/2,o,1,-1,2.436753279327748,rest level,,,,2,configurations.csv
+udc,k0 h0 k1,three ends,1/2,a,1,-1,2.614719874409985,rest level,,,,2,configurations.csv
+udc,k0 h0 k1,three ends,3/2,C,1,-1,2.683834979721797,resolved rest level,,,,4,configurations.csv
+udb,k0 h0 h2,three ends,1/2,o,0,0,5.9893748672592,rest level,,,,2,configurations.csv
+udb,k0 h0 h2,three ends,1/2,a,0,0,6.195693201758057,rest level,,,,2,configurations.csv
+udb,k0 h0 h2,three ends,3/2,C,0,0,6.216301434639689,resolved rest level,,,,4,configurations.csv
+udt,k0 h0 k2,three ends,1/2,o,1,-1,255.3227137229082,sixth-end shared-history static source with retained spin pair,,,0.99992621805827131 | 1.0000737819417287,2,sixth_triples.csv
+udt,k0 h0 k2,three ends,1/2,a,1,-1,255.5409217357443,sixth-end shared-history static source with retained spin pair,,,0.99992621805827131 | 1.0000737819417287,2,sixth_triples.csv
+udt,k0 h0 k2,three ends,3/2,C,1,-1,255.541331220935,sixth-end shared-history static source with retained spin pair,,,1.0000737819417287,4,sixth_triples.csv
+uss,k0 h1 h1,three ends,1/2,a,0,0,1.40125783335969,rest level,,,,2,configurations.csv
+uss,k0 h1 h1,three ends,3/2,C,0,0,1.632752585178758,resolved rest level,,,,4,configurations.csv
+usc,k0 h1 k1,three ends,1/2,o,1,-1,2.631556885280094,common value for two charge words,,,,2,configurations.csv
+usc,k0 h1 k1,three ends,1/2,a,1,-1,2.748131264801557,resolved rest level,,,,2,configurations.csv
+usc,k0 h1 k1,three ends,3/2,C,1,-1,2.819620964614566,resolved rest level,,,,4,configurations.csv
+usb,k0 h1 h2,three ends,1/2,o,0,0,6.175248149538689,common value for two charge words,,,,2,configurations.csv
+usb,k0 h1 h2,three ends,1/2,a,0,0,6.325468173125865,resolved rest level,,,,2,configurations.csv
+usb,k0 h1 h2,three ends,3/2,C,0,0,6.345430221648382,resolved rest level,,,,4,configurations.csv
+ust,k0 h1 k2,three ends,1/2,o,1,-1,255.50465923304,sixth-end shared-history static source with retained spin pair,,,0.99832363274468006 | 1.0016763672553199,2,sixth_triples.csv
+ust,k0 h1 k2,three ends,1/2,a,1,-1,255.6691824657958,sixth-end shared-history static source with retained spin pair,,,0.99832363274468006 | 1.0016763672553199,2,sixth_triples.csv
+ust,k0 h1 k2,three ends,3/2,C,1,-1,255.6695697429039,sixth-end shared-history static source with retained spin pair,,,1.0016763672553199,4,sixth_triples.csv
+ucc,k0 k1 k1,three ends,1/2,a,2,-2,3.859997946432259,rest level,,,,2,configurations.csv
+ucc,k0 k1 k1,three ends,3/2,C,2,-2,3.928907333899641,rest level,,,,4,configurations.csv
+ucb,k0 k1 h2,three ends,1/2,o,1,-1,6.923233521256532,rest level,,,,2,configurations.csv
+ucb,k0 k1 h2,three ends,1/2,a,1,-1,7.134915071487328,rest level,,,,2,configurations.csv
+ucb,k0 k1 h2,three ends,3/2,C,1,-1,7.14747848077105,rest level,,,,4,configurations.csv
+uct,k0 k1 k2,three ends,1/2,o,2,-2,256.251645815454,sixth-end shared-history static source with retained spin pair,,,1 | 1,2,sixth_triples.csv
+uct,k0 k1 k2,three ends,1/2,a,2,-2,256.4699603952835,sixth-end shared-history static source with retained spin pair,,,1 | 1,2,sixth_triples.csv
+uct,k0 k1 k2,three ends,3/2,C,2,-2,256.4702100299842,sixth-end shared-history static source with retained spin pair,,,1,4,sixth_triples.csv
+ubb,k0 h2 h2,three ends,1/2,a,0,0,10.59928747975845,rest level,,,,2,configurations.csv
+ubb,k0 h2 h2,three ends,3/2,C,0,0,10.61986269544883,rest level,,,,4,configurations.csv
+ubt,k0 h2 k2,three ends,1/2,o,1,-1,259.5763988127458,sixth-end shared-history static source with retained spin pair,,,0.0017501491970488559 | 1.9982498508029511,2,sixth_triples.csv
+ubt,k0 h2 k2,three ends,1/2,a,1,-1,259.7947345380017,sixth-end shared-history static source with retained spin pair,,,0.0017501491970488559 | 1.9982498508029511,2,sixth_triples.csv
+ubt,k0 h2 k2,three ends,3/2,C,1,-1,259.7949524545628,sixth-end shared-history static source with retained spin pair,,,1.9982498508029511,4,sixth_triples.csv
+utt,k0 k2 k2,three ends,1/2,a,2,-2,509.2434419918758,sixth-end shared-history static source with retained spin pair,,,2,2,sixth_triples.csv
+utt,k0 k2 k2,three ends,3/2,C,2,-2,509.2438508210155,sixth-end shared-history static source with retained spin pair,,,2,4,sixth_triples.csv
+ddd,h0 h0 h0,three ends,3/2,C,-1,1,1.315560710089211,charge member at fixed family arithmetic mean,,,,4,configurations.csv
+dds,h0 h0 h1,three ends,1/2,a,-1,1,1.276234521329989,rest level,,,,2,configurations.csv
+dds,h0 h0 h1,three ends,3/2,C,-1,1,1.478353027948875,resolved rest level,,,,4,configurations.csv
+ddc,h0 h0 k1,three ends,1/2,a,0,0,2.614646053212279,charge member of specified spin relation,,,,2,configurations.csv
+ddc,h0 h0 k1,three ends,3/2,C,0,0,2.68387189032065,charge member of specified spin relation,,,,4,configurations.csv
+ddb,h0 h0 h2,three ends,1/2,a,-1,1,6.195671190297218,charge member of specified spin relation,,,,2,configurations.csv
+ddb,h0 h0 h2,three ends,3/2,C,-1,1,6.216312440370108,charge member of specified spin relation,,,,4,configurations.csv
+ddt,h0 h0 k2,three ends,1/2,a,0,0,255.540921298377,sixth-end shared-history static source with retained spin pair,,,0.99992621805827131,2,sixth_triples.csv
+ddt,h0 h0 k2,three ends,3/2,C,0,0,255.5413314396186,sixth-end shared-history static source with retained spin pair,,,1.0001475638834574,4,sixth_triples.csv
+dss,h0 h1 h1,three ends,1/2,a,-1,1,1.408682021910468,rest level,,,,2,configurations.csv
+dss,h0 h1 h1,three ends,3/2,C,-1,1,1.635713928721703,resolved rest level,,,,4,configurations.csv
+dsc,h0 h1 k1,three ends,1/2,o,0,0,2.631556885280094,common value for two charge words,,,,2,configurations.csv
+dsc,h0 h1 k1,three ends,1/2,a,0,0,2.748048257612298,resolved rest level,,,,2,configurations.csv
+dsc,h0 h1 k1,three ends,3/2,C,0,0,2.819648689221867,resolved rest level,,,,4,configurations.csv
+dsb,h0 h1 h2,three ends,1/2,o,-1,1,6.175248149538689,common value for two charge words,,,,2,configurations.csv
+dsb,h0 h1 h2,three ends,1/2,a,-1,1,6.325443422653745,resolved rest level,,,,2,configurations.csv
+dsb,h0 h1 h2,three ends,3/2,C,-1,1,6.345438488367519,resolved rest level,,,,4,configurations.csv
+dst,h0 h1 k2,three ends,1/2,o,0,0,255.50465923304,sixth-end shared-history static source with retained spin pair,,,0.99835927902479249 | 1.0016407209752076,2,sixth_triples.csv
+dst,h0 h1 k2,three ends,1/2,a,0,0,255.6691819740044,sixth-end shared-history static source with retained spin pair,,,0.99835927902479249 | 1.0016407209752076,2,sixth_triples.csv
+dst,h0 h1 k2,three ends,3/2,C,0,0,255.6695699071635,sixth-end shared-history static source with retained spin pair,,,1.0017501491970486,4,sixth_triples.csv
+dcc,h0 k1 k1,three ends,1/2,a,1,-1,3.860742626137673,three-end member with shared holding,,,,2,configurations.csv
+dcc,h0 k1 k1,three ends,3/2,C,1,-1,3.929873172348634,three-end member with shared holding,,,,4,configurations.csv
+dcb,h0 k1 h2,three ends,1/2,o,0,0,6.923233521256532,three-end member with shared holding,,,,2,configurations.csv
+dcb,h0 k1 h2,three ends,1/2,a,0,0,7.13489306002649,three-end member with shared holding,,,,2,configurations.csv
+dcb,h0 k1 h2,three ends,3/2,C,0,0,7.14748948650147,three-end member with shared holding,,,,4,configurations.csv
+dct,h0 k1 k2,three ends,1/2,o,1,-1,256.251645815454,sixth-end shared-history static source with retained spin pair,,,0.99992621805827131 | 1.0000737819417287,2,sixth_triples.csv
+dct,h0 k1 k2,three ends,1/2,a,1,-1,256.4699599579162,sixth-end shared-history static source with retained spin pair,,,0.99992621805827131 | 1.0000737819417287,2,sixth_triples.csv
+dct,h0 k1 k2,three ends,3/2,C,1,-1,256.4702102486678,sixth-end shared-history static source with retained spin pair,,,1.0000737819417287,4,sixth_triples.csv
+dbb,h0 h2 h2,three ends,1/2,a,-1,1,10.59995053962217,three-end member with shared holding,,,,2,configurations.csv
+dbb,h0 h2 h2,three ends,3/2,C,-1,1,10.62059178969506,three-end member with shared holding,,,,4,configurations.csv
+dbt,h0 h2 k2,three ends,1/2,o,0,0,259.5763988127458,sixth-end shared-history static source with retained spin pair,,,0.0017870381228429766 | 1.9982129618771571,2,sixth_triples.csv
+dbt,h0 h2 k2,three ends,1/2,a,0,0,259.7947341006344,sixth-end shared-history static source with retained spin pair,,,0.0017870381228429766 | 1.9982129618771571,2,sixth_triples.csv
+dbt,h0 h2 k2,three ends,3/2,C,0,0,259.7949526732464,sixth-end shared-history static source with retained spin pair,,,1.9983236327446798,4,sixth_triples.csv
+dtt,h0 k2 k2,three ends,1/2,a,1,-1,509.2441049286449,sixth-end shared-history static source with retained spin pair,,,1.9999262180582713,2,sixth_triples.csv
+dtt,h0 k2 k2,three ends,3/2,C,1,-1,509.2445150698865,sixth-end shared-history static source with retained spin pair,,,2.0001475638834574,4,sixth_triples.csv
+sss,h1 h1 h1,three ends,3/2,C,-1,1,1.782469468108671,rest level,,,,4,configurations.csv
+ssc,h1 h1 k1,three ends,1/2,a,0,0,2.87184277907349,rest level,,,,2,configurations.csv
+ssc,h1 h1 k1,three ends,3/2,C,0,0,2.945817805184256,rest level,,,,4,configurations.csv
+ssb,h1 h1 h2,three ends,1/2,a,-1,1,6.444203037396431,rest level,,,,2,configurations.csv
+ssb,h1 h1 h2,three ends,3/2,C,-1,1,6.46355191875109,rest level,,,,4,configurations.csv
+sst,h1 h1 k2,three ends,1/2,a,0,0,255.7858450031426,sixth-end shared-history static source with retained spin pair,,,0.99832363274468006,2,sixth_triples.csv
+sst,h1 h1 k2,three ends,3/2,C,0,0,255.7862107282192,sixth-end shared-history static source with retained spin pair,,,1.0033527345106399,4,sixth_triples.csv
+scc,h1 k1 k1,three ends,1/2,a,1,-1,3.885374109625976,rest level,3.97093875925857,4.00253719336971,,2,configurations.csv
+scc,h1 k1 k1,three ends,3/2,C,1,-1,3.930469265257078,rest level,4.01603391488967,4.04763234900081,,4,configurations.csv
+scb,h1 k1 h2,three ends,1/2,o,0,0,7.109106803536021,rest level,,,,2,configurations.csv
+scb,h1 k1 h2,three ends,1/2,a,0,0,7.265332667824486,rest level,,,,2,configurations.csv
+scb,h1 k1 h2,three ends,3/2,C,0,0,7.27728290994035,rest level,,,,4,configurations.csv
+sct,h1 k1 k2,three ends,1/2,o,1,-1,256.4335913255859,sixth-end shared-history static source with retained spin pair,,,0.99832363274468006 | 1.0016763672553199,2,sixth_triples.csv
+sct,h1 k1 k2,three ends,1/2,a,1,-1,256.5982338942808,sixth-end shared-history static source with retained spin pair,,,0.99832363274468006 | 1.0016763672553199,2,sixth_triples.csv
+sct,h1 k1 k2,three ends,3/2,C,1,-1,256.5984619769499,sixth-end shared-history static source with retained spin pair,,,1.0016763672553199,4,sixth_triples.csv
+sbb,h1 h2 h2,three ends,1/2,a,-1,1,10.62183170942228,rest level,10.7007273745228,10.7389507377499,,2,configurations.csv
+sbb,h1 h2 h2,three ends,3/2,C,-1,1,10.63529638510439,rest level,10.7141920502049,10.7524154134321,,4,configurations.csv
+sbt,h1 h2 k2,three ends,1/2,o,0,0,259.7583443228777,sixth-end shared-history static source with retained spin pair,,,0.0025872762628426083 | 1.9974127237371575,2,sixth_triples.csv
+sbt,h1 h2 k2,three ends,1/2,a,0,0,259.9230106682446,sixth-end shared-history static source with retained spin pair,,,0.0025872762628426083 | 1.9974127237371575,2,sixth_triples.csv
+sbt,h1 h2 k2,three ends,3/2,C,0,0,259.9232070327741,sixth-end shared-history static source with retained spin pair,,,1.9999262180582711,4,sixth_triples.csv
+stt,h1 k2 k2,three ends,1/2,a,1,-1,509.2659819435606,sixth-end shared-history static source with retained spin pair,509.34486917184,509.3831009157983,1.9983236327446801,2,sixth_triples.csv
+stt,h1 k2 k2,three ends,3/2,C,1,-1,509.2662494864073,sixth-end shared-history static source with retained spin pair,509.3451367146866,509.383368458645,2.0033527345106399,4,sixth_triples.csv
+ccc,k1 k1 k1,three ends,3/2,C,2,-2,4.717141830923748,rest level,,,,4,configurations.csv
+ccb,k1 k1 h2,three ends,1/2,a,1,-1,8.071133004326359,rest level,,,,2,configurations.csv
+ccb,k1 k1 h2,three ends,3/2,C,1,-1,8.075684607203428,rest level,,,,4,configurations.csv
+cct,k1 k1 k2,three ends,1/2,a,2,-2,257.3989986174554,sixth-end shared-history static source with retained spin pair,,,1,2,sixth_triples.csv
+cct,k1 k1 k2,three ends,3/2,C,2,-2,257.3990890577169,sixth-end shared-history static source with retained spin pair,,,1,4,sixth_triples.csv
+cbb,k1 h2 h2,three ends,1/2,a,0,0,11.39386352716582,rest level,,,,2,configurations.csv
+cbb,k1 h2 h2,three ends,3/2,C,0,0,11.39842140406135,rest level,,,,4,configurations.csv
+cbt,k1 h2 k2,three ends,1/2,o,1,-1,260.5053309052917,sixth-end shared-history static source with retained spin pair,,,0.0017501491970488559 | 1.9982498508029511,2,sixth_triples.csv
+cbt,k1 h2 k2,three ends,1/2,a,1,-1,260.7237727601736,sixth-end shared-history static source with retained spin pair,,,0.0017501491970488559 | 1.9982498508029511,2,sixth_triples.csv
+cbt,k1 h2 k2,three ends,3/2,C,1,-1,260.7238314822956,sixth-end shared-history static source with retained spin pair,,,1.9982498508029511,4,sixth_triples.csv
+ctt,k1 k2 k2,three ends,1/2,a,2,-2,510.0409264093398,sixth-end shared-history static source with retained spin pair,,,2,2,sixth_triples.csv
+ctt,k1 k2 k2,three ends,3/2,C,2,-2,510.0410169742659,sixth-end shared-history static source with retained spin pair,,,2,4,sixth_triples.csv
+bbb,h2 h2 h2,three ends,3/2,C,-1,1,14.72539389895886,rest level,,,,4,configurations.csv
+bbt,h2 h2 k2,three ends,1/2,a,0,0,264.0485469028917,sixth-end shared-history static source with retained spin pair,,,0.0017501491970488559,2,sixth_triples.csv
+bbt,h2 h2 k2,three ends,3/2,C,0,0,264.0485739068741,sixth-end shared-history static source with retained spin pair,,,2.9964997016059023,4,sixth_triples.csv
+btt,h2 k2 k2,three ends,1/2,a,1,-1,513.3689635421188,sixth-end shared-history static source with retained spin pair,,,1.0017501491970489,2,sixth_triples.csv
+btt,h2 k2 k2,three ends,3/2,C,1,-1,513.3689905461011,sixth-end shared-history static source with retained spin pair,,,3.9964997016059023,4,sixth_triples.csv
+ttt,k2 k2 k2,three ends,3/2,C,2,-2,762.6926040987009,sixth-end shared-history static source with retained spin pair,,,3,4,sixth_triples.csv

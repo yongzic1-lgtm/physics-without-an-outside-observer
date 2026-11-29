@@ -1,0 +1,107 @@
+SOLVE_1532: finite carriers and inherited complete source expressions
+No measurement or dimensional calibration is an input.
+Layer A: exact finite construction
+PASS [exact] five Hermitian Clifford questions
+PASS [exact] alternating antiunitary partner squares to minus identity
+PASS [exact] sixteen orthonormal relations diagonalize the pair comparison
+PASS [exact] one comparison L = 2(P + E_Omega)
+PASS [exact] unique zero of the comparison defect
+PASS [exact] all six exterior addition/removal maps are adjoint
+PASS [exact] full 64-dimensional exterior Clifford relations
+PASS [exact] vertical pairs restrict to parallel rotations at every degree
+PASS [exact] division 0|6: equal half preserves norm and sign form
+PASS [exact] division 1|5: equal half preserves norm and sign form
+PASS [exact] division 2|4: equal half preserves norm and sign form
+PASS [exact] division 3|3: equal half preserves norm and sign form
+PASS [exact] native walk has four continuations and predecessors per record
+PASS [exact] primitive walk: fifth power strictly positive
+PASS [exact] signed adjacency squares to five times identity
+PASS [exact] exact Fourier reduction of all eighty records
+PASS [exact] Ihara-Bass factorization is an exact polynomial identity
+PASS [exact] one simple critical zero in the singlet grade
+PASS [exact] norm-preserving continuation U = t B - r R
+PASS [exact] local gauge conjugation preserves the critical normalized mode
+PASS [exact] strong return lumping on grade/memory class (2, 0)
+PASS [exact] strong return lumping on grade/memory class (2, 1)
+PASS [exact] strong return lumping on grade/memory class (4, 0)
+PASS [exact] strong return lumping on grade/memory class (4, 1)
+PASS [exact] complete first return and Kac mean
+PASS [exact] exact visit means and covariance
+PASS [exact] length variance agrees with counted visits
+PASS [exact] signed first return derived by a full-vector Krylov identity
+PASS [exact] direct signed and unsigned history counts equal both rational functions
+PASS [exact] hidden closing block is nilpotent
+PASS [exact] exact eliminated walk has the uniform critical mode on both sides
+PASS [exact] original retained departures and reconstructed own past
+PASS [exact] Schur derivative equals reconstructed whole-state norm exactly
+PASS [exact] two orientations have the same rest-zero norm equation
+PASS [exact] critical Green inverse on the orthogonal complement
+PASS [exact] one turn-to-singlet resistance on all ten turns
+PASS [exact] all circulation modes have vanishing first eigenvector term
+PASS [exact] exact curvature stiffness is the inverse of three mean returns
+PASS [exact] gap square is strictly convex and moments force only reversed endpoint vertices
+PASS [exact] unit-step span marks and independent signed-return endpoint agree
+PASS [exact] plane meeting is the exact directed-census contraction
+PASS [exact] single-arc turn covariance has nine contrast directions
+PASS [exact] signed return supplies the same moved share as the full vector action
+PASS [exact] full scalar-vector action retains its phase direction
+PASS [exact] invariant pair Gram has the same transmission as the norm-preserving step
+PASS [exact] native retained partners distinguish alternating and real endpoints
+Layer B: complete source expressions inherited from the cited theory
+PASS [100-digit computation] complete span overlap is normalized endpoint pairing
+PASS [exact] all retained repeated-return powers are positive exact rationals
+PASS [100-digit computation] uncontracted repeated completion lies below the per-repetition form and agrees at H=1
+PASS [exact] harmonic truncation bound is below arithmetic precision
+PASS [100-digit computation] completed source and completed own past have exactly one departure conversion
+PASS [100-digit computation] complete electric block equals its exact Schur expression
+PASS [exact] unremembered comparison step retains the plane's signed return
+PASS [exact] proton open volume and native Green response agree
+PASS [100-digit computation] one-history frame determinant equals the complete return transfer
+PASS [100-digit computation] one form g_D = [e_D^2 pi_D c_D]^(p_D) gives the four couplings evaluated separately
+
+Native exact return and span data
+return_F = z**4*(-z - 1)/(3*z**3 + 3*z**2 + 8*z - 16)
+signed_return_Phi = -z**4/(3*z**2 + 16)
+joint_return = -x*y**2*z**4*(x*z + 1)/(3*x**2*y*z**3 + 3*x*y*z**2 + 8*x*z - 16)
+visit_covariance = [['84', '30'], ['30', '12']]
+steps_per_retained_departure = 40/37
+stiffness = 1/48
+span_marks = ['0', '1/4', '1/2', '3/4', '19/4']
+span_gaps = ['1/4', '1/4', '1/4', '1/2', '1/2', '3/4', '4', '17/4', '9/2', '19/4']
+meeting_f = 9/250
+meeting_rate_nu = 9/4000
+
+Complete source values; no experimental comparison
+H = 0.999971049329686427215145544090901361982653747322485215048139265128709854512
+N_H = 0.0770830922403068983708215753205536058414934770616986824545406172375466266595
+weak_return = 0.999627356150368896185171662956208480543876297894017983656440680271844106771
+whole_frame_transfer = 0.0000000000000000000768514963665084472897458949347020286716994080064691176565477731948859666423
+harmonic truncation <= 7.48758912622e-155
+
+One form at the four points: g_D = [e_D^2 pi_D c_D]^(p_D)
+0|6: e_D = 7.68514963665084472897458949347e-20, n_D = 1, P_D = swap, pi_D = 1, c_D = 1.0, |S_D| = 0, p_D = 1, g_D = 5.90615249377146107603667690592e-39
+1|5: e_D = 0.00337774885376358006171705767653, n_D = 10, P_D = I - swap, pi_D = 9/10, c_D = 1.0, |S_D| = 2, p_D = 1, g_D = 0.000010268268587191061068373978459
+2|4: e_D = 0.270135101334448894631277313815, n_D = 10, P_D = swap, pi_D = 1/10, c_D = 1.00000757362997423568950735865, |S_D| = 2, p_D = 1, g_D = 0.00729735256432683901719370234693
+3|3: e_D = 0.333333333333333333333333333333, n_D = 8, P_D = swap, pi_D = 1/8, c_D = 1.0, |S_D| = 3, p_D = 1/2, g_D = 0.117851130197757920733474060351
+
+alpha_0 = 0.00729735256432683901719370234693057459516507077118464448976932067880869995506
+alpha_0_inverse = 137.035999177086120120316577994648462698399541682817571384134456739104154596
+alpha_s = 0.117851130197757920733474060350808173214139322948079006098056644832561039872
+G_F_E_p_squared = 0.0000102682685871910610683739784589639749873252450249339867751414879958530370719
+weak_angle_MSbar = 0.231249276720920695112464725961660817524480431185096047363621851712639879978
+lambda_H = 0.129145908531323612555127456721828194732961620294632006256397798926942900202
+y_t = 0.991631652042901126219543477572672384048450689520278082542404875279514719086
+y_t_squared = 0.983333333333333333333333333333333333333333333333333333333333333333333333333
+m_mu_over_m_e = 206.768283945476077763420528426541907918014660932132963854296158491173731226
+m_tau_over_m_mu = 16.8181606410583243468296625819719274878185943666503249379156967800781925655
+m_tau_over_m_e = 3477.46221487097758615402454093699374525389743589235747440071385663971363648
+m_p_over_m_e = 1836.15267341205178614599710817179049691397398481222248747265995951814035208
+G_E_p_squared_over_hbar_c = 5.90615249377146107603667690592179147354828223916249121381038300971526639051e-39
+G_F_m_e_squared = 0.00000000000304564752965436790427116553037351497774004818562273250624761572737283766179
+G_m_e_squared_over_hbar_c = 1.75181030761659917979355830143881168399551388981371841859431544016195667043e-45
+v_over_E_p = 262.418163062419418692887649734926841489927304712540510886125269457053599193
+m_H_over_v = 0.508224179927172714514440359697625153935570320676558199556809221633854380024
+m_t_over_v = 0.701189465598754319068498791595139703813314556917556201174484931224436512358
+M_Planck_over_E_p = 13012108381480984587.9579987702130605837118627289010702672829412117599128876
+
+All 56 checks passed. Exact identities and decimal evaluations are labelled above.

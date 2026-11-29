@@ -1,0 +1,235 @@
+\section{The independent test}\label{s7}
+Six quantities of the solution each have one expression through the walk of a single system and one written directly at
+a vertex. This section defines both expressions on the graphs with $m$ edges per vertex, $m$ odd, proves that the six
+pairs agree for $m=5$ only (Proposition~\ref{s7:test}), and that the pairs $(n',n)$ of statement (iii) are selected for
+$m=5$ only (Proposition~\ref{s7:pairs}).
+
+\begin{definition}[The family]\label{s7:family}
+Let $m\ge3$ be odd and $[m]=\{1,\dots,m\}$. The vertices are the $2^{m-1}$ subsets $S\subseteq[m]$ of even size, with
+$\Omega=\emptyset$, and the edge $t\in[m]$ joins $S$ and $S\triangle\bar t$, where $\bar t=[m]\setminus\{t\}$; $A_m$ is the
+adjacency matrix of the vertices. An arc $(S,t)$ is a vertex with the edge $t$ of arrival, and $B_m$ is the matrix on the
+$m2^{m-1}$ arcs with entry $1$ from $(S,t)$ to $(S\triangle\bar s,s)$ for each $s\ne t$ and $0$ otherwise. The walk has
+the step weight $1/(m-1)$: from each arc it moves to each of the $m-1$ arcs allowed by $B_m$ with probability $1/(m-1)$.
+Let $\gamma_1,\dots,\gamma_m$ be Hermitian matrices of size $2^{(m-1)/2}$ with $\gamma_s\gamma_t+\gamma_t\gamma_s=
+2\delta_{st}I$ (tensor products of Pauli matrices provide them), and $\gamma_S$ their product over $S$ in increasing order.
+The phase $\sigma(S,t)$ of the edge $t$ at $S$ is defined by $\gamma_t\gamma_S=\sigma(S,t)\,\gamma_{S\triangle\bar t}$; on
+$\mathbb C^{2^{m-1}}$ let $\Gamma_t|S\rangle=\sigma(S,t)|S\triangle\bar t\rangle$ and $A^\sigma_m=\sum_t\Gamma_t$. An arc
+$(\Omega,h)$ with preceding edge $k\ne h$ is fixed and $C=[m]\setminus\{h,k\}$; the own arcs are the $m$ arcs into $\Omega$
+and the arc at the other end of $h$. For $m=5$ these are the graph, $A$, $B$, the signs of the edges (with
+$|S\rangle=(\gamma_S\otimes I)\Omega$) and the own arcs of Sections S3, S4 and S6.
+\end{definition}
+
+\begin{lemma}[Spectrum, determinant and phases]\label{s7:graph}
+Let $\Lambda_j(u)=1-(m-2j)u+(m-1)u^2$ for even $j$, $0\le j\le m-1$.
+(i) The graph is connected and $m$-regular, without loops or multiple edges. The characters $\chi_L(S)=(-1)^{|L\cap S|}$,
+$L$ a vertex, form an orthogonal eigenbasis of $A_m$, $A_m\chi_L=(m-2|L|)\chi_L$; the eigenvalue $m-2j$ has multiplicity
+$\binom mj$.
+(ii) $\det(I-uB_m)=(1-u^2)^{(m-2)2^{m-2}}\prod_j\Lambda_j(u)^{\binom mj}$. Its zero of least modulus, $1/(m-1)$, is simple
+and unique; hence that of $\det(I-u\,i^dB_m)$ is $u_d=i^{-d}/(m-1)$, as in equation (9) of the main text for $m=5$.
+(iii) $\sigma(S,t)$ is well defined, $|\sigma(S,t)|=1$, $\Gamma_t^2=I$ and $\Gamma_s\Gamma_t=-\Gamma_t\Gamma_s$ for
+$s\ne t$, so $(A^\sigma_m)^2=mI$; $A^\sigma_m$ has zero diagonal. The product of the phases along a closed walk from
+$\Omega$ with edges $t_1,\dots,t_n$ is the scalar $\lambda$ with $\gamma_{t_n}\cdots\gamma_{t_1}=\lambda I$; it is
+unchanged when the edges are relabelled by an even permutation of $[m]$.
+\end{lemma}
+
+\begin{proof}
+(i) The sets $\bar t$ are distinct and nonempty, and $\bar s\triangle\bar t=\{s,t\}$; the two-element sets generate the
+even subsets. For vertices $L\ne L'$ the characters differ, since $|(L\triangle L')\cap\{s,t\}|$ is even for all $s,t$ only
+if $L\triangle L'\in\{\emptyset,[m]\}$ and $[m]$ is odd. Distinct characters of the group of vertices under $\triangle$ are
+orthogonal (a nontrivial one sums to zero, by translation), so the $\chi_L$ are an orthogonal basis. As $|L|$ is even,
+$\chi_L(\bar t)=(-1)^{[t\in L]}$ and $(A_m\chi_L)(S)=\sum_t\chi_L(S\triangle\bar t)=(m-2|L|)\chi_L(S)$.
+
+(ii) Let $\mathsf H,\mathsf T$ be the vertex-by-arc matrices with entry $1$ at the vertex of arrival and at the vertex of
+departure of each arc, and $\mathsf R$ the reversal of arcs. Then $B_m=\mathsf T^{\mathsf T}\mathsf H-\mathsf R$,
+$\mathsf H\mathsf T^{\mathsf T}=A_m$, $\mathsf H\mathsf R=\mathsf T$, $\mathsf T\mathsf T^{\mathsf T}=mI$, $\mathsf R^2=I$,
+and for $u^2\ne1$, $\det(I+u\mathsf R)=(1-u^2)^{m2^{m-2}}$, $(I+u\mathsf R)^{-1}=(I-u\mathsf R)/(1-u^2)$. With
+$\det(I-XY)=\det(I-YX)$, $\det(I-uB_m)=(1-u^2)^{m2^{m-2}}\det\bigl(I-u\mathsf H(I-u\mathsf R)\mathsf T^{\mathsf
+T}/(1-u^2)\bigr)=(1-u^2)^{(m-2)2^{m-2}}\det\bigl((1+(m-1)u^2)I-uA_m\bigr)$, which extends to $u=\pm1$; (i) gives the
+product. The rows of $B_m$ sum to $m-1$, so the zeros, the reciprocals of the nonzero eigenvalues, have modulus at least
+$\frac1{m-1}$. For $u=\e^{i\theta}/(m-1)$, $\Lambda_j(u)=0$ means $m-2j=(m-1)\e^{-i\theta}+\e^{i\theta}$, whose imaginary
+part $(2-m)\sin\theta$ forces $u=\pm\frac1{m-1}$ and then $m-2j=\pm m$, so $j=0$ and $u=\frac1{m-1}$, a simple zero of
+$\Lambda_0(u)=(1-u)(1-(m-1)u)$. Finally $\det(I-u\,i^dB_m)=0$ exactly when $i^du$ is a zero of $\det(I-uB_m)$.
+
+(iii) For even $S\ne T$, $\gamma_S^\dagger\gamma_T=\pm\gamma_{S\triangle T}$ anticommutes with $\gamma_r$, $r\in S\triangle
+T$, and is traceless; the $2^{m-1}$ products $\gamma_S$ are orthogonal, hence a basis of the matrices of their size. Since
+$m$ is odd, $\omega=\gamma_1\cdots\gamma_m$ commutes with every $\gamma_s$, hence with every matrix, and is a scalar of
+modulus one. For the odd set $U=S\triangle\{t\}$, $\gamma_t\gamma_S=\pm\gamma_U$ and $\gamma_U\gamma_{[m]\setminus U}=
+\pm\omega$, so $\gamma_t\gamma_S=\pm\omega\gamma_{S\triangle\bar t}$, as $[m]\setminus U=S\triangle\bar t$ and
+$\gamma_W^{-1}=\pm\gamma_W$. Under $|S\rangle\mapsto\gamma_S$, $\Gamma_t$ is left multiplication by $\gamma_t$, which gives
+the relations, and $\Gamma_{t_n}\cdots\Gamma_{t_1}|\Omega\rangle=\lambda|\Omega\rangle$ is $\gamma_{t_n}\cdots
+\gamma_{t_1}=\lambda I$; $A^\sigma_m$ has zero diagonal because $S\triangle\bar t\ne S$. Sorting a word $(a_1,\dots,a_n)$
+by exchanges of adjacent unequal letters gives $\gamma_{a_1}\cdots\gamma_{a_n}=(-1)^\iota\gamma_1^{n_1}\cdots
+\gamma_m^{n_m}$, with $\iota$ the number of pairs $i<j$ with $a_i>a_j$ and $n_r$ the number of occurrences of $r$. The walk
+from $\Omega$ with these edges ends at the symmetric difference of the $\bar r$ with $n_r$ odd, which is $U$ or
+$[m]\setminus U$ for the set $U$ of such $r$ as $|U|$ is even or odd; it is closed exactly when $U$ is $\emptyset$ or $[m]$.
+A permutation changes $\iota$ by $\sum n_rn_{r'}$ modulo two, over the pairs $\{r,r'\}$ whose order it reverses: this is
+even if all $n_r$ are even, and has the parity of the number of reversed pairs, even for an even permutation, if all $n_r$
+are odd. The sorted product, $I$ or $\omega$, is the same for the relabelled word.
+\end{proof}
+
+\begin{lemma}[First returns]\label{s7:returns}
+Let $F_m(z)=\sum_{n\ge1}f_nz^n$, with $f_n$ the probability that the walk, started on a uniformly chosen arc into $\Omega$,
+first returns to $\Omega$ after $n$ steps; let $\Phi_m(z)$ be the same sum with each return weighted by the product of the
+phases along it, and $N_m=\sum_nnf_n$ the mean number of steps between two visits to $\Omega$. Both series converge for
+$|z|<\rho_m$ with some $\rho_m>1$, and there
+\begin{equation}
+F_m(z)=1-\frac{m}{1+(m-1)\,\eta_m\bigl(\frac z{m-1}\bigr)},\quad
+\eta_m(u)=\frac{1-u^2}{2^{m-1}}\sum_j\binom mj\frac1{\Lambda_j(u)},\quad
+\Phi_m(z)=-\frac{z^4}{(m-1)^2+(m-2)z^2}.
+\label{s7:FPhi}
+\end{equation}
+Hence $F_m(1)=1$, $N_m=F_m'(1)=2^{m-1}$, $\Phi_m(1)=-1/(m^2-m-1)$ and $\Phi_m(i)=-1/(m^2-3m+3)$. For $m=5$,
+\eqref{s7:FPhi} is equation (11) of the main text.
+\end{lemma}
+
+\begin{proof}
+Let $A_*$ be $A_m$ or $A^\sigma_m$, and let $\mathsf P_j$ have as $(S',S)$ entry the sum, over the walks of $j$ steps from
+$S$ to $S'$ that never leave along the edge of arrival, of the product of the weights ($1$, or the phases) of their edges.
+Then $\mathsf P_0=I$, $\mathsf P_1=A_*$, $\mathsf P_2=A_*^2-mI$ and $\mathsf P_j=A_*\mathsf P_{j-1}-(m-1)\mathsf P_{j-2}$
+for $j\ge3$: $A_*\mathsf P_{j-1}$ contains in addition the walks of $j-2$ steps followed by an edge and its return, of
+weight $\sigma(S,t)\sigma(S\triangle\bar t,t)=1$, with $m$ choices of the edge if $j=2$ and $m-1$ otherwise. As formal
+power series $\sum_j\mathsf P_ju^j=(1-u^2)\bigl((1+(m-1)u^2)I-uA_*\bigr)^{-1}$; let $\eta_*(u)$ be its $(\Omega,\Omega)$
+entry. From a uniformly chosen arc into $\Omega$ the first edge $s$ is uniform, being reached from each of the $m-1$ arcs
+$(\Omega,t)$, $t\ne s$, with probability $\frac1m\cdot\frac1{m-1}$, and each later edge is uniform among the $m-1$ edges
+other than the edge of arrival. A sequence of $n\ge1$ edges, consecutive ones distinct, thus has probability
+$m^{-1}(m-1)^{1-n}$, and the generating function of the visits to $\Omega$, with the phases in the signed case, is
+$G_*(z)=1+\frac{m-1}m\bigl(\eta_*(\frac z{m-1})-1\bigr)=\frac1m\bigl(1+(m-1)\eta_*(\frac z{m-1})\bigr)$.
+
+Let $G_*^{(t)}$ be the same series for the walk started on the arc $(\Omega,t)$. An even permutation $\pi$ of $[m]$ maps
+the vertex $S$ to $\pi(S)$, fixes $\Omega$, and maps the walks from $(\Omega,t)$ onto those from $(\Omega,\pi(t))$ with
+the same probabilities and, by Lemma~\ref{s7:graph}(iii), the same phase product on every closed walk. The even
+permutations act transitively on $[m]$, so all $G_*^{(t)}$ equal their mean $G_*$. Cutting each walk at its first return
+and averaging over the first arc gives $G_*=1+F_*G_*$, with $F_*=F_m$ or $\Phi_m$, and $F_*=1-1/G_*$. By
+Lemma~\ref{s7:graph}(i) the $2^{(1-m)/2}\chi_L$ are an orthonormal eigenbasis of $A_m$ with $|\chi_L(\Omega)|=1$, which
+gives $\eta_m$. By Lemma~\ref{s7:graph}(iii), $\eta_\sigma(u)=(1-u^2)(1+(m-1)u^2)/[(1+(m-1)u^2)^2-mu^2]$, so
+$1+(m-1)\eta_\sigma(u)=m(1+(m-2)u^2)/[(1+(m-1)u^2)^2-mu^2]$, and $1-1/G_\sigma$ at $u=z/(m-1)$ is $\Phi_m$.
+
+From an arc $(S,t)$ with $S\ne\Omega$ the walk reaches $\Omega$ by traversing once each edge labelled by an element of
+$S$, the first one different from $t$, since the $\bar s$, $s\in S$, have symmetric difference $S$; this has probability
+at least $(m-1)^{1-m}$. The probability of no return within $n$ steps therefore decays exponentially in $n$, both series
+converge on a disc of radius $\rho_m>1$, and the rational functions \eqref{s7:FPhi}, which have the same Taylor
+coefficients, have no pole there and equal the series. At $z=1$ the term $j=0$ of $\eta_m$ gives
+$1+(m-1)\eta_m(\frac z{m-1})=m2^{1-m}/(1-z)+O(1)$, the other terms being regular since
+$\Lambda_j(\frac1{m-1})=\frac{2j}{m-1}\ne0$; so $F_m(z)=1-2^{m-1}(1-z)+O((1-z)^2)$.
+\end{proof}
+
+\begin{definition}[The six pairs]\label{s7:six}
+At a vertex of $n'$ equivalent edges, $2/n'$ and $\mathsf a(n')=|1-2/n'|$ are the magnitudes of the entries of
+$\Xi_{n'}=\frac2{n'}\ones-I$ (equation (5) of the main text) between different edges and on the diagonal. Let
+$u_2=-\frac1{m-1}$ and $u_3=\frac i{m-1}$ be the least zeros of the sectors $d=2,3$ (Lemma~\ref{s7:graph}), $K_j=
+\Lambda_j(u_2)$ the factor of $\det(I-uB_m)$ that belongs to the eigenvalue $m-2j$ of $A_m$, at $u_2$, $p=\binom m2$, and
+$s_m=-\Phi_m(i)$ the signed first-return weight at $u_3$, where $z=(m-1)u=i$. Start the walk with probability $1/(mp)$ on
+each arc $(S,t)$ with $|S|=2$; let $w_m(S')$ be the probability that it is at $S'$ after one step, and
+$f_m=\sum_{|S'|=2}w_m(S')^2$ the probability that two such walks are at the same two-element vertex. The six quantities
+have the expressions
+\[
+\begin{array}{@{}r@{\quad}l@{\qquad}l@{\qquad}l@{}}
+\toprule & \text{quantity} & \text{through the walk} & \text{directly at a vertex}\\ \midrule
+(1) & \text{weight transmitted at a vertex} & 1/K_0 & 2/m\\
+(2) & \text{weight kept} & K_2/K_0 & \mathsf a(m)\\
+(3) & \text{weight kept among the edges other than $h$ and $k$} & K_4/K_2 & \mathsf a(m-2)\\
+(4) & \text{coincidence after one step} & f_m & \mathsf a(m)^2/p\\
+(5) & \text{repeated signed returns} & (m+1)^{-1}\sum_{j\ge1}s_m^j & \mathsf a(m-2)^2/[(m-2)^2-1]\\
+(6) & \text{position $x$} & -1/\Phi_m(1) & (m-2)+N_m\\ \bottomrule
+\end{array}
+\]
+Pair (3) and the vertex expression of (5) are defined for $m\ge5$; in (5), $m+1$ is the number of own arcs. The vertex
+expressions of (4) and (5) are $\mathsf a^2/n$ of statement (ii) with $n'=m$ edges and $n=p$ states, and with the $n'=m-2$
+edges of $C$ and the $n=(m-2)^2-1$ traceless mixings of the modes of $C$. In that of (6) the $m-1$ edges at $\Omega$
+other than one stand at the positions $0,1,\dots,m-2$, and the last one a mean return $N_m$ beyond $m-2$.
+\end{definition}
+
+\begin{proposition}[The twelve expressions]\label{s7:values}
+Let $b_m$ be the number of two-element vertices adjacent to a given two-element vertex: $b_3=2$, $b_5=3$ and $b_m=0$ for
+$m\ge7$. For every odd $m\ge3$ the six pairs, through the walk and directly at a vertex, are
+\begin{gather*}
+(1)\ \tfrac{m-1}{2m},\ \tfrac2m;\qquad (2)\ \tfrac{m-2}m,\ \tfrac{m-2}m;\qquad (3)\ \tfrac{m-4}{m-2},\ \tfrac{m-4}{m-2};
+\qquad (4)\ \frac{b_m^2}{m^2p},\ \frac{(m-2)^2}{m^2p};\\
+(5)\ \frac1{(m-1)(m+1)(m-2)},\ \frac{(m-4)^2}{(m-2)^2(m-1)(m-3)};\qquad (6)\ m^2-m-1,\ m-2+2^{m-1}.
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+$K_j=1+\frac{m-2j}{m-1}+\frac1{m-1}=\frac{2(m-j)}{m-1}$ gives the walk expressions of (1) to (3), and
+$\mathsf a(n')=1-2/n'$ for $n'\ge2$. A step from $S=\{r,r'\}$ along $s$ ends at $[m]\setminus(S\triangle\{s\})$, of size
+$m-1$ if $s\in S$ and $m-3$ if not: a two-element vertex for the two $s\in S$ if $m=3$, for the three $s\notin S$ if
+$m=5$, and never if $m\ge7$. A two-element vertex $S'$ thus has $b_m$ two-element neighbours $S$, each joined to it by one
+edge $s$, along which the $m-1$ arcs at $S$ not arriving along $s$ move with probability $\frac1{m-1}$; so
+$w_m(S')=b_m/(mp)$ and $f_m=p\,(b_m/(mp))^2$. By Lemma~\ref{s7:returns}, $s_m=1/[(m-1)(m-2)+1]$, so
+$\sum_{j\ge1}s_m^j=1/[(m-1)(m-2)]$; and $(m-2)^2-1=(m-1)(m-3)$. Pair (6) is Lemma~\ref{s7:returns}.
+\end{proof}
+
+\begin{proposition}[The independent test]\label{s7:test}
+A pair agrees at $m$ if both its expressions are defined and equal.
+(a) Pairs (2) and (3) agree identically, (3) for every $m\ge5$.
+(b) Pair (1) agrees exactly when $(m-1)/(2m)=2/m$, whose only solution is $m=5$; pair (4) exactly when $b_m=m-2$, that is,
+for $m=5$ only. For $m\ge5$, pair (5) agrees exactly when $(m-2)(m-3)=(m+1)(m-4)^2$, whose solutions are $m=5$ and
+$m=(3\pm\sqrt{17})/2$. Pair (6) agrees exactly when $(m-1)^2=2^{m-1}$, whose solutions among the integers $m\ge2$ are $3$
+and $5$; its only other real solution lies in $(0,1)$.
+(c) All six pairs agree if and only if $m=5$; the common values are $\frac25,\frac35,\frac13,\frac9{250},\frac1{72},19$,
+which are the entries of $\Xi_5$ and $\Xi_3$, $f$, $s/[6(1-s)]$ with $s=\frac1{13}$, and the position $x$ of Section S6.
+At $m=3$ pairs (1) and (4) disagree and (3) and (5) are not defined on both sides; at every odd $m\ge7$ pairs (1), (4),
+(5) and (6) disagree.
+(d) For $m=3,5,7,9$ the twelve values, through the walk first, are (a dash marks an expression that is not defined)
+\[
+\begin{array}{@{}c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+\toprule & m=3 & m=5 & m=7 & m=9\\ \midrule
+(1) & \frac13,\ \frac23 & \frac25,\ \frac25 & \frac37,\ \frac27 & \frac49,\ \frac29\\[2pt]
+(2) & \frac13,\ \frac13 & \frac35,\ \frac35 & \frac57,\ \frac57 & \frac79,\ \frac79\\[2pt]
+(3) & \text{--},\ \text{--} & \frac13,\ \frac13 & \frac35,\ \frac35 & \frac57,\ \frac57\\[2pt]
+(4) & \frac4{27},\ \frac1{27} & \frac9{250},\ \frac9{250} & 0,\ \frac{25}{1029} & 0,\ \frac{49}{2916}\\[2pt]
+(5) & \frac18,\ \text{--} & \frac1{72},\ \frac1{72} & \frac1{240},\ \frac3{200} & \frac1{560},\ \frac{25}{2352}\\[2pt]
+(6) & 5,\ 5 & 19,\ 19 & 41,\ 69 & 71,\ 263\\ \bottomrule
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+(a) and (d) follow from Proposition~\ref{s7:values}. (b) Multiplying the first equation by $2m$ gives $m=5$, and the values
+of $b_m$ give the second. For $m\ge5$ both expressions of (5) are positive; cancelling $(m-1)(m-2)$ gives the third
+equation, and $(m+1)(m-4)^2-(m-2)(m-3)=(m-5)(m^2-3m-2)$, with $(3\pm\sqrt{17})/2$ not integral. In (6),
+$m^2-m-1=m-2+2^{m-1}$ is $y^2=2^y$ with $y=m-1$; it holds for $y=2,4$, fails for $y=1,3$, and $2^y>y^2$ for $y\ge5$
+because $2^5>5^2$ and $2^{y+1}>2y^2\ge(y+1)^2$ for $y\ge3$. On $y>0$, $2\ln y-y\ln2$ is strictly concave and has only the
+zeros $2,4$; on $y\le0$, $y^2-2^y$ decreases strictly, with the value $\frac12$ at $y=-1$ and $-1$ at $y=0$. (c) If all
+six agree, (1) gives $m=5$; at $m=5$ every equation of (b) holds, and Proposition~\ref{s7:values} and
+Lemma~\ref{s7:returns} ($s=-\Phi_5(i)=\frac1{13}$) give the values. At $m=3$, $\frac13\ne\frac23$, $b_3=2\ne1$, $K_4$ is
+not defined and $(m-2)^2-1=0$. At odd $m\ge7$ the equations of (b) for (1), (4), (5) and (6) fail.
+\end{proof}
+
+\begin{definition}[Candidate pairs and selection]\label{s7:cand}
+For odd $m$ the candidate pairs are the $(n',n)$ with $n'\in\{1,\dots,m\}$ and $n$ in the set $\mathcal O_m$ of the
+distinct positive numbers among $1$, $\binom m2$, $\binom{m-1}2$, $\binom{m-2}2$ and $(m-2)^2-1$: one state, and the
+dimensions of the rotations of the $m$ observables, of those that fix one of them, of those among the observables of $C$,
+and of the traceless mixings of the modes of $C$. A candidate is selected in pair (4) or (5) if $\mathsf a(n')^2/n$
+equals the walk expression of that pair and is positive. For $m=5$, $\mathcal O_5=\{1,3,6,8,10\}$, and the $25$
+candidates are the pairs of statement (iii).
+\end{definition}
+
+\begin{proposition}[Selection of the pairs]\label{s7:pairs}
+(a) For $m=5$ exactly $(5,10)$ is selected in pair (4) and exactly $(3,8)$ in pair (5).
+(b) For $m=3$ and for every odd $m\ge7$ no candidate is selected. For $m\ge7$, $\mathcal O_m\subseteq[1,(m-1)(m-3)]$, and
+no pair with $1\le n'\le m$ and $1\le n\le(m-1)(m-3)$ is selected.
+(c) If the common value $0$ is admitted, the pairs $(2,n)$, $n\in\mathcal O_m$, are added in pair (4) at every odd $m\ge7$,
+and no other pair.
+\end{proposition}
+
+\begin{proof}
+$\mathsf a(n')^2$ is $1,0,\frac19,\frac14,\frac9{25}$ for $n'=1,\dots,5$, and at least $\frac19$ for $n'\ne2$. (a) A match
+with $\frac9{250}$ requires $n=\frac{250}9\mathsf a(n')^2\in\{\frac{250}9,0,\frac{250}{81},\frac{125}{18},10\}$, and one
+with $\frac1{72}$ requires $n=72\,\mathsf a(n')^2\in\{72,0,8,18,\frac{648}{25}\}$; only $10$ and $8$, for $n'=5$ and
+$n'=3$, lie in $\mathcal O_5$. (b) At $m=3$, $\mathcal O_3=\{1,3\}$, the values $\mathsf a(n')^2/n$ are
+$1,\frac13,0,\frac19,\frac1{27}$, and the walk expressions are $\frac4{27}$ and $\frac18$. At $m\ge7$ the walk expression
+of (4) is $0$; that of (5) is $1/\Delta$ with $\Delta=(m-1)(m+1)(m-2)$, and a match requires $n=\mathsf
+a_{n'}^2\Delta\ge\Delta/9$, while $\Delta/9-(m-1)(m-3)=(m-1)(m-5)^2/9>0$. As $m-3\ge m/2$, $\binom m2\le(m-1)(m-3)$,
+and the other members of $\mathcal O_m$ are smaller. (c) $\mathsf a(n')^2/n=0$ exactly for $n'=2$; the walk expression of
+(4) vanishes exactly for $m\ge7$, and that of (5) never.
+\end{proof}
+
+\begin{remark}[All pairs of positive integers]\label{s7:integers}
+For $m=5$ the selection depends on the set $\mathcal O_5$ as follows. Among all pairs of positive integers $(n',n)$,
+$\mathsf a(n')^2/n=\frac9{250}$ holds for $(5,10)$ only, and $\mathsf a(n')^2/n=\frac1{72}$ holds for $(1,72)$, $(3,8)$,
+$(4,18)$, $(6,32)$ and $(12,50)$, of which $(3,8)$ alone has $n\in\mathcal O_5$. Indeed, with $g=\gcd(n',2)$ the numbers
+$n'/g$ and $(n'-2)/g$ are coprime, so $n\,n'^2=\frac{250}9(n'-2)^2$ requires $(n'/g)^2$ to divide $250$, which leaves
+$n'\in\{1,2,5,10\}$ and then $n=10$ at $n'=5$ as the only positive integer; and $n\,n'^2=72\,(n'-2)^2$ requires $(n'/g)^2$
+to divide $72$, which leaves $n'\in\{1,2,3,4,6,12\}$ with $n=72,0,8,18,32,50$.
+\end{remark}

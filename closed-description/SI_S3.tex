@@ -1,0 +1,81 @@
+\section{Pair states and their graph}\label{s3}
+This section proves the statements of the main text on the pair states and their graph (Fig.~1a) and gives the basis of antisymmetric pair states used in Section S5.
+Throughout, $\mathcal H=\mathbb C^4$, $\Theta$ is antiunitary with $\Theta^2=-I$, and $\Omega=\frac12\sum_j\Theta f_j\otimes f_j$ is the antisymmetric pair state of Section S2.
+By Propositions~\ref{s2:form} and~\ref{s2:theta}, $\Omega$ is the same for every orthonormal basis $(f_j)$, its reduced states are $I/4$, $\mathsf P\Omega=-\Omega$, and $(W\otimes W)\Omega=\Omega$ for every unitary $W$ that commutes with $\Theta$.
+We fix an orthonormal basis $\gamma_1,\dots,\gamma_5$ of the space $V$ of Proposition~\ref{s2:clifford}, so that the $\gamma_s$ are Hermitian, commute with $\Theta$ and obey equation (4), and we use the notation of Lemma~\ref{s2:products}: $[5]=\{1,\dots,5\}$, the ordered products $\gamma_S$, the counts $\iota(S,T)$, and the sign $\epsilon$ with $\gamma_1\cdots\gamma_5=\epsilon I$.
+Further, $\bar t=[5]\setminus\{t\}$; $[s\in S]$ is $1$ if $s\in S$ and $0$ otherwise; a set $S\subseteq [5]$ is even if $|S|$ is even; and $\mathsf P$ is the exchange of the two systems.
+
+\begin{definition}[Pair states]\label{s3:def}
+For $s\in [5]$ let $T_s=\gamma_s\otimes\gamma_s$, and for even $S$ let $|S\rangle=(\gamma_S\otimes I)\Omega$; this fixes the phase of each pair state.
+\end{definition}
+
+\begin{proposition}[Joint eigenstates]\label{s3:pairs}
+The five operators $T_s$ are Hermitian, commute, and satisfy $T_s^2=I$ and $T_1T_2\cdots T_5=I$.
+For each even $S$, $T_s|S\rangle=(-1)^{[s\in S]}|S\rangle$: the eigenvalue of $T_s$ on $|S\rangle$ is $-1$ exactly for $s\in S$.
+The sixteen $|S\rangle$ form an orthonormal basis of $\mathcal H\otimes\mathcal H$, and every joint eigenvector of the $T_s$ is a multiple of one of them.
+In particular the set of $s$ with eigenvalue $-1$ is even for every joint eigenvector, and $|\emptyset\rangle=\Omega$.
+\end{proposition}
+\begin{proof}
+For $s\neq t$, $T_sT_t=\gamma_s\gamma_t\otimes\gamma_s\gamma_t=(-\gamma_t\gamma_s)\otimes(-\gamma_t\gamma_s)=T_tT_s$; also $T_s^2=\gamma_s^2\otimes\gamma_s^2=I$ and $T_1\cdots T_5=\gamma_{[5]}\otimes\gamma_{[5]}=\epsilon^2I$.
+Each $\gamma_s$ is unitary and commutes with $\Theta$, so $T_s\Omega=\Omega$.
+Since $\gamma_s$ anticommutes with the factors $\gamma_u$, $u\neq s$, of $\gamma_S$, we have $\gamma_s\gamma_S\gamma_s=(-1)^{|S|-[s\in S]}\gamma_S=(-1)^{[s\in S]}\gamma_S$ for even $S$, and $T_s|S\rangle=(\gamma_s\gamma_S\gamma_s\otimes I)\,T_s\Omega=(-1)^{[s\in S]}|S\rangle$.
+The vectors $|S\rangle$ have norm one, and for $S\neq S'$ some $T_s$ has different eigenvalues on $|S\rangle$ and $|S'\rangle$, so they are orthogonal; sixteen orthonormal vectors form a basis of the sixteen-dimensional space $\mathcal H\otimes\mathcal H$.
+A joint eigenvector is orthogonal to every $|S\rangle$ with a different list of eigenvalues, so it is a multiple of the one $|S\rangle$ with the same list, and such an $|S\rangle$ exists.
+\end{proof}
+
+\begin{proposition}[Edges]\label{s3:edges}
+For $t\in [5]$ and even $S$,
+\begin{equation}\label{s3:eq:edge}
+(\gamma_t\otimes I)|S\rangle=\sigma(S,t)\,|S\triangle\bar t\,\rangle,\qquad \sigma(S,t)=\epsilon\,(-1)^{\iota(\{t\},S)+\iota(S\triangle\bar t,[5])}\in\{1,-1\},
+\end{equation}
+with $\sigma(S\triangle\bar t,t)=\sigma(S,t)$, and $(I\otimes\gamma_t)|S\rangle=(-1)^{[t\in S]}(\gamma_t\otimes I)|S\rangle$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{s2:eq:step} gives $\gamma_t\gamma_S=\sigma(S,t)\,\gamma_{S\triangle\bar t}$, and $S\triangle\bar t$ is even; applying $\gamma_t\gamma_S\otimes I$ to $\Omega$ gives the first statement.
+Since $(\gamma_t\otimes I)^2=I$, $\sigma(S\triangle\bar t,t)\,\sigma(S,t)=1$. Finally $I\otimes\gamma_t=(\gamma_t\otimes I)\,T_t$.
+\end{proof}
+
+\begin{definition}[The graph]\label{s3:graph}
+The graph of the pair states has the sixteen $|S\rangle$ as vertices and the edges $\{|S\rangle,|S\triangle\bar t\,\rangle\}$, each with the label $t$ and the sign $\sigma(S,t)=\sigma(S\triangle\bar t,t)$ of \eqref{s3:eq:edge}.
+Its adjacency matrix $A$ has $A_{S'S}=1$ if $S'=S\triangle\bar t$ for some $t$, and $A_{S'S}=0$ otherwise.
+We write $S$ for the vertex $|S\rangle$ and identify a set with its indicator vector in $\mathbb F_2^5$, so that $S\triangle S'=S+S'$ and $\bar t=\mathbf1+e_t$, with $\mathbf1$ the indicator of $[5]$ and $e_t$ that of $\{t\}$.
+\end{definition}
+
+\begin{proposition}[The Clebsch graph]\label{s3:clebsch}
+\textup{(a)} A walk from $S$ along edges with the labels $t_1,\dots,t_\ell$ ends at $S+\ell\mathbf1+\sum_ie_{t_i}$. It is closed exactly when the labels that occur an odd number of times are none, for even $\ell$, or all five, for odd $\ell$.
+\par\textup{(b)} Every vertex has five neighbours, there are forty edges, and the endpoints of an edge determine its label. The graph has no triangle, and two distinct non-adjacent vertices have exactly two common neighbours. It is connected and not bipartite.
+The map $p(x)=x+|x|\,\mathbf1$ is linear from $\mathbb F_2^5$ onto the even sets, with kernel $\{0,\mathbf1\}$, and $p(e_t)=\bar t$; the graph is therefore the five-cube with opposite vertices identified, the folded five-cube or Clebsch graph.
+\par\textup{(c)} For even $T$ the vector $\phi_T(S)=\frac14(-1)^{|S\cap T|}$ satisfies $A\phi_T=(5-2|T|)\,\phi_T$, and the sixteen $\phi_T$ are orthonormal. Hence $A$ has the eigenvalues $5$ (once, $T=\emptyset$), $1$ (ten times, $|T|=2$) and $-3$ (five times, $|T|=4$).
+\par\textup{(d)} The cycles of length four are the closed walks with the labels $s,t,s,t$, $s\neq t$, and the product of the signs of the four edges of each of them is $-1$.
+\end{proposition}
+\begin{proof}
+\textup{(a)} The step along an edge with label $t_i$ adds $\bar t_i=\mathbf1+e_{t_i}$, and $\sum_ie_{t_i}$ is the indicator of the labels that occur an odd number of times.
+\par\textup{(b)} The five $\bar t$ are distinct and nonzero, so a vertex has five distinct neighbours and $S+S'=\bar t$ determines $t$; there are $16\cdot5/2=40$ edges.
+A triangle would be a closed walk with $\ell=3$, and by \textup{(a)} all five labels would occur in it.
+For distinct non-adjacent $S,S'$ the set $S+S'$ is even, nonempty and not one of the five sets $\bar t$ of size four, so $S+S'=\{s,t\}=\bar s+\bar t$ with $s\neq t$.
+A common neighbour $S+\bar u=S'+\bar w$ requires $\bar u+\bar w$, which is $\{u,w\}$ for $u\neq w$ and empty otherwise, to equal $\{s,t\}$; this leaves exactly $S+\bar s=S'+\bar t$ and $S+\bar t=S'+\bar s$.
+The map $p$ is linear since $|x+y|\equiv|x|+|y|$ (mod $2$); its values are even, $p(x)=0$ only for $x\in\{0,\mathbf1\}$, so that its image consists of all sixteen even sets, and $p(x+e_t)=p(x)+\bar t$.
+Thus $p$ maps the edges $\{x,x+e_t\}$ of the five-cube onto the edges of the graph and identifies exactly the opposite vertices $x$ and $x+\mathbf1$.
+The image of $p$ is spanned by the $\bar t$, so every vertex is reached from every other along edges; and by \textup{(a)} the labels $1,2,3,4,5$ give a closed walk of odd length five, which a bipartite graph does not have.
+\par\textup{(c)} $|(S+S')\cap T|\equiv|S\cap T|+|S'\cap T|$ and, for even $T$, $|\bar t\cap T|\equiv|T|+[t\in T]\equiv[t\in T]$ (mod $2$), so $(A\phi_T)(S)=\sum_t\phi_T(S+\bar t)=\phi_T(S)\sum_t(-1)^{[t\in T]}=(5-2|T|)\,\phi_T(S)$.
+Further $\sum_S\phi_T(S)\phi_{T'}(S)=\frac1{16}\sum_S(-1)^{|S\cap U|}$ with $U=T+T'$. This is one for $U=\emptyset$; for even $U\neq\emptyset$ the substitution $S\mapsto S+\{u,w\}$ with $u\in U$, $w\notin U$ shows that the sum equals its negative.
+There are $1$, $10$ and $5$ even sets $T$ of sizes $0$, $2$ and $4$.
+\par\textup{(d)} In a cycle of length four consecutive labels differ, since a repeated label returns to the previous vertex, and by \textup{(a)} each label occurs an even number of times; this leaves $s,t,s,t$, and $S$, $S+\bar s$, $S+\bar s+\bar t$, $S+\bar t$ are distinct.
+By \eqref{s3:eq:edge} the product of the four signs is the coefficient in $(\gamma_t\gamma_s\gamma_t\gamma_s\otimes I)|S\rangle=-|S\rangle$, since $\gamma_t\gamma_s\gamma_t\gamma_s=-\gamma_t\gamma_t\gamma_s\gamma_s=-I$.
+\end{proof}
+
+\begin{proposition}[Antisymmetric pair states]\label{s3:antisym}
+$\mathsf P|S\rangle=-|S\rangle$ for $|S|\in\{0,4\}$ and $\mathsf P|S\rangle=|S\rangle$ for $|S|=2$.
+The six antisymmetric pair states $\Omega$ and $|\bar t\,\rangle$, $t\in [5]$, which are $\Omega$ and its five neighbours, span the antisymmetric subspace, and
+\begin{equation}\label{s3:eq:basis}
+e_0=\Omega,\qquad e_t=i(\gamma_t\otimes I)\Omega=i\,\sigma(\emptyset,t)\,|\bar t\,\rangle\quad(t\in [5])
+\end{equation}
+form an orthonormal basis of it.
+\end{proposition}
+\begin{proof}
+$\mathsf P(X\otimes Y)\mathsf P=Y\otimes X$ and $\mathsf P\Omega=-\Omega$. By Proposition~\ref{s3:edges} with $S=\emptyset$, $(I\otimes\gamma_t)\Omega=(\gamma_t\otimes I)\Omega$.
+Hence $\mathsf P(\gamma_t\otimes I)\Omega=-(I\otimes\gamma_t)\Omega=-(\gamma_t\otimes I)\Omega$, and for $s\neq t$, since $I\otimes\gamma_s$ commutes with $\gamma_t\otimes I$,
+$\mathsf P(\gamma_s\gamma_t\otimes I)\Omega=-(I\otimes\gamma_s)(I\otimes\gamma_t)\Omega=-(\gamma_t\gamma_s\otimes I)\Omega=(\gamma_s\gamma_t\otimes I)\Omega$.
+With \eqref{s3:eq:edge} for $S=\emptyset$ this gives the action of $\mathsf P$ on the $|\bar t\,\rangle$ and on the $|\{s,t\}\rangle=(\gamma_s\gamma_t\otimes I)\Omega$, $s<t$.
+Eigenvectors of the Hermitian $\mathsf P$ for $1$ and $-1$ are orthogonal, so an antisymmetric vector is a combination of the six orthonormal $|S\rangle$ with $|S|\in\{0,4\}$.
+\end{proof}

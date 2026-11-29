@@ -1,0 +1,106 @@
+word,end_labels,record,J,Q,conjugate_Q,display_name,original_b22_status,original_b22_links,reading,reading_source,reading_m_p,reading_m_e,b22_resolved_rest_m_p,b22_open_real_m_p,separate_holding_m_p,earlier_reading_m_p,earlier_rule,originally_tabulated
+uu,k0 k0,P,0,0,0,pi0,shared or mixed register,G001|G016|G057,coupled-sector mode in the historical ordering,G001,0.1438570389993974,264.1434867478885,,,,0.1438570389993974,same reading,yes
+uu,k0 k0,V,1,0,0,rho0 (pole),shared or mixed register,G003|G056,neutral vector face parameter sqrt(Re(z^2)) in the opening convention,G003,0.8091637371021286,1485.748159108178,,,,0.8091637371021286,same reading,yes
+ud,k0 h0,P,0,1,-1,pi+-,one-to-one register,G002,rest level,G002,0.148752572081788,273.1324329048971,0.148752572081788,,,0.148752572081788,same reading,yes
+ud,k0 h0,V,1,1,-1,rho+- (Breit-Wigner count),shared or mixed register,G003,charged Breit-Wigner count,FORM_B G004,0.8262207330628755,1517.067407841882,,,,0.8262207330628755,same reading,yes
+us,k0 h1,P,0,1,-1,K+-,one-to-one register,G005,rest level,G005,0.5261553781936902,966.101604300485,0.5261553781936902,,,0.5261553781936902,same reading,yes
+us,k0 h1,V,1,1,-1,K*+-,one-to-one register,G006,rest level,G006,0.9504332227660945,1745.140502881618,0.9504332227660945,,,0.9504332227660945,same reading,yes
+uc,k0 k1,P,0,0,0,D0,one-to-one register,G007,rest level,G007,1.987569564631408,3649.481169690431,1.987569564631408,,,1.987569564631408,same reading,yes
+uc,k0 k1,V,1,0,0,D*0,one-to-one register,G008,rest level,G008,2.138860592764839,3927.274595460891,2.138860592764839,,,2.138860592764839,same reading,yes
+ub,k0 h2,P,0,1,-1,B+-,one-to-one register,G009,rest level,G009,5.6265863615932,10331.27159002327,5.6265863615932,,,5.6265863615932,same reading,yes
+ub,k0 h2,V,1,1,-1,B*+,component or simultaneous differences,G010,resolved rest level,G010,5.673552418028423,10417.50844010643,5.673552418028423,,,5.673552418028423,same reading,yes
+dd,h0 h0,P,0,0,0,eta,shared or mixed register,G001|G016|G057,coupled-sector mode in the historical ordering,G016,0.5839135934099702,1072.154505581367,,,,0.5839135934099702,same reading,yes
+dd,h0 h0,V,1,0,0,omega,shared or mixed register,G003|G056,coupled-sector mode in the historical ordering,G056,0.8341232393603973,1531.577615906733,,,,0.8341232393603973,same reading,yes
+ds,h0 h1,P,0,0,0,K0,one-to-one register,G011,rest level,G011,0.5303510464202743,973.8054917314774,0.5303510464202743,,,0.5303510464202743,same reading,yes
+ds,h0 h1,V,1,0,0,K*0,one-to-one register,G012,rest level,G012,0.9542791304714247,1752.202176596456,0.9542791304714247,,,0.9542791304714247,same reading,yes
+dc,h0 k1,P,0,-1,1,D+-,one-to-one register,G013,rest level,G013,1.992714372875714,3658.927823102406,1.992714372875714,,,1.992714372875714,same reading,yes
+dc,h0 k1,V,1,-1,1,D*+-,no original b22 rest register,,real part of open-channel pole,FORM_B G014,2.142551141909818,3934.051007139803,,,,2.142551629794511,closed two-end zero,yes
+db,h0 h2,P,0,0,0,B0,one-to-one register,G015,rest level,G015,5.627048927697651,10332.12093201258,5.627048927697651,,,5.627048927697651,same reading,yes
+db,h0 h2,V,1,0,0,B*0,component or simultaneous differences,G010,resolved rest level,G010,5.676798356738511,10423.46847914668,5.676798356738511,,,5.676798356738511,same reading,yes
+ss,h1 h1,P,0,0,0,eta',shared or mixed register,G016|G057,coupled-sector mode in the historical ordering,G057,1.020791809083284,1874.329609245419,,,,1.020791809083284,same reading,yes
+ss,h1 h1,V,1,0,0,phi,one-to-one register,G017,rest level,G017,1.08653741453491,1995.048578460517,1.08653741453491,,,1.08653741453491,same reading,yes
+sc,h1 k1,P,0,-1,1,D_s,one-to-one register,G018,rest level,G018,2.097784686465996,3851.852960297448,2.097784686465996,,,2.097784686465996,same reading,yes
+sc,h1 k1,V,1,-1,1,D_s*,one-to-one register,G019,rest level,G019,2.251104936675449,4133.372347607742,2.251104936675449,,,2.251104936675449,same reading,yes
+sb,h1 h2,P,0,0,0,B_s,one-to-one register,G020,rest level,G020,5.720089992508593,10502.9585319023,5.720089992508593,,,5.720089992508593,same reading,yes
+sb,h1 h2,V,1,0,0,B_s*,one-to-one register,G021,rest level,G021,5.772606423140067,10599.38671640434,5.772606423140067,,,5.772606423140067,same reading,yes
+cc,k1 k1,P,0,0,0,eta_c(1S),specified open pole,G022,real part of open-channel pole,G022,3.18003854610993,5839.036277993192,,3.18003854610993,,3.180000014256988,closed two-end zero,yes
+cc,k1 k1,V,1,0,0,J/psi(1S),no original b22 rest register,,real part of open-channel pole,FORM_B G023,3.300641729661924,6060.482135894194,,,,3.300641730434779,closed two-end zero,yes
+cb,k1 h2,P,0,1,-1,B_c,one-to-one register,G024,rest level,G024,6.687405623799267,12279.09771432996,6.687405623799267,,,6.687405623799267,same reading,yes
+cb,k1 h2,V,1,1,-1,B_c*,one-to-one register,G025,rest level,G025,6.753058219438598,12399.64590332956,6.753058219438598,,,6.753058219438598,same reading,yes
+bb,h2 h2,P,0,0,0,eta_b(1S),specified open pole,G026,real part of open-channel pole,G026,10.01580662421974,18390.55010943943,,10.01580662421974,,10.01580530459001,closed two-end zero,yes
+bb,h2 h2,V,1,0,0,Upsilon(1S),no original b22 rest register,,real part of open-channel pole,FORM_B G027,10.08279187696265,18513.54526034251,,,,10.08279187694405,closed two-end zero,yes
+uuu,k0 k0 k0,C,3/2,2,-2,Delta++,shared or mixed register,G028,charge member at fixed family arithmetic mean,THE_TEN decuplet_family,1.310532843771891,2406.338384686086,,,,1.310532843771891,same reading,yes
+uud,k0 k0 h0,a,1/2,1,-1,p,one-to-one register,G029,rest level,G029,1,1836.152673412074,1,,,1,same reading,yes
+uud,k0 k0 h0,C,3/2,1,-1,Delta+,shared or mixed register,G028,charge member at fixed family arithmetic mean,THE_TEN decuplet_family,1.311114548691163,2407.406483728743,,,,1.311114548691163,same reading,yes
+uus,k0 k0 h1,a,1/2,1,-1,Sigma+,one-to-one register,G030,rest level,G030,1.26760923361758,2327.524083148749,1.26760923361758,,,1.267604343831763,arithmetic family condition,yes
+uus,k0 k0 h1,C,3/2,1,-1,Sigma*+,component or simultaneous differences,G032,resolved rest level,G032,1.473617119191266,2705.786012988842,1.473617119191266,,,1.47361583659437,arithmetic family condition,yes
+uuc,k0 k0 k1,a,1/2,2,-2,Sigma_c++,no original b22 rest register,,charge member of specified spin relation,three_of and THE_TEN cell X,2.614793695607691,4801.160434611098,,,,2.614793695607691,same reading,yes
+uuc,k0 k0 k1,C,3/2,2,-2,Sigma_c*++,shared or mixed register,G035,charge member of specified spin relation,three_of and THE_TEN cell X,2.683798069122945,4927.862999518256,,,,2.683798069122945,same reading,yes
+uub,k0 k0 h2,a,1/2,1,-1,Sigma_b+,no original b22 rest register,,charge member of specified spin relation,three_of and THE_TEN cell X,6.195715213218895,11376.27905245173,,,,6.195715213218895,same reading,yes
+uub,k0 k0 h2,C,3/2,1,-1,Sigma_b*+,shared or mixed register,G038,charge member of specified spin relation,three_of and THE_TEN cell X,6.216290428909269,11414.05828974764,,,,6.216290428909269,same reading,yes
+udd,k0 h0 h0,a,1/2,0,0,n,one-to-one register,G031,rest level,G031,1.00137841956462,1838.683662180734,1.00137841956462,,,1.00137841956462,same reading,yes
+udd,k0 h0 h0,C,3/2,0,0,Delta0,shared or mixed register,G028,charge member at fixed family arithmetic mean,THE_TEN decuplet_family,1.312791897447735,2410.486352132367,,,,1.312791897447735,same reading,yes
+uds,k0 h0 h1,a,1/2,0,0,Sigma0,one-to-one register,G033,rest level,G033,1.271106236862279,2333.945115005434,1.271106236862279,,,1.271101333586818,arithmetic family condition,yes
+uds,k0 h0 h1,o,1/2,0,0,Lambda,one-to-one register,G034,rest level,G034,1.189082477767319,2183.336970459915,1.189082477767319,,,1.189082477767319,same reading,yes
+uds,k0 h0 h1,C,3/2,0,0,Sigma*0,component or simultaneous differences,G032,resolved rest level,G032,1.475499227672518,2709.241851508345,1.475499227672518,,,1.475497943437486,arithmetic family condition,yes
+udc,k0 h0 k1,a,1/2,1,-1,Sigma_c+,one-to-one register,G036,rest level,G036,2.614719874409985,4801.024887621576,2.614719874409985,,,2.614719874409985,same reading,yes
+udc,k0 h0 k1,o,1/2,1,-1,Lambda_c,one-to-one register,G037,rest level,G037,2.436753279327748,4474.251048283282,2.436753279327748,,,2.436753279327748,same reading,yes
+udc,k0 h0 k1,C,3/2,1,-1,Sigma_c*+,component or simultaneous differences,G035,resolved rest level,G035,2.683834979721797,4927.930773013016,2.683834979721797,,,2.683834979721797,same reading,yes
+udb,k0 h0 h2,a,1/2,0,0,Sigma_b0,one-to-one register,G039,rest level,G039,6.195693201758057,11376.23863604907,6.195693201758057,,,6.195693201758057,same reading,yes
+udb,k0 h0 h2,o,1/2,0,0,Lambda_b,one-to-one register,G040,rest level,G040,5.9893748672592,10997.40667458507,5.9893748672592,,,5.9893748672592,same reading,yes
+udb,k0 h0 h2,C,3/2,0,0,Sigma_b*0,component or simultaneous differences,G038,resolved rest level,G038,6.216301434639689,11414.07849794897,6.216301434639689,,,6.216301434639689,same reading,yes
+uss,k0 h1 h1,a,1/2,0,0,Xi0,one-to-one register,G042,rest level,G042,1.40125783335969,2572.923316863005,1.40125783335969,,,1.401252987507799,arithmetic family condition,yes
+uss,k0 h1 h1,C,3/2,0,0,Xi*0,component or simultaneous differences,G041,resolved rest level,G041,1.632752585178758,2997.98302429645,1.632752585178758,,,1.632751914657161,arithmetic family condition,yes
+usc,k0 h1 k1,a,1/2,1,-1,Xi_c'+,component or simultaneous differences,G044,resolved rest level,G044,2.748131264801557,5045.988568752682,2.748131264801557,,,2.748131264801557,same reading,yes
+usc,k0 h1 k1,o,1/2,1,-1,Xi_c+,shared or mixed register,G045,common value for two charge words,G045,2.631556885280094,4831.940210142995,,,,2.631556885280094,same reading,yes
+usc,k0 h1 k1,C,3/2,1,-1,Xi_c*+,component or simultaneous differences,G043,resolved rest level,G043,2.819620964614566,5177.254572185766,2.819620964614566,,,2.819620964614566,same reading,yes
+usb,k0 h1 h2,a,1/2,0,0,Xi_b'0,component or simultaneous differences,G047,resolved rest level,G047,6.325468173125865,11614.52529666804,6.325468173125865,,,6.325468173125865,same reading,yes
+usb,k0 h1 h2,o,1/2,0,0,Xi_b0,shared or mixed register,G048,common value for two charge words,G048,6.175248149538689,11338.69839875842,,,,6.175248149538689,same reading,yes
+usb,k0 h1 h2,C,3/2,0,0,Xi_b*0,component or simultaneous differences,G046,resolved rest level,G046,6.345430221648382,11651.17866542944,6.345430221648382,,,6.345430221648382,same reading,yes
+ucc,k0 k1 k1,a,1/2,2,-2,Xi_cc++,one-to-one register,G049,rest level,G049,3.859997946432259,7087.545548706707,3.859997946432259,,,3.859997946432259,same reading,yes
+ucc,k0 k1 k1,C,3/2,2,-2,Xi_cc*,one-to-one register,C K59,rest level,C K59,3.928907333899641,7214.073704728129,3.928907333899641,,,3.928907333899641,same reading,yes
+ucb,k0 k1 h2,a,1/2,1,-1,Xi_cb',one-to-one register,C K77,rest level,C K77,7.134915071487328,13100.79338307956,7.134915071487328,,,7.459199673860314,separate heavy-end returns,yes
+ucb,k0 k1 h2,o,1/2,1,-1,Xi_cb,one-to-one register,C K76,rest level,C K76,6.923233521256532,12712.11373871126,6.923233521256532,,,7.247518123629518,separate heavy-end returns,yes
+ucb,k0 k1 h2,C,3/2,1,-1,Xi_cb*,one-to-one register,C K78,rest level,C K78,7.14747848077105,13123.86172062303,7.14747848077105,,,7.471763083144036,separate heavy-end returns,yes
+ubb,k0 h2 h2,a,1/2,0,0,Xi_bb,one-to-one register,C K71,rest level,C K71,10.59928747975845,19461.9100422216,10.59928747975845,,,10.59928747975845,same reading,yes
+ubb,k0 h2 h2,C,3/2,0,0,Xi_bb*,one-to-one register,C K72,rest level,C K72,10.61986269544883,19499.68927951752,10.61986269544883,,,10.61986269544883,same reading,yes
+ddd,h0 h0 h0,C,3/2,-1,1,Delta-,shared or mixed register,G028,charge member at fixed family arithmetic mean,THE_TEN decuplet_family,1.315560710089211,2415.570314866191,,,,1.315560710089211,same reading,yes
+dds,h0 h0 h1,a,1/2,-1,1,Sigma-,one-to-one register,G050,rest level,G050,1.276234521329989,2343.361428240838,1.276234521329989,,,1.276229604527671,arithmetic family condition,yes
+dds,h0 h0 h1,C,3/2,-1,1,Sigma*-,component or simultaneous differences,G032,resolved rest level,G032,1.478353027948875,2714.481864515161,1.478353027948875,,,1.478351742916703,arithmetic family condition,yes
+ddc,h0 h0 k1,a,1/2,0,0,Sigma_c0,no original b22 rest register,,charge member of specified spin relation,three_of and THE_TEN cell X,2.614646053212279,4800.889340632053,,,,2.614646053212279,same reading,yes
+ddc,h0 h0 k1,C,3/2,0,0,Sigma_c*0,shared or mixed register,G035,charge member of specified spin relation,three_of and THE_TEN cell X,2.68387189032065,4927.998546507777,,,,2.68387189032065,same reading,yes
+ddb,h0 h0 h2,a,1/2,-1,1,Sigma_b-,no original b22 rest register,,charge member of specified spin relation,three_of and THE_TEN cell X,6.195671190297218,11376.1982196464,,,,6.195671190297218,same reading,yes
+ddb,h0 h0 h2,C,3/2,-1,1,Sigma_b*-,shared or mixed register,G038,charge member of specified spin relation,three_of and THE_TEN cell X,6.216312440370108,11414.09870615031,,,,6.216312440370108,same reading,yes
+dss,h0 h1 h1,a,1/2,-1,1,Xi-,one-to-one register,G051,rest level,G051,1.408682021910468,2586.555260518431,1.408682021910468,,,1.40867715599209,arithmetic family condition,yes
+dss,h0 h1 h1,C,3/2,-1,1,Xi*-,component or simultaneous differences,G041,resolved rest level,G041,1.635713928721703,3003.420503159722,1.635713928721703,,,1.635713257703262,arithmetic family condition,yes
+dsc,h0 h1 k1,a,1/2,0,0,Xi_c'0,component or simultaneous differences,G044,resolved rest level,G044,2.748048257612298,5045.836154880213,2.748048257612298,,,2.748048257612298,same reading,yes
+dsc,h0 h1 k1,o,1/2,0,0,Xi_c0,shared or mixed register,G045,common value for two charge words,G045,2.631556885280094,4831.940210142995,,,,2.631556885280094,same reading,yes
+dsc,h0 h1 k1,C,3/2,0,0,Xi_c*0,component or simultaneous differences,G043,resolved rest level,G043,2.819648689221867,5177.30547879758,2.819648689221867,,,2.819648689221867,same reading,yes
+dsb,h0 h1 h2,a,1/2,-1,1,Xi_b'-,component or simultaneous differences,G047,resolved rest level,G047,6.325443422653745,11614.47985102249,6.325443422653745,,,6.325443422653745,same reading,yes
+dsb,h0 h1 h2,o,1/2,-1,1,Xi_b-,shared or mixed register,G048,common value for two charge words,G048,6.175248149538689,11338.69839875842,,,,6.175248149538689,same reading,yes
+dsb,h0 h1 h2,C,3/2,-1,1,Xi_b*-,component or simultaneous differences,G046,resolved rest level,G046,6.345438488367519,11651.19384438789,6.345438488367519,,,6.345438488367519,same reading,yes
+dcc,h0 k1 k1,a,1/2,1,-1,Xi_cc+ (a),no original b22 rest register,,three-end member with shared holding,"three_of, control G049",3.860742626137673,7088.912894338639,,,3.860742626137673,3.860742626137673,earlier holding evaluated on previously absent word,no
+dcc,h0 k1 k1,C,3/2,1,-1,Xi_cc+ (C),no original b22 rest register,,three-end member with shared holding,"three_of, control C K59",3.929873172348634,7215.847131578331,,,3.929873172348634,3.929873172348634,earlier holding evaluated on previously absent word,no
+dcb,h0 k1 h2,a,1/2,0,0,Xi_bc0 (a),no original b22 rest register,,three-end member with shared holding,"three_of, control C K77",7.13489306002649,13100.75296667689,,,7.459177662399476,7.459177662399476,earlier holding evaluated on previously absent word,no
+dcb,h0 k1 h2,o,1/2,0,0,Xi_bc0 (o),no original b22 rest register,,three-end member with shared holding,"three_of, control C K76",6.923233521256532,12712.11373871126,,,7.247518123629518,7.247518123629518,earlier holding evaluated on previously absent word,no
+dcb,h0 k1 h2,C,3/2,0,0,Xi_bc0 (C),no original b22 rest register,,three-end member with shared holding,"three_of, control C K78",7.14748948650147,13123.88192882436,,,7.471774088874455,7.471774088874455,earlier holding evaluated on previously absent word,no
+dbb,h0 h2 h2,a,1/2,-1,1,Xi_bb- (a),no original b22 rest register,,three-end member with shared holding,"three_of, control C K71",10.59995053962217,19463.12752136301,,,10.59995053962217,10.59995053962217,earlier holding evaluated on previously absent word,no
+dbb,h0 h2 h2,C,3/2,-1,1,Xi_bb- (C),no original b22 rest register,,three-end member with shared holding,"three_of, control C K72",10.62059178969506,19501.02800786691,,,10.62059178969506,10.62059178969506,earlier holding evaluated on previously absent word,no
+sss,h1 h1 h1,C,3/2,-1,1,Omega-,one-to-one register,G052,rest level,G052,1.782469468108671,3272.886079143134,1.782469468108671,,,1.782469468108671,same reading,yes
+ssc,h1 h1 k1,a,1/2,0,0,Omega_c,one-to-one register,G054,rest level,G054,2.87184277907349,5273.141796414949,2.87184277907349,,,2.87184277907349,same reading,yes
+ssc,h1 h1 k1,C,3/2,0,0,Omega_c*,one-to-one register,G053,rest level,G053,2.945817805184256,5408.971238373958,2.945817805184256,,,2.945817805184256,same reading,yes
+ssb,h1 h1 h2,a,1/2,-1,1,Omega_b,one-to-one register,G055,rest level,G055,6.444203037396431,11832.54063512566,6.444203037396431,,,6.444203037396431,same reading,yes
+ssb,h1 h1 h2,C,3/2,-1,1,Omega_b*-,one-to-one register,C K70,rest level,C K70,6.46355191875109,11868.06813535255,6.46355191875109,,,6.46355191875109,same reading,yes
+scc,h1 k1 k1,a,1/2,1,-1,Omega_cc+,one-to-one register,C K60,rest level,C K60,3.885374109625976,7134.140058595791,3.885374109625976,,,3.885374109625976,same reading,yes
+scc,h1 k1 k1,C,3/2,1,-1,Omega_cc*+,one-to-one register,C K61,rest level,C K61,3.930469265257078,7216.941649165772,3.930469265257078,,,3.930469265257078,same reading,yes
+scb,h1 k1 h2,a,1/2,0,0,Omega_cb',one-to-one register,C K80,rest level,C K80,7.265332667824486,13340.260001254,7.265332667824486,,,7.589617270197472,separate heavy-end returns,yes
+scb,h1 k1 h2,o,1/2,0,0,Omega_cb,one-to-one register,C K79,rest level,C K79,7.109106803536021,13053.40546288463,7.109106803536021,,,7.433391405909006,separate heavy-end returns,yes
+scb,h1 k1 h2,C,3/2,0,0,Omega_cb*,one-to-one register,C K81,rest level,C K81,7.27728290994035,13362.20247026297,7.27728290994035,,,7.601567512313336,separate heavy-end returns,yes
+sbb,h1 h2 h2,a,1/2,-1,1,Omega_bb-,one-to-one register,C K73,rest level,C K73,10.62183170942228,19503.30468978886,10.62183170942228,,,10.62183170942228,same reading,yes
+sbb,h1 h2 h2,C,3/2,-1,1,Omega_bb*-,one-to-one register,C K74,rest level,C K74,10.63529638510439,19528.02789003919,10.63529638510439,,,10.63529638510439,same reading,yes
+ccc,k1 k1 k1,C,3/2,2,-2,Omega_ccc++,one-to-one register,C K62,rest level,C K62,4.717141830923748,8661.392583714565,4.717141830923748,,,4.991765605964947,locked pair and spectator returned separately,yes
+ccb,k1 k1 h2,a,1/2,1,-1,Omega_ccb+,one-to-one register,C K82,rest level,C K82,8.071133004326359,14819.83244335827,8.071133004326359,,,8.532285289940525,locked pair and spectator returned separately,yes
+ccb,k1 k1 h2,C,3/2,1,-1,Omega_ccb*+,one-to-one register,C K83,rest level,C K83,8.075684607203428,14828.18988114931,8.075684607203428,,,8.536836892817593,locked pair and spectator returned separately,yes
+cbb,k1 h2 h2,a,1/2,0,0,Omega_cbb0,one-to-one register,C K84,rest level,C K84,11.39386352716582,20920.87297589784,11.39386352716582,,,11.72300474822991,locked pair and spectator returned separately,yes
+cbb,k1 h2 h2,C,3/2,0,0,Omega_cbb*0,one-to-one register,C K85,rest level,C K85,11.39842140406135,20929.24193374464,11.39842140406135,,,11.72756262512543,locked pair and spectator returned separately,yes
+bbb,h2 h2 h2,C,3/2,-1,1,Omega_bbb-,one-to-one register,C K75,rest level,C K75,14.72539389895886,27038.07137461915,14.72539389895886,,,15.2751317566054,locked pair and spectator returned separately,yes
