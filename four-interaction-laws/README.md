@@ -1,4 +1,4 @@
-# Four interaction laws when a system can be its own detector
+# Reproducibility code for four long-wavelength interactions
 
 Supplementary software for the article. The section numbers refer to the Supplementary Information.
 
