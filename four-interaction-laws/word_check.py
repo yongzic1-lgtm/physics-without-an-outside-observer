@@ -4,7 +4,8 @@ Requires Python 3.10+, NumPy, SymPy and mpmath. No input files or measured value
 The signed word group is generated first, without any matrices. A second construction
 starts with four-dimensional spinors and recovers every signed edge by inner products.
 Exact cyclic-subspace identities give the whole generating functions. The spinor walk
-checks them independently at real and complex arguments.
+checks them independently at real and complex arguments. Exterior matrix elements
+and Dirac matrices give independent checks of the charged chirality selection rule.
 
 The constructions share the five-generator relations and the uniform walk conditional on
 a change of line. The charged-end removal of the common amplitude, the three reciprocal
@@ -12,7 +13,7 @@ material contractions, the field-strength equations, the analytic transmission c
 and the alternating odd-word source are the physical comparisons taken from the paper.
 The two calculations check their consequences in both representations.
 """
-from itertools import combinations
+from itertools import combinations, permutations
 from math import comb
 
 import mpmath as mp
@@ -50,6 +51,14 @@ def word_graph():
     return elements, edges
 
 
+def agreement_state(gam):
+    """The normalized sum of Theta f_j tensor f_j in the spinor basis."""
+    conjugation = gam[2] @ gam[3]
+    q = len(conjugation)
+    assert np.array_equal(conjugation @ conjugation.conj(), -np.eye(q))
+    return conjugation.flatten() / np.sqrt(q)
+
+
 def spin_graph():
     """Find an orthonormal matrix representative per point, allowing either sign."""
     eye = np.eye(2, dtype=complex)
@@ -59,16 +68,36 @@ def spin_graph():
     gam = [np.kron(z, eye), np.kron(x, eye), np.kron(y, z), np.kron(y, x)]
     gam.append(np.linalg.multi_dot(gam))   # The positive volume relation.
     q = len(gam[0])
-    # The normalized sum of Theta f_j tensor f_j is the shared pair state.
-    conjugation = gam[2] @ gam[3]
     identity = np.eye(q)
-    assert np.array_equal(conjugation @ conjugation.conj(), -identity)
-    omega = conjugation.flatten() / np.sqrt(q)
+    omega = agreement_state(gam)
+    # A preceding pair supplies the registering state for each outcome of
+    # a mixed POVM. The second effect changes under role conjugation.
+    conjugation = omega.reshape(q, q) * np.sqrt(q)
+    signed_plane = 1j * gam[0] @ gam[1]
+    effects = [(identity + gam[0])/6, (identity + signed_plane)/4]
+    effects.append(identity - sum(effects))
+    assert min(np.linalg.eigvalsh(effects[-1])) > 0
+    for state in [(identity + gam[0])/q, (identity + signed_plane)/q]:
+        joint = []
+        for effect in effects:
+            trace = np.trace(effect).real
+            register = (conjugation.conj().T @ effect @ conjugation).conj()/trace
+            result = (trace/q) * np.vdot(omega, np.kron(state, register) @ omega)
+            assert np.isclose(q*q*result, np.trace(state @ effect), atol=1e-15, rtol=0)
+            joint.append(result)
+        assert np.isclose(sum(joint), 1/q**2, atol=1e-15, rtol=0)
     for direction in gam:
         positive = (identity + direction)/2
         at_first = np.kron(positive, identity) @ omega
         at_second = np.kron(identity, positive) @ omega
         assert np.array_equal(at_first, at_second) and np.vdot(at_first, at_first) == 0.5
+    # At the recurrent turn a rotation on the departure line mixes these
+    # two states. The two local arrival-line readings distinguish them.
+    for departure, arrival in permutations(gam, 2):
+        turn = np.kron(departure, identity) @ omega
+        arrival_parity = np.kron(arrival, arrival)
+        assert np.array_equal(arrival_parity @ turn, -turn)
+        assert np.array_equal(arrival_parity @ omega, omega)
     basis, edges = [np.eye(q)], []
     for u in basis:
         row = []
@@ -84,6 +113,51 @@ def spin_graph():
                 basis.append(v)
         edges.append(row)
     return gam, basis, edges
+
+
+def check_weak_chiralities(gam):
+    """Compare the charged exterior transitions with the two spinors' chiralities."""
+    omega = agreement_state(gam)
+    identity = np.eye(len(gam[0]))
+    pair_identity = np.eye(len(omega))
+    for h_line, k_line in permutations(range(len(gam)), 2):
+        h, k = gam[h_line], gam[k_line]
+        spatial = [g for i, g in enumerate(gam) if i not in (h_line, k_line)]
+        dirac = [h] + [h @ direction for direction in spatial]
+        chirality = 1j * np.linalg.multi_dot(dirac)
+        volume = np.linalg.multi_dot([h, k, *spatial])
+        assert np.array_equal(chirality, -1j * np.linalg.multi_dot(spatial))
+        assert np.array_equal(chirality, 1j * volume @ h @ k)
+
+        # Exterior raising replaces h with k for each odd spectator subset.
+        raising = np.zeros_like(pair_identity, dtype=complex)
+        for size in (1, 3):
+            for subset in combinations(spatial, size):
+                spectator = identity
+                for direction in subset:
+                    spectator = spectator @ direction
+                initial = np.kron(h @ spectator, identity) @ omega
+                final = np.kron(k @ spectator, identity) @ omega
+                raising += np.outer(final, initial.conj())
+        lowering = raising.conj().T
+        forward, reverse = lowering @ raising, raising @ lowering
+        occupied_h = (pair_identity - np.kron(h, h)) / 2
+        occupied_k = (pair_identity - np.kron(k, k)) / 2
+        assert np.array_equal(forward, occupied_h @ (pair_identity - occupied_k))
+        assert np.array_equal(reverse, occupied_k @ (pair_identity - occupied_h))
+        same_chirality = (pair_identity + np.kron(chirality, chirality)) / 2
+        assert np.array_equal(forward + reverse, same_chirality)
+
+        first_chirality = np.kron(chirality, identity)
+        assert np.array_equal(first_chirality @ omega, -np.kron(identity, chirality) @ omega)
+        assert not np.array_equal(raising @ first_chirality, first_chirality @ raising)
+        for sigma in (-1, 1):
+            for tau in (-1, 1):
+                pair = np.kron((identity + sigma * chirality) / 2,
+                               (identity + tau * chirality) / 2)
+                expected = (1 + sigma * tau) * pair / 4
+                assert np.array_equal(pair @ forward @ pair, expected)
+                assert np.array_equal(pair @ reverse @ pair, expected)
 
 
 def intertwine(group, spin):
@@ -371,6 +445,7 @@ def main():
     z = sp.Symbol('z')
     elements,edges = word_graph()
     gam,basis,spin = spin_graph()
+    check_weak_chiralities(gam)
     chart = intertwine(edges,spin)
     F,phi = first_returns(elements,z)
     assert F.subs(z,1) == 1
@@ -388,6 +463,8 @@ def main():
     print(f'{len(elements)} signed elements, {len(edges)} points, {data[0]} flags, {data[1]} turns; {len(lines)*len(edges)} signed edges matched.')
     print(f'F(z) = {F}\nPhi(z) = {phi}\nSpinor return comparison, largest absolute error {error:.2g}')
     print(f'First return probabilities to the two central signs (+,-): {central}')
+    print('At every ordered turn, each charged transition has weight 1/2 '
+          'for equal chiralities and 0 for opposite chiralities.')
     print(f'Both positive endpoints: sum C_m z^m = {response}; C1={c1}, C2={c2}, t={t}, weight={w}')
     print(f'M={data[2]}, Mh={data[3]}, Mk={data[4]}, f={data[7]}, count={data[5]}, position={x}, field rows={selected}')
     for name,value in zip(('g0','g1','1/g2','g3'),gs):

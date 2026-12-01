@@ -90,6 +90,31 @@ def verify_first_returns(matrix, signed):
         assert np.array_equal(seq[4], 12*seq[1]+3*seq[2]+2*seq[3])
 
 
+def verify_crossing_series(plain, targets):
+    """Certify the return series with length and distance-two crossings marked."""
+    inner = {0, *targets[0]}
+    outer = np.repeat([point not in inner for point in POINTS], len(LINES))
+    # Each step matrix is linear in the crossing weight. The vector
+    # recurrence below has degree at most four, so five integer evaluations
+    # certify every coefficient of the identity.
+    for crossing_weight in range(5):
+        marked = plain.copy()
+        marked[np.ix_(outer, outer)] *= crossing_weight
+        transient = marked[5:, 5:].T
+        exits = marked[5:, :5].sum(axis=1)
+        counts = [marked[:5, 5:].sum(axis=0)]
+        for _ in range(4):
+            counts.append(transient @ counts[-1])
+        assert [int(exits @ count) for count in counts[:4]] == [
+            0, 0, 80, 480 * crossing_weight
+        ]
+        assert np.array_equal(
+            counts[4], 2 * crossing_weight * counts[3]
+            + 3 * counts[2] + 12 * crossing_weight * counts[1]
+        )
+    print("  Joint crossing and length series certified on all transient arrivals.")
+
+
 def certified_solution(system, source, max_denominator):
     """Use a floating solve to propose fractions and certify the integer residual."""
     approx = np.linalg.solve(system, source)
@@ -328,6 +353,16 @@ def charged_pole(adjacency, targets, kernel, signed_kernel, comparisons):
     ds = w4/(4-s)**2+w8/(8-s)**2
     weight = 1/(1+twice_three*ds)
     assert abs(basis[0,0]**2-float(weight)) < 1e-12
+    # The vertex part of this eigenvector lies in the two eigenspaces
+    # reached by b. Project the diagonalized state without using its weights.
+    vertex = basis[1:, 0]
+    band4 = (8*I16-L) @ vertex / 4
+    band8 = (L-4*I16) @ vertex / 4
+    intensity4, intensity8 = float(band4 @ band4), float(band8 @ band8)
+    assert np.isclose(intensity4 + intensity8, float(1-weight), rtol=2e-9, atol=0)
+    assert np.isclose(intensity4 / intensity8, float(3*((8-s)/(4-s))**2),
+                      rtol=2e-9, atol=0)
+    print(f"  Bound-state vertex intensity ratio I4/I8 = {intensity4/intensity8:.11f}.")
     # The same lowest pole has nonzero residue between the singlet records
     # empty and {h,k}. Their occupation charges differ by one.
     residue = -weight*(a**3*(7-s)/((4-s)*(8-s)))**2
@@ -786,6 +821,26 @@ def check_displacement_projection(targets, adjacency, plain):
         assert Fraction(int(b @ projected[:, col]), denominator) == Fraction(16, 45)
     assert np.array_equal(projected[:, 0], projected[:, 1])
     assert numerator[ends[0], 0] != numerator[ends[0], 1]
+    # Both ends of the mobile turn use the same dipole. On every starting
+    # lift its response summed over all final copies is H(-1), even though
+    # its return to the original site depends on the word.
+    turn_sites = np.flatnonzero(fold == 0)
+    covered_operator = 6*np.eye(nsites, dtype=np.int64)-lifted_adjacency
+    for word, expected_local in [
+        ((0, 1), Fraction(71368, 185535)),
+        ((2, 3, 4), Fraction(111704, 291555))
+    ]:
+        terminal = turn_sites.copy()
+        for line in word:
+            terminal = lifted[terminal, line]
+        dipoles = np.zeros((nsites, len(turn_sites)), dtype=np.int64)
+        columns = np.arange(len(turn_sites))
+        dipoles[turn_sites, columns], dipoles[terminal, columns] = -1, 1
+        potentials, scale = certified_solution(covered_operator, dipoles, 10**7)
+        response = dipoles.T @ potentials
+        assert np.array_equal(response, response.T)
+        assert all(Fraction(int(v), scale) == expected_local for v in response.diagonal())
+        assert all(Fraction(int(v), scale) == Fraction(16, 45) for v in response.sum(axis=1))
     print("  64 lifted sites: all directed path counts through eight steps fold exactly.")
     print("  Both spatial dipoles give H(-1)=16/45 on fibres and differ at a fixed site.")
 
@@ -967,6 +1022,30 @@ def verify_covariant_current(targets):
             assert work == 2*(axis @ currents[x,y])
     print("  On the transported dipole, the two nonzero divergences equal [phi,b];")
     print("  the interior divergences vanish and both link variations give the same currents.")
+
+
+def verify_mixed_sources(targets, adjacency):
+    """Differentiate the screened two-source response on one oriented edge."""
+    origin, neighbour = 0, targets[0, 0]
+    far = targets[neighbour, 1]
+    b1 = I16[:, far] - I16[:, origin]
+    b2 = b1[targets[:, 0]]
+    # A rotation in the upper SU(2) subgroup acts by a three-dimensional
+    # rotation in its adjoint. The orthogonal charges have [Q,P] along X.
+    charge1, charge2, axis = np.eye(3, dtype=np.int64)
+    d_rotation = np.cross(axis, np.eye(3, dtype=np.int64)).T
+    d_operator = np.zeros((16, 3, 16, 3), dtype=np.int64)
+    d_operator[origin, :, neighbour, :] = -d_rotation
+    d_operator[neighbour, :, origin, :] = -d_rotation.T
+    d_operator = d_operator.reshape(48, 48)
+    for screen in (1, 2, 4):
+        operator = np.kron((5+screen)*I16-adjacency, np.eye(3, dtype=np.int64))
+        sources = np.column_stack((np.kron(b1, charge1), np.kron(b2, charge2)))
+        fields, scale = certified_solution(operator, sources, 10000)
+        derivative = Fraction(-int(fields[:, 0] @ d_operator @ fields[:, 1]), scale**2)
+        h = Fraction(3, 2*(4+screen)) + Fraction(1, 2*(8+screen))
+        assert derivative == -h**2 / 4
+    print("  Mixed source and edge derivative equals -H(s)^2/4 at three screenings.")
 
 
 def finite_field_checks(targets):
@@ -1396,6 +1475,7 @@ def main():
     print("Five lines, 16 relative points, 40 edges, 80 incoming flags, 320 turns.")
     verify_first_returns(plain,False)
     verify_first_returns(signed,True)
+    verify_crossing_series(plain, targets)
     print("  On every transient flag: F=z^4(1+z)/(16-8z-3z^2-3z^3), Phi=-z^4/(16+3z^2).")
     values = counts(targets)
     M, Mh, Mk, _, faces, f, count = values
@@ -1430,6 +1510,7 @@ def main():
     verify_marked_step(plain)
     print("\nFinite checks of the field equations")
     verify_covariant_current(targets)
+    verify_mixed_sources(targets, adjacency)
     finite_field_checks(targets)
     check_shortest_field_returns(targets, signs)
     check_matched_endpoint(targets, signs)

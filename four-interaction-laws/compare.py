@@ -26,11 +26,12 @@ FERMI, U_FERMI = D("1.16637860e-5"), D("0.00000059e-5")  # GeV^-2
 PROTON_GEV, U_PROTON_GEV = D("0.93827208943"), D("0.00000000029")
 ELECTRON_GEV, U_ELECTRON_GEV = D("0.00051099895069"), D("0.00000000000016")
 R_CODATA, U_R_CODATA = D("1836.152673426"), D("0.000000032")
+INVERSE_ALPHA_CODATA = "137.035999177"
 # Alighanbari et al., https://doi.org/10.1038/s41586-025-09306-2 (Table 3, LSA 1).
 R_MOLECULAR, U_R_MOLECULAR = D("1836.152673414"), D("0.000000047")
 # Each recoil or magnetic-moment paper reports an inferred value of 1/alpha.
 INVERSE_ALPHA = (
-    ("CODATA 2022", "137.035999177", "0.000000021"),
+    ("CODATA 2022", INVERSE_ALPHA_CODATA, "0.000000021"),
     ("Cs recoil (2018)", "137.035999046", "0.000000027"),  # 10.1126/science.aap7706
     ("Rb recoil (2020)", "137.035999206", "0.000000011"),   # 10.1038/s41586-020-2964-7
     ("Electron moment (2023)", "137.035999166", "0.000000015"),  # 10.1103/PhysRevLett.130.071801
@@ -96,6 +97,37 @@ def electromagnetic_from_mass(ratio, drift, shift):
     derivative = (5/agreement)*(5/D(31))*(
         4*history_factor/(count+4)**2 + share*numerator/norm**2)
     return inverse, derivative
+
+
+def hydrogen_molecular_line(rest_ratio, inverse_alpha, binding_shift):
+    """Evaluate the spin-averaged H2+ (v,N)=(1,0)->(3,2) line in kHz."""
+    # Alighanbari et al., doi:10.1038/s41586-025-09306-2, Methods,
+    # "Ab initio theory of f_spin-avg". All frequency terms use CODATA 2022.
+    nonrelativistic = D("124485554550.71")
+    other = D("0.54")  # muon and hadron vacuum polarization
+    alpha_power_terms = {
+        2: D("2002698.73"),
+        3: D("-521345.53"),
+        4: D("-3689.05"),
+        5: D("228.67"),
+        6: D("-1.62"),
+    }
+    reference = nonrelativistic + sum(alpha_power_terms.values()) + other
+    mass_slope = D("-0.43976") * reference / R_CODATA
+    mass_change = mass_slope * (rest_ratio - R_CODATA)
+    binding_change = mass_slope * binding_shift
+    alpha_ratio = D(INVERSE_ALPHA_CODATA) / inverse_alpha
+    alpha_change = sum(term * (alpha_ratio**order - 1)
+                       for order, term in alpha_power_terms.items())
+    alpha_slope = sum(order * term for order, term in alpha_power_terms.items())
+    frequency = reference + mass_change + alpha_change
+
+    print(f"  H2+ (v,N)=(1,0)->(3,2), reference frequency: {reference:.2f} kHz")
+    print(f"    Displayed powers of alpha: sum(n*f_n)={alpha_slope:.2f} kHz")
+    print(f"    Substituting R0 and g2: {mass_change:+.6f} and {alpha_change:+.9f} kHz")
+    print(f"    Binding at fixed count and transmission: {binding_change:+.3f} kHz")
+    print(f"    Calculated line: {frequency:.1f} kHz; published molecular QED uncertainty 1.0 kHz")
+    print("    Measured line: 124487032442.73 +/- 0.95 kHz (also used for the molecular mass ratio)")
 
 
 def aleph_four_jets(strong):
@@ -205,7 +237,16 @@ def main():
         print(f"  {name}: {central} +/- {uncertainty}, residual {pull:+.6f}")
     # PDG 2026 QCD review, Eq. (9.25), https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf
     strong, u_strong = D("0.1180"), D("0.0009")
-    print(f"  Five-flavour MS-bar at m_Z: {strong} +/- {u_strong}, residual {(g3-strong)/u_strong:+.6f}")
+    print(f"  Five-flavour MS-bar at m_Z: {strong} +/- {u_strong}, tree-level residual {(g3-strong)/u_strong:+.6f}")
+    # Peter, doi:10.1016/S0550-3213(97)00373-8, Eqs. (42) and (44).
+    # At five massless flavours a1=43/9 and beta0=23/3.
+    a1, beta0 = D(43)/9, D(23)/3
+    euler_gamma = D("0.577215664901532860606512090082402431")
+    one_loop = strong**2 / (4*PI)
+    momentum_correction = one_loop * a1
+    position_correction = one_loop * (a1 + 2*beta0*euler_gamma)
+    print(f"  One-loop potential corrections: momentum |q|=mu {momentum_correction:+.7f}, "
+          f"position mu*r=1 {position_correction:+.7f}")
 
     lattice, u_lattice = D("0.11876"), D("0.00058")  # ALPHA, 10.1038/s41586-026-10339-4
     print(f"  Lattice at the same scale and in the same scheme: {lattice} +/- {u_lattice}, "
@@ -245,7 +286,7 @@ def main():
           f"+/- {u_f_charged:.3E} [GeV^-2]")
     print(f"  Positive-muon lifetime from this coefficient: {lifetime:.5f} "
           f"+/- {u_lifetime:.5f} [ps, propagated input uncertainties]")
-    print("  H2+ line [kHz]: 124487032442.73 +/- 0.95. Its published single-line adjustment gives the molecular mass ratio below.")
+    hydrogen_molecular_line(r0, alpha_inv, s_star)
     drift = -t.ln()/6
     molecular_drift = R_MOLECULAR - 1836 - s_star
     print(f"  Molecular drift / calculated logarithmic drift: {molecular_drift/drift:.12f} "
