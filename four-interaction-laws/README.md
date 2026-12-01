@@ -4,26 +4,29 @@ Supplementary software for the article. The section numbers refer to the Supplem
 
 ## Reproduce the calculations
 
-Run the commands below in the extracted directory with Python assertions enabled. The tested versions were Python 3.11.5, NumPy 2.4.6, SciPy 1.17.1, SymPy 1.11.1 and mpmath 1.3.0.
+Run the commands below from this directory in a checkout of the repository with Python assertions enabled. The tested versions were Python 3.11.5, NumPy 2.4.6, SciPy 1.17.1, SymPy 1.11.1 and mpmath 1.3.0.
 
 ```sh
-python -B CONSTRAINTS.py
 python -B word_check.py
+python -B CONSTRAINTS.py
+python -B ../closed-description/DIRECT.py
 python -B sample_fields.py
 python -B sample_charge.py
 python -B verify.py
 python -B compare.py
 ```
 
-CONSTRAINTS.py solves the finite constraints numerically, including 75 scalar residual equations in 68 unknowns for the two systems. In the reported run four of eight starts converged and the largest residual at the best solution was below 6 × 10⁻¹⁴. S4 supplies the analytic selection. The program writes CONSTRAINTS.out beside its source. The reported run used one BLAS thread and took about two minutes. Set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1 to reproduce that execution setting.
-
 word_check.py starts from signed reversals and four-dimensional spinors. It checks the shared binary outcome on the agreement state and all signed transitions, obtains both first-return generating functions, and compares the coherent charged-current and material endpoints as rational functions. It also computes the four strengths and compares the lowest pole from a scalar equation with a full matrix diagonalization.
+
+CONSTRAINTS.py solves the elementary comparison in dimensions two to six. From the resulting step matrices it computes the stationary shares, coincidences and first returns. In each of the two shared comparisons it tests all 25 allowed endpoint pairs for equality with the corresponding walk weight. One pair satisfies each equality. The program obtains the four positive strengths by substitution, evaluates both reflected fifth positions and repeats the calculation for all 40 labellings of the carried turn. Section S4 gives the equations and the exact selection of the pairs. The program writes CONSTRAINTS.out beside its source. For the reported run, OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS were all set to 1.
+
+DIRECT.py estimates the four dimensionless strengths from individual simulated encounters. Parts 1–3 compute the finite-matrix factors, generate two walks of 40 million steps, and use the sampled returns and transition frequencies in the strength equations. Part 3 prints the four estimates and sampling uncertainties in S4 and writes them to DIRECT.out. Its [source](../closed-description/DIRECT.py) and [reference output](../closed-description/DIRECT.out) accompany the program in the repository. Part 4 of that file uses a measured Fermi constant for a separate energy conversion. The charged-source rest-energy calculation in this article is reproduced by word_check.py and verify.py.
 
 sample_fields.py generates two walks of 40 million steps from seeds 1 and 2. It counts first-return signs and lengths, and steps on which the two systems reach the same two-line record. S4 gives the denominators and block standard errors.
 
 sample_charge.py counts local comparisons between successive recurrences of each of the 320 marked turns. It also samples joint outcomes for a coherent passage and a passage on which the individual face is recorded. S7 and S8 give the raw counts, the paired uncertainty and the analytic values. Both samplers accept shorter runs via --help and report Monte Carlo uncertainties.
 
-verify.py checks all 64 coordinate markings, counts qualifying returns and one-step coincidences, and reconstructs the sourced potential for all 320 charged turns. It computes the logarithmic response of the marked return and checks the overlap of the two registered volume states directly. It separately counts directed paths through eight steps from each of 64 spatially resolved starting points and checks two lifts of the same source against the internal response. It checks local current conservation for noncommuting transports, recovers a double commutator from closed paths, reconstructs a standing doublet and calculates binding from returning passages. Separate checks insert a local endpoint transmission between two propagators and shift the clock of the complete mode. compare.py reproduces the comparisons in S10, including the mass–electromagnetic relation, the correlated ALEPH colour fit, the sixteen-input gravity comparison and the muon lifetime. All six programs run offline.
+verify.py checks all 64 coordinate markings, counts qualifying returns and one-step coincidences, and reconstructs the sourced potential for all 320 charged turns. It computes the logarithmic response of the marked return and checks the overlap of the two registered volume states directly. It separately counts directed paths through eight steps from each of 64 spatially resolved starting points and checks two lifts of the same source against the internal response. It checks local current conservation for noncommuting transports, recovers a double commutator from closed paths, reconstructs a standing doublet and calculates binding from returning passages. Separate checks insert a local endpoint transmission between two propagators and shift the clock of the complete mode. compare.py reproduces the comparisons in S10, including the mass–electromagnetic relation, the correlated ALEPH colour fit, the sixteen-input gravity comparison and the muon lifetime. All seven calculation programs run offline.
 
 ## Reproduce Figure 1
 

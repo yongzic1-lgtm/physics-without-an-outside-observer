@@ -13,8 +13,8 @@ GIVEN TO THE PROGRAM
                   A1_remove(rho, F) removes such a component from a distribution and normalizes the rest;
       A2(maps)    covariance for an unchanged law or stationary distribution: the residual g(x) - x vanishes;
                   A2_residual(r) the same where g is not linear in the unknown.
-  For two systems the 75 residuals impose the stationary shares, endpoint agreement, repeated returns and
-  four exchange strengths (S3 and S4). Their coefficients are computed from the solution for one system.
+  For two systems the stationary step matrices give the return and coincidence weights. The endpoint overlap
+  must reproduce the corresponding weight in each shared comparison (S3 and S4).
 
 NOT GIVEN
   The dimension n, the role map Theta, the observables gamma_s, the scattering matrix Xi, the weight u of a step, the
@@ -26,8 +26,9 @@ NOT GIVEN
 
 SOLVED
   Linear constraints as null spaces by singular-value decomposition (solve); nonlinear constraints by least squares
-  from random starts (solve, two_systems); the stationary resolved-turn weights (S2) as an eigenvector problem
-  (stationary) and independently as a null space. The stationary distribution satisfies psi = u B psi.
+  from random starts (solve); the stationary resolved-turn weights (S2) as an eigenvector problem
+  (stationary) and independently as a null space. For two systems, calculate first returns from the numerical
+  step matrices, test every allowed endpoint pair and obtain the positive strengths by substitution.
 
 RETURNED (printed, and written to CONSTRAINTS.out beside this file)
   Part 1, one system (S1 and S2): n = 4 among 2 to 6; Theta^2 = -I; five anticommuting observables; the
@@ -35,14 +36,12 @@ RETURNED (printed, and written to CONSTRAINTS.out beside this file)
     antisymmetric pair states; the four sets D, their algebras and signatures; u_d = i^(-d)/4; the alternative
     with the factor on the steps along D only.
   Part 2, two systems (S3 and S4): the own arcs; Pi_+ = P and Pi_- = I - P; the charge Q and the factor 4/3; the sets R_d, the
-    edges that they leave unchanged, one event or two, the marked edges on which the two systems meet; the 68 unknowns and the 75
-    equations solved jointly from eight random starts; the four couplings; the forty choices of h, k and the sign
-    of c.
+    edges that they leave unchanged, one event or two, the marked edges on which the two systems meet; the two
+    reflected fifth positions, the pairs satisfying endpoint agreement and the four couplings for all forty
+    choices of h, k and the sign of c.
   Part 3, independent valence tests on the graphs with m = 3, 5, 7, 9 edges per vertex.
   Part 4, the two-layer displacement and long-wavelength stationary root (S5).
-Runs in about two minutes with one thread (OMP_NUM_THREADS = OPENBLAS_NUM_THREADS = MKL_NUM_THREADS = 1).  Three
-printed numbers depend on the linear-algebra library and its threads, not on the constraints: the rounding residues
-of u_d (below 1e-16), the agreement of the starts that reach the joint solution, and the number of A2 calls.
+For reproducible timings set OMP_NUM_THREADS = OPENBLAS_NUM_THREADS = MKL_NUM_THREADS = 1.
 Usage: python CONSTRAINTS.py
 """
 import os, sys, time, itertools
@@ -536,8 +535,7 @@ say("receives:  the setting (H = C^n with n = 2 to 6, pairs on H x H, outcome pr
 say("           normalization); the form of one step (the scattering matrix Xi at a vertex, then the move (gamma_s x I)")
 say("           along the edge of departure); the function A1 (the components of an unknown on which no outcome")
 say("           probability may depend) and A2 (fixed-point residuals for unchanged laws or stationary distributions);")
-say("           for two systems, the 75 residuals for stationary shares, endpoint agreement and the four strengths (S3 and S4), with")
-say("           coefficients computed from the solution for one system")
+say("           for two systems, the stationary shares, return and endpoint comparisons of S3 and S4")
 say("does not receive:  n, Theta, the observables, Xi, u, psi, c or the couplings; no closed form and no measured value")
 say("entered by hand:  the amplitude a = 1 for n' = 1 (no table is solved for one edge), and n = 1 among the numbers of")
 say("           equivalent states tested for endpoint agreement (S4)")
@@ -752,32 +750,13 @@ def pair_state_of(S):
     return r
 
 
-JOINT_SOLVER = dict(method="trf", max_nfev=2000)     # least squares in a trust region; a start that has not reached the
-                                                     # solution after 2000 evaluations is left (those that reach it need about 100)
-
-UNKNOWNS = ["M, the transitions that do not start from an own arc",
-            "N = 1 / sum_t psi(Omega, t)",
-            "f, the probability that two walks from the ten vertices at distance two coincide after one step",
-            "nu = f / N",
-            "x - N, the offset of the position x of the fifth edge",
-            "H",
-            "N-cal, the repeated returns",
-            "Z = 1 + M + N-cal, the norm between two recurrences of a transition",
-            "1/(1 - delta)",
-            "W",
-            "5 M_k / M",
-            "the mean logarithm per step",
-            "ell",
-            "s / [6 (1 - s)], the repeated signed returns per own arc"]
-SYMBOLS = ["M", "N", "f", "nu", "x - N", "H", "N-cal", "Z", "1/(1 - delta)", "W", "5 M_k/M",
-           "mean log per step", "ell", "s/[6(1 - s)]"]
+MATCH_ATOL = 1e-12  # absolute tolerance when comparing computed endpoint and return readings
+SYMBOLS = ["M", "N", "f", "nu", "x - N", "H", "N-cal", "Z", "1/(1 - delta)", "W",
+           "5 M_k/M", "mean log per step", "ell", "s/[6(1 - s)]"]
 
 
-def two_systems(h, k, c_root, tried=8, first_only=False):
-    """two systems: the arc (Omega, h) with the preceding edge k; the frame of the second differs from that of the first
-    by a transformation from the set R_d of the sector d.  A1 and A2 return the structures (sets of transitions,
-    operators, signs); every number, the four couplings among them, is an unknown of one system of 75 equations,
-    solved jointly by least squares from random starts"""
+def two_systems(h, k, c_root):
+    """Obtain the four strengths for a carried turn from the numerical one-system solution (S3 and S4)."""
     C = [t for t in range(n_obs) if t not in (h, k)]
     # ---- the own arcs: those that the relabellings exchanging two arcs into Omega, and the two ends of h, do not
     #      distinguish from (Omega, h) (A2: the invariant vectors; the one that contains the arc (Omega, h))
@@ -828,12 +807,28 @@ def two_systems(h, k, c_root, tried=8, first_only=False):
     # ---- the positions 0, 1, 2, 3 of four edges at Omega: the phases of c^d, d = 0 to 3, in units of the first nonzero one
     phases = sorted((np.angle(c_root ** d) / (2 * np.pi)) % 1 for d in range(len(D_edges)))
     positions = [t_ / phases[1] for t_ in phases]
-    # ---- first returns to Omega: G(z) = v^T (I - z U)^-1 v for the uniform v on the five arcs into Omega, F = 1 - 1/G
-    v_O = at_Omega / np.sqrt(probability(at_Omega, at_Omega))
-    G_return = lambda z, Um: v_O @ stationary(z * Um, source=v_O)
-    first_return = lambda z, Um: 1 - 1 / G_return(z, Um)
-    others = [n_ for n_ in range(n_transitions) if not from_own[n_]]
-    one = np.zeros(n_transitions); one[others[0]] = 1.0                   # one particular transition
+    # Eliminate all arrivals outside Omega. A first return has one departure, a path in the interior, and one arrival.
+    at = np.flatnonzero(at_Omega)
+    interior = np.flatnonzero(1 - at_Omega)
+    v = np.ones(len(at)) / np.sqrt(len(at))
+
+    def return_blocks(step):
+        return (v @ step[np.ix_(at, at)] @ v, step[np.ix_(interior, at)] @ v,
+                step[np.ix_(interior, interior)], v @ step[np.ix_(at, interior)])
+
+    def first_return(z, blocks, with_slope=False):
+        """First-return weight and, when requested, its derivative z F'(z) with respect to log z."""
+        direct, departure, inside, arrival = blocks
+        path = stationary(z * inside, source=departure)
+        weight = z * direct + z**2 * (arrival @ path)
+        if with_slope:
+            derivative = stationary(z * inside, source=inside @ path)
+            slope = z * direct + 2 * z**2 * (arrival @ path) + z**3 * (arrival @ derivative)
+            return weight, slope
+        return weight
+
+    unsigned, signed = return_blocks(U), return_blocks(U_signed)
+    retained_weights = rho[from_own == 0]
     every_transition = np.ones(n_transitions)
     along = [np.array([1.0 if edge_of(b) == j else 0.0 for (a, b) in transitions]) for j in range(n_obs)]
     along_h = np.array([1.0 if (edge_of(b) == h and a not in own) else 0.0 for (a, b) in transitions])
@@ -894,169 +889,110 @@ def two_systems(h, k, c_root, tried=8, first_only=False):
     sectors = [sector(d) for d in range(4)]
     one_event = [d for d in range(4) if sectors[d]["e"] == 1]              # the sectors with one event
     pairs = [(m_, n_) for m_ in sorted(amplitude) for n_ in n_options]     # the 25 pairs (n', n)
-    n_pairs = len(pairs)
-
-    # ---- the joint system: 14 scalar unknowns, the four log g_d, a weight on each pair in each sector with one event
-    n_scalar = len(UNKNOWNS)
-    i_offset, i_ell = 4, 12
+    # Stationary shares of the numerically constructed walk.
+    M_ = probability(every_transition, 1 - from_own)
+    N_ = 1 / probability(psi_dual, at_Omega)
+    f_ = trace_Pi(w_ten, w_ten, 1)
+    nu_ = f_ / N_
     c3 = c_root ** 3
-    kept_ = {}
+    s_ = -first_return(c3, signed).real
+    own_count = n_obs - (c3 * c3).real
+    o_ = s_ / (own_count * (1 - s_))
 
-    def on_the_return(H_):
-        """N-cal and sqrt(H) F'(sqrt(H)) for a value of H (kept for a value already asked)"""
-        key = float(H_)
-        if key not in kept_:
-            zh_ = c_root * np.sqrt(abs(key))
-            tot = 0j
-            for j in range(1, 40):
-                term = A2_repeated(lambda j_: (-first_return((zh_ * u) ** j_ / u, U_signed) if j_ % 2
-                                               else first_return((zh_ * u) ** j_ / u, U)), j)
-                tot += term
-                if abs(term) < 1e-18:
-                    break
-            zs = np.sqrt(abs(key))
-            pR = stationary(zs * U, source=v_O)
-            pL = stationary(zs * U.T, source=v_O)
-            kept_[key] = (tot.real, (zs * (pL @ U @ pR) / (v_O @ pR) ** 2).real)
-        return kept_[key]
+    # At a shared comparison the endpoint and the walk must give the same weight.
+    # Keep every match; an absent or ambiguous match cannot determine this sector.
+    overlaps = {pair: amplitude[pair[0]] ** 2 * same_or_different(pair[1], 1) for pair in pairs}
+    endpoints, match_errors, other_gaps = {}, {}, {}
+    for d in one_event:
+        target = o_ if sectors[d]["every"] else f_
+        differences = {pair: abs(r - target) for pair, r in overlaps.items()}
+        matches = [pair for pair, diff in differences.items() if diff <= MATCH_ATOL]
+        if len(matches) != 1:
+            raise ValueError(f"Sector {d}: endpoint weight {target:.15g} admits {matches}")
+        pair, = matches
+        endpoints[d] = pair
+        match_errors[d] = differences[pair]
+        other_gaps[d] = min(diff for p, diff in differences.items() if p != pair)
 
-    def signed_return():
-        """s = -Phi(c^3), the signed first-return weight at u_3"""
-        if "s" not in kept_:
-            kept_["s"] = -first_return(c3, U_signed).real
-        return kept_["s"]
+    # The mean of all ten separations is N/2. On the original interval the sum of distances
+    # to x is convex. If both outer linear roots lie beyond its ends, these exhaust the solutions.
+    known = [abs(a - b) for a, b in itertools.combinations(positions, 2)]
+    count = len(known) + len(positions)
+    required = count * N_ / 2 - sum(known)
+    left = (sum(positions) - required) / len(positions)
+    right = (sum(positions) + required) / len(positions)
+    if not (left < min(positions) and right > max(positions)):
+        raise ValueError("The computed return time does not give two outer fifth positions.")
+    gaps = [np.sort(known + [abs(x - p) for p in positions]) for x in (left, right)]
+    reflection_error = float(np.max(abs(gaps[0] - gaps[1])))
+    if reflection_error > MATCH_ATOL:
+        raise ValueError("The reflected positions give different separation spectra.")
+    sep = (gaps[0] + gaps[1]) / 2
+    forward = normalized(np.exp(-c2_power[2] * nu_ * u * sep))
+    backward = normalized(np.exp(-c2_power[1] * nu_ * u * sep))
+    H_ = probability(np.sqrt(forward), np.sqrt(backward)) ** len(C)
+    z = np.sqrt(H_)
+    def repetition(power):
+        zj = (c_root * z * u) ** power / u
+        return -first_return(zj, signed) if power % 2 else first_return(zj, unsigned)
 
-    coef = {}
-
-    def coefficients():
-        """the coefficients of the equations, computed from the solution for one system once, at the first call"""
-        if not coef:
-            coef["M"] = probability(every_transition, 1 - from_own)
-            coef["psi at Omega"] = probability(psi_dual, at_Omega)
-            coef["f"] = trace_Pi(w_ten, w_ten, 1)
-            coef["along s, all"] = [probability(rho_all, along[j]) for j in range(n_obs) if j != h]
-            coef["along s, M"] = [probability(rho, along[j]) for j in range(n_obs) if j != h]
-            coef["s"] = signed_return()
-            coef["a2/n"] = np.array([amplitude[m_] ** 2 * same_or_different(n_, 1) for (m_, n_) in pairs])
-            coef["invariant"] = [probability(rho, l_["F_invariant"]) for l_ in sectors]
-            coef["one transition"] = probability(rho, one)
-            coef["every transition"] = probability(rho, every_transition)
-            coef["n'=1, different of ten"] = amplitude[1] ** 2 * same_or_different(len(ten), -1)
-            coef["one state"] = same_or_different(1, 1) + same_or_different(1, -1)
-            coef["along h by Q"] = probability(rho, Q_reversed)
-            coef["eight"] = trace_Pi(w_eight, w_eight, e[3])
-        return coef
-
-    def residual(y):
-        M_, N_, f_, nu_, x_off_, H_, Ncal_, Z_, b_, W_, eta_, vbar_, ell_, o_ = y[:n_scalar]
-        log_g = y[n_scalar:n_scalar + 4]
-        w_ = y[n_scalar + 4:].reshape(len(one_event), n_pairs)
-        a_ = coefficients()
-        out = [M_ - a_["M"],                                                           # E1
-               N_ * a_["psi at Omega"] - 1.0,                                          # E2
-               f_ - a_["f"],                                                           # E3
-               nu_ * N_ - f_]                                                          # E4
-        sep = np.array(sorted(abs(a - b) for a, b in itertools.combinations(positions + [float(x_off_) + N_], 2)))
-        out.append(np.mean(sep) - N_ / 2)                                              # E5
-        wg = lambda pS: normalized(np.ones(len(sep)) / len(sep) * np.exp(-pS * nu_ * u * sep))
-        out.append(H_ - probability(np.sqrt(wg(c2_power[2])), np.sqrt(wg(c2_power[1]))) ** len(C))   # E6
-        again_, step_ = on_the_return(H_)
-        out += [Ncal_ - again_,                                                        # E7
-                Z_ - (1 + M_ + Ncal_),                                                 # E8
-                b_ * (Z_ - nu_ * H_) - Z_,                                             # E9
-                W_ * N_ - step_]                                                       # E10
-        out += [eta_ * all_ - rest_ for all_, rest_ in zip(a_["along s, all"], a_["along s, M"])]   # E11 to E14
-        out.append(vbar_ - probability(rho_all, np.log(Xi5[0, 1]) + along_h * np.log(abs(eta_) + 1e-300)))   # E15
-        out.append(ell_ - len(C) * N_ * vbar_)                                         # E16
-        s_ = a_["s"]
-        out.append(o_ * (n_obs - (c3 * c3).real) * (1 - s_) - s_)                      # E17
-        for i_d, d in enumerate(one_event):                                            # E18 to E69
-            side = o_ if sectors[d]["every"] else f_
-            out.append(np.sum(w_[i_d]) - 1)
-            out += list((a_["a2/n"] - side) * w_[i_d])
-        a2n_of = {}
-        for d in range(4):                                                             # E70 to E73
-            l_ = sectors[d]
-            if d in one_event:
-                a2n_of[d] = float(np.dot(w_[one_event.index(d)], a_["a2/n"]))
-                log_s = np.log(a_["invariant"][d])
-                log_a2n = np.log(abs(a2n_of[d]) + 1e-300)
-                log_c = 0.0 if l_["every"] else np.log(abs(b_) + 1e-300)
-            elif l_["acts_on_h"]:
-                log_s = np.log(a_["one transition"])
-                log_a2n = np.log(a_["n'=1, different of ten"])
-                log_c = np.log(abs(W_) + 1e-300)
-            else:
-                log_s = np.log(a_["every transition"])
-                log_a2n = 2 * ell_ + np.log(a_["one state"])
-                log_c = 0.0
-            out.append(log_g[d] / exponent(l_["meet"]) - (s_power(l_["e"]) * log_s + log_a2n + log_c))
-        out.append(a_["invariant"][2] - a_["along h by Q"])                           # E74
-        out.append(a2n_of[3] - a_["eight"])                                            # E75
-        return np.array(out, dtype=float)
-
-    n_unknown = n_scalar + 4 + len(one_event) * n_pairs
-    saved_calls = dict(CALLS)
-    best, reached, n_run, per_start = None, [], 0, []
-    for seed in range(tried):
-        n_run += 1
-        rg = np.random.default_rng(100 + seed)
-        y0 = np.concatenate([rg.uniform(0.05, 1.5, n_scalar), -rg.uniform(0.5, 20, 4), rg.uniform(0, 1, len(one_event) * n_pairs)])
-        y0[i_offset] = rg.uniform(-5, 25)                                              # where the offset of x is looked for
-        y0[i_ell] = -rg.uniform(1, 60)
-        sol = least_squares(residual, y0, xtol=1e-15, ftol=1e-15, gtol=1e-15, **JOINT_SOLVER)
-        worst_r = float(np.max(np.abs(sol.fun)))
-        per_start.append((seed + 1, worst_r, int(sol.nfev)))
-        if not first_only:
-            progress("start %d of %d: largest residual %.1e after %d evaluations" % (seed + 1, tried, worst_r, sol.nfev))
-        if worst_r < 1e-9:
-            reached.append((seed + 1, sol.x, sol.jac))
-        if best is None or (worst_r < best[0] and best[0] >= 1e-9):                    # the first start that reaches the solution is shown
-            best = (worst_r, sol.x, seed + 1)
-        if first_only and reached:
+    repeated = 0j
+    for j in range(1, 40):
+        term = A2_repeated(repetition, j)
+        repeated += term
+        if abs(term) < 1e-18:
             break
-    CALLS.clear(); CALLS.update(saved_calls); CALLS["A2"] += 1                         # the joint solve counts as one call
-    worst_r, ys, n_start = best
-    n_eq = len(residual(ys))
-    # the starts that reach the solution return the same values (all but the offset of x); the Jacobian has full rank there
-    agree_ = float(max(np.max(np.abs(np.delete(x_ - ys, i_offset) / np.maximum(1.0, np.abs(np.delete(ys, i_offset)))))
-                       for _, x_, _ in reached)) if reached else float("nan")
-    offsets = sorted({round(float(x_[i_offset]), 6) for _, x_, _ in reached})
-    if reached:
-        Jc = reached[0][2]
-        Jc = Jc / np.maximum(1e-300, np.linalg.norm(Jc, axis=0))                       # each unknown in its own scale
-        sv_ = np.linalg.svd(Jc, compute_uv=False)
-        rank_ = int(np.linalg.matrix_rank(reached[0][2]))
-    else:
-        sv_, rank_ = np.array([1.0, 0.0]), 0
-    log_g = ys[n_scalar:n_scalar + 4]
-    w_ = ys[n_scalar + 4:].reshape(len(one_event), n_pairs)
-    kept_pairs = []
-    for i_d, d in enumerate(one_event):
-        alive = [pairs[i_c] for i_c in range(n_pairs) if abs(w_[i_d, i_c]) > 1e-6]
-        kept_pairs.append((d, alive, float(np.max(w_[i_d]))))
-    for d in range(4):                                                                 # n' and n in each sector
-        if d in one_event:
-            al_ = kept_pairs[one_event.index(d)][1]
-            sectors[d]["n'"], sectors[d]["n"] = (al_[0] if len(al_) == 1 else (0, 0))
-        elif sectors[d]["acts_on_h"]:
-            sectors[d]["n'"], sectors[d]["n"] = 1, len(ten)
+    Ncal_ = repeated.real
+    Z_ = 1 + M_ + Ncal_
+    b_ = Z_ / (Z_ - nu_ * H_)
+    _, slope = first_return(z, unsigned, with_slope=True)
+    W_ = slope.real / N_
+
+    all_shares = np.array([probability(rho_all, along[j]) for j in range(n_obs) if j != h])
+    retained = np.array([probability(rho, along[j]) for j in range(n_obs) if j != h])
+    eta_ = retained.sum() / all_shares.sum()
+    vbar_ = probability(rho_all, np.log(Xi5[0, 1]) + along_h * np.log(eta_))
+    ell_ = len(C) * N_ * vbar_
+
+    invariant = [probability(rho, sec["F_invariant"]) for sec in sectors]
+    g_ = []
+    for d, sec in enumerate(sectors):
+        if d in endpoints:
+            m_, n_ = endpoints[d]
+            share = invariant[d]
+            overlap = overlaps[m_, n_]
+            history = 1.0 if sec["every"] else b_
+        elif sec["acts_on_h"]:
+            m_, n_ = 1, len(ten)
+            share = float(np.mean(retained_weights))
+            overlap = amplitude[m_] ** 2 * same_or_different(n_, -1)
+            history = W_
         else:
-            sectors[d]["n'"], sectors[d]["n"] = n_obs, 1
-    g_ = [float(np.exp(v_)) for v_ in log_g]
-    sectors_hold = bool(all(l_["agrees"] for l_ in sectors) and sectors[3]["on_C_equal"])
-    J_ = dict(holds=bool(worst_r < 1e-9 and reached and agree_ < 1e-6 and rank_ == n_unknown
-                         and all(len(al) == 1 for _, al, _ in kept_pairs)),
-              n_unknown=n_unknown, n_eq=n_eq, residual=worst_r, start=n_start, kept_pairs=kept_pairs, n_pairs=n_pairs,
-              reached=[r_[0] for r_ in reached], tried=n_run, per_start=per_start,
-              agree=agree_, offsets=offsets, rank=rank_, least_sv=float(sv_[-1] / sv_[0]), y=ys)
-    return dict(g3=g_[3], inv_g2=1 / g_[2], g1=g_[1], g0=g_[0], sectors=sectors, sectors_hold=sectors_hold, joint=J_,
+            m_, n_ = n_obs, 1
+            share = probability(rho, every_transition)
+            overlap = same_or_different(n_, 1) + same_or_different(n_, -1)
+            history = np.exp(2 * ell_)
+        sec["n'"], sec["n"] = m_, n_
+        g_.append(float((share ** s_power(sec["e"]) * overlap * history) ** exponent(sec["meet"])))
+
+    # Independent readings of the same stationary shares and endpoint overlap (S4).
+    checks = {
+        "retained transitions": float(np.ptp(retained_weights)),
+        "unchanged lines": float(np.max(abs(eta_ * all_shares - retained))),
+        "charge reversal": abs(invariant[2] - probability(rho, Q_reversed)),
+        "eight mixings": abs(overlaps[endpoints[3]] - trace_Pi(w_eight, w_eight, e[3])),
+    }
+    exchange = dict(endpoints=endpoints, match_errors=match_errors, other_gaps=other_gaps,
+                    positions=(left, right), reflection_error=reflection_error, checks=checks,
+                    values=(M_, N_, f_, nu_, right - N_, H_, Ncal_, Z_, b_, W_, eta_, vbar_, ell_, o_))
+    sectors_hold = bool(all(sec["agrees"] for sec in sectors) and sectors[3]["on_C_equal"])
+    return dict(g3=g_[3], inv_g2=1 / g_[2], g1=g_[1], g0=g_[0], sectors=sectors, sectors_hold=sectors_hold, exchange=exchange,
                 n_own=len(own), q=q, e=e, own_returned=bool(own == own_by_definition), n_ten=len(ten), w_ten=w_ten,
-                same_values=bool(reached and agree_ < 1e-6), n_R3=n_R3, n_commutant=len(commutant),
+                n_R3=n_R3, n_commutant=len(commutant),
                 n_keep_h=len(keep_h), n_centre=len(centre), n_twelve=len(twelve), n_options=n_options, pairs=pairs)
 
 
-progress("part 2: the joint system for h = gamma_1, k = gamma_2, c = %+.0f i" % c_frame.imag)
+progress("part 2: return and endpoint agreement for h = gamma_1, k = gamma_2, c = %+.0f i" % c_frame.imag)
 R = two_systems(0, 1, complex(c_roots[0][0]))
 
 # the logarithm of the least zero of det(I - uB) moves by the mean over the transitions: the entries of a random set T
@@ -1076,43 +1012,24 @@ for trial in range(5):
     worst_shift = max(worst_shift, abs(through - direct))
 log_zero_moves_by_mean = bool(worst_shift < 1e-5)
 
-# the labels: every edge as h, every other edge as k, either sign of c, each solved anew from the first start
+# Recompute the return and both endpoint comparisons for every naming of the carried turn.
 progress("part 2: the forty choices of h, k and the sign of c")
 keys = ("g3", "inv_g2", "g1", "g0")
-worst_choice, n_choices = 0.0, 0
+worst_choice, worst_check, n_choices = 0.0, 0.0, 0
+same_endpoints = True
 for hh in range(n_obs):
     for kk in range(n_obs):
         if kk == hh:
             continue
         for cf in c_roots:
-            Rc = two_systems(hh, kk, complex(cf[0]), first_only=True)
+            Rc = two_systems(hh, kk, complex(cf[0]))
+            result = Rc["exchange"]
+            same_endpoints &= result["endpoints"] == R["exchange"]["endpoints"]
+            worst_check = max(worst_check, result["reflection_error"],
+                              *result["match_errors"].values(), *result["checks"].values())
             worst_choice = max(worst_choice, max(abs(Rc[key] / R[key] - 1) for key in keys))
             n_choices += 1
-labels_free = bool(worst_choice < 1e-9)
-
-EQUATIONS = [
-    "E1        M = the number of transitions that do not start from an own arc (A1 removes the own arcs)",
-    "E2        N psi(Omega) = 1, psi(Omega) = sum_t psi(Omega, t)",
-    "E3        f = Tr(Pi_+ w x w), w the probabilities on the ten vertices at distance two after one step from their 50 arcs",
-    "E4        nu N = f",
-    "E5        (1/10) sum_tau tau = N/2, tau the ten separations of the positions 0, 1, 2, 3, x (counted in steps)",
-    "E6        H = [sum_tau (p+_tau p-_tau)^(1/2)]^|C|, p+-_tau proportional to exp(-+ nu tau/4)",
-    "E7        N-cal = sum_(j even) F(z_j) - sum_(j odd) Phi(z_j), z_j = 4 (c sqrt(H)/4)^j, summed until a term is below 1e-18",
-    "E8        Z = 1 + M + N-cal",
-    "E9        [1/(1 - delta)] (Z - nu H) = Z",
-    "E10       W N = sqrt(H) F'(sqrt(H))",
-    "E11-E14   (5 M_k/M) (fraction of the 320 transitions along s) = (fraction of the M transitions along s), s != h",
-    "E15       mean log per step = (1/320) sum over the 320 transitions of [log Xi_st + log(5 M_k/M) on the M_h along h]",
-    "E16       ell = |C| N (mean log per step)",
-    "E17       [s/(6(1 - s))] (5 - Re c^6) (1 - s) = s,  s = -Phi(c^3)",
-    "E18-E43   at d = 2: sum of the 25 weights = 1;  (a^2/n - f) w(n', n) = 0 for each pair",
-    "E44-E69   at d = 3: sum of the 25 weights = 1;  (a^2/n - s/[6(1 - s)]) w(n', n) = 0 for each pair",
-    "E70       log g_0 = 2 log s_0 + 2 ell + log Tr(Pi_+ + Pi_-) at n = 1;  s_0 = 1 (every transition)",
-    "E71       log g_1 = 2 log(1/M) + log Tr(Pi_- T x T) at n' = 1, n = 10 + log W",
-    "E72       log g_2 = log(M_h/M) + log(sum w(n', n) a^2/n) + log(1/(1 - delta))",
-    "E73       2 log g_3 = log s_3 + log(sum w(n', n) a^2/n);  s_3 = 1 (every transition invariant)",
-    "E74       M_h/M = the fraction of the M transitions with Q(S) + Q(S') = 0",
-    "E75       sum w(n', n) a^2/n at d = 3 = Tr(Pi_+ t x t), t = (1/3)/8 on each of the eight elements of R_3"]
+labels_free = bool(same_endpoints and worst_choice < 1e-9 and worst_check <= MATCH_ATOL)
 
 say("")
 say("PART 2: TWO SYSTEMS, RETURN WEIGHTS AND EXCHANGE STRENGTHS (S3 AND S4)")
@@ -1144,33 +1061,24 @@ check(all(l_["agrees"] for l_ in S_),
       " others" % ", ".join("%+d" % l_["e"] for l_ in S_))
 say("     R_d acts on the marked edge h (the contact at d = 1): %s;  marked edges on which the two systems meet: %s"
     % (", ".join("yes" if l_["acts_on_h"] else "no" for l_ in S_), ", ".join(str(l_["meet"]) for l_ in S_)))
-J = R["joint"]
-say("Joint numerical solution of the return and exchange constraints (S3 and S4)")
-say("     unknowns 1 to 14:   " + ";  ".join(SYMBOLS))
-say("     unknowns 15 to 18:  log g_0, log g_1, log g_2, log g_3")
-say("     unknowns 19 to %d:  a weight w(n', n) on each of the %d pairs, n' = 1 to 5 and n = %s, at d = 2 and at d = 3"
-    % (J["n_unknown"], J["n_pairs"], ", ".join(str(n_) for n_ in R["n_options"])))
-for eq_ in EQUATIONS:
-    say("     " + eq_)
-for (st_, r_, nf_) in J["per_start"]:
-    say("     start %d: largest residual %.1e after %d evaluations" % (st_, r_, nf_))
-check(J["holds"],
-      "%d unknowns and %d equations solved jointly by least squares from %d random starts: largest residual %.1e"
-      " (start %d); the starts %s reach the solution, with the same values (largest difference %.0e); x - N = %s at"
-      " each; the Jacobian there has rank %d, the number of unknowns (least singular value %.0e of the largest, each"
-      " unknown in its own scale)"
-      % (J["n_unknown"], J["n_eq"], J["tried"], J["residual"], J["start"], ", ".join(str(r_) for r_ in J["reached"]),
-         J["agree"], " or ".join("%.6g" % c_ for c_ in J["offsets"]), J["rank"], J["least_sv"]))
-y_ = J["y"]
-say("     the solution:  " + ";  ".join("%s = %.12g" % (SYMBOLS[i_], y_[i_]) for i_ in range(0, 5))
-    + ";  x = %.12g" % (y_[1] + y_[4]))
-say("                    " + ";  ".join("%s = %.12g" % (SYMBOLS[i_], y_[i_]) for i_ in range(5, 10)))
-say("                    " + ";  ".join("%s = %.12g" % (SYMBOLS[i_], y_[i_]) for i_ in range(10, 14)))
-check(all(len(al) == 1 for _, al, _ in J["kept_pairs"]),
-      "endpoint agreement: the pairs (n', n) that keep their weight: %s; one pair in each of the two sectors with one event"
-      % ";  ".join("d = %d: %s" % (d_, ", ".join("(%d, %d)" % c_ for c_ in al_)) for d_, al_, _ in J["kept_pairs"]))
-say("     n' in the sectors d = 0, 1, 2, 3: %s;  n: %s  (for d = 0 and d = 1 set by the form of E70 and E71)"
-    % (", ".join(str(l_["n'"]) for l_ in S_), ", ".join(str(l_["n"]) for l_ in S_)))
+X = R["exchange"]
+say("Numerical solution of the return and endpoint comparisons (S3 and S4)")
+say("     reflection gives the two fifth positions x = %.12g, %.12g" % X["positions"])
+check(X["reflection_error"] <= MATCH_ATOL,
+      "the two orientations give the same ten separations (largest difference %.2g)" % X["reflection_error"])
+say("     stationary and return quantities (x - N shown for the larger x):")
+for i_ in range(0, len(SYMBOLS), 5):
+    say("     " + ";  ".join("%s = %.12g" % (name, value)
+                             for name, value in zip(SYMBOLS[i_:i_ + 5], X["values"][i_:i_ + 5])))
+for d, pair in X["endpoints"].items():
+    check(X["match_errors"][d] <= MATCH_ATOL < X["other_gaps"][d],
+          "sector %d: exactly one of %d endpoint pairs agrees, (m,n) = %s; absolute difference %.2e, "
+          "smallest difference for any other pair %.8g" % (d, len(R["pairs"]), pair, X["match_errors"][d], X["other_gaps"][d]))
+check(max(X["checks"].values()) <= MATCH_ATOL,
+      "independent checks of the stationary and endpoint weights: " +
+      ", ".join("%s %.1e" % item for item in X["checks"].items()))
+say("     n' in the sectors d = 0, 1, 2, 3: %s;  n: %s"
+    % (", ".join(str(sec["n'"]) for sec in S_), ", ".join(str(sec["n"]) for sec in S_)))
 say("The four exchange strengths (S4) and their static normalization (S5)")
 say("     d = 3:  V = -(%d/%d) g_3 hbar c/r               g_3   = %.15f" % (casimir.numerator, casimir.denominator, R["g3"]))
 say("     d = 2:  V = g_2 Q_1 Q_2 hbar c/r               1/g_2 = %.12f" % R["inv_g2"])
@@ -1183,7 +1091,8 @@ check(log_zero_moves_by_mean,
       " in T (five random sets; largest difference %.0e)" % worst_shift)
 check(labels_free and n_choices == 40,
       "relabelling the carried turn (S2 and S4): solved anew for each of the %d choices of h, of k and of the sign of c, the system"
-      " returns the same four couplings (largest relative difference %.0e)" % (n_choices, worst_choice))
+      " returns the same endpoint pairs and four couplings (largest relative difference %.1e); largest discrepancy in the"
+      " endpoint, stationary and reflection checks %.1e" % (n_choices, worst_choice, worst_check))
 write_log()
 
 # ================================================================================================ PART 3: THE INDEPENDENT TEST
@@ -1405,3 +1314,5 @@ say("")
 say("calls of the constraint functions: A1 %d, A2 %d" % (CALLS["A1"], CALLS["A2"]))
 say("%d statements checked, %d failed; run time %.0f s" % (STATEMENTS[0], STATEMENTS[1], time.time() - T_START))
 write_log()
+if STATEMENTS[1]:
+    raise SystemExit(1)
