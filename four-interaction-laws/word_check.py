@@ -329,10 +329,8 @@ def check_rest_transfer(h, k, spatial, omega, rate):
     charges, basis = np.linalg.eigh(three_charge / 3)
     electric = (basis * np.exp(1j * phase * charges)) @ basis.conj().T
 
-    def clock(angle):
-        return np.cos(angle) * identity - 1j * np.sin(angle) * h
-
-    half = clock(rate * duration / 2)
+    half_angle = rate * duration / 2
+    half = np.cos(half_angle) * identity - 1j * np.sin(half_angle) * h
     combined = electric @ np.kron(half, half)
     for sign in (-1, 1):
         neutral = (omega + sign * after_h) / np.sqrt(2)
@@ -345,39 +343,38 @@ def check_rest_transfer(h, k, spatial, omega, rate):
         assert np.allclose(combined @ transfer @ combined.conj().T, expected,
                            atol=2e-15, rtol=0)
 
-    # Rotate, insert the electric phase, undo the clock, then compare at b.
-    reference = (face - omega) / np.sqrt(2)
-    for share, probability in ((0, 1/4), (1/2, 1/2), (1, 1/4)):
-        operation = np.kron(clock(share * np.pi/4), clock((1-share) * np.pi/4))
-        state = operation @ reference
-        assert np.isclose(abs(np.vdot(state, electric @ state))**2, probability,
-                          atol=2e-15, rtol=0)
-
 
 def check_unit_clock_modes(h, k, charge3, raising, omega):
-    """Restrict the shared-clock equation to the exact charge-minus-one transfers."""
+    """Find the entire unit-frequency space at each sign of unit charge."""
     identity = np.eye(len(h))
     step = np.kron(h, identity)
     shared = (step + np.kron(identity, h))/2
     eig, vectors = np.linalg.eigh(charge3)
     q = np.rint(eig).astype(int)
     assert np.allclose(eig, q, atol=2e-14, rtol=0)
-    allowed = np.argwhere(q[:, None] - q[None, :] == -3)
-    assert len(allowed) == 22
-    residuals = []
-    for out, inc in allowed:
-        operator = np.outer(vectors[:, out], vectors[:, inc].conj())
-        residuals.append((shared @ operator - operator @ shared - operator).ravel())
-    assert np.linalg.matrix_rank(np.column_stack(residuals), tol=1e-10) == len(allowed)-2
-
     face = np.kron(h @ k, identity) @ omega
     lepton = np.kron(k, identity) @ omega
     neutral = step @ omega
-    singlet = np.outer((omega+neutral)/np.sqrt(2), face.conj())
-    doublet = np.outer(lepton, ((omega-neutral)/np.sqrt(2)).conj())
-    for transfer, weight in ((singlet, 0), (doublet, 1.5)):
-        assert np.allclose(shared @ transfer - transfer @ shared, transfer, atol=1e-15, rtol=0)
-        assert np.allclose(charge3 @ transfer - transfer @ charge3, -3*transfer, atol=2e-15, rtol=0)
+    plus, minus = (omega+neutral)/np.sqrt(2), (omega-neutral)/np.sqrt(2)
+    modes = {
+        -1: (np.outer(plus, face.conj()), np.outer(lepton, minus.conj())),
+        1: (np.outer(face, minus.conj()), np.outer(plus, lepton.conj())),
+    }
+    for charge, pair in modes.items():
+        allowed = np.argwhere(q[:, None] - q[None, :] == 3 * charge)
+        assert len(allowed) == 22
+        residuals = []
+        for out, inc in allowed:
+            operator = np.outer(vectors[:, out], vectors[:, inc].conj())
+            residuals.append((shared @ operator - operator @ shared - operator).ravel())
+        assert np.linalg.matrix_rank(np.column_stack(residuals), tol=1e-10) == len(allowed)-2
+        gram = [[np.vdot(left, right) for right in pair] for left in pair]
+        assert np.allclose(gram, np.eye(2), atol=1e-15, rtol=0)
+        for transfer in pair:
+            assert np.allclose(shared @ transfer - transfer @ shared, transfer, atol=1e-15, rtol=0)
+            assert np.allclose(charge3 @ transfer - transfer @ charge3, 3*charge*transfer,
+                               atol=2e-15, rtol=0)
+    for transfer, weight in zip(modes[-1], (0, 1.5)):
         response = raising @ transfer - transfer @ raising
         assert np.isclose(np.vdot(response, response), weight, atol=2e-15, rtol=0)
 
@@ -775,20 +772,21 @@ def material_ratio(edges, data, t, w, phi1, z):
     return a,h,root,data[5]+shift+root
 
 
-def spin_lowest(edges, a, h=0, k=1):
+def spin_lowest(edges, a, h=0, k=1, origin=0):
     """Independent diagonalization of the source on the graph found by spinor overlaps."""
     d, n = len(lines), len(edges)
-    after_h = edges[0][h][0]
+    after_h = edges[origin][h][0]
+    after_k = edges[origin][k][0]
     f = edges[after_h][k][0]
-    odd = {0:[], f:[]}
+    odd = {origin:[], f:[]}
     for length in range(1,d+1,2):
         for word in combinations(lines,length):
-            x = 0
+            x = origin
             for j in word:
                 x = edges[x][j][0]
             if x in odd:
                 odd[x].append(length)
-    closed, = odd[0]
+    closed, = odd[origin]
     emitted, = odd[f]
     source = np.zeros((n+1,n+1))
     source[0,0] = -a**closed
@@ -796,16 +794,24 @@ def spin_lowest(edges, a, h=0, k=1):
         source[1+x,1+x] = d
         for y,_ in row:
             source[1+y,1+x] -= 1
-    for x,sgn in ((0,-1),(f,1)):
+    for x,sgn in ((origin,-1),(f,1)):
         source[0,x+1] = source[x+1,0] = sgn*a**emitted
     values, states = np.linalg.eigh(source)
     pole = values[0]
     turn, vertices = states[0, 0], states[1:, 0]
     c_star = (turn * a**emitted * (7-pole) / ((4-pole) * (8-pole)))**2
-    # Residues of <F|G_v|o_sigma>. The static amplitude at h.o vanishes.
-    for sign in (-1, 1):
-        residue = vertices[f] * (vertices[0] + sign * vertices[after_h]) / np.sqrt(2)
-        assert np.isclose(residue, -c_star / np.sqrt(2), atol=2e-16, rtol=0)
+    # In the phase convention of the source, the unit-charge, positive-
+    # frequency modes established above are |F><o_-| and |o_+><k.o|.
+    points = np.eye(n)
+    plus = (points[origin] + points[after_h]) / np.sqrt(2)
+    minus = (points[origin] - points[after_h]) / np.sqrt(2)
+    first = np.outer(points[f], minus)
+    second = np.outer(plus, points[after_k])
+    vertex_residue = np.outer(vertices, vertices.conj())
+    projection = sum(np.vdot(mode, vertex_residue) * mode for mode in (first, second))
+    assert np.linalg.norm(projection + c_star * first / np.sqrt(2)) < 2e-16
+    assert np.isclose(np.vdot(np.outer(points[f], plus), vertex_residue),
+                      -c_star / np.sqrt(2), atol=2e-16, rtol=0)
     return pole
 
 
@@ -829,8 +835,8 @@ def main():
     gs,x,selected = field_strengths(data,F,phi,t,z)
     a,h,s,ratio = material_ratio(edges,data,t,w,phi.subs(z,1),z)
     check_weak_chiralities(gam, float(ratio))
-    pole_error = max(abs(spin_lowest(spin,float(a),h_line,k_line)-float(s))
-                     for h_line,k_line in permutations(lines, 2))
+    pole_error = max(abs(spin_lowest(spin,float(a),h_line,k_line,origin)-float(s))
+                     for h_line,k_line in permutations(lines, 2) for origin in range(len(spin)))
     assert pole_error < 1e-13
     print(f'{len(elements)} signed elements, {len(edges)} points, {data[0]} flags, {data[1]} turns; {len(lines)*len(edges)} signed edges matched.')
     print(f'F(z) = {F}\nPhi(z) = {phi}\nSpinor return comparison, largest absolute error {error:.2g}')
@@ -840,12 +846,11 @@ def main():
     print('For both lepton charge records the positive-energy massless weight is '
           'delta(sigma,tau)*(1-n.m)/8. The single-spinor contraction has four singular values of 1/4.')
     print('Directed four-leg helicity rates, finite-mass weights and fixed-charge parity passed at every turn. '
-          'Closing the matter reference leaves a rank-two rest-energy projector.')
+          'Contracting the contact with the rest transition gives its rank-two clock projector.')
     print('With one Weyl copy per exterior multiplet, anomaly cancellation gives '
           'one common charged chirality coefficient and a free neutral-singlet coefficient.')
-    print('At all 20 ordered turns both rest transfers have residue -c*/sqrt(2), '
-          'charge +1 and opposite shared-clock frequencies. The reciprocal and '
-          'one-sided clock tests return with probabilities 1/2 and 1/4.')
+    print('At all 320 ordered turns the vertex pole residue projected onto the '
+          'two-dimensional charge +1, frequency +1 space is -c*/sqrt(2) times |F><o_-|.')
     print('The five scalar electric links have zero traceless Breit spin response, '
           'including interference at the same endpoint. The elementary transverse '
           'translation gives spin coefficient q/(2R) relative to the density.')
