@@ -419,6 +419,13 @@ def charged_pole(adjacency, targets, kernel, signed_kernel, comparisons):
             intensities = numerator**2
             assert np.isclose(intensities[neighbours != 0].sum()/intensities[b != 0].sum(),
                               shell_ratio, rtol=1e-14, atol=0)
+            signs = 1 - 2*occupation[:, other_lines]
+            correlation = -sum(signs[:, i]*signs[:, j] for i, j in combinations(range(3), 2))/6
+            assert np.all(correlation[b != 0] == -0.5)
+            assert np.all(correlation[neighbours != 0] == 1/6)
+            mean_correlation = np.dot(intensities, correlation)/intensities.sum()
+            assert np.isclose(mean_correlation, (-0.5+shell_ratio/6)/(1+shell_ratio),
+                              rtol=1e-14, atol=0)
             three_charge = 3*occupation[:, k] - occupation[:, other_lines].sum(axis=1)
             charge_weights = [intensities[three_charge == value].sum() for value in (0, 3, -2, 1)]
             assert np.allclose(charge_weights, [(7-pole)**2, (7-pole)**2, 3, 3], rtol=1e-14)
@@ -936,6 +943,168 @@ def check_sourced_passages(targets, adjacency):
     assert abs(shift-np.linalg.eigvalsh(block)[0]) < 1e-14
     assert abs(shift+a**5+a**6*(1.5/(4-shift)+0.5/(8-shift))) < 1e-18
     print(f"  Charged binding shift from directed passages alone: {shift:.18f}.")
+
+
+def verify_carried_electric_charge(gamma, targets):
+    """Transport the actual charged coherence and compare phases on its two arms."""
+    transport = {}
+    occupancy = np.zeros((16, 5), dtype=int)
+    for size in (0, 2, 4):
+        for lines in combinations(LINES, size):
+            site, word = 0, I16
+            for line in lines:
+                site, word = targets[site, line], gamma[line] @ word
+            transport[site] = word
+            occupancy[site, list(lines)] = 1
+    three_q = occupancy @ np.array([0, 3, -1, -1, -1])
+    charges = np.diag(three_q)
+    origin, incoming, far = I16[:, 0], I16[:, targets[0, 0]], I16[:, targets[targets[0, 0], 1]]
+    transfer = np.outer(far, (origin-incoming)/sqrt(2))
+    for site, word in transport.items():
+        local_q = word @ charges @ word.T
+        mode = word @ transfer @ word.T
+        assert np.allclose(local_q@mode-mode@local_q, 3*mode, rtol=0, atol=1e-15)
+        for j in LINES:
+            neighbour = targets[site, j]
+            other = transport[neighbour]
+            continued = gamma[j] @ word
+            assert np.array_equal(continued, other) or np.array_equal(continued, -other)
+            next_q = other @ charges @ other.T
+            assert np.array_equal(next_q @ gamma[j], gamma[j] @ local_q)
+            phase = 0.2*(j+1) - 0.07*site
+            link = np.diag(np.exp(1j*phase*np.diag(next_q)/3)) @ gamma[j]
+            assert np.allclose(link@mode@link.conj().T, np.exp(1j*phase)*(other@transfer@other.T),
+                               rtol=0, atol=1e-15)
+
+    weights = np.column_stack((1-2*occupancy[:, 1], 1-2*occupancy[:, 2:].sum(axis=1)/3))
+    # Apply different phases at the two ends of each step of an actual
+    # recurrence. A change of frame uses the same phase at each shared site.
+    word = [1, 0, 1, 2, 1, 2, 1, 0]
+    frame = np.sin(0.61*np.arange(len(word)+1))
+    for mismatches in (np.zeros(len(word)), 0.23*np.cos(np.arange(len(word)))):
+        matrix, phases, site = I16, np.zeros(2), 0
+        for r, j in enumerate(word):
+            end = targets[site, j]
+            left, right = frame[r+1]+mismatches[r], frame[r]
+            matrix = (np.exp(1j*left*three_q/3)[:, None]*gamma[j]
+                      * np.exp(-1j*right*three_q/3)[None, :]) @ matrix
+            phases += left*weights[end] - right*weights[site]
+            site = end
+        assert site == 0
+        overlap = np.vdot(transfer, matrix @ transfer @ matrix.conj().T)
+        assert abs(overlap-np.exp(1j*phases).mean()) < 1e-15
+        if not mismatches.any():
+            assert np.allclose(phases, frame[-1]-frame[0], rtol=0, atol=1e-15)
+        else:
+            assert abs(phases[1]-phases[0]) > 0.01
+    print("  All 80 carried electric links act with unit charge; independent phase marks resolve both arms.")
+    return weights
+
+
+def verify_electric_edges(targets, arm_weights):
+    """Sum the finite-momentum vertex on a recurrent turn from actual directed steps."""
+    sheet, point, last = np.indices((2, 16, 5)).reshape(3, -1)
+    n = len(sheet)
+    h, k = 0, 1
+    lines = np.array([[j for j in LINES if j != i] for i in last])
+    sign = 1-2*sheet
+    next_sheet = np.broadcast_to((1-sheet)[:, None], lines.shape)
+    end = 80*next_sheet + 5*targets[point[:, None], lines] + lines
+    hit = (point[:, None] == 0) & (last[:, None] == k) & (lines == h)
+    rows = np.broadcast_to(np.arange(n)[:, None], lines.shape)
+    start = np.array([5*targets[0, h]+h, 80+5*targets[0, h]+h])
+    select = np.eye(n)[start]
+    arm = arm_weights[targets[point, h]]
+
+    def split(weights):
+        live = np.zeros((n, n), dtype=weights.dtype)
+        stop = np.zeros((n, 2), dtype=weights.dtype)
+        live[rows[~hit], end[~hit]] = weights[~hit]
+        stop[rows[hit], next_sheet[hit]] = weights[hit]
+        return live, stop
+
+    def step(z, p):
+        return z*np.exp(1j*sign[:, None]*p[lines])/4
+
+    def currents(z, p, q):
+        live, stop = split(step(z, p))
+        shifted, terminal = split(step(z, p+q))
+        after = np.linalg.solve(np.eye(n)-live, stop)
+        before = np.linalg.solve((np.eye(n)-shifted).T, select.T).T
+        difference = before@terminal-select@after
+        for charge in arm.T:
+            link = shifted*charge[None, :]-charge[:, None]*live
+            mark = terminal-charge[:, None]*stop
+            assert np.allclose(before@(link@after+mark), difference, atol=2e-13, rtol=0)
+        midpoint = sign[:, None]*step(z, p+q/2)
+        vertex = []
+        for j in LINES:
+            link, mark = split(midpoint*(lines == j))
+            vertex.append(before@(link@after+mark))
+        divergence = np.einsum('j,jab->ab', 2j*np.sin(q/2), vertex)
+        assert np.allclose(divergence, difference, rtol=0, atol=2e-13)
+        return np.array(vertex)
+
+    p = np.array([0.11, -0.17, 0.24, -0.09, -0.09])
+    q = np.array([0.44, 0.21, -0.37, 0.14, -0.42])
+    for z in (0.65, 0.96, 1.0):
+        currents(z, p, q)
+
+    # An independent finite difference on a four-period spatial phase.
+    # Vary real sine and cosine link phases and sum whole words up to length
+    # 100. Their remaining weight is at most 0.65**100.
+    harmonic = np.array([1, -1, 0, 0, 0])
+    q = np.pi*harmonic/2
+    p = -q/2
+    polarization = np.array([1, 1, 0.4, -0.7, 0.2])
+    assert abs(polarization@np.sin(q/2)) < 1e-15
+    reference = np.einsum('j,jab->ab', polarization, currents(0.65, p, q))
+    level = np.arange(4)[:, None, None]
+    advance = sign[:, None]*harmonic[lines]
+    destination = (((level+advance) % 4)*n+end).reshape(4*n, 4)
+    midpoint = np.pi*(level+advance/2)/2
+    perturbation = sign[:, None]*polarization[lines]
+
+    def finite_mark(mark):
+        weights = step(0.65, p)*np.exp(1j*mark*perturbation)
+        finish = ((weights*hit)[..., None]*np.eye(2)[next_sheet]).sum(axis=2).reshape(4*n, 2)
+        live = (weights*~hit).reshape(4*n, 4, 1)
+        total = np.zeros((4*n, 2), complex)
+        for _ in range(100):
+            total = finish+(live*total[destination]).sum(axis=1)
+        return total[start]
+
+    eta = 1e-5
+    def derivative(profile):
+        return (finite_mark(eta*profile)-finite_mark(-eta*profile))/(2j*eta)
+
+    direct = derivative(np.cos(midpoint)) + 1j*derivative(np.sin(midpoint))
+    assert np.max(abs(reference)) > 1e-3
+    assert np.allclose(reference, direct, rtol=0, atol=2e-11)
+    print("  Five finite-momentum electric currents obey the two-sheet Ward identity; "
+          f"transverse finite-difference error {np.max(abs(reference-direct)):.2g}.")
+
+    # Exact coefficient of the antisymmetric linear term in symmetric momenta.
+    # First solve for the remaining displacement, then for its oriented area.
+    live, _ = split(np.ones_like(lines))
+    system = 4*np.eye(n, dtype=np.int64)-live
+    increments = sign[:, None, None]*np.eye(5, dtype=np.int64)[lines]
+    projection5 = 5*np.eye(5, dtype=np.int64)-1
+    plane5 = np.outer(projection5[:, h], projection5[:, k])
+    for at_junction, coefficient in ((False, 2), (True, 8)):
+        counted = increments*(~hit)[..., None] if at_junction else increments
+        mean, scale = certified_solution(system, counted.sum(axis=1), 100000)
+        products = increments[:, :, :, None]*mean[end][:, :, None, :]
+        wedge_sum = ((products-products.swapaxes(2, 3))*(~hit)[..., None, None]).sum(axis=1)
+        area, area_scale = certified_solution(system, wedge_sum.reshape(n, 25).astype(np.int64), 100000)
+        total = area[start].sum(axis=0).reshape(5, 5)
+        if at_junction:
+            initial_step = -sign[start, None]*np.eye(5, dtype=np.int64)[h]
+            boundary = initial_step.T @ mean[start]
+            total += area_scale*(boundary-boundary.T)
+        assert np.array_equal(9*projection5@total@projection5,
+                              -4*coefficient*scale*area_scale*(plane5-plane5.T))
+    print("  Mean oriented area in d_h wedge d_k units: -2/9 after departure, -8/9 between junctions.")
 
 
 def verify_marked_step(matrix):
@@ -1578,6 +1747,8 @@ def main():
     print("\nFinite checks of the field equations")
     verify_covariant_current(targets)
     verify_mixed_sources(targets, adjacency)
+    arm_weights = verify_carried_electric_charge(gamma, targets)
+    verify_electric_edges(targets, arm_weights)
     finite_field_checks(targets)
     check_shortest_field_returns(targets, signs)
     check_matched_endpoint(targets, signs)

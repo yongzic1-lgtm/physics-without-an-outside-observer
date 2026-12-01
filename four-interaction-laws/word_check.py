@@ -13,7 +13,7 @@ material contractions, the field-strength equations, the analytic transmission c
 and the alternating odd-word source are the physical comparisons taken from the paper.
 The two calculations check their consequences in both representations.
 """
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from math import comb
 
 import mpmath as mp
@@ -160,6 +160,136 @@ def check_fixed_charge_helicities(h, k, spatial, chirality, omega, raising, occu
                     for record in (charged, neutral):
                         assert np.vdot(record, observable @ record) == expected
 
+    weak_lepton = transition.reshape(len(omega), len(omega))
+    check_directed_weak_rates(h, spatial, chirality, raising, weak_lepton)
+    # On either same-chirality block the unit Weyl current product is four
+    # times the spin-singlet projector. The crossed chiral blocks are nonzero.
+    current_pair = pair_identity - sum(np.kron(g, g) for g in spatial)
+    blocks = []
+    for sign in (-1, 1):
+        projector = (identity + sign*chirality)/2
+        blocks.append(np.kron(projector, projector))
+    for same, opposite in (blocks, blocks[::-1]):
+        current = same @ current_pair @ same
+        block = same @ weak_lepton @ same
+        coefficient = np.vdot(current, block) / np.vdot(current, current)
+        assert abs(coefficient) == 1/8
+        assert np.array_equal(block, coefficient*current)
+        crossed = opposite @ weak_lepton @ same
+        assert np.vdot(crossed, crossed) == 1/4
+
+    # exp(3 pi i Q) is the product of the four occupation parities outside h.
+    parity = np.linalg.multi_dot([np.kron(g, g) for g in (k, *spatial)])
+    assert np.array_equal(parity, np.kron(h, h))
+    assert np.array_equal(parity @ raising @ parity, -raising)
+    face = np.kron(h @ k, identity) @ omega
+    assert np.array_equal(three_charge @ face, 3 * face)
+    assert np.all(raising @ face == 0) and np.all(raising.conj().T @ face == 0)
+
+    # Leave A open in E_ell,AB d_BC and trace both B and C.
+    after_h = np.kron(h, identity) @ omega
+    for clock_sign in (-1, 1):
+        clock_state = (omega + clock_sign * after_h) / np.sqrt(2)
+        cut = np.outer(face, clock_state.conj())
+        for sign, transfer in ((clock_sign, cut), (-clock_sign, cut.conj().T)):
+            assert np.allclose(parity @ transfer @ parity, -transfer, atol=1e-15, rtol=0)
+            # Sum E_ell[a,b,c,d] * transfer[d,e,b,e] over b, d and e.
+            open_spinor = np.einsum('abcd,debe->ac', transition,
+                                    transfer.reshape(transition.shape))
+            energy_projector = (identity + sign * h) / 2
+            coefficient = np.trace(open_spinor) / np.trace(energy_projector)
+            assert np.allclose(open_spinor, coefficient * energy_projector, atol=1e-15, rtol=0)
+            assert np.isclose(abs(coefficient)**2, 1/128, atol=1e-15, rtol=0)
+
+
+def check_directed_weak_rates(h, spatial, chirality, raising, lepton):
+    """Resolve the four massless legs and the inclusive polarized massive rates."""
+    identity = np.eye(len(chirality))
+    # Spatial parity followed by a common half turn fixes the momentum plane.
+    flip = (chirality @ spatial[2]) @ h
+    for generator in (h, *spatial[:2]):
+        assert np.array_equal(flip @ generator @ flip.conj().T, generator)
+    assert np.array_equal(flip @ chirality @ flip.conj().T, -chirality)
+    pair_flip = np.kron(flip, flip)
+    for vertex in (raising, lepton):
+        assert np.array_equal(pair_flip @ vertex @ pair_flip.conj().T, -vertex)
+
+    configurations = [
+        ((1, 0, 0), (-1, 0, 0), (3/5, 4/5, 0), (-3/5, -4/5, 0)),
+        ((1, 0, 0), (0, 1, 0), (0, 5/13, 12/13), (0, -3/5, 4/5)),
+    ]
+    for n_a, n_b, m_a, m_b in configurations:
+        shells = []
+        for direction in (n_a, n_b, m_a, m_b):
+            normal = sum(v*g for v, g in zip(direction, spatial))
+            shells.append({s: (identity + s*chirality) @ (identity + normal) / 4
+                           for s in (-1, 1)})
+        for a, b, c, d in product((-1, 1), repeat=4):
+            incoming = np.kron(shells[0][a], shells[1][b])
+            outgoing = np.kron(shells[2][c], shells[3][d])
+            allowed = int(a == b and c == d)
+            full_weight = allowed * (1 + a*c*np.dot(n_a, m_a)) * (1 + b*d*np.dot(n_b, m_b)) / 16
+            lepton_weight = allowed * (1 - np.dot(n_a, n_b)) * (1 - np.dot(m_a, m_b)) / 64
+            for vertex, expected in ((raising, full_weight), (lepton, lepton_weight)):
+                measured = np.trace(outgoing @ vertex @ incoming @ vertex.conj().T)
+                assert np.isclose(measured, expected, atol=1e-15, rtol=0)
+
+    # A has speed 3/5 and mass/energy 4/5. The two momenta have cosine 3/5.
+    gamma_a, gamma_b = spatial[0], (3*spatial[0] + 4*spatial[1])/5
+    positive_a = (identity + (3*gamma_a + 4*h)/5)/2
+    for speed_b, rest_b in ((5/13, 12/13), (1, 0)):
+        positive_b = (identity + speed_b*gamma_b + rest_b*h)/2
+        for a, b in product((-1, 1), repeat=2):
+            state_a = positive_a @ (identity + a*chirality @ gamma_a)/2
+            state_b = positive_b @ (identity + b*chirality @ gamma_b)/2
+            pair_state = np.kron(state_a, state_b)
+            for sign, vertex, restricted in ((-1, raising, lepton),
+                                             (1, raising.conj().T, lepton.conj().T)):
+                expected = (1 + sign*(4/5)*rest_b + a*b*(3/5)*speed_b)/4
+                singlet = (1 - a*b*(3/5))/4
+                assert np.isclose(np.trace(vertex @ pair_state @ vertex.conj().T),
+                                  expected, atol=1e-15, rtol=0)
+                assert np.isclose(np.trace(restricted @ pair_state @ restricted.conj().T),
+                                  expected*singlet, atol=1e-15, rtol=0)
+
+
+def check_exterior_charge_table():
+    """Trace the anomaly coefficients for one Weyl copy of each exterior multiplet."""
+    # Columns are (Q, u^c, d^c, L, e^c, nu^c), indexed by the numbers of
+    # occupied lines in the two-plane and its complement.
+    sectors = [(1, 1), (0, 2), (2, 2), (1, 3), (2, 0), (0, 0)]
+    anomalies = sp.zeros(5, len(sectors))
+    charge_counts = {}
+    for size in (0, 2, 4):
+        for subset in combinations(range(5), size):
+            h, k, a, b, c = (int(j in subset) for j in range(5))
+            plane, triple = h + k, a + b + c
+            charge3 = 3*k - triple
+            active = plane == 1
+            charge_counts[charge3, active] = charge_counts.get((charge3, active), 0) + 1
+            assert charge3 % 2 == h
+            # Filling the holes reverses the charge and preserves doublet membership.
+            assert 3*(1-k) - (3-triple) == -charge3
+            assert (2-plane == 1) == active
+            if active:
+                # Under exterior duality the charge-raising transition is a
+                # lowering transition on the holes. The volume signs differ.
+                target = tuple(sorted(set(subset) ^ {0, 1}))
+                holes = set(range(5)) - set(subset)
+                assert (0 in subset and 1 not in subset) == (1 in holes and 0 not in holes)
+                assert (sum(target) - sum(subset)) % 2 == 1
+            colour, weak, hyper6 = a + b - 2*c, k - h, 3*plane - 2*triple
+            # Cartan traces for SU(3)^3, SU(3)^2Y, SU(2)^2Y, grav-Y, and Y^3.
+            column = sectors.index((plane, triple))
+            contribution = (colour**3, colour**2*hyper6, weak**2*hyper6, hyper6, hyper6**3)
+            for row, value in enumerate(contribution):
+                anomalies[row, column] += value
+    # In the same even table the three nonzero doublet charges have singlets
+    # at their conjugate charges. The hole table is the dual representation.
+    assert charge_counts == {(-3, True): 1, (3, False): 1, (-1, True): 3, (1, False): 3,
+                             (2, True): 3, (-2, False): 3, (0, True): 1, (0, False): 1}
+    assert anomalies.nullspace() == [sp.Matrix([1, 1, 1, 1, 1, 0]), sp.Matrix([0, 0, 0, 0, 0, 1])]
+
 
 def check_rest_transfer(h, k, spatial, omega, rate):
     """Use the two carriers' clock and charge on the same oriented transition."""
@@ -203,7 +333,87 @@ def check_rest_transfer(h, k, spatial, omega, rate):
                           atol=2e-15, rtol=0)
 
 
-def check_weak_chiralities(gam, rest_rate=1.0):
+def check_unit_clock_modes(h, k, charge3, raising, omega):
+    """Restrict the shared-clock equation to the exact charge-minus-one transfers."""
+    identity = np.eye(len(h))
+    step = np.kron(h, identity)
+    shared = (step + np.kron(identity, h))/2
+    eig, vectors = np.linalg.eigh(charge3)
+    q = np.rint(eig).astype(int)
+    assert np.allclose(eig, q, atol=2e-14, rtol=0)
+    allowed = np.argwhere(q[:, None] - q[None, :] == -3)
+    assert len(allowed) == 22
+    residuals = []
+    for out, inc in allowed:
+        operator = np.outer(vectors[:, out], vectors[:, inc].conj())
+        residuals.append((shared @ operator - operator @ shared - operator).ravel())
+    assert np.linalg.matrix_rank(np.column_stack(residuals), tol=1e-10) == len(allowed)-2
+
+    face = np.kron(h @ k, identity) @ omega
+    lepton = np.kron(k, identity) @ omega
+    neutral = step @ omega
+    singlet = np.outer((omega+neutral)/np.sqrt(2), face.conj())
+    doublet = np.outer(lepton, ((omega-neutral)/np.sqrt(2)).conj())
+    for transfer, weight in ((singlet, 0), (doublet, 1.5)):
+        assert np.allclose(shared @ transfer - transfer @ shared, transfer, atol=1e-15, rtol=0)
+        assert np.allclose(charge3 @ transfer - transfer @ charge3, -3*transfer, atol=2e-15, rtol=0)
+        response = raising @ transfer - transfer @ raising
+        assert np.isclose(np.vdot(response, response), weight, atol=2e-15, rtol=0)
+
+
+def check_moving_transfer(h, k, spatial, omega, residue):
+    """Recover the spinor doublet and test the vertex of the stated translations."""
+    identity = np.eye(len(h))
+    # Momentum and energy are both in units of the positive rest frequency R.
+    modes = []
+    for momentum in ((-.75, 0, 0), (.75, 0, 0), (0, 4/3, 0)):
+        p = np.array(momentum)
+        energy = np.sqrt(1 + p @ p)
+        normal = (h + sum(v*g for v, g in zip(p, spatial))) / energy
+        face = np.kron(normal @ k, identity) @ omega
+        neutral = (omega - np.kron(normal, identity) @ omega) / np.sqrt(2)
+        transfer = np.outer(face, neutral.conj()).reshape([len(h)] * 4)
+        contraction = np.trace(transfer, axis1=1, axis2=3)
+        spinor = (identity + normal)/2
+        assert np.allclose(2*np.sqrt(2) * contraction @ k, spinor, atol=2e-15, rtol=0)
+        assert np.allclose(8*contraction @ contraction.conj().T, spinor, atol=2e-15, rtol=0)
+        assert np.allclose(8*contraction.conj().T @ contraction, identity-spinor, atol=2e-15, rtol=0)
+        modes.append((p, energy, spinor))
+
+    for (p, energy, incoming), (next_p, next_energy, outgoing) in permutations(modes, 2):
+        density = outgoing @ incoming
+        flux = sum(v * (outgoing @ g @ incoming) for v, g in zip(next_p-p, spatial))
+        assert np.allclose(flux, (next_energy-energy)*density, atol=2e-15, rtol=0)
+
+    # The two covariant squares of the same free self-energy have identical
+    # forward current. At opposite momenta only the spinor part contributes
+    # to the transverse matrix element of the scalar-square continuation.
+    for p, energy, state in modes:
+        scalar = state @ h @ state
+        assert np.allclose(energy*scalar, state, atol=2e-15, rtol=0)
+        for momentum, generator in zip(p, spatial):
+            dirac = state @ generator @ state
+            assert np.allclose(residue*dirac + (1-residue)*momentum*scalar,
+                               dirac, atol=2e-15, rtol=0)
+
+    # Opposite momenta along a. Pull the transverse b insertion back to rest.
+    a, b = spatial[:2]
+    move = (3*identity + a @ h) / np.sqrt(10)
+    rest = (identity + h) / 2
+    incoming, outgoing = modes[0][2], modes[1][2]
+    density = move.conj().T @ outgoing @ incoming @ move.conj().T
+    transverse = move.conj().T @ outgoing @ b @ incoming @ move.conj().T
+    assert np.allclose(density, 4*rest/5, atol=2e-15, rtol=0)
+    assert np.allclose(transverse, (3/5) * rest @ a @ b @ rest, atol=2e-15, rtol=0)
+    assert abs(np.trace(transverse)) < 2e-15
+    mean_transverse_p = (modes[0][0][1] + modes[1][0][1])/2
+    scalar_vertex = residue*b + (1-residue)*mean_transverse_p*h
+    second = move.conj().T @ outgoing @ scalar_vertex @ incoming @ move.conj().T
+    assert np.allclose(second, residue*transverse, atol=2e-15, rtol=0)
+    assert np.linalg.norm(second-transverse) > 1e-8
+
+
+def check_weak_chiralities(gam, rest_rate, residue):
     """Compare the charged exterior transitions with the two spinors' chiralities."""
     omega = agreement_state(gam)
     identity = np.eye(len(gam[0]))
@@ -212,6 +422,7 @@ def check_weak_chiralities(gam, rest_rate=1.0):
         h, k = gam[h_line], gam[k_line]
         spatial = [g for i, g in enumerate(gam) if i not in (h_line, k_line)]
         check_rest_transfer(h, k, spatial, omega, rest_rate)
+        check_moving_transfer(h, k, spatial, omega, residue)
         dirac = [h] + [h @ direction for direction in spatial]
         chirality = 1j * np.linalg.multi_dot(dirac)
         volume = np.linalg.multi_dot([h, k, *spatial])
@@ -237,6 +448,11 @@ def check_weak_chiralities(gam, rest_rate=1.0):
         same_chirality = (pair_identity + np.kron(chirality, chirality)) / 2
         assert np.array_equal(forward + reverse, same_chirality)
         check_fixed_charge_helicities(h, k, spatial, chirality, omega, raising, occupied_k)
+        three_q = 3*occupied_k - sum((pair_identity-np.kron(g, g))/2 for g in spatial)
+        rest_step = np.kron(h, identity)
+        assert np.allclose(rest_step @ three_q @ rest_step, -three_q, atol=1e-15, rtol=0)
+        assert np.array_equal(rest_step @ same_chirality @ rest_step, pair_identity-same_chirality)
+        check_unit_clock_modes(h, k, three_q, raising, omega)
 
         first_chirality = np.kron(chirality, identity)
         assert np.array_equal(first_chirality @ omega, -np.kron(identity, chirality) @ omega)
@@ -544,6 +760,7 @@ def main():
     z = sp.Symbol('z')
     elements,edges = word_graph()
     gam,basis,spin = spin_graph()
+    check_exterior_charge_table()
     chart = intertwine(edges,spin)
     F,phi = first_returns(elements,z)
     assert F.subs(z,1) == 1
@@ -556,7 +773,8 @@ def main():
     data = exchanges(edges)
     gs,x,selected = field_strengths(data,F,phi,t,z)
     a,h,s,ratio = material_ratio(edges,data,t,w,phi.subs(z,1),z)
-    check_weak_chiralities(gam, float(ratio))
+    pole_residue = 1/(1 + a**6 * h.diff(z).subs(z, sp.Float(str(s), 45)))
+    check_weak_chiralities(gam, float(ratio), float(pole_residue))
     pole_error = max(abs(spin_lowest(spin,float(a),h_line,k_line)-float(s))
                      for h_line,k_line in permutations(lines, 2))
     assert pole_error < 1e-13
@@ -567,9 +785,16 @@ def main():
           'for equal chiralities and 0 for opposite chiralities.')
     print('For both lepton charge records the positive-energy massless weight is '
           'delta(sigma,tau)*(1-n.m)/8. The single-spinor contraction has four singular values of 1/4.')
+    print('Directed four-leg helicity rates, finite-mass weights and fixed-charge parity passed at every turn. '
+          'Closing the matter reference leaves a rank-two rest-energy projector.')
+    print('With one Weyl copy per exterior multiplet, anomaly cancellation gives '
+          'one common charged chirality coefficient and a free neutral-singlet coefficient.')
     print('At all 20 ordered turns both rest transfers have residue -c*/sqrt(2), '
           'charge +1 and opposite shared-clock frequencies. The reciprocal and '
           'one-sided clock tests return with probabilities 1/2 and 1/4.')
+    print('The contracted charge transfer recovers the moving spinor doublet. '
+          'Its translation vertex satisfies the longitudinal identity. The transverse '
+          'Breit insertion has spin coefficient q/(2R) relative to the density.')
     print(f'Both positive endpoints: sum C_m z^m = {response}; C1={c1}, C2={c2}, t={t}, weight={w}')
     print(f'M={data[2]}, Mh={data[3]}, Mk={data[4]}, f={data[7]}, count={data[5]}, position={x}, field rows={selected}')
     for name,value in zip(('g0','g1','1/g2','g3'),gs):
