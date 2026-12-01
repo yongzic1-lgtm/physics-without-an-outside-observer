@@ -59,6 +59,27 @@ def agreement_state(gam):
     return conjugation.flatten() / np.sqrt(q)
 
 
+def check_two_sided_words(gam):
+    """Check the signed multiplication table on either carrier of the agreement state."""
+    identity = np.eye(len(gam[0]))
+    omega = agreement_state(gam).reshape(identity.shape)
+    reps = []
+    for mask in range(16):
+        word = identity
+        for j in range(4):
+            if mask & (1 << j):
+                word = word @ gam[j]
+        reps.append(word)
+    for a, b in product(range(16), repeat=2):
+        result, sign = multiply((a, 1), (b, 1))
+        assert np.array_equal(reps[a] @ reps[b], sign * reps[result])
+        # Moving an ordered word on the second carrier through Omega reverses
+        # that word. In the signed group b^-1 = (b^2)b.
+        _, inverse_sign = multiply((b, 1), (b, 1))
+        assert np.array_equal(reps[a] @ omega @ reps[b].T,
+                              sign * inverse_sign * reps[result] @ omega)
+
+
 def spin_graph():
     """Find an orthonormal matrix representative per point, allowing either sign."""
     eye = np.eye(2, dtype=complex)
@@ -361,7 +382,52 @@ def check_unit_clock_modes(h, k, charge3, raising, omega):
         assert np.isclose(np.vdot(response, response), weight, atol=2e-15, rtol=0)
 
 
-def check_moving_transfer(h, k, spatial, omega, residue):
+def check_charged_link_kernel(h, k, spatial, omega, normal, outgoing, move):
+    """Differentiate actual hexagon amplitudes, including their coherent cross terms."""
+    identity = np.eye(len(h))
+    pair_identity = np.eye(len(omega))
+    face = np.kron(normal @ k, identity) @ omega
+    after = np.kron(normal, identity) @ omega
+    charged = np.outer(face, ((omega-after)/np.sqrt(2)).conj())
+    conjugate = np.outer((omega+after)/np.sqrt(2), face.conj())
+    charge = (sum(np.kron(g, g) for g in [h, *spatial])-np.kron(normal, normal))/6
+    charge -= np.kron(k, k)/2
+    steps = [np.kron(g, identity) for g in [h, k, *spatial]]
+    wave = np.array([.21, -.35, .43, .77, -1.06])  # Five simplex components sum to zero.
+    loops = []
+    for third in (2, 3, 4):
+        word = pair_identity
+        derivatives = np.zeros((5, *word.shape), dtype=complex)
+        marks = np.zeros(5)
+        position = 0.
+        for r, j in enumerate((third, 1, 0)*2):
+            sign = (-1)**r
+            mark = sign * np.cos(position + sign*wave[j]/2)
+            position += sign*wave[j]
+            marks[j] += mark
+            word = steps[j] @ word
+            local_charge = word @ charge @ word.conj().T
+            derivatives = steps[j] @ derivatives
+            derivatives[j] += mark * local_charge @ word  # (1/i) times the derivative.
+        assert abs(position) < 1e-15 and np.array_equal(word, -pair_identity)
+        loops.append((word, derivatives, marks))
+
+    assert np.all(np.max(np.abs([entry[2] for entry in loops]), axis=0) > .1)
+    rest = (identity+h)/2
+    for (u, du, marks_u), (v, dv, marks_v) in product(loops, repeat=2):
+        reverse = dv.conj().transpose(0, 2, 1)
+        cross = du @ charged @ v.conj().T - u @ charged @ reverse
+        cross_conjugate = du @ conjugate @ v.conj().T - u @ conjugate @ reverse
+        assert np.allclose(cross, marks_u[:, None, None]*charged, atol=3e-15, rtol=0)
+        assert np.allclose(cross_conjugate, -marks_v[:, None, None]*conjugate, atol=3e-15, rtol=0)
+        # Keep the outgoing spinor of the charge-plus-one transfer, including
+        # interference between distinct histories at the same true endpoint.
+        spinor = 2*np.sqrt(2)*np.trace(cross.reshape(5, 4, 4, 4, 4), axis1=2, axis2=4) @ k
+        common = move.conj().T @ outgoing @ spinor @ move.conj().T
+        assert np.allclose(common, (4/5)*marks_u[:, None, None]*rest, atol=3e-15, rtol=0)
+
+
+def check_moving_transfer(h, k, spatial, omega):
     """Recover the spinor doublet and test the vertex of the stated translations."""
     identity = np.eye(len(h))
     # Momentum and energy are both in units of the positive rest frequency R.
@@ -382,21 +448,13 @@ def check_moving_transfer(h, k, spatial, omega, residue):
 
     for (p, energy, incoming), (next_p, next_energy, outgoing) in permutations(modes, 2):
         density = outgoing @ incoming
+        overlap = (1 + (1+p@next_p)/(energy*next_energy))/2
+        assert np.allclose(density.conj().T @ density, overlap*incoming, atol=2e-15, rtol=0)
         flux = sum(v * (outgoing @ g @ incoming) for v, g in zip(next_p-p, spatial))
         assert np.allclose(flux, (next_energy-energy)*density, atol=2e-15, rtol=0)
 
-    # The two covariant squares of the same free self-energy have identical
-    # forward current. At opposite momenta only the spinor part contributes
-    # to the transverse matrix element of the scalar-square continuation.
-    for p, energy, state in modes:
-        scalar = state @ h @ state
-        assert np.allclose(energy*scalar, state, atol=2e-15, rtol=0)
-        for momentum, generator in zip(p, spatial):
-            dirac = state @ generator @ state
-            assert np.allclose(residue*dirac + (1-residue)*momentum*scalar,
-                               dirac, atol=2e-15, rtol=0)
-
-    # Opposite momenta along a. Pull the transverse b insertion back to rest.
+    # The scalar link and the elementary transverse translation are distinct
+    # operations on the same pair of Breit doublets.
     a, b = spatial[:2]
     move = (3*identity + a @ h) / np.sqrt(10)
     rest = (identity + h) / 2
@@ -406,14 +464,10 @@ def check_moving_transfer(h, k, spatial, omega, residue):
     assert np.allclose(density, 4*rest/5, atol=2e-15, rtol=0)
     assert np.allclose(transverse, (3/5) * rest @ a @ b @ rest, atol=2e-15, rtol=0)
     assert abs(np.trace(transverse)) < 2e-15
-    mean_transverse_p = (modes[0][0][1] + modes[1][0][1])/2
-    scalar_vertex = residue*b + (1-residue)*mean_transverse_p*h
-    second = move.conj().T @ outgoing @ scalar_vertex @ incoming @ move.conj().T
-    assert np.allclose(second, residue*transverse, atol=2e-15, rtol=0)
-    assert np.linalg.norm(second-transverse) > 1e-8
+    check_charged_link_kernel(h, k, spatial, omega, 2*incoming-identity, outgoing, move)
 
 
-def check_weak_chiralities(gam, rest_rate, residue):
+def check_weak_chiralities(gam, rest_rate):
     """Compare the charged exterior transitions with the two spinors' chiralities."""
     omega = agreement_state(gam)
     identity = np.eye(len(gam[0]))
@@ -422,7 +476,7 @@ def check_weak_chiralities(gam, rest_rate, residue):
         h, k = gam[h_line], gam[k_line]
         spatial = [g for i, g in enumerate(gam) if i not in (h_line, k_line)]
         check_rest_transfer(h, k, spatial, omega, rest_rate)
-        check_moving_transfer(h, k, spatial, omega, residue)
+        check_moving_transfer(h, k, spatial, omega)
         dirac = [h] + [h @ direction for direction in spatial]
         chirality = 1j * np.linalg.multi_dot(dirac)
         volume = np.linalg.multi_dot([h, k, *spatial])
@@ -760,6 +814,7 @@ def main():
     z = sp.Symbol('z')
     elements,edges = word_graph()
     gam,basis,spin = spin_graph()
+    check_two_sided_words(gam)
     check_exterior_charge_table()
     chart = intertwine(edges,spin)
     F,phi = first_returns(elements,z)
@@ -773,8 +828,7 @@ def main():
     data = exchanges(edges)
     gs,x,selected = field_strengths(data,F,phi,t,z)
     a,h,s,ratio = material_ratio(edges,data,t,w,phi.subs(z,1),z)
-    pole_residue = 1/(1 + a**6 * h.diff(z).subs(z, sp.Float(str(s), 45)))
-    check_weak_chiralities(gam, float(ratio), float(pole_residue))
+    check_weak_chiralities(gam, float(ratio))
     pole_error = max(abs(spin_lowest(spin,float(a),h_line,k_line)-float(s))
                      for h_line,k_line in permutations(lines, 2))
     assert pole_error < 1e-13
@@ -792,9 +846,9 @@ def main():
     print('At all 20 ordered turns both rest transfers have residue -c*/sqrt(2), '
           'charge +1 and opposite shared-clock frequencies. The reciprocal and '
           'one-sided clock tests return with probabilities 1/2 and 1/4.')
-    print('The contracted charge transfer recovers the moving spinor doublet. '
-          'Its translation vertex satisfies the longitudinal identity. The transverse '
-          'Breit insertion has spin coefficient q/(2R) relative to the density.')
+    print('The five scalar electric links have zero traceless Breit spin response, '
+          'including interference at the same endpoint. The elementary transverse '
+          'translation gives spin coefficient q/(2R) relative to the density.')
     print(f'Both positive endpoints: sum C_m z^m = {response}; C1={c1}, C2={c2}, t={t}, weight={w}')
     print(f'M={data[2]}, Mh={data[3]}, Mk={data[4]}, f={data[7]}, count={data[5]}, position={x}, field rows={selected}')
     for name,value in zip(('g0','g1','1/g2','g3'),gs):

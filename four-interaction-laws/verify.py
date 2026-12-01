@@ -353,6 +353,7 @@ def charged_pole(adjacency, targets, kernel, signed_kernel, comparisons):
     ds = w4/(4-s)**2+w8/(8-s)**2
     weight = 1/(1+twice_three*ds)
     assert abs(basis[0,0]**2-float(weight)) < 1e-12
+    verify_mutual_turn_fields(targets, L, float(s), float(a), basis[0, 0]**2)
     # The vertex part of this eigenvector lies in the two eigenspaces
     # reached by b. Project the diagonalized state without using its weights.
     vertex = basis[1:, 0]
@@ -877,6 +878,43 @@ def check_displacement_projection(targets, adjacency, plain):
         assert all(Fraction(int(v), scale) == Fraction(16, 45) for v in response.sum(axis=1))
     print("  64 lifted sites: all directed path counts through eight steps fold exactly.")
     print("  Both spatial dipoles give H(-1)=16/45 on fibres and differ at a fixed site.")
+
+
+def verify_mutual_turn_fields(targets, laplacian, pole, a, turn_residue):
+    """Each matched turn both emits and receives the same endpoint difference."""
+    ones = np.ones_like(laplacian)
+    greens = []
+    for screening in (0, 1, 4):
+        # At zero all sources have sum zero; lift the constant eigenvalue.
+        operator = laplacian + screening*I16 + (ones if screening == 0 else 0)
+        numerator, scale = certified_solution(operator, I16, 10000)
+        greens.append((screening, numerator, scale))
+    pole_green = np.linalg.solve(laplacian-pole*I16+ones, I16)
+    sites = np.arange(16)
+    for h, k in permutations(LINES, 2):
+        opposite = targets[targets[:, h], k]
+        dipoles = I16[:, opposite] - I16
+        others = [j for j in LINES if j not in (h, k)]
+        for screening, inverse, scale in greens:
+            field = inverse@dipoles
+            mutual = dipoles.T@field
+            assert np.array_equal((laplacian+screening*I16)@field, scale*dipoles)
+            assert np.array_equal(mutual, mutual.T) and np.array_equal(mutual, -2*field)
+            assert np.all((mutual == 0).sum(axis=0) == 8)
+            diagonal = mutual.diagonal()
+            denominator = (4+screening)*(8+screening)
+            assert np.all(denominator*diagonal == 2*(7+screening)*scale)
+            assert np.all(mutual[opposite, sites] == -diagonal)
+            assert np.all(mutual[targets[:, [h, k]], sites[:, None]] == 0)
+            assert np.all(denominator*mutual[targets[:, others], sites[:, None]] == 2*scale)
+            assert np.all(denominator*mutual[targets[opposite][:, others], sites[:, None]] == -2*scale)
+        at_pole = dipoles.T @ pole_green @ dipoles
+        cross = at_pole[targets[:, others], sites[:, None]]
+        assert np.allclose(7-at_pole.diagonal()[:, None]/cross, pole, rtol=0, atol=3e-14)
+        reconstructed = 1/(1+a**6*(at_pole**2).sum(axis=0)/4)
+        assert np.allclose(reconstructed, turn_residue, rtol=0, atol=3e-15)
+    print("  Mutual turn fields reconstruct all 16 vertex amplitudes for all 320 turns; "
+          "their squared sum recovers the independently diagonalized pole residue.")
 
 
 def check_sourced_passages(targets, adjacency):
