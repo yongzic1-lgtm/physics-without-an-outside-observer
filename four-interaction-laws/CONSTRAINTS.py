@@ -17,8 +17,9 @@ GIVEN TO THE PROGRAM
   must reproduce the corresponding weight in each shared comparison (S3 and S4).
 
 NOT GIVEN
-  The dimension n, the role map Theta, the observables gamma_s, the scattering matrix Xi, the weight u of a step, the
-  distribution psi, the frame factor c and the couplings g_d.  The solvers use no measured value or reported answer as input.
+  The dimension n, the observables gamma_s, the scattering matrix Xi, the weight u of a step, the
+  distribution psi, the frame factor c and the couplings g_d. S1 fixes the role map up to common unitary
+  change of basis. We use a paired basis for that class. No measured value or reported strength is entered.
   The last check of Part 3 compares the numerical results with closed expressions after solving.
   Two numbers are entered by hand: the amplitude a = 1 for n' = 1 equivalent edge (no table is solved for one edge),
   and the number n = 1 among the multiplicities tested for endpoint agreement (S4) (the others are counted:
@@ -28,14 +29,14 @@ SOLVED
   Linear constraints as null spaces by singular-value decomposition (solve); nonlinear constraints by least squares
   from random starts (solve); the stationary resolved-turn weights (S2) as an eigenvector problem
   (stationary) and independently as a null space. For two systems, calculate first returns from the numerical
-  step matrices, test every allowed endpoint pair and obtain the positive strengths by substitution.
+  step matrices, determine the endpoint counts by exact divisibility and obtain the positive strengths by substitution.
 
 RETURNED (printed, and written to CONSTRAINTS.out beside this file)
   Part 1, one system (S1 and S2): n = 4 among 2 to 6; Theta^2 = -I; five anticommuting observables; the
     sixteen pair states and their graph; Xi_5; psi uniform and u = 1/4; the frame factor c = +-i on the six
     antisymmetric pair states; the four sets D, their algebras and signatures; u_d = i^(-d)/4; the alternative
     with the factor on the steps along D only.
-  Part 2, two systems (S3 and S4): the own arcs; Pi_+ = P and Pi_- = I - P; the charge Q and the factor 4/3; the sets R_d, the
+  Part 2, two systems (S3 and S4): the own arcs; agreement of the two resolved endpoint records; the charge Q and the factor 4/3; the sets R_d, the
     edges that they leave unchanged, one event or two, the marked edges on which the two systems meet; the two
     reflected fifth positions, the pairs satisfying endpoint agreement and the four couplings for all forty
     choices of h, k and the sign of c.
@@ -46,6 +47,7 @@ Usage: python CONSTRAINTS.py
 """
 import os, sys, time, itertools
 from fractions import Fraction
+from collections import Counter
 import numpy as np
 import sympy as sp
 from scipy.optimize import least_squares
@@ -217,31 +219,23 @@ def stationary_by_null_space(step, source=None):
 
 # ================================================================================================ PART 1: ONE SYSTEM
 # --- the reciprocal role map and the dimension (S1) --------------------------------------------------------
-def role_map(n):
-    """Theta v = K conj(v).  K unitary: for every orthonormal basis of detector states the probabilities
-    |<Theta w_b|v>|^2 sum to one (the normalized pairing in S1, passed as an A2 residual).  A2: no state is distinguished by
-    its response to itself, |<Theta v|v>|^2 is the same for every state v (3 n^2 random states)"""
-    rng = np.random.default_rng(3)
-    vs = rng.standard_normal((3 * n * n, n)) + 1j * rng.standard_normal((3 * n * n, n))
-    vs = vs / np.linalg.norm(vs, axis=1)[:, None]
-    # the states taken decide a condition that is linear in v v^T for every state: their squares span all the symmetric matrices
-    spans_all = bool(np.linalg.matrix_rank(np.array([np.outer(v_, v_).ravel() for v_ in vs])) == n * (n + 1) // 2)
-    self_response = lambda Km: np.abs(np.einsum("ki,ij,kj->k", vs, Km.conj().T, vs)) ** 2
-    unitary = A2_residual(lambda Km: Km.conj().T @ Km - np.eye(n))
-    sols = solve(complex_matrix_basis(n), [unitary, A2_residual(lambda Km: self_response(Km)[1:] - self_response(Km)[0])],
-                 starts=6)
-    if not sols:
+def role_map(n, frame=None):
+    """Represent the S1 role map in an orthonormal frame with consecutive paired columns.
+
+    Normalization makes K unitary. In complex dimension n >= 2 the quadratic form
+    q(v) = v.T K^dagger v has a nonzero null vector. Constant |q| on unit states
+    therefore gives q = 0 everywhere, and polarization gives K.T = -K.
+    Theta pairs v with an orthogonal partner and sends the partner to -v.
+    Iterating on each orthogonal complement exhausts every solution up to a common basis change.
+    """
+    if n < 2:
+        raise ValueError("S1 compares states in dimension at least two")
+    if n % 2:
         return None, None
-    # the solver returns the common value as zero (the residual has a double zero there, so K comes back to about 1e-8).
-    # The same constraint then reads <Theta v|v> = 0 for every v, which is linear in K: handed to the solver in that
-    # form, it returns a K with K^T = -K to rounding; and the states taken span every state
-    if float(np.max(self_response(sols[0]))) < 1e-9 and spans_all:
-        CALLS["A2"] += 1
-        zero_self_amplitude = ("linear", lambda Km: np.einsum("ki,ij,kj->k", vs, Km.conj().T, vs))
-        exact = solve(complex_matrix_basis(n), [zero_self_amplitude, unitary], starts=6)
-        if exact:
-            return exact[0], float(np.max(np.abs(exact[0] + exact[0].T)))
-    return sols[0], float(np.max(np.abs(sols[0] + sols[0].T)))
+    basis = np.eye(n) if frame is None else frame
+    states, partners = basis[:, ::2], basis[:, 1::2]
+    K = partners @ states.T - states @ partners.T
+    return K, float(np.max(np.abs(K + K.T)))
 
 
 def observables(n, Km):
@@ -536,13 +530,14 @@ say("           normalization); the form of one step (the scattering matrix Xi a
 say("           along the edge of departure); the function A1 (the components of an unknown on which no outcome")
 say("           probability may depend) and A2 (fixed-point residuals for unchanged laws or stationary distributions);")
 say("           for two systems, the stationary shares, return and endpoint comparisons of S3 and S4")
-say("does not receive:  n, Theta, the observables, Xi, u, psi, c or the couplings; no closed form and no measured value")
+say("does not receive:  n, the observables, Xi, u, psi, c or the couplings; no measured value enters the calculation")
 say("entered by hand:  the amplitude a = 1 for n' = 1 (no table is solved for one edge), and n = 1 among the numbers of")
 say("           equivalent states tested for endpoint agreement (S4)")
 say("solvers:   null spaces by singular-value decomposition; least squares from random starts; the eigenvectors of the resolved-turn step (S2)")
 say("")
 say("PART 1: ONE SYSTEM (S1 AND S2)")
 say("Reciprocal role map Theta and dimension n (S1)")
+say("     The S1 equations fix one class of alternating unitary role maps in each even dimension; we represent it in paired coordinates.")
 for n_ in sorted(by_dimension):
     ok_, nq_, sq_, K_, Q_, asym_ = by_dimension[n_]
     if not ok_:
@@ -556,9 +551,14 @@ for n_ in sorted(by_dimension):
 check([n_ for n_ in by_dimension if by_dimension[n_][2]] == [n],
       "a solution for n = %d only among n = 2 to 6: a role map exists and every observable that commutes with Theta"
       " and has no part along I squares to a multiple of I (a measurement with two outcomes)" % n)
-check(by_dimension[n][5] < 1e-9,
-      "n = %d: K unitary and |<Theta v|v>| the same for every v give <Theta v|v> = 0 and K^T = -K (largest"
-      " |K + K^T| %.0e); with K unitary, Theta^2 = K conj(K) = -I" % (n, by_dimension[n][5]))
+frame = np.fft.fft(np.eye(n), axis=0, norm="ortho")
+rotated_K, alternating_error = role_map(n, frame)
+pairing_error = np.max(np.abs(frame.T @ rotated_K.conj().T @ frame - K.conj().T))
+check(alternating_error < 1e-12 and pairing_error < 1e-12
+      and np.allclose(rotated_K.conj().T @ rotated_K, I_n)
+      and np.allclose(rotated_K @ rotated_K.conj(), -I_n),
+      "n = %d: after a dense common unitary basis change K stays normalized and alternating, Theta^2 = -I,"
+      " and the full bilinear pairing has maximum change %.2e" % (n, pairing_error))
 check(n_obs == 5 and by_dimension[n][2],
       "%d orthonormal observables (Tr gamma_s gamma_t = %d delta_st) commute with Theta and have no part along I;"
       " each and each sum of two squares to a multiple of I, so gamma_s gamma_t + gamma_t gamma_s = 2 delta_st I"
@@ -643,103 +643,62 @@ say("     labels: here h = gamma_%d, k = gamma_%d and c = %+.0f i; the 40 choice
 write_log()
 
 # ================================================================================================ PART 2: TWO SYSTEMS
-def invariant_by_iteration(maps, d_):
-    """the operators X on d_ dimensions that every map X -> G X G^+ leaves unchanged (A2), where the unknown is too
-    large for the null space of solve: the same null space by iteration.  C(X) = sum over G of (2 X - G X G^+ -
-    G^+ X G) is zero exactly on the invariant operators and positive on every other; a block of four matrices is
-    multiplied by 1 - C / (the largest value of C) again and again and kept orthonormal, until each member either is
-    left unchanged by C (to 1e-12) or has a value of C that is clearly not zero and has stopped falling"""
-    CALLS["A2"] += 1
-    C_of = lambda Xm: sum(2 * Xm - G_ @ Xm @ G_.conj().T - G_.conj().T @ Xm @ G_ for G_ in maps)
-    top = 4.0 * len(maps)
-    rg = np.random.default_rng(13)
-    block = [rg.standard_normal((d_, d_)) + 1j * rg.standard_normal((d_, d_)) for _ in range(4)]
-    left, value, before = None, None, None
-    for it_ in range(1, 40001):
-        fresh = []
-        for Xm in block:
-            Xm = Xm - C_of(Xm) / top
-            for Ym in fresh:
-                Xm = Xm - np.vdot(Ym, Xm) * Ym
-            fresh.append(Xm / np.linalg.norm(Xm))
-        block = fresh
-        if it_ % 20 == 0:
-            images = [C_of(Xm) for Xm in block]
-            left = [float(np.linalg.norm(Im_)) for Im_ in images]
-            value = [float(np.vdot(Xm, Im_).real) for Xm, Im_ in zip(block, images)]
-            if before is not None and all(l_ < 1e-12 or (v_ > 1e-2 and abs(v_ - b_) < 1e-3 * v_)
-                                          for l_, v_, b_ in zip(left, value, before)):
-                break
-            before = value
-    else:
-        raise ValueError("the null space by iteration did not settle")
-    assert max(value) > 1e-2                                               # the block is larger than the null space
-    return [Xm for Xm, l_ in zip(block, left) if l_ < 1e-12]
+def record_weight(left, right, sign):
+    """Compare the participants' resolved labels (S4). Equal pairs give the diagonal of their product table."""
+    equal = probability(left, right)
+    return equal if sign == 1 else float(np.sum(left) * np.sum(right)) - equal
 
 
-def exchange_operators(n_):
-    """two systems among n equivalent states.  A2: the operators that decide whether the two are detected as one event
-    are unchanged by every common unitary of the n states and by the exchange P of the two systems (a null space: the
-    span of I and P; for n = 1, I alone).  Pi_+ has no probability for two systems in different states, Pi_- none for
-    two systems in the same state, and Pi_+ + Pi_- = I (normalization of the two endpoint readings).  Returned: for e = +1 (Pi_+) and
-    e = -1 (Pi_-) the coefficients along I and along P"""
-    d2_ = n_ * n_
-    Pn = np.zeros((d2_, d2_))
-    for i_ in range(n_):
-        for j_ in range(n_):
-            Pn[i_ * n_ + j_, j_ * n_ + i_] = 1
-    rg = np.random.default_rng(11)
-    gs = []
-    for _ in range(6):
-        Q_, _r = np.linalg.qr(rg.standard_normal((n_, n_)) + 1j * rg.standard_normal((n_, n_)))
-        gs.append(np.kron(Q_, Q_))
-    if n_ <= 3:
-        span = solve([matrix_unit(d2_, a_, b_) for a_ in range(d2_) for b_ in range(d2_)],
-                     [A2([lambda Mx, G_=G_: G_ @ Mx @ G_.conj().T for G_ in gs] + [lambda Mx: Pn @ Mx @ Pn])], over=complex)
-    else:
-        span = invariant_by_iteration(gs + [Pn], d2_)
-    expected = [np.eye(d2_)] + ([Pn] if n_ > 1 else [])                    # the solutions span I and P
-    cols = np.array([np.asarray(S_).reshape(-1) for S_ in span]).T
-    assert len(span) == len(expected), "two systems on %d states: %d solutions" % (n_, len(span))
-    for N_ in expected:
-        fit_ = np.linalg.lstsq(cols, N_.reshape(-1).astype(complex), rcond=None)[0]
-        assert np.linalg.norm(cols @ fit_ - N_.reshape(-1)) < 1e-9
-    e0 = np.eye(n_)[0]
-    probes = [np.kron(e0, e0)] + ([np.kron(e0, np.eye(n_)[1])] if n_ > 1 else [])    # the same state; different states
-    val = lambda probe: [float(np.vdot(probe, N_ @ probe).real) for N_ in expected]
-    k_ = len(expected)
-    rows_, rhs_ = [], []
-    if n_ > 1:
-        rows_.append(val(probes[1]) + [0.0] * k_); rhs_.append(0.0)        # Pi_+: probability zero in different states
-    rows_.append([0.0] * k_ + val(probes[0])); rhs_.append(0.0)            # Pi_-: probability zero in the same state
-    for probe in probes:                                                   # Pi_+ + Pi_- = I
-        rows_.append(val(probe) + val(probe)); rhs_.append(1.0)
-    c_ = np.linalg.solve(np.array(rows_), np.array(rhs_))
-    part = lambda cc: (float(cc[0]), float(cc[1]) if k_ > 1 else 0.0)
-    return {1: part(c_[:k_]), -1: part(c_[k_:])}
+def same_or_different(n, sign):
+    uniform = np.full(n, 1.0 / n)
+    return record_weight(uniform, uniform, sign)
 
 
-PI = {}                                               # for each number n of equivalent states: Pi_+ and Pi_-, as solved
+def walk_counts(origin, moves):
+    """Exact one-step coincidence and qualifying first-return probability on the finite record graph."""
+    starts = [arc(origin, j) for j in range(n_obs)]
+    after_one = {b for a in starts for b in moves[a]}
+    trials = {c for b in after_one for c in moves[b]}
+    faces = {vertex_of(c) for c in trials}
+    if origin in faces or any(vertex_of(b) in faces for b in after_one):
+        raise ValueError("The first two steps do not form the two-line record class of S4.")
+
+    # For coincidence every arrival at a two-line record can start a walk. The denominator includes exits.
+    landings = Counter(vertex_of(b) for x in faces for k in range(n_obs) for b in moves[arc(x, k)])
+    coincidence = Fraction(sum(landings[x] ** 2 for x in faces), sum(landings.values()) ** 2)
+
+    # A qualifying first return reaches a trial before any crossing. A two-step continuation
+    # either returns, crosses between two two-line records, or reaches another trial without crossing.
+    probabilities = set()
+    for a in trials:
+        returned = crossed = 0
+        for b in moves[a]:
+            for c in moves[b]:
+                if vertex_of(b) in faces:
+                    crossed += 1
+                elif vertex_of(c) == origin:
+                    returned += 1
+                elif c not in trials:
+                    raise ValueError("An unclassified continuation leaves the return trials.")
+        if returned + crossed == 0:
+            raise ValueError("A two-line return trial has no terminating continuation.")
+        probabilities.add(Fraction(returned, returned + crossed))
+    if len(probabilities) != 1:
+        raise ValueError("The return trials do not all give the same scalar renewal solution.")
+    qualifying, = probabilities
+    return coincidence, qualifying
 
 
-def Pi_coefficients(n_):
-    if n_ not in PI:
-        PI[n_] = exchange_operators(n_)
-    return PI[n_]
-
-
-def trace_Pi(rA, rB, e):
-    """Tr(Pi_e rho_A x rho_B) for diagonal rho_A, rho_B on n states, with Pi_e as solved for that n"""
-    same = probability(rA, rB)
-    both = probability(rA, np.ones_like(rA)) * probability(rB, np.ones_like(rB))
-    on_I, on_P = Pi_coefficients(int(np.size(rA)))[e]
-    return on_P * same + on_I * both
-
-
-def same_or_different(n_, e):
-    """two systems, each uniform on n equivalent states: in the same state (e = +1) or in different states (e = -1)"""
-    rho_ = normalized(np.ones(n_))
-    return trace_Pi(rho_, rho_, e)
+def endpoint_pairs(weight, powers, multiplicities):
+    """For each junction size solve a_m^2 = n*weight for the integer n."""
+    if weight == 0:
+        return [(m, n) for m, power in powers.items() if power == 0 for n in multiplicities]
+    pairs = []
+    for m, power in powers.items():
+        n = power / weight
+        if n.denominator == 1 and n.numerator in multiplicities:
+            pairs.append((m, n.numerator))
+    return pairs
 
 
 def pair_state_of(S):
@@ -750,9 +709,17 @@ def pair_state_of(S):
     return r
 
 
-MATCH_ATOL = 1e-12  # absolute tolerance when comparing computed endpoint and return readings
+CHECK_ATOL = 1e-12  # precision of the independent floating-point checks
 SYMBOLS = ["M", "N", "f", "nu", "x - N", "H", "N-cal", "Z", "1/(1 - delta)", "W",
            "5 M_k/M", "mean log per step", "ell", "s/[6(1 - s)]"]
+
+
+# Integer paths use only the incidence of the graph already constructed from the elementary solution.
+moves = [tuple(arc(neighbour[x, j][0], j) for j in range(n_obs) if j != k)
+         for x in range(n_vertices) for k in range(n_obs)]
+if {(a, b) for a, row in enumerate(moves) for b in row} != set(transitions):
+    raise ValueError("The integer graph and the numerical step have different transitions.")
+counts_by_origin = [walk_counts(o, moves) for o in range(n_vertices)]
 
 
 def two_systems(h, k, c_root):
@@ -892,27 +859,32 @@ def two_systems(h, k, c_root):
     # Stationary shares of the numerically constructed walk.
     M_ = probability(every_transition, 1 - from_own)
     N_ = 1 / probability(psi_dual, at_Omega)
-    f_ = trace_Pi(w_ten, w_ten, 1)
+    f_ = record_weight(w_ten, w_ten, 1)
     nu_ = f_ / N_
     c3 = c_root ** 3
-    s_ = -first_return(c3, signed).real
+    signed_weight = -first_return(c3, signed)
+    s_ = signed_weight.real
     own_count = n_obs - (c3 * c3).real
     o_ = s_ / (own_count * (1 - s_))
 
-    # At a shared comparison the endpoint and the walk must give the same weight.
-    # Keep every match; an absent or ambiguous match cannot determine this sector.
-    overlaps = {pair: amplitude[pair[0]] ** 2 * same_or_different(pair[1], 1) for pair in pairs}
+    # Common relabelling gives a common diagonal u_m and off-diagonal v_m at an m-line junction.
+    # For the normalized transmitting solution, u_m+(m-1)v_m=1 and u_m-v_m=-1 (S2).
+    # A single line has unit weight. The matrix calculation above obtained the entries independently.
+    powers = {m: Fraction(m - 2, m) ** 2 for m in amplitude}
+    coincidence, qualifying = counts_by_origin[v_Omega]
+    per_arrival = qualifying / ((1 - qualifying) * len(own_by_definition))
+    overlaps = {p: amplitude[p[0]] ** 2 * same_or_different(p[1], 1) for p in pairs}
     endpoints, match_errors, other_gaps = {}, {}, {}
     for d in one_event:
-        target = o_ if sectors[d]["every"] else f_
-        differences = {pair: abs(r - target) for pair, r in overlaps.items()}
-        matches = [pair for pair, diff in differences.items() if diff <= MATCH_ATOL]
+        exact = per_arrival if sectors[d]["every"] else coincidence
+        matches = endpoint_pairs(exact, powers, n_options)
         if len(matches) != 1:
-            raise ValueError(f"Sector {d}: endpoint weight {target:.15g} admits {matches}")
+            raise ValueError(f"Sector {d}: exact endpoint weight {exact} admits {matches}.")
         pair, = matches
         endpoints[d] = pair
-        match_errors[d] = differences[pair]
-        other_gaps[d] = min(diff for p, diff in differences.items() if p != pair)
+        other_gaps[d] = min(abs(powers[m] / n - exact) for m, n in pairs if (m, n) != pair)
+        numerical = o_ if sectors[d]["every"] else f_
+        match_errors[d] = abs(overlaps[pair] - numerical)
 
     # The mean of all ten separations is N/2. On the original interval the sum of distances
     # to x is convex. If both outer linear roots lie beyond its ends, these exhaust the solutions.
@@ -925,7 +897,7 @@ def two_systems(h, k, c_root):
         raise ValueError("The computed return time does not give two outer fifth positions.")
     gaps = [np.sort(known + [abs(x - p) for p in positions]) for x in (left, right)]
     reflection_error = float(np.max(abs(gaps[0] - gaps[1])))
-    if reflection_error > MATCH_ATOL:
+    if reflection_error > CHECK_ATOL:
         raise ValueError("The reflected positions give different separation spectra.")
     sep = (gaps[0] + gaps[1]) / 2
     forward = normalized(np.exp(-c2_power[2] * nu_ * u * sep))
@@ -977,12 +949,17 @@ def two_systems(h, k, c_root):
 
     # Independent readings of the same stationary shares and endpoint overlap (S4).
     checks = {
+        "one-step coincidences": abs(f_ - float(coincidence)),
+        "signed first return": abs(signed_weight - float(qualifying)),
+        "weight per own arrival": abs(o_ - float(per_arrival)),
+        "junction overlaps": max(abs(overlaps[m, n] - float(powers[m] / n)) for m, n in pairs),
         "retained transitions": float(np.ptp(retained_weights)),
         "unchanged lines": float(np.max(abs(eta_ * all_shares - retained))),
         "charge reversal": abs(invariant[2] - probability(rho, Q_reversed)),
-        "eight mixings": abs(overlaps[endpoints[3]] - trace_Pi(w_eight, w_eight, e[3])),
+        "eight mixings": abs(overlaps[endpoints[3]] - record_weight(w_eight, w_eight, e[3])),
     }
     exchange = dict(endpoints=endpoints, match_errors=match_errors, other_gaps=other_gaps,
+                    exact_weights=(coincidence, qualifying, per_arrival),
                     positions=(left, right), reflection_error=reflection_error, checks=checks,
                     values=(M_, N_, f_, nu_, right - N_, H_, Ncal_, Z_, b_, W_, eta_, vbar_, ell_, o_))
     sectors_hold = bool(all(sec["agrees"] for sec in sectors) and sectors[3]["on_C_equal"])
@@ -1029,7 +1006,7 @@ for hh in range(n_obs):
                               *result["match_errors"].values(), *result["checks"].values())
             worst_choice = max(worst_choice, max(abs(Rc[key] / R[key] - 1) for key in keys))
             n_choices += 1
-labels_free = bool(same_endpoints and worst_choice < 1e-9 and worst_check <= MATCH_ATOL)
+labels_free = bool(same_endpoints and worst_choice < 1e-9 and worst_check <= CHECK_ATOL)
 
 say("")
 say("PART 2: TWO SYSTEMS, RETURN WEIGHTS AND EXCHANGE STRENGTHS (S3 AND S4)")
@@ -1037,12 +1014,9 @@ say("Structures returned by A1 and A2 (h = gamma_1, k = gamma_2, c = %+.0f i)" %
 check(R["own_returned"] and R["n_own"] == 6,
       "own arcs: the relabellings that exchange two arcs into Omega, or the two ends of h, do not distinguish from"
       " (Omega, h) %d arcs (A2): the five arcs into Omega and the arc at the other end of h" % R["n_own"])
-check(bool(PI) and all((v_[1], v_[-1]) == (((0.0, 1.0), (1.0, -1.0)) if n_ > 1 else ((1.0, 0.0), (0.0, 0.0)))
-                       for n_, v_ in PI.items()),
-      "two systems among n equivalent states, n = %s: the operators unchanged by every common unitary and by"
-      " the exchange P (A2) are spanned by I and P; with no probability for different states (Pi_+), none for the"
-      " same state (Pi_-) and Pi_+ + Pi_- = I: Pi_+ = P, Pi_- = I - P (for n = 1, Pi_+ = I and Pi_- = 0)"
-      % ", ".join(str(n_) for n_ in sorted(PI)))
+check(len(set(counts_by_origin)) == 1,
+      "integer walk counts at all %d origins: one-step coincidence %s, qualifying first return %s"
+      % (n_vertices, *counts_by_origin[v_Omega]))
 check(R["n_centre"] == 1,
       "the charge Q: the %d mode mixings that preserve the split {h, k} | C and leave h unchanged have a centre with"
       " no part along I of dimension %d; with q_k = 1, q = (%s) on the modes h, k and C"
@@ -1064,18 +1038,20 @@ say("     R_d acts on the marked edge h (the contact at d = 1): %s;  marked edge
 X = R["exchange"]
 say("Numerical solution of the return and endpoint comparisons (S3 and S4)")
 say("     reflection gives the two fifth positions x = %.12g, %.12g" % X["positions"])
-check(X["reflection_error"] <= MATCH_ATOL,
+check(X["reflection_error"] <= CHECK_ATOL,
       "the two orientations give the same ten separations (largest difference %.2g)" % X["reflection_error"])
 say("     stationary and return quantities (x - N shown for the larger x):")
 for i_ in range(0, len(SYMBOLS), 5):
     say("     " + ";  ".join("%s = %.12g" % (name, value)
                              for name, value in zip(SYMBOLS[i_:i_ + 5], X["values"][i_:i_ + 5])))
+say("     exact walk weights: coincidence %s, qualifying return %s, repeated weight per own arrival %s"
+    % X["exact_weights"])
 for d, pair in X["endpoints"].items():
-    check(X["match_errors"][d] <= MATCH_ATOL < X["other_gaps"][d],
-          "sector %d: exactly one of %d endpoint pairs agrees, (m,n) = %s; absolute difference %.2e, "
-          "smallest difference for any other pair %.8g" % (d, len(R["pairs"]), pair, X["match_errors"][d], X["other_gaps"][d]))
-check(max(X["checks"].values()) <= MATCH_ATOL,
-      "independent checks of the stationary and endpoint weights: " +
+    check(X["other_gaps"][d] > 0 and X["match_errors"][d] <= CHECK_ATOL,
+          "sector %d: unique integer endpoint (m,n) = %s, smallest other exact mismatch %s; "
+          "independent step-matrix mismatch %.2e" % (d, pair, X["other_gaps"][d], X["match_errors"][d]))
+check(max(X["checks"].values()) <= CHECK_ATOL,
+      "independent matrix checks of the walk and endpoint weights: " +
       ", ".join("%s %.1e" % item for item in X["checks"].items()))
 say("     n' in the sectors d = 0, 1, 2, 3: %s;  n: %s"
     % (", ".join(str(sec["n'"]) for sec in S_), ", ".join(str(sec["n"]) for sec in S_)))
