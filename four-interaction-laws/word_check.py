@@ -115,7 +115,95 @@ def spin_graph():
     return gam, basis, edges
 
 
-def check_weak_chiralities(gam):
+def check_fixed_charge_helicities(h, k, spatial, chirality, omega, raising, occupied_k):
+    """Resolve both charges of the colour-singlet doublet on the massless shell."""
+    identity = np.eye(len(h))
+    pair_identity = np.eye(len(omega))
+    triple = np.linalg.multi_dot(spatial)
+    charged = np.kron(h @ triple, identity) @ omega
+    neutral = np.kron(k @ triple, identity) @ omega
+    occupied_triple = sum((pair_identity - np.kron(g, g)) / 2 for g in spatial)
+    three_charge = 3 * occupied_k - occupied_triple
+    assert np.array_equal(three_charge @ charged, -3 * charged)
+    assert np.array_equal(three_charge @ neutral, np.zeros_like(neutral))
+    assert np.array_equal(raising @ charged, neutral)
+
+    # Trace the common second index of the fixed-charge transition.
+    transition = np.outer(neutral, charged.conj()).reshape([len(h)] * 4)
+    local = np.trace(transition, axis1=1, axis2=3)
+    coefficient = np.trace(chirality @ local) / len(h)
+    assert np.array_equal(local, coefficient * chirality)
+    assert np.array_equal(local.conj().T @ local, identity / 16)
+    for record, rest_sign in ((charged, -1), (neutral, 1)):
+        assert np.array_equal(np.kron(h, h) @ record, rest_sign * record)
+        for g in spatial:
+            spin = chirality @ g
+            assert np.array_equal(np.kron(spin, identity) @ record,
+                                  -np.kron(identity, spin) @ record)
+
+    # At positive energy the helicity projector along n is P_sigma(I+n.g)/2.
+    # Check every coefficient of 1, n_i, m_j, n_i m_j for arbitrary n and m.
+    helicity_terms = {}
+    for sign in (-1, 1):
+        chiral = (identity + sign * chirality) / 2
+        left = np.kron(chiral, identity)
+        first, second = left @ charged, left @ neutral
+        assert np.array_equal(np.outer(first, first.conj()), np.outer(second, second.conj()))
+        helicity_terms[sign] = [chiral / 2] + [chiral @ g / 2 for g in spatial]
+    angular_form = np.diag([1, -1, -1, -1])
+    for sigma, terms_a in helicity_terms.items():
+        for tau, terms_b in helicity_terms.items():
+            for i, term_a in enumerate(terms_a):
+                for j, term_b in enumerate(terms_b):
+                    observable = np.kron(term_a, term_b)
+                    expected = (sigma == tau) * angular_form[i, j] / 8
+                    for record in (charged, neutral):
+                        assert np.vdot(record, observable @ record) == expected
+
+
+def check_rest_transfer(h, k, spatial, omega, rate):
+    """Use the two carriers' clock and charge on the same oriented transition."""
+    identity = np.eye(len(h))
+    pair_identity = np.eye(len(omega))
+    left = np.kron(h, identity)
+    shared = (left + np.kron(identity, h)) / 2
+    three_charge = 3 * (pair_identity - np.kron(k, k)) / 2
+    three_charge -= sum((pair_identity - np.kron(g, g)) / 2 for g in spatial)
+    face = np.kron(h @ k, identity) @ omega
+    after_h = left @ omega
+    assert np.array_equal(three_charge @ face, 3 * face)
+    assert np.array_equal(three_charge @ (left @ face), -3 * (left @ face))
+
+    phase, duration = np.pi / 2, 1 / 256   # Duration in elementary-turn units.
+    charges, basis = np.linalg.eigh(three_charge / 3)
+    electric = (basis * np.exp(1j * phase * charges)) @ basis.conj().T
+
+    def clock(angle):
+        return np.cos(angle) * identity - 1j * np.sin(angle) * h
+
+    half = clock(rate * duration / 2)
+    combined = electric @ np.kron(half, half)
+    for sign in (-1, 1):
+        neutral = (omega + sign * after_h) / np.sqrt(2)
+        transfer = np.outer(face, neutral.conj())
+        assert np.allclose(three_charge @ transfer - transfer @ three_charge, 3 * transfer,
+                           atol=2e-15, rtol=0)
+        assert np.allclose(shared @ transfer - transfer @ shared, -sign * transfer,
+                           atol=2e-15, rtol=0)
+        expected = np.exp(1j * (phase + sign * rate * duration)) * transfer
+        assert np.allclose(combined @ transfer @ combined.conj().T, expected,
+                           atol=2e-15, rtol=0)
+
+    # Rotate, insert the electric phase, undo the clock, then compare at b.
+    reference = (face - omega) / np.sqrt(2)
+    for share, probability in ((0, 1/4), (1/2, 1/2), (1, 1/4)):
+        operation = np.kron(clock(share * np.pi/4), clock((1-share) * np.pi/4))
+        state = operation @ reference
+        assert np.isclose(abs(np.vdot(state, electric @ state))**2, probability,
+                          atol=2e-15, rtol=0)
+
+
+def check_weak_chiralities(gam, rest_rate=1.0):
     """Compare the charged exterior transitions with the two spinors' chiralities."""
     omega = agreement_state(gam)
     identity = np.eye(len(gam[0]))
@@ -123,6 +211,7 @@ def check_weak_chiralities(gam):
     for h_line, k_line in permutations(range(len(gam)), 2):
         h, k = gam[h_line], gam[k_line]
         spatial = [g for i, g in enumerate(gam) if i not in (h_line, k_line)]
+        check_rest_transfer(h, k, spatial, omega, rest_rate)
         dirac = [h] + [h @ direction for direction in spatial]
         chirality = 1j * np.linalg.multi_dot(dirac)
         volume = np.linalg.multi_dot([h, k, *spatial])
@@ -147,6 +236,7 @@ def check_weak_chiralities(gam):
         assert np.array_equal(reverse, occupied_k @ (pair_identity - occupied_h))
         same_chirality = (pair_identity + np.kron(chirality, chirality)) / 2
         assert np.array_equal(forward + reverse, same_chirality)
+        check_fixed_charge_helicities(h, k, spatial, chirality, omega, raising, occupied_k)
 
         first_chirality = np.kron(chirality, identity)
         assert np.array_equal(first_chirality @ omega, -np.kron(identity, chirality) @ omega)
@@ -415,10 +505,11 @@ def material_ratio(edges, data, t, w, phi1, z):
     return a,h,root,data[5]+shift+root
 
 
-def spin_lowest(edges, a):
+def spin_lowest(edges, a, h=0, k=1):
     """Independent diagonalization of the source on the graph found by spinor overlaps."""
     d, n = len(lines), len(edges)
-    f = edges[edges[0][0][0]][1][0]
+    after_h = edges[0][h][0]
+    f = edges[after_h][k][0]
     odd = {0:[], f:[]}
     for length in range(1,d+1,2):
         for word in combinations(lines,length):
@@ -437,7 +528,15 @@ def spin_lowest(edges, a):
             source[1+y,1+x] -= 1
     for x,sgn in ((0,-1),(f,1)):
         source[0,x+1] = source[x+1,0] = sgn*a**emitted
-    return np.linalg.eigvalsh(source)[0]
+    values, states = np.linalg.eigh(source)
+    pole = values[0]
+    turn, vertices = states[0, 0], states[1:, 0]
+    c_star = (turn * a**emitted * (7-pole) / ((4-pole) * (8-pole)))**2
+    # Residues of <F|G_v|o_sigma>. The static amplitude at h.o vanishes.
+    for sign in (-1, 1):
+        residue = vertices[f] * (vertices[0] + sign * vertices[after_h]) / np.sqrt(2)
+        assert np.isclose(residue, -c_star / np.sqrt(2), atol=2e-16, rtol=0)
+    return pole
 
 
 def main():
@@ -445,7 +544,6 @@ def main():
     z = sp.Symbol('z')
     elements,edges = word_graph()
     gam,basis,spin = spin_graph()
-    check_weak_chiralities(gam)
     chart = intertwine(edges,spin)
     F,phi = first_returns(elements,z)
     assert F.subs(z,1) == 1
@@ -458,13 +556,20 @@ def main():
     data = exchanges(edges)
     gs,x,selected = field_strengths(data,F,phi,t,z)
     a,h,s,ratio = material_ratio(edges,data,t,w,phi.subs(z,1),z)
-    pole_error = abs(spin_lowest(spin,float(a))-float(s))
+    check_weak_chiralities(gam, float(ratio))
+    pole_error = max(abs(spin_lowest(spin,float(a),h_line,k_line)-float(s))
+                     for h_line,k_line in permutations(lines, 2))
     assert pole_error < 1e-13
     print(f'{len(elements)} signed elements, {len(edges)} points, {data[0]} flags, {data[1]} turns; {len(lines)*len(edges)} signed edges matched.')
     print(f'F(z) = {F}\nPhi(z) = {phi}\nSpinor return comparison, largest absolute error {error:.2g}')
     print(f'First return probabilities to the two central signs (+,-): {central}')
     print('At every ordered turn, each charged transition has weight 1/2 '
           'for equal chiralities and 0 for opposite chiralities.')
+    print('For both lepton charge records the positive-energy massless weight is '
+          'delta(sigma,tau)*(1-n.m)/8. The single-spinor contraction has four singular values of 1/4.')
+    print('At all 20 ordered turns both rest transfers have residue -c*/sqrt(2), '
+          'charge +1 and opposite shared-clock frequencies. The reciprocal and '
+          'one-sided clock tests return with probabilities 1/2 and 1/4.')
     print(f'Both positive endpoints: sum C_m z^m = {response}; C1={c1}, C2={c2}, t={t}, weight={w}')
     print(f'M={data[2]}, Mh={data[3]}, Mk={data[4]}, f={data[7]}, count={data[5]}, position={x}, field rows={selected}')
     for name,value in zip(('g0','g1','1/g2','g3'),gs):

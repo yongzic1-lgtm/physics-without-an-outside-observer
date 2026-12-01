@@ -388,21 +388,48 @@ def charged_pole(adjacency, targets, kernel, signed_kernel, comparisons):
     # Equalities on all rows, for every registered turn. Scaling avoids
     # counting a tiny but genuinely nonzero component as a missing vertex.
     max_residual = 0.0
+    assert np.array_equal(adjacency @ adjacency, 3*I16 - 2*adjacency + 2)
+    pole = float(s)
+    shell_ratio = 3/(7-pole)**2
+    angles = np.array([0, np.pi/3, np.pi, 2*np.pi, 3*np.pi, 6*np.pi])
+    fringe = np.cos(angles/2)**2 * (1-4*shell_ratio*np.sin(angles/3)**2/(1+shell_ratio)**2)
     for o in POINTS:
+        # Each even subset is reached by using its lines once from this turn.
+        occupation = np.zeros((16, 5), dtype=np.int64)
+        for size in (2, 4):
+            for lines in combinations(LINES, size):
+                destination = o
+                for line in lines:
+                    destination = targets[destination, line]
+                occupation[destination, list(lines)] = 1
         for h,k in permutations(LINES,2):
             opposite = targets[targets[o,h],k]
             b = np.zeros(16,dtype=np.int64)
             b[o],b[opposite] = -1,1
-            numerator = (7-float(s))*b+adjacency@b
+            neighbours = adjacency @ b
+            assert np.array_equal(adjacency @ neighbours, 3*b-2*neighbours)
+            assert (b@b, b@neighbours, neighbours@neighbours) == (2, 0, 6)
+            numerator = (7-pole)*b + neighbours
             psi = -float(a)**3*numerator/((4-float(s))*(8-float(s)))
+            other_lines = [j for j in LINES if j not in (h, k)]
             cube = {o}
-            for j in set(LINES)-{h,k}:
+            for j in other_lines:
                 cube |= {targets[x,j] for x in cube}
             assert set(np.flatnonzero(numerator)) == cube and len(cube) == 8
+            intensities = numerator**2
+            assert np.isclose(intensities[neighbours != 0].sum()/intensities[b != 0].sum(),
+                              shell_ratio, rtol=1e-14, atol=0)
+            three_charge = 3*occupation[:, k] - occupation[:, other_lines].sum(axis=1)
+            charge_weights = [intensities[three_charge == value].sum() for value in (0, 3, -2, 1)]
+            assert np.allclose(charge_weights, [(7-pole)**2, (7-pole)**2, 3, 3], rtol=1e-14)
+            marked = np.exp(1j*np.outer(angles, three_charge)/3) @ intensities
+            assert np.allclose(abs(marked/intensities.sum())**2, fringe, rtol=0, atol=2e-14)
             point_error = max(abs((L-float(s)*I16)@psi+float(a)**3*b))
             turn_error = abs(float(five)-float(s)+float(a)**3*(b@psi))
             max_residual = max(max_residual,point_error,turn_error)
     assert max_residual < 1e-15
+    print(f"  All 320 turns: six-neighbour/two-end intensity {shell_ratio:.12g}; "
+          f"full vertex return after 2pi: {fringe[3]:.12g}.")
     ell = -decimal(t).ln()/6
     assert abs(decimal(t)*(6*ell).exp()-1) < Decimal("1e-70")
     bare = Decimal(comparisons)+ell
@@ -888,6 +915,13 @@ def check_sourced_passages(targets, adjacency):
     # Feed the two-end field back into a single turn. This version reads the
     # directed paths without using eigenvalues or a measured energy scale.
     dipole = I16[:, targets[targets[0, 0], 1]] - I16[:, 0]
+    for z in (Fraction(1, 2), Fraction(9, 10), Fraction(99, 100)):
+        spectral = 5-4/z-z
+        first_return = z**4*(1+z)/(16-8*z-3*z**2-3*z**3)
+        potential = ((7-spectral)*dipole + adjacency@dipole)/((4-spectral)*(8-spectral))
+        assert np.array_equal((laplacian-spectral*I16)@potential, dipole)
+        assert dipole@potential == (z*z-first_return)/(2*z*(1-first_return))
+    print("  The screened endpoint field agrees with the first-return quotient at three rational z.")
     remove_uniform = np.ones_like(continue_walk)/len(edges)
     a = 5/38
     shift = 0.0
@@ -1025,27 +1059,35 @@ def verify_covariant_current(targets):
 
 
 def verify_mixed_sources(targets, adjacency):
-    """Differentiate the screened two-source response on one oriented edge."""
-    origin, neighbour = 0, targets[0, 0]
-    far = targets[neighbour, 1]
-    b1 = I16[:, far] - I16[:, origin]
-    b2 = b1[targets[:, 0]]
+    """Read the two field intensities from the five mixed source responses."""
+    origin = 0
+    far = targets[targets[origin, 0], 1]
+    dipole = I16[:, far] - I16[:, origin]
     # A rotation in the upper SU(2) subgroup acts by a three-dimensional
     # rotation in its adjoint. The orthogonal charges have [Q,P] along X.
     charge1, charge2, axis = np.eye(3, dtype=np.int64)
     d_rotation = np.cross(axis, np.eye(3, dtype=np.int64)).T
-    d_operator = np.zeros((16, 3, 16, 3), dtype=np.int64)
-    d_operator[origin, :, neighbour, :] = -d_rotation
-    d_operator[neighbour, :, origin, :] = -d_rotation.T
-    d_operator = d_operator.reshape(48, 48)
+    sources = np.column_stack([np.kron(dipole, charge1)] +
+                              [np.kron(dipole[targets[:, i]], charge2) for i in LINES])
     for screen in (1, 2, 4):
         operator = np.kron((5+screen)*I16-adjacency, np.eye(3, dtype=np.int64))
-        sources = np.column_stack((np.kron(b1, charge1), np.kron(b2, charge2)))
         fields, scale = certified_solution(operator, sources, 10000)
-        derivative = Fraction(-int(fields[:, 0] @ d_operator @ fields[:, 1]), scale**2)
-        h = Fraction(3, 2*(4+screen)) + Fraction(1, 2*(8+screen))
-        assert derivative == -h**2 / 4
-    print("  Mixed source and edge derivative equals -H(s)^2/4 at three screenings.")
+        first = fields[:, 0].reshape(16, 3)
+        mixed = []
+        for line, neighbour in enumerate(targets[origin]):
+            second = fields[:, 1+line].reshape(16, 3)
+            # -first^T (d operator) second, including both edge orientations.
+            value = (first[origin] @ d_rotation @ second[neighbour]
+                     + first[neighbour] @ d_rotation.T @ second[origin])
+            mixed.append(Fraction(int(value), scale**2))
+        y = Fraction(1, (4+screen)*(8+screen))
+        x = (7+screen)*y
+        assert mixed == [-x*x]*2 + [y*y-x*x]*3
+        intensity = first[:, 0]**2
+        ratio = Fraction(int(intensity[adjacency@dipole != 0].sum()),
+                         int(intensity[dipole != 0].sum()))
+        assert ratio == 3*(1-mixed[2]/mixed[0]) == 3*y*y/(x*x)
+    print("  At three screenings the five mixed edge responses recover the two shell intensities.")
 
 
 def finite_field_checks(targets):
@@ -1108,6 +1150,31 @@ def finite_field_checks(targets):
         return a@b-b@a
     adjoint = [np.array([[2*np.trace(r@commutator(a,s)) for s in generators]
                          for r in generators]) for a in generators]
+    # The conjugate endpoint carries -t*. Diagonalize the exchange on all
+    # nine states and compare it with a relative rotation of one endpoint.
+    identity9 = np.eye(9)
+    singlet = np.eye(3).ravel()/sqrt(3)
+    p_singlet = np.outer(singlet, singlet)
+    exchange = -sum(np.kron(t, t.conj()) for t in generators)
+    assert np.allclose(exchange, identity9/6 - 3*p_singlet/2, rtol=0, atol=1e-15)
+    assert np.allclose(np.linalg.eigvalsh(exchange), [-4/3]+[1/6]*8, rtol=0, atol=1e-15)
+    fundamental_casimir = sum(t@t for t in generators)
+    adjoint_casimir = sum(t@t for t in adjoint)
+    assert np.allclose(fundamental_casimir, 4*np.eye(3)/3, rtol=0, atol=1e-15)
+    assert np.allclose(adjoint_casimir, 3*np.eye(8), rtol=0, atol=2e-15)
+    assert np.isclose(adjoint_casimir.trace()/8/(fundamental_casimir.trace()/3), 9/4)
+    cyclic = np.roll(np.eye(3), 1, axis=0)
+    phases = np.diag(np.exp(1j*np.array([0.37, -0.82, 0.45])))
+    planar = np.array([[0.6, -0.8, 0], [0.8, 0.6, 0], [0, 0, 1]])
+    for rotation in (np.eye(3), phases, cyclic, phases @ planar):
+        rotated = np.kron(rotation, np.eye(3)) @ singlet
+        probability = abs(np.vdot(singlet, rotated))**2
+        exchange_ratio = np.vdot(rotated, exchange @ rotated)/(-4/3)
+        octet_character = np.trace((identity9-p_singlet) @ np.kron(rotation, rotation.conj()))
+        assert abs(octet_character - (9*probability-1)) < 1e-14
+        assert abs(exchange_ratio - octet_character/8) < 1e-15
+    print("  Colour exchange eigenvalues -4/3 and 1/6 (eightfold); "
+          "both normalized finite responses equal (9P-1)/8; Casimir ratio 9/4.")
     delta = np.eye(8)
     two_error = three_error = 0.0
     for a,A in enumerate(adjoint):
