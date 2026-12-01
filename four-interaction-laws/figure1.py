@@ -151,7 +151,7 @@ def draw_source_spectrum(fig, levels, weights):
     ax.spines["left"].set_bounds(0, 1.5)
     ax.tick_params(length=2.5, width=.65, pad=2)
     ax.set_xlabel("Eigenvalue of L = 5I − A", labelpad=2)
-    ax.set_ylabel("Source weight", labelpad=3)
+    ax.set_ylabel("Spectral weight", labelpad=3)
     for level, weight in zip(levels, weights):
         height = float(weight)
         if weight:
@@ -173,9 +173,9 @@ def main():
         "pdf.use14corefonts": False,
     })
     fig = plt.figure(figsize=(183/25.4, 45/25.4), facecolor="white")
-    for x, letter, title in ((.005, "a", "Two paths to the same record"),
-                             (.309, "b", "Loops with opposite orientations"),
-                             (.591, "c", "Two source components enter binding")):
+    for x, letter, title in ((.005, "a", "One internal state, two spatial endpoints"),
+                             (.309, "b", "Loops of opposite orientation"),
+                             (.591, "c", "Spectral weights of the source")):
         fig.text(x, .97, letter, fontsize=8, fontweight="bold", va="top")
         fig.text(x+.024, .97, title, fontsize=7, fontweight="bold", va="top")
     draw_routes(fig)
