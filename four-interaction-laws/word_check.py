@@ -429,7 +429,7 @@ def check_moving_transfer(h, k, spatial, omega):
     identity = np.eye(len(h))
     # Momentum and energy are both in units of the positive rest frequency R.
     modes = []
-    for momentum in ((-.75, 0, 0), (.75, 0, 0), (0, 4/3, 0)):
+    for momentum in ((-.75, 0, 0), (.75, 0, 0), (0, 4/3, 0), (0, 0, 0)):
         p = np.array(momentum)
         energy = np.sqrt(1 + p @ p)
         normal = (h + sum(v*g for v, g in zip(p, spatial))) / energy
@@ -442,6 +442,22 @@ def check_moving_transfer(h, k, spatial, omega):
         assert np.allclose(8*contraction @ contraction.conj().T, spinor, atol=2e-15, rtol=0)
         assert np.allclose(8*contraction.conj().T @ contraction, identity-spinor, atol=2e-15, rtol=0)
         modes.append((p, energy, spinor))
+
+        # For this translation X_i = i d/dp_i and v_i = dH/dp_i = gamma_i.
+        # Retain only the other energy subspace between position and velocity.
+        # Here q = R = 1. Reversing the charge reverses the entire moment.
+        other = identity - spinor
+        derivatives = [(g - v*normal/energy)/(2*energy) for v, g in zip(p, spatial)]
+        for i, j in combinations(range(3), 2):
+            di, dj = derivatives[i], derivatives[j]
+            moment = -.5j * spinor @ (di @ other @ spatial[j] - dj @ other @ spatial[i]) @ spinor
+            curvature = -1j * energy * spinor @ (di @ dj - dj @ di) @ spinor
+            assert np.allclose(moment, curvature, atol=2e-15, rtol=0)
+            if not np.any(p):
+                expected = -.5j * spinor @ spatial[i] @ spatial[j] @ spinor
+                assert np.allclose(moment, expected, atol=2e-15, rtol=0)
+                # Two zeros on the discarded subspace and one eigenvalue of each sign on P.
+                assert np.allclose(np.linalg.eigvalsh(moment), [-.5, 0, 0, .5], atol=2e-15, rtol=0)
 
     for (p, energy, incoming), (next_p, next_energy, outgoing) in permutations(modes, 2):
         density = outgoing @ incoming

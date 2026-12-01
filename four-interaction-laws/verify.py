@@ -507,6 +507,32 @@ def verify_full_source_round(plain, targets, g0):
     assert abs(mean_log/10-float(g0.ln())) < 1e-11
     print("  Frame transmission on the charged return: E[T]=320, E[n_h]=60, E[J0]/10=log(g0).")
 
+    # One turn suffices by translation and relabelling. Each passage earns a
+    # step, a visit if its tail is o, and a signed crossing of its point edge.
+    src, dst = np.nonzero(plain)
+    x, y = src//5, dst//5
+    currents = np.column_stack([
+        ((x == u) & (y == v)).astype(int) - ((x == v) & (y == u))
+        for u in POINTS for v in targets[u] if u < v
+    ])
+    rewards = np.column_stack((np.ones(len(src), dtype=int), x == 0, currents))
+    rhs = np.zeros((len(walk), rewards.shape[1]), dtype=int)
+    np.add.at(rhs, src, rewards)
+    system = 4*np.eye(len(walk), dtype=int) - (4*live).astype(int)
+    remaining, scale = certified_solution(system, rhs, 10000)
+    means = np.array([320, 20] + [0]*40)
+    assert np.array_equal(remaining[start], scale*means)
+    # Four visits per flag make the expected count of every passage one.
+    # Split the product into equal times and its two temporal orders.
+    assert np.array_equal(system.T @ np.ones(len(walk), dtype=int), initial)
+    future = remaining[dst] * (live[src, dst] != 0)[:, None]
+    second = rewards[:, :2].T @ (scale*rewards + future) + future[:, :2].T @ rewards
+    cov = second - scale*np.outer(means[:2], means)
+    assert np.array_equal(3*cov[:, :2], scale*np.array([[302224, 18304], [18304, 1144]]))
+    centered = cov[0] - 16*cov[1]
+    assert centered[0] - 16*centered[1] == 3120*scale and not np.any(centered[2:])
+    print("  E[(T-16J)^2]=3120; all 40 net edge currents have zero covariance with T-16J.")
+
 
 def verify_two_axis_overlaps():
     """Recover a marking of the six axes from the fifteen two-axis overlaps."""
@@ -908,6 +934,8 @@ def verify_mutual_turn_fields(targets, laplacian, pole, a, turn_residue):
             assert np.all(mutual[targets[:, [h, k]], sites[:, None]] == 0)
             assert np.all(denominator*mutual[targets[:, others], sites[:, None]] == 2*scale)
             assert np.all(denominator*mutual[targets[opposite][:, others], sites[:, None]] == -2*scale)
+            if screening == 0:
+                assert np.all(112*mutual[targets[:, others], sites[:, None]]**2 == scale*diagonal[:, None])
         at_pole = dipoles.T @ pole_green @ dipoles
         cross = at_pole[targets[:, others], sites[:, None]]
         assert np.allclose(7-at_pole.diagonal()[:, None]/cross, pole, rtol=0, atol=3e-14)
