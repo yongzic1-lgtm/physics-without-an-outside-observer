@@ -1,0 +1,105 @@
+LAWS.py: the long-wavelength laws and their constants
+
+Part 1. The static response of a unit source
+[holds] five displacements v_t in R^4 with v_s.v_t = delta_st - 1/5, sum_t v_t = 0, sum_t |v_t|^2 = 4
+[holds] transverse to v_k, three of the four translations v_j - v_k have the Gram matrix I_3 - J_3/4; the cell has volume 1/2
+[holds] the shortest translation along v_k on one sheet, 5 v_k, has the length 2 sqrt 5
+[holds] the two-sheet Laplacian in the three transverse directions: 5/(25 - |Z|^2) = 1/|p|^2 (1 + O(|p|^2)) (largest deviation 9.8e-08 at |p| = 1e-3)
+[holds] unit source per unit length along v_k: (cell volume 1/2) x (2 = |5 v_k|/sqrt 5) = 1, so the response is 1/(4 pi r)
+
+Part 2. Sector d = 2: the charges
+[holds] Omega: (gamma_s x gamma_s) Omega = Omega for the five s
+[holds] Q X_j Omega = -q_j X_j Omega with (q_h, q_k, q_C) = (0, 1, -1/3)
+[holds] response to a relative phase theta Q: return probability cos^2(q_j theta/2) on the edge j; cos^2(2 theta/3) between k and C
+[holds] the three curvatures at theta = 0 are as 16 : 9 : 1; the response of two charged ends is bilinear, Q_1 Q_2
+
+Part 3. Sector d = 3: the exchange of two triplets
+[holds] eight generators t_a of the mixings within C: Tr(t_a t_b) = delta_ab/2; sum_a t_a^2 = (4/3) I
+[holds] exchange between a triplet and a conjugate triplet: K = sum_a t_a x (-t_a^T) = I/6 - (3/2) P_1; values -4/3 (singlet), 1/6 (octet)
+[holds] Z_c(U) = (|Tr U|^2 - 1)/576: Z_c(I) = 1/72 = g_3^2
+[holds] second derivative -Z_ab = delta_ab/192 = (3/8) g_3^2; exchange of the first two of three rotations: Z_abc - Z_bac = f_abc/192
+
+Part 4. Sector d = 0: two energy currents
+[holds] for two 2 x 2 states: chi = p(1,2)/sqrt(p(1,1) p(2,2)) = Tr(M)/2 with det M = 1, and the cyclic contraction Tr(M^2)/2 = 2 chi^2 - 1 (largest deviation 1.6e-12)
+[holds] with D_u = u^0 + u.sigma: chi = u^0 v^0 - u.v, 1 at relative rest; 2 chi^2 - 1 = 2 (u.v)^2 - u^2 v^2
+[holds] the direction of time from one detection: with the factor i gamma_k on the line of arrival k, the complementary outcome on V = v.gamma after U = u.gamma has p_- = (1 + u.v - 2 u_k v_k)/2; on the directions orthogonal to gamma_h the form 2 p_-(u,u) - 1 is -1 on k and +1 on the three of C
+
+Part 5. The four laws with the constants inside them (hbar = c = 1; E the rest energy of the system)
+      d = 3:  r V = g_3 <K>:  -(4/3) g_3 between a triplet and its conjugate in the singlet, g_3/6 in the octet;  g_3 = 0.117851130198
+      d = 2:  r V = g_2 Q_1 Q_2;                                                              1/g_2 = 137.035999177
+      d = 1:  V = (g_1/E^2) delta(x), a contact;                                                g_1 = 1.0268268587e-05
+      d = 0:  r V = -(g_0/E^2) E_1 E_2;                                                         g_0 = 5.9061525e-39
+[holds] the octet value over the singlet value is -1/8; the four constants are those of equation (24)
+
+Part 6. The transports between the two systems: the equations of the field
+[holds] gamma_1 gamma_2 gamma_3 gamma_4 = gamma_5: the product of the five is the identity
+[holds] the sixteen pair states |S> = X_w Omega; A_sigma, the matrix of sum_t gamma_t x I, is real with entries +-1 on the forty edges, A_sigma^2 = 5 I; |A_sigma| = A has the eigenvalues 5, 1 (ten times), -3 (five times); forty squares, the product of the signs around each is -1
+[holds] with a unitary transport U_{S'S} of n amplitudes on every edge (n = 1, 3; with and without the signs): det(I - u B[U]) = (1 - u^2)^(24 n) det((1 + 4u^2) I - u A[U]), and a change of frame at every vertex, U_{S'S} -> g_{S'} U_{S'S} g_S^-1, changes neither (largest deviation 3.8e-15)
+[holds] a phase theta on every edge: A_theta^2 = 5 I + E, with E only between the two opposite corners of a square and |E| = 2 |sin(phi/2)| there, phi the phase carried around the square; Tr E = 0, Tr(A_theta E) = 0, Tr E^2 = 16 sum over the forty squares of sin^2(phi/2)
+[holds] the answer of the law to the transport: log det[(1 + 4u^2) I - u A_theta] - log det[(1 + 4u^2) I - u A_sigma] = -(kappa/2) sum over the squares of phi^2 + O(phi^4), kappa = 2/[(1/u + 4u)^2 - 5]^2 = 1/200 at u = +-1/4 and 1/98 at u = +-i/4; Tr(A_theta E^2) is of the fourth order (largest deviation of the ratio from 1: 8.0e-07; Tr(A E^2) = 7.5e-11 beside sum phi^2 = 1.2e-04)
+[holds] the eight mixings within C carried together: the same kappa at the second order, on the sum over the squares and the eight of (what is carried around)^2; a term of the third order, which one phase does not have; around a square the transport is 1 + eps^2 [A_a, A_b] + O(eps^3) (ratio within 2.1e-06; third order 3.9e-10 for the eight, 5.6e-17 for one phase)
+[holds] unitary transports of n amplitudes (n = 1, 3), with U_sq the transport around a square: Tr E = 0 and Tr E^2 = 8 sum over the forty squares of Re Tr(I - U_sq); at the two places u and -u together, log det[(1/u + 4u)^2 I - A_U^2] - 16 n log[(1/u + 4u)^2 - 5] = -2 kappa sum Re Tr(I - U_sq) up to the third order in E: the plaquette sum (largest deviation of the ratio from 1 at transports of size 1e-3: 9.3e-06)
+[holds] the sixteen vertices as the antipodal pairs of the corners eps sum_{t in T} v_t of the five-cube, and a field strength constant over the figure: for a phase the transport exp(-int A) is unitary, F = i f with f real, and with the potential x.f/2 on the forty edges the square of the edges s, t carries the phase +-eps^2 f(v_s, v_t); the sum over the forty squares of phi^2 is 4 eps^4 sum_{s<t} f(v_s, v_t)^2 = 2 eps^4 f_mn f_mn = -2 eps^4 F_mn F_mn
+[holds] the current of the transported response, J_xy = [T_xy phi_y, phi_x] with (L_U - s) phi = b: J_yx = -T_yx J_xy, and its divergence sum_y J_xy = [phi_x, b_x] is zero at every vertex but the two that carry the sources (largest divergence elsewhere 6.3e-17)
+[holds] sector d = 1: of the twelve generators X of the mixings that keep the plane of h and k and the three of C (Tr X^+ X = 1), nine have X h = 0, the eight within C and the charge (sqrt 3/2) i diag(0, 1, -1/3, -1/3, -1/3); on the other three |X h|^2 = 1/2, 1/2, 4/5
+[holds] sector d = 0: of the ten generators gamma_s gamma_t/2 six commute with gamma_h and four, gamma_h gamma_a/2, do not; [gamma_h gamma_a/2, gamma_h gamma_b/2] = -gamma_a gamma_b/2; Tr(gamma_h gamma_a gamma_b gamma_c gamma_d) = 4 eps (-1)^(h-1) x (the sign of the order of the four edges other than h), eps the sign of gamma_1 ... gamma_5 = eps I, for each of the five h
+
+Part 7. Sector d = 0: each end enters the pole by its reading over one recurrence
+[holds] a recurrence of the transition e is certain and has E T = 320 steps and E N_e = 6M + M_h = 1836 detections; at the pole of the sum over the recurrences between two ends, (1 - z) E[A z^T] E[B z^T]/(1 - E[z^T]) -> E A E B/E T: for the transition e (A = 1) and the system (A = N_e) the coefficients are as 1 : 1836 : 1836^2 (E T = 320.000000000, E N_e = 1836.000000000; 320 x the three coefficients at z = 1 - 1e-7: 0.999968, 1835.8826, 3370573.7)
+[holds] with r(u) the entry of (1 - uB)^-1 from the arc after e to the arc before it: E z^T = u r(u)/(1 + u r(u)) at u = z/4, and r(u) = u/(16 (1 - u^2)) times the sum over the sixteen even sets S of (chi_S(k-bar) - u)(chi_S(h-bar) - u)/(1 + 4u^2 - (5 - 2|S|)u); at u = -1/4 the sum is 5/8 - 1/4 - 3/8 = 0 exactly: E (-1)^T = 0, a recurrence ends on either sheet with the probability 1/2
+
+Part 8. The displacement of a word is a count that the second system reads
+[holds] additive readings [ij] of successive pairs of edges with [ij] + [jl] = [il] are the differences x_i - x_j: their dimension is four
+[holds] the words hkahak and hakahk end at Omega on the edge k with the product +I; their counts are 2 e_a - 2 e_k and 2 e_h - 2 e_a, on k -2 and 0; with the reversal of the second system on k at the angle pi/4 to gamma_h the probability of Omega is 0 for the one and 1 for the other
+[holds] two words of equal length with the same end: the squared overlap of the two joint states is cos^2[theta (n_j - n'_j)] (300 pairs of words, j other than h); with gamma_h on every edge of the second system the two words leave one and the same joint state
+[holds] the count of two words in succession is n(w1 w2) = n(w1) + (-1)^|w1| n(w2) (all pairs of words of at most three letters); the five counts sum to 0 after an even and to 1 after an odd number of letters, the sheet, and the end of a word is the vertex of the edges with an odd count (all words of at most six letters)
+[holds] all pairs of the 781 words of at most four letters from Omega with one end, at six angles and on the four edges j other than h: the squared overlap is cos^2[theta (n_j - n'_j)] for lengths of equal parity and 0 for unequal parity; some member of this family gives the two words different outcome probabilities exactly when their counts differ (39301 ordered pairs with one end)
+[holds] the positions x(n) = sum_t n_t v_t of the counts on the two sheets: |x(n) - x(n')|^2 = |n - n'|^2 - (1.(n - n'))^2/5, at least 4/5 between different counts (the 746 counts with entries from -2 to 2)
+[holds] the walk with the count of its word moves on the arcs of the lifted graph, a step along t taking n to n + e_t on the sheet 0 and to n - e_t on the sheet 1; summed over the counts, its distribution after m steps from the five arcs into Omega is (B/4)^m psi (m = 1, ..., 7) (2255 lifted arcs after seven steps)
+[holds] the words hk and c1 c2 c3 from Omega end on the vertex {h, k} on the two sheets, at positions -2 (v_h + v_c2) apart, of squared length 24/5; summed over the counts above each vertex, A~^m b~ of either source is A^m b (m = 0, ..., 8) and the partial sums of (L~ - s)^-1 b~ are within their remainder of (L - s)^-1 b at s = -1, -5/2, -5; b^T (L - s)^-1 b = (3/2)/(4 - s) + (1/2)/(8 - s), and 7/16 at s = 0
+
+Part 9. A system in relative motion
+[holds] N = alpha gamma_h + Gamma(v), P_N = (1 + N)/2, d_N = |F_N><o_N|: the partial trace over the second system is C_N = P_N gamma_k/(2 sqrt 2), 8 C_N C_N^+ = P_N and 8 C_N^+ C_N = 1 - P_N
+[holds] the joint outcome E_hk = |e_h><e_h| + |e_k><e_k| on two moving systems: 8 p_AB = 1 - v_A.v_B and 8 p_AA = alpha_A^2; p_AB/sqrt(p_AA p_BB) = (1 - v_A.v_B)/(alpha_A alpha_B)
+[holds] the two eigenspaces of Xi = -i gamma_a gamma_b gamma_c are two-dimensional; of the six antisymmetric pair states exactly e_h and e_k lie in equal eigenspaces on the two systems; the antisymmetric pair in each eigenspace is one state and the two projectors sum to E_hk; on each eigenspace the state of the moving system has the eigenvalues (1 -+ |v|)/2
+[holds] E = R/alpha, p = R v/alpha: E^2 - |p|^2 = R^2, E N = R gamma_h + Gamma(p) = H_p, H_p^2 = (R^2 + |p|^2) 1; with beta^0 = gamma_h, beta^j = gamma_h gamma_j and P_p = (1 + H_p/E)/2: (E beta^0 - sum_j p_j beta^j - R) P_p = 0
+[holds] n recurrences, each with the rotation exp(-i delta Y gamma_h) and the translation exp(-i delta Gamma(p)), delta = u/n: the mean operation is rho - i delta [H_p, rho] + O(delta^2), and the n operations tend to the conjugation by exp(-i u H_p) (remainder over delta^2: 13.367, 13.367; distance after n = 20000: 6.2e-05)
+[holds] the bound of this limit in the trace norm: after n recurrences the distance from the conjugation by exp(-i u H_p) is at most (2 u^2/n) (E (|Y| + |p|)^2 + E_p^2) (n = 10, 100, 1000: 1.65e-01 <= 3.23e+00; 2.19e-02 <= 3.23e-01; 2.28e-03 <= 3.23e-02)
+[holds] N = W gamma_h W^+ with W = exp(-(theta/2) gamma_h Gamma(n)), W gamma_k W^+ = gamma_k and (W x W) Omega = Omega: F_N and o_N are the states (gamma_h gamma_k x I) Omega and ((1 - gamma_h) x I) Omega/sqrt 2 of the system at rest, turned on both systems, each of norm one
+[holds] in each eigenspace of Xi the two moving systems have the 2 x 2 states rho_A, rho_B with p(rho_A, rho_B) = (1 - Tr rho_A rho_B)/2 = 2 p_AB and det rho_A = alpha_A^2/4; with D = rho/sqrt(det rho), Tr[(adj D_A) D_B]/2 = (1 - v_A.v_B)/(alpha_A alpha_B) = chi_AB, and R^2 chi_AB = E_A E_B - p_A.p_B
+[holds] along every recurrence of at most eight steps the product of the gamma is the product of its signs times I; beta^0 = gamma_h and beta^j = gamma_h gamma_j have beta^m beta^n + beta^n beta^m = 2 eta^mn with eta = diag(1, -1, -1, -1) (265 recurrences)
+
+Part 10. The exchange of two charged systems as a contraction of two currents
+[holds] V = 1 - sum_{j in C} gamma_j x gamma_j has the value 2(|S ^ C| - 1) on the pair state |S>; V = 1 - 6Q - 3 gamma_k x gamma_k; 8 E_hk = V + Xi x Xi - sum_i Sigma_i x Sigma_i
+[holds] 1, the five gamma_j x gamma_j and the ten B_jl x B_jl (B_jl = -i gamma_j gamma_l) are sixteen orthonormal real functions of the pair states; on an end P_N/2 the means of Xi and of the Sigma_i are zero
+[holds] J^0 = P_p' P_p, J^a = P_p' gamma_a P_p: sum_a (p'_a - p_a) J^a = (E_p' - E_p) J^0; (P_A' x P_B') V (P_A x P_B) = J^0_A x J^0_B - sum_{j in C} J^j_A x J^j_B
+[holds] V on the neighbours of Omega: V X_j Omega = (1 + 6 q_j - 3 (2 delta_jk - 1)) X_j Omega, with the values 4, 4, 2 for j = h, k and j in C; E_hk = n_a n_b n_c, the product of the three number operators of C; on two ends P_A/2 x P_B/2 the mean of V is 1 - v_A.v_B and those of Xi x Xi and of the Sigma_i x Sigma_i are zero
+[holds] between different momenta: (P_A' x P_B') 8 E_hk (P_A x P_B) = the contraction of the two currents + Xi'_A x Xi'_B - sum_i Sigma'_iA x Sigma'_iB; at equal momenta the two further terms have the trace zero and the trace of the contraction is 4 (1 - v_A.v_B); at different momenta the further terms are not zero
+
+Part 11. The contact of the sector d = 1: both transitions at one step of a first return
+[holds] H = [10/sqrt(sum exp(-nu tau/4) sum exp(nu tau/4))]^3 and W = sqrt(H) F'(sqrt H)/N, the norm z F'(z) of the first return at the weight z = sqrt H of a step over its value N = F'(1) at z = 1; on the lifted graph V(q, 0) = E[q^T T]/N = q F'(q)/N = W at q = sqrt H (H = 0.999971049329687, W = 0.999627356150, V(q, 0) = 0.999627356150)
+[holds] two transitions at the same step carry exp(i (p_A + p_B).X_j): the kernel is V(q, p_A + p_B), which depends on p_A + p_B and at p_B = -p_A is V(q, 0) = W whatever the momentum transfer; V(q, p) = W - (|p|^2/128) E[q^T sum |X_j|^2] + ..., and at q = 1 the sum over a first return of |X_j|^2 has the mean 12352/45 (eps = 1) (from V(1, p) at |p| = 1e-3: 274.4883 against 274.4889)
+[holds] the first returns: f_n from 16 f_n = 8 f_(n-1) + 3 f_(n-2) + 3 f_(n-3) + [n = 4] + [n = 5]; the zero rho = 1.0832640596 of 3z^3 + 3z^2 + 8z - 16 bounds the series of F; E T = 16, E T^3 = 15493; |V(q, p) - V(q, 0)| <= |p|^2 E[q^T T^3]/40 (two points); V(1, p) = 1 - (193/90) |p|^2 + O(|p|^4) (E T^3 = 15493.000000)
+[holds] the second moment by linear solves on the 160 arcs: with G = (1 - B Q)^-1, m the mean numbers of visits before the return, 1.m = N = 16, and D_mu the entries of the walk times the displacements, E sum_{j <= T} |X_j|^2 = 1.G (4/5 B + 2 sum_mu D_mu Q G D_mu) m = 12352/45 (274.4888888889 against 274.4888888889)
+
+Part 12. The charges of the transition e and of the rest of a recurrence
+[holds] a phase exp(i theta Q) at a vertex multiplies the amplitude from the edge i to the edge j by exp(i theta (q_j - q_i)): e (k to h) transfers -1, the transfers of a recurrence sum to zero, the rest transfers +1 (two hundred sampled recurrences); a recurrence carries exp(i (beta - alpha)), so that the pole has the slopes (-1, 1, R, 1)/E T, E T = 320, and the coefficients of e and of the rest are as the matrix ((1, -1), (-1, 1))
+[holds] the pole z = exp(-q) of the sum over the recurrences, E exp(-q T + alpha Y + beta) = 1 with Y = N_e + log(5/2)/6 + s_* on each recurrence, solved numerically: 320 (dq/d alpha, dq/d beta) = (R, 1); with the phases theta_e on e and theta_r on the rest, beta + i (theta_r - theta_e) stands for beta: 320 (dq/d theta_e, dq/d theta_r)/i = (-1, 1); E (-1)^T = 0 (320 dq/d alpha = 1836.152673, 320 dq/d beta = 0.999999988, 320 dq/d theta_r/i = 1.000000000)
+
+Part 13. The current at finite momentum transfer
+[holds] on every path, with the positions x_r, the midpoints m_r and the sign eps_r of the sheet: sum_j 2i sin(kappa.v_j/2) sum_{r: j_r = j} eps_r exp(i kappa.m_r) = exp(i kappa.x_T) - 1, hence 2i sum_j sin(kappa.v_j/2) J_j(p + kappa, p) = q [F_1(z, p + kappa) - F_1(z, p)] (largest deviation on 200 words 9.0e-15)
+[holds] the same identity for the means over a recurrence, on the 160 arcs with their sheet, with the step W split into the transition e and the rest: F(z, p) = u^T W^e_p (1 - W^o_p)^-1 u, J_j(p + kappa, p) = u^T [W^e_p (1 - W^o_p)^-1 W^o_{p + kappa/2, j} + W^e_{p + kappa/2, j}] (1 - W^o_{p + kappa})^-1 u, and 2i sum_j sin(kappa.v_j/2) J_j(p + kappa, p) = F(z, p + kappa) - F(z, p) at six points (z, p, kappa); the two columns of F(z, 0) sum to E z^T (largest deviation 4.9e-18)
+
+Part 14. Curvature on the lifted graph
+[holds] on the lifted graph a square (s, t, s, t) of the graph ends 2 (v_s - v_t) away; no word of two or four edges returns to its vertex, sheet and position; of six edges, for a given edge of arrival t, exactly the twelve words (i, j, t, i, j, t) with three different edges do (probability 3/1024); for all sixty words w_ijt the oriented area is A_ijt = -(v_i - v_t) ^ (v_j - v_t), reversed with i and j exchanged and unchanged under the cyclic permutations of i, j, t; for each t the six areas span the bivectors; the product of the gamma is -I
+[holds] for a real two-form B: the sum over the ten triples i < j < t of B(A_ijt)^2 is 5 |B|^2, and the mean over the sixty words is |B|^2/2
+[holds] a transport exp(A.dx) with a constant non-commuting A: the two words of opposite area differ by exp(2 F(A_ijt) + ...); the mean over the sixty words of 1 - |Tr U/3|^2 is (1/3) sum_a |F^a|^2 and that of 1 - pi_3(U)/pi_3(1) is (3/8) sum_a |F^a|^2, in units of the fourth power of the step (at the steps 0.02 and 0.01: 0.3328, 0.3332; 0.3744, 0.3748)
+[holds] at an arc of the graph the closed words of two, four and six edges number 0, 4 and 48; on the lifted graph 0, 0 and 12, and forty-eight words of six return to the vertex, the sheet and the position; for one word the mean over the sixty of 1 - |Tr H/3|^2 is (1/12) sum_a |F^a|^2 (at the steps 0.02 and 0.01: 0.0833, 0.0833)
+[holds] a potential that varies, A_m(x) = A0_m + x^n d_n A_m, with the transport exp(-A.dx) along a side and the later sides on the left: around the parallelogram of v_s, v_t the transport is 1 - eps^2 F(v_s, v_t) + O(eps^3) with F_mn = d_m A_n - d_n A_m + [A_m, A_n]; with the later sides on the right the commutator has the other sign (distance of (H - 1)/eps^2 from -F at eps = 2e-3, 1e-3: 5.8e-03, 2.9e-03; 3.5e-03, 1.7e-03)
+
+Part 15. The rest energy as the source: the uniform rate; the frame through one recurrence; one relation
+[holds] over one recurrence: 60 transitions along h that do not start in an own arc and 20 visits of Omega; the mean logarithm of the frame per visit is 48 log(2/5) + 9 log(295/296), and the exponential of twice it is g_0; the level equation with every step slowed by the factor N has -(dD/d log N)/(dD/dE) = E at its zero; the solved R, g_1, g_2, g_0, with s_* as the root of the level equation, W and delta from the walk (N-cal = 0.0770830922, delta = 7.57357261e-06, s_* = -4.170990525671e-05), give one number, 1/296 (exp(2 l_0) = 5.906152493772e-39; the four expressions times 296: 1.0000000000, 1.0000000000, 1.0000000000, 1.0000000000)
+[holds] the squared amplitude of the transition e in the level s_* is Z = 1/(1 + a^6 H_b'(s_*)) = 0.999999472960832; with every step slowed by the factor r, D(E, r) = D(E/r, 1) and -(dD/d log r)/(dD/dE) = E at every (E, r) (three points) (Z = 0.999999472960833)
+[holds] the pole between two ends at a wave vector p: z_*(p) = 4/lambda(p) = 1 + |p|^2/6 + O(|p|^4), where det(1 - F_1(z, p)) = 0, with the coefficient (E A E B/E T) (1 1; 1 1)/2 + O(|p|) on the two sheets (A = B = 1 at |p| = 0.1, 0.05, 0.025: largest deviation of 320 x the coefficient 0.0311, 0.0155, 0.0077)
+
+68 statements hold, 0 fail
