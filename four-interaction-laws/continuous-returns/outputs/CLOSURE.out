@@ -1,0 +1,21 @@
+Binary disagreement, finite disagreement Laplacian and sourced vertex equation verified.
+Exchange on all 256 matrix-unit products; its alternating-pair eigenvalue is -1.
+All 10 pairs and their complementary triples give the even/odd reversals; all 15 infinitesimal proper rotations verified.
+One positive passage at each of 16 vertices in all five frames gives moments 9/10, 43/50 and mean log(5/2)/6.
+Reciprocal endpoint phases give in-phase signs -1, +1, -1 (unmarked, equally marked, oppositely marked).
+The original turn count gives 177/40 on the complementary event and 5967/1280 for the product of marginal means.
+Labelled endpoints: f=9/250, per-label first-return odds=1/72; both junction phases saturate.
+Free junction phase and both integer pairs: only sin(delta/2)^2=1, with (5,10) and (3,8).
+Weak contact: rank-one chiral blocks, squared norms 128 and 256, and 1296 spin sums at fixed momenta.
+All positive integer reflection solutions: [(5, 10)] and [(1, 72), (3, 8), (4, 18), (6, 32), (12, 50)].
+The endpoint count bound n <= 16 selects (3, 8) for the second equation.
+Same pole shift and open residue for the 60 marked turns: 60/320 or 60/296 after tracing out the excluded turns.
+Non-h label: ratio of stationary frequencies 295/296; previous label conditional on h gives 59/60.
+All 26 paired transfers are diagonally conjugate to the signed walk; 2 of 4096 single-end characters survive and are conjugate.
+Both closed lengths verified; one sign defect gives radius 3.97466679 < 4.
+One registered pair B=0.999990349683434; determinant of three retained directions H=0.999971049329686.
+Normalised coherent octet amplitude k=0.117851130197758; recorded weight and counting-pole factor k^2=1/72.
+One coherent return in the static source work: (V8 - V1) r/(hbar*c) = 0.176776695296637 = sqrt(2)/8.
+Three sets of SU(3) links, 320 turns each: largest source sum error 2.13e-14.
+Nonzero reciprocal link variations: 0.014086611, 0.020051847, 0.043920714; verified against finite log determinants.
+Fixed-end propagation agrees with the closed determinant; moving the endpoints cancels it.

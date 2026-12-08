@@ -1,0 +1,338 @@
+
+Supplementary Note 1: the map between the two systems
+  holds  for a unitary K the probabilities of detection by the states of an orthonormal basis sum to one (n = 2..6)
+  holds  <Theta w|v> = sqrt(n) <Omega|v (x) w> with Omega = n^(-1/2) sum K_ij f_i (x) f_j (n = 2..6)
+  holds  both reduced states of Omega are I/n: Omega is maximally entangled (n = 2..6)
+  holds  for a K that is not unitary the probabilities do not sum to one
+  holds  mu Theta, |mu| = 1, has the same probabilities of detection as Theta
+  holds  another antiunitary map has different probabilities of detection
+  holds  exp of an anti-Hermitian matrix that commutes with Theta is unitary and commutes with Theta
+  holds  a unitary that commutes with Theta preserves every probability of detection
+  holds  and it leaves the state of the pair unchanged, (W (x) W) Omega = Omega
+  holds  W = e^{i a} S: W Theta = lambda Theta W with lambda = e^{2 i a}, (W (x) W) Omega = lambda Omega, probabilities preserved
+  holds  a unitary that does not commute with Theta up to a phase changes some probability of detection
+  holds  <Theta v|v> is a quadratic form: q(x + z y) = q(x) + z [b(x,y) + b(y,x)] + z^2 q(y) (n = 2..6)
+  holds  it vanishes at a state, for every unitary K (n = 2..6)
+  holds  K antisymmetric and unitary: Theta^2 = K conj(K) = -I and <Theta v|v> = 0 for every v (n = 2, 4, 6)
+  holds  a unitary K that is not antisymmetric: Theta^2 is not -I and <Theta v|v> does not vanish identically
+  holds  an antisymmetric matrix of odd size is singular, so that no unitary K has K conj(K) = -I for n = 3, 5
+  holds  Theta^2 = -I: a basis (v_j, Theta v_j) with v_1 = v exists, and the unitary that carries one such basis into another commutes with Theta and carries v into v' (n = 2, 4, 6)
+  holds  Theta^2 = +I: a state with Theta x = x has p(x, x) = 1
+  holds  and a state y has p(y, y) = 0: the values fill [0, 1]
+  holds  two spins: Theta(a, b) = (conj b, -conj a) has Theta^2 = -I and Omega is the singlet
+
+Supplementary Note 2: the outcomes on which both agree, and the dimension
+  holds  p10 + p01 = Tr[(P - Theta P Theta^-1)^2]/n in the state Omega, for random projectors of every rank (n = 2, 4, 6)
+  holds  for P_v = |v><v| + |Theta v><Theta v| the probability that one system alone finds it is zero, and P_v commutes with Theta
+  holds  P_v is a projector of rank two; v and Theta v are orthonormal
+  holds  a projector that commutes with Theta contains Theta x with every x that it contains, and has even rank
+  holds  a random projector of rank two does not commute with Theta: one system alone finds it with positive probability
+  holds  n = 4: I = P_v + P_v' for a state v' orthogonal to v and Theta v
+  holds  n = 2: P_v = I, the rest is zero
+  holds  n = 6: the rest I - P_v has rank four
+  holds  n = 3, 5: det(K conj K) = 1 for every unitary K, and det(-I) = -1: no Theta with Theta^2 = -I
+  holds  n = 4: Theta(a1, a2, a3, a4) = (conj a2, -conj a1, conj a4, -conj a3) has Theta^2 = -I
+  holds  two spins: Theta carries 'up' along any axis into 'down', and exactly one spin of the singlet finds 'up' with probability one
+
+Supplementary Note 4: the joint outcomes of the pair
+  holds  five Hermitian matrices with g_s g_t + g_t g_s = 2 delta_st
+  holds  Theta commutes with the five matrices and Theta^2 = -I
+  holds  <Omega|v (x) w> = <Theta w|v>/2, and Omega is normalized
+  holds  <Omega|(X (x) I)|Omega> = Tr X / 4
+  holds  the five T_s = g_s (x) g_s commute, and T_s^2 = I
+  holds  g_1 g_2 g_3 g_4 g_5 = +-I, and the product of the five T_s is I
+  holds  T_s Omega = Omega for the five s
+  holds  T_s |S> = (-1)^[s in S] |S> for the sixteen even S and the five s
+  holds  the sixteen |S> are an orthonormal basis of the space of the pair
+  holds  (g_t (x) I)|S> = +-|S symmetric-difference (all but t)> for the sixteen S and the five t
+  holds  sixteen vertices, five neighbours at each, forty edges
+  holds  two spins: the s_s (x) s_s commute, the singlet has the three answers 'opposite', and s_x on one spin keeps the answer on x and reverses the two others
+
+Supplementary Note 5: one step and its stationary distribution
+  holds  2J/m - I commutes with the permutations, is unitary, has the square I and is not a multiple of I (m = 2..8)
+  holds  of the unitary matrices a(I - P) + b P, up to a phase, only I and I - 2P have a square that is a multiple of I
+  holds  m = 5: 2/5 to each other edge, -3/5 back; given a change of edge each of the four has the probability 1/4
+  holds  two spins, m = 3: 2/3 and -1/3; m = 2: complete transmission
+  holds  eighty arcs; every column and every row of B has four entries one; 320 transitions
+  holds  psi = u B psi with psi >= 0 has u = 1/4 and psi constant; the eigenvalues of B have the moduli 4, 2, 1
+  holds  the word of the proof is a path of the walk from a to b, for all 6400 pairs of arcs
+  holds  the functions (-1)^|S n T| are orthogonal eigenvectors of A; eigenvalues 5, 1, -3 with multiplicities 1, 10, 5
+  holds  det(I - uB) = (1-u^2)^24 det((1+4u^2)I - uA) = (1-u^2)^24 (1-u)(1-4u)(1-u+4u^2)^10 (1+3u+4u^2)^5 at twelve complex u
+  holds  the roots of the two quadratic factors have the modulus 1/2: u = 1/4 is the zero of least modulus, and simple
+
+Supplementary Note 5a: the first returns (the second half of Note 5)
+  holds  the first-return probabilities counted on the eighty arcs are the coefficients of z^4(1+z)/(16-8z-3z^2-3z^3), l = 1..83, exactly
+  holds  the signed first returns are the coefficients of -z^4/(16+3z^2), l = 1..83, exactly
+  holds  for each first line the unequal-line unsigned and signed coefficients agree through degree 83, certifying both rational functions
+  holds  the shortest first returns have four steps: f_4 = 1/16, with the sign -1
+  holds  F(1) = 1 and Phi(1) = -1/19
+  holds  N = F'(1) = (9*2 + 2*23)/4 = 16
+  holds  by linear solves on the arcs: the walk returns with probability one, and the mean sign of a first return is -1/19
+  holds  and the mean length of a first return is 16 = 80/5
+  holds  Phi(i) = -1/13 (used in step M9)
+  holds  the unequal first/last line entries of the unsigned and signed graph resolvents give F_join and Phi_join at four arguments
+  holds  the zeros of the two denominators lie outside the unit disc: the series converge on a disc of radius greater than one
+  holds  for a history that returns to o, gamma_{s_l} ... gamma_{s_1} = sigma(w) I (sixty random histories)
+  holds  a permutation of the five steps maps it to a returning history with the sign (sgn pi)^l sigma(w)
+  holds  the signed adjacency matrix has the square 5 I
+  holds  sum_l A^(l) u^l = (1 - u^2)[(1 + 4u^2) I - u A]^(-1) for the counts of histories and for their signed sums
+  holds  two spins: the first returns counted on the four joint outcomes are f_l = 2^(2-l) for l >= 3, the coefficients of z^3/(2 - z), and N = 4
+
+Supplementary Note 6: the field of a source
+  holds  phi = z(4b + 5z a)/(16 - z^2) satisfies (L - s) phi = b with s = 5 - 4/z - z (z = 0.3, 0.5, 0.9, 1)
+  holds  the net flow along each step is (4+z)/(5z) times the difference of phi at its ends
+  holds  s increases with z and vanishes at z = 1
+  holds  H_b(s) = (3/2)/(4 - s) + (1/2)/(8 - s) for s < 0, and H_b(0) = 7/16
+  holds  at z = 1 the field differs by 7/16 between the two joint outcomes of the source
+  holds  at z = 1 twelve of the forty steps carry no net flow (Extended Data Fig. 1)
+  holds  at z = 1 the net flow out of any set of joint outcomes equals the source inside it (200 random sets)
+  holds  the source on the two ends of e, moved by the relabelling S -> S + (all but k), is b: the same H_b
+  holds  at z = 1 the passage equations have the rank 79: a source must sum to zero
+  holds  two spins: L = 3I - A and H_b(s) = 2/(4 - s) for a source on two Bell states
+  holds  two spins, z = 1: half of the flow passes along the step between the two, a quarter along each path of two steps
+
+Supplementary Note 3: the shared observables
+  holds  the Hermitian matrices of trace zero that commute with Theta form a real space of dimension five
+  holds  X^2 = (X, X) I with (X, Y) = Tr(XY)/4, for every X of the space
+  holds  the difference P_v - P_v' is Hermitian, of trace zero, commutes with Theta and has the square I
+  holds  an element of the space with the square I is P_v - P_v': (I + X)/2 is the projector P_v of a state v in its range
+  holds  five Hermitian matrices that commute with Theta and obey equation (2) are an orthonormal basis of the space
+  holds  every orthonormal basis of the space obeys equation (2): an orthogonal transformation of the five gives five again
+  holds  every unit vector x gives a difference sum_s x_s gamma_s
+  holds  Tr gamma_S = 0 unless S is empty or all five
+  holds  the sixteen gamma_S, S even, are an orthonormal basis of the 4 x 4 matrices
+  holds  instance, two quantum bits: Theta^2 = -I, the five matrices commute with Theta and obey equation (2)
+  holds  instance, Dirac's matrices with their product: Theta^2 = -I, the five matrices commute with Theta and obey equation (2)
+  holds  the product of Dirac's four matrices is sigma_2 (x) I
+  holds  a spin one-half: the outcomes (I +- x.sigma)/2 are projectors with the difference x.sigma
+
+Supplementary Note 10: the recurrence of a detection, and the four strengths
+  holds  the ten separations sum to 5N for x = 19 and x = -16 only, with the same separations 1,1,1,2,2,3,16,17,18,19
+  holds  H = [sum sqrt(p+ p-)]^3 = [10/sqrt(Z+ Z-)]^3 = 0.999971049329686, between exp(-27 nu/4) and 1
+  holds  every term of the repeated returns is real and positive, the first is H^2/(16 - 3H), and their sum is 0.0770811681114685
+  holds  (1 - delta)(1 + M + N) = 1 + M + N - nu H: 1/(1 - delta) = 1.00000757363002, an entry of the inverse of a 2 x 2 matrix
+  holds  N W = sqrt(H) F'(sqrt H) = sum_n n f_n H^(n/2): W = 0.999627356150369
+  holds  the sum of n^3 f_n over the first returns is 15493
+  holds  l = 3N[ln(2/5) + (M_h/320) ln(5 M_k/M)] = 48 ln(2/5) + 9 ln(295/296)
+  holds  the strengths: g_3 = 0.117851130197758, 1/g_2 = 137.035999177079, g_1 = 1.02682685871911e-5, g_0 = 5.90615249377146e-39
+  holds  in closed form: g_3^2 = 1/72, 1/g_2 = (3700/27)(1 - delta), g_1 = 9W/(10 M^2), g_0 = (2/5)^96 (295/296)^18
+  holds  the walk is on each arc 1/5 times on average in a first return; it makes N = 16 transitions and 3 of the M_h along h
+  holds  on a plane wave the step has the eigenvalue lambda, the larger root of lambda^2 - |Z| lambda + 4 = 0, equal to 4 - (2/3) eps^2 p^2 to the next order
+  holds  K = sum_a t_a (x) (-t_a^T) has the value -4/3 on the singlet and 1/6 on the octet
+  holds  at u = 1/4 the pole is 6 eps^-2/|p|^2: 1 - lambda/4 = eps^2 p^2/6
+  holds  the root of (1 + f) F(z) = 1 has ln z = -f/F'(1) to the first order in f
+  holds  x = 3 + N solves the equation of the mean separation exactly for N = 16, and 3 + N = -1/Phi(1) = 19
+  holds  under B -> D B D^-1 with a positive diagonal D the eigenvalues and the products l_a r_a of the left and right eigenvectors are unchanged
+  holds  with r^2 = exp(-nu tau/4) and l r = 1 the overlap l.r/(|l| |r|), cubed, is H
+  holds  eta = 5 M_k/M = 1 - 1/M
+  holds  1/(1 - F(z)) has at z = 1 the pole (1/F'(1))/(1 - z) with F'(1) = N = 16: the norm at o is z F'(z)
+  holds  with one transition kept and the others eliminated, the walk on the M transitions leaves the Schur complement S(z) with S(1) = 0 and -S'(1) = M = 296, every other transition occurring once on average; for the matrix ((1, b), (b, 1 + M + N)), b^2 = nu H, the Schur complement is 1 - delta and the entry of the inverse 1/(1 - delta)
+  holds  near its pole (I - |u| B_p)^-1 is r l^T/(l^T r) over 1 - |u| lambda, with r l^T/(l^T r) = 1 1^T/160 up to the first order in eps |p| (eps |p| = 0.1, 0.05, 0.025)
+  holds  on the twelve mixings, orthonormal in Re Tr(X^+ Y), the form Re <X eps_h, Y eps_h> has the eigenvalue 0 nine times (on R_2 and R_3) and 1/2, 1/2, 4/5 (on R_1)
+  holds  the integral of G_mu = exp(-mu r)/(4 pi r) over space is mu^-2, and on a function with second derivatives bounded by K it differs from mu^-2 times the value at the origin by at most 3 K mu^-4 (mu = 2, the function exp(-r^2/32))
+
+Supplementary Note 11: the rest energy of one system
+  holds  320 transitions; M = 296 do not start in O; M_h = 60 of them along h and 59 along each other step
+  holds  the walk of the transitions: every column and every row sums to one
+  holds  each of the other 319 transitions occurs once on average between two occurrences of e: E T = 320
+  holds  E N_e = 6M + M_h = 1836
+  holds  g is a unit vector with <o|g>^2 = 1/6, and -<o|ln T_o|o> = (1/6) ln(5/2)
+  holds  <o|T_o^(i t/j)|o>^j tends to exp(-i t (1/6) ln(5/2)), within t^2 Var/(2j)
+  holds  the signed weight of the first returns that leave o along p and arrive along q is -1/95 for all p, q
+  holds  the mean sign of a first return is -1/19; in units of 2/5 it is -a with a = 5/38; -1/95 = -a (2/25)
+  holds  the sets of distinct steps that lead from o to o are the empty set and all five; to F, {h, k} and the three of C
+  holds  s + a^5 + a^6 H_b(s) = 0 has one root on s < 0, s_* = -4.170990525671e-5, the one negative eigenvalue of the symmetric matrix
+  holds  R = 1836 + (1/6) ln(5/2) + s_* = 1836.152673412074
+  holds  the value on Omega of I x I + sum_t gamma_t x gamma_t + gamma_h x gamma_s is 6 + [s = h]: the count of the detections of a transition along s
+  holds  for distinct steps the alternating sum over the orders, divided by their number, is the product in one order (all sets of two to five steps); a = 5/38 is also a quarter of the probability 10/19 that a first return has the sign -1
+
+Supplementary Note 7: position and the field at a distance
+  holds  |<Psi_w'|Psi_w>|^2 = cos^2[theta (n_j(w) - n_j(w'))] for forty pairs of words with the same end and lengths of equal parity
+  holds  the histories hkahak and hakahk end at o with n_k = -2 and 0; the pair is found at o with the probabilities 0 and 1
+  holds  v_s.v_t = delta_st - 1/5; the five vectors sum to zero and span four dimensions; sum_t v_t v_t^T is the identity there
+  holds  the count of a history has the sum 0 or 1 with the parity of its length, and its end is S(n) = (1.n) 1 + n modulo 2
+  holds  on a wave the lowest eigenvalue of the Laplacian of the positions is 5 - |Z| = eps^2 p^2/2 within (eps p)^4/3
+  holds  projected along a step the four other steps have u_s.u_s' = eps^2 (delta - 1/4): a body-centred cubic lattice with the cell 1/2 eps^3
+  holds  at a distance of several steps the field of a source on the transverse graph is eps exp(-mu r)/(8 pi r), within six per cent on a lattice of 48^3 cells (the limit itself: LAWS.py)
+  holds  a source b_0 at one vertex has the flux eps b_0/2; a source of unit flux has r phi -> 1/(4 pi)
+  holds  two spins: three vectors at 120 degrees in a plane (the honeycomb lattice)
+
+Supplementary Note 8: the four frames
+  holds  the antisymmetric states of the pair form a space of dimension six with the orthonormal basis e_0, ..., e_5
+  holds  the exchange has the value -1 on |S> with no or four elements and +1 on those with two
+  holds  the two reduced states are equal, and Tr(rho_1 rho_2) = 1/2 - |Q(xi)|^2/4, on forty random antisymmetric states
+  holds  of the phases c = exp(i j pi/12) only c = +-i change no overlap when made twice and change one when made once
+  holds  made twice the marking carries (e_a + e_b)/sqrt 2, a unmarked and b marked, into the orthogonal (e_a - e_b)/sqrt 2: what it leaves unchanged is the overlap of the two reduced states, not the state
+  holds  the mean overlap over the real unit vectors is 1/4, 17/48, 5/12, 7/16 for d = 0, 1, 2, 3 (formula, and 200000 sampled vectors)
+  holds  det^k takes four values on the four frames for k = 1, two for k = 2, and for k = 3 those of k = 1 with -c
+  holds  u_d = c^(-d)/4 is the simple zero of least modulus of det(I - u c^d B), d = 0, 1, 2, 3
+  holds  for d = 2 the form Q o q_D has the signature (4, 2)
+  holds  the rotation of the two marked states is an isometry whose field is tangent and timelike at every null direction
+  holds  the charge has the value [k in S] - |S n C|/3 on |S>
+  holds  the hypercharge has the values 1/6 (six times), -2/3 and 1/3 (three times each), -1/2 (twice), 1 and 0
+  holds  the twelve mixings are 3 + 1 + 8; the rotations of the five observables are ten
+  holds  the alternative of Extended Data Table 1: with the factor c on the steps of D only the walk has the spectral radius 3.5195, 3.3438, 3.3438 for d = 1, 2, 3; that of B is 4
+
+Supplementary Note 9: the probability that one system detects the other
+  holds  the sets R_0, R_1, R_2, R_3 have 10, 3, 1 and 8 elements
+  holds  R_3 leaves {h}, {k} and C unchanged
+  holds  R_2 leaves {h} unchanged, but neither {k} nor C
+  holds  R_1 and R_0 leave none of the three unchanged
+  holds  M = 296 transitions do not start in O; the walk passes through O in at most two transitions
+  holds  the walk on the M transitions has nonnegative entries and unit row and column sums
+  holds  G(z) = 1 1^T/(M(1 - z)) + O(1) as z -> 1
+  holds  the poles give the shares s_3 = 1, s_2 = M_h/M = 60/296 and s_1 = 1/M^2
+  holds  Theta_D^2 = -(-1)^(d(d-1)/2) I: -I for d = 0, 1 and +I for d = 2, 3
+  holds  a system cannot detect itself in the frames d = 0, 1 and can in the frames d = 2, 3
+  holds  equal and unequal recorded labels have positive projector weights a^2/n and a^2(1-1/n). The invariant exchange satisfies Tr[P(A x B)] = Tr(AB) and has eigenvalue -1 on the antisymmetric pair.
+  holds  p_y = 3/50 on each of the ten joint outcomes two steps from o, and sum_y p_y^2 = 9/250
+  holds  s = 1/13 = -Phi(i), 16 s = 1 + 3 s, and s/(6(1 - s)) = 1/72
+  holds  per specified mark the return count per stop is 1/72. Pooling one stop and six counts gives P(stop) = 12/13 and P(specified mark) = 1/78.
+  holds  two normalized triplet singlets and the unit eight-label contraction give K = P_tr/sqrt(72). The marked operation is rho -> rho/72 on every traceless input, including its coherences.
+  holds  among the 25 pairs the two equations have the solutions (5, 10) and (3, 8) and no others
+  holds  in the wider range n' <= 5, n <= 16 (the steps at a joint outcome; the joint outcomes of the pair) the two equations have the same two solutions and no others
+  holds  among the positive integers with n' up to 20000 the first equation has the solution (5, 10) alone
+  holds  on the solutions the traces are 1/72, 9/250 and 9/10 for d = 3, 2, 1
+  holds  the span of D under R_d has the dimensions 0, 2, 2, 3 for d = 0, 1, 2, 3, so that (c^2)^m is 1, 1, 1, -1
+  holds  the system compared with itself and with its states one and two steps earlier: Omega = e_0, (gamma_h x I) Omega = -i e_h, (gamma_h gamma_k x I) Omega = +-|{h,k}>, symmetric; a step h or k carries the third into -i e_k or i e_h, a step of C out of the six antisymmetric states
+  holds  the pair state (gamma_D x I) Omega of the frame D has the coefficient matrix K_D/2 with Theta_D w = K_D conj(w); Theta_D^2 = eta I, K_D^T = eta K_D and the sign eta of the state under the exchange are one statement; the four states are the three comparisons (the third for d = 2 and d = 3); eta = +1 exactly where R_d leaves transitions unchanged (60 and 296)
+  holds  the returns gone round m >= 1 times, each with the factor -1, sum to -Phi/(1 + Phi) = 1/(15 + 3 z^2), which is 1/12 at z = +-i; shared among the six arcs of O it is 1/72, and (5 - z^2)(15 + 3 z^2) = 72 at the four points z^4 = 1
+  holds  among the positive integers with n' up to 20000 the second equation has the solutions (1, 72), (3, 8), (4, 18), (6, 32) and (12, 50), of which (3, 8) alone has n among 1, 3, 6, 8, 10; on the solution for d = 2 the state a(5)/10 on each of the ten is p_y = 3/50
+
+Supplementary Note 12: what a second system finds of it
+  holds  the transfers q_j - q_i of a recurrence sum to zero; e transfers -1 and the rest +1 (300 sampled recurrences)
+  holds  the reduced state of a system whose direction is N is P_N/2
+  holds  p_AB = (1 - v_A.v_B)/8 = Tr[V (rho_A x rho_B)]/8, and the ratio of three such probabilities is the Lorentz factor
+  holds  E^2 - p^2 = R^2 and (E beta^0 - sum_j p_j beta^j - R) P_N = 0
+  holds  beta^0 = gamma_h and beta^j = gamma_h gamma_j obey beta^m beta^n + beta^n beta^m = 2 eta^mn
+  holds  the product of the three gamma_j of C commutes with each of them, has the square -I, and anticommutes with gamma_h
+  holds  the cyclic contraction of two 2 x 2 states is 2 chi^2 - 1, and (1/2) Tr(D_1 D_2^-1) = chi
+  holds  the currents J^0 = P_p' P_p and J^j = P_p' gamma_j P_p are conserved: sum_j (p'_j - p_j) J^j = (E' - E) J^0
+  holds  P_hk is the product of the three n_s of C, 8 P_hk = V + sum of (gamma_j gamma_l x gamma_j gamma_l) over the pairs of C - (gamma_a gamma_b gamma_c x gamma_a gamma_b gamma_c), and the two last terms have the mean zero on two systems in motion
+  holds  the coefficients 1 : R : R^2 are the factor E_1 E_2/E^2 of the law of d = 0 (the pole itself: LAWS.py)
+
+Supplementary Note 13: transports between the two systems
+  holds  neighbours have no common neighbour; two other joint outcomes have exactly the two common neighbours named
+  holds  forty squares; each of the eighty pairs that are not joined by a step is a pair of opposite corners of exactly one square
+  holds  sigma(S,s) sigma(S+s,t) = -sigma(S,t) sigma(S+t,s), and sigma(S+t,t) = sigma(S,t)
+  holds  det(I - u B[U]) = (1 - u^2)^(24n) det[(1 + 4u^2) I - u A_U] for unitary transports of n = 1, 2, 3 amplitudes, four complex u, with the signs and with every sign replaced by one
+  holds  a change of frame at every joint outcome leaves both determinants unchanged
+  holds  E = A_U^2 - 5 I is Hermitian, vanishes except between opposite corners of a square, Tr E = 0 and Tr E^2 = 8 sum over the squares of Re Tr(I - U_sq)
+  holds  without transports and with every sign replaced by one, B[U] and A_U are the walk and the adjacency matrix of Note 5; with the signs A^2 = 5 I
+  holds  at u_d = c^(-d)/4: Lambda^2 = 25 for even d and -9 for odd d, kappa = 1/200 and 1/98
+  holds  log det(Lambda^2 - A_U^2) - 16n log(Lambda^2 - 5) = -2 kappa sum Re Tr(I - U_sq) up to a remainder of the third order (n = 1, 3; d = 0..3; two sizes of the transports)
+  holds  the left side is the logarithm of det(I - u B[U]) det(I + u B[U]) over its value without transports
+  holds  for a phase Re(1 - U_sq) = 2 sin^2(phi_sq/2)
+  holds  Re Tr(I - V) = -Tr X^2/2 - Tr(XY) up to the fourth order, and Tr(XY) = (1/2) sum over j<l<k of Tr(X_k [X_l, X_j])
+  holds  the eight generators: Tr(t_a t_b) = delta_ab/2, [t_a, t_b] = i f_abc t_c with real f_abc that change sign under the exchange of two indices
+  holds  for the mixings the term of the third order does not vanish: the example of the proof gives lambda^3 |[Y_2, Y_1]|^2/2 > 0
+  holds  the current J_SS' = [Ad_U phi_S', phi_S] obeys J_SS' = -Ad_U J_S'S, and its divergence is [phi_S, b_S]: zero away from the sources (n = 3, s = -0.3)
+  holds  the signed exchange response Tr[P (T_3 x T_3 Ad_U)] = (|Tr U|^2 - 1)/576 is 1/72 at U = I and -1/576 at U = diag(1,w,w^2)
+  holds  unit singlet P(U)=|Tr U|^2/9 for i-Pauli turns on one pair of colours: xy,yx,xyz,yxz give (1/9,1/9,1,1/9). The signed responses (9P-1)/576 are (0,0,1/72,0).
+  holds  the second derivative at U = I is -(3/8) g_3^2 delta_ab = -delta_ab/192
+  holds  the third derivative is Im Tr(t_a t_b t_c)/96, and its change under the exchange of the first two mixings is (3/8) g_3^2 f_abc = f_abc/192
+  holds  the five vectors have the sum zero and sum_t v_t v_t^T = I_4; the two edges of the cube over a step carry the same phase, and the reversed step the opposite one
+  holds  around the square of the steps s, t the phase is +-eps^2 f(v_s, v_t); four squares for each pair; the sum of the squared phases is 2 eps^4 f_mn f_mn
+  holds  with the expansion of the determinants: at u = 1/4 the logarithm of the determinants is -2 kappa eps^4 f_mn f_mn at the lowest order (eps = 0.1, 0.05)
+  holds  the position eps sum_t n_t v_t of a history with the count n is (-1)^(1.n) times the corner x_S of its joint outcome S, plus twice a combination of the eps v_t with integer coefficients (four hundred histories); the square of two steps closes on the joint outcomes and is displaced by 2 eps (v_s - v_t) on the positions, where the shortest closed histories have six steps
+
+Supplementary Note 14: complete descriptions, and a second complete description
+  holds  a description with a surplus has a dimension (10) above the rank of its table (7); two complete descriptions of one table are related by the one invertible G with xi' = G xi, eta' = eta G^-1
+  holds  the table |<Theta v'|v>|^2 has the rank 16 = n^2; the table of two systems in product states, detected in product states, has the rank 256
+  holds  A'(w) = A(w) on all 97656 words of at most seven steps, for the five matrices (omega = -1) and for the five with the last one reversed (omega = 1)
+  holds  the table A(uw) and the table of its squares have the rank 16 (words of at most three steps)
+  holds  lambda is a bijection from the even sets to the strings with lambda(S + t-bar) = lambda(S) + f_t, and the flips of a word restore the bits exactly when the word returns to o
+  holds  two words reach the same joint outcome exactly when their rows are equal up to one sign: sixteen classes
+  holds  the rows of the second description are a complete description of dimension 16; G carries (Gamma_u x I) Omega to the row of u, T'_t G = G T_t, and a flip carries a row to +- the row of the string b + f_t
+  holds  the product of the signs along a walk that returns to o is the entry A(w) of its word (words of at most six steps)
+  holds  the table of the walk B/4, started on the arcs into o and read at o, has the rank 80 (words of at most four and five steps)
+  holds  the first returns computed from the rule alone: F and Phi up to eight steps are the series of the Methods, the odd coefficients of Phi vanish, and both are the same for omega = 1 and omega = -1
+  holds  two spins: with the three Pauli matrices the amplitude vanishes unless the flips 10, 01, 11 restore the two bits, is otherwise +-1 or +-i, and is reversed by the exchange of two adjacent different flips
+  holds  the exchange of the two systems carries the state of a word to minus the state of the reversed word (three hundred words)
+
+Supplementary Note 15: the test for five observables
+  holds  for m = 3, 5, 7, 9: m anticommuting Hermitian matrices of 2^((m-1)/2) rows, their product a multiple of I of modulus one, and gamma_t gamma_S = sigma(S,t) gamma_{S + t-bar} with |sigma| = 1
+  holds  the phases are signs for m = 5 and 9; for m = 3 and 7 the phases +-i occur
+  holds  every row and column of B_m has m - 1 entries one, the walk joins any two arcs; A_m chi_T = (m - 2|T|) chi_T, the chi_T orthogonal
+  holds  det(I - u B_m) = (1 - u^2)^((m-2) 2^(m-2)) prod_S Lambda_|S|(u) at three values of u
+  holds  the mean number of steps of a return to o is 2^(m-1)
+  holds  Phi_m(z) = -z^4/((m-1)^2 + (m-2) z^2) at z = 1, i, -i and 0.6 - 0.3i: -1/(m^2-m-1) and -1/(m^2-3m+3)
+  holds  K_j = 2(m-j)/(m-1) at u_2 = -1/(m-1): 1/K_0 = (m-1)/(2m), K_2/K_0 = (m-2)/m, K_4/K_2 = (m-4)/(m-2)
+  holds  the coincidence after one step is b_m^2/(m^2 p) with b_3 = 2, b_5 = 3, b_7 = b_9 = 0
+  holds  the 48 entries of Extended Data Table 3 for m = 3, 5, 7, 9
+  holds  among the odd m up to 201: the two equations agree for q_1, q_4, q_5 at m = 5 only, for q_6 at m = 3 and 5 only, for q_2 always, for q_3 from m = 5 on; for all six at m = 5 only
+  holds  for m = 5 the common solution is 2/5, 3/5, 1/3, 9/250, 1/72 and 19
+  holds  the positions 0, 1, 2, 3, 19 have the separations 1, 1, 1, 2, 2, 3, 16, 17, 18, 19 with the sum 5N; the position of mean separation N_m/2 equals m - 2 + N_m at m = 5 only (odd m up to 201)
+  holds  for m = 3 neither equation of the selection has a solution; for m = 7, 9, ..., 41 the second has none and the first only the pairs (2, n), where both sides vanish
+  holds  0 < H < 1; every term of N-cal is real and the j-th is at most 256^(1-j); F'(1) = 16
+  holds  the closed forms at fifty digits: H, N-cal, 1/(1-delta), W and the four strengths have the digits written in the Note and round to the values of step M10; g_0 = e^(2 l)
+  holds  the four expressions are 1/M identically, and return 1/296 from the values quoted in steps M10 and M11 to eleven digits
+
+Supplementary Note 16: the numerical solution and the sampled walks
+  holds  CONSTRAINTS.out contains eight starts, 4 below the residual threshold 1e-9, a local Jacobian of rank 68 and the four tabulated coefficients, including the recurrence weight and inverse electric coefficient with the join condition
+  holds  the means, the variance, the level, R and the sampled count quoted in the Note are those printed in SELF.out
+  holds  the sampled values and their standard errors quoted in the Note are those printed in DIRECT.out
+  holds  each sampled strength lies within three standard errors of the computed one
+  holds  over one recurrence of e: E T = 320, E N_e = 6M + M_h = 1836, and the variance of N_e is 50292404/15 = 3352826.9
+  holds  the exact variances over a recurrence give the printed standard errors of the sampled mean length (0.898) and of the sampled count (0.082) for 124899 recurrences
+  holds  the level s_* is the root of s + a^5 + a^6 H_b(s) = 0 and the least eigenvalue of the matrix of 17 rows, whose next eigenvalue is zero; s_* and R have the digits quoted
+  holds  the coefficients eta = 5 M_k/M, the mean logarithm, l = 3N times it, y = 1/72 and nu = f/N have the values quoted, as CONSTRAINTS.out prints them
+  holds  -Phi(z)/[(5 - z^2)(1 + Phi(z))] = 1/72 at each of the four points z = 4 u_d: the estimator of g_3^2 at z = 1 and constraint (iii) at z = i are one value
+
+Supplementary Note 17: the four interactions at long wavelength
+  holds  for W[j] = (g/2) j^T (L - s)^-1 j, s < 0: phi = dW/dj, sup_j (phi.j - W[j]) = (1/2g) phi^T (L - s) phi, attained where (L - s) phi = g j, and the transform back returns W (three pairs s, g)
+  holds  H_k (i gamma_h) H_k^+ = gamma_h gamma_k with H_k = (I + i gamma_k)/sqrt 2 unitary, H_k^2 = i gamma_k, and (gamma_h gamma_k)^2 = -I, for every pair of different steps
+  holds  a phase theta along the history of one system, written by i gamma_h on Omega or by gamma_h gamma_k on (H_k x I) Omega, leaves the probability cos^2 theta of the state it started from
+  holds  exp(-i q gamma_j/2) exp(-i mu gamma_h) exp(-i q gamma_j/2) = cos(omega) I - i sin(omega) N with cos(omega) = cos(mu) cos(q) and N = alpha gamma_h + beta gamma_j, alpha = sin(mu)/sin(omega), beta = cos(mu) sin(q)/sin(omega), alpha^2 + beta^2 = 1; the step has the phases +omega and -omega, each twice
+  holds  beta is the derivative of omega with respect to q: the direction N of a system in motion is that of its velocity
+  holds  for small mu and q: omega^2 = mu^2 + q^2, alpha = mu/omega, beta = q/omega, and the phase of a step along the moving system, omega - q beta, is alpha mu, each up to the relative order of mu^2 and q^2 (at finite mu, q they differ)
+  holds  the symmetric a with X a + a X^T = 0 for the three generators X of the transformations that keep E^2 - |p|^2 are the multiples of diag(1, -1, -1, -1): the invariant operators of second order are a (d_t^2 - nabla^2) + b
+  holds  for a conserved current, A = 4 pi g_2 (d_t^2 - nabla^2)^-1 j has d.A = 0, and F = dA obeys d_mu F^{mu nu} = 4 pi g_2 j^nu and the cyclic identity (twenty wave vectors)
+  holds  on the conserved currents the Legendre transform of (1/2) 4 pi g_2 j.j/k^2 is F_{mu nu} F_{mu nu}/(16 pi g_2): it depends on the potential through F alone
+  holds  the ordered transport exp(-int A) around a parallelogram with the sides eps v, eps w is I - eps^2 F(v, w) up to the third order, F = dA + [A, A] (at eps = 0.02 the remainder is 0.13 of the term of the second order, and at eps = 0.01 it has fallen by the factor 7.8)
+  holds  with A = -i A^a t_a and Tr(t_a t_b) = delta_ab/2: [A_mu, A_nu] = -i f_abc A^b_mu A^c_nu t_a, and Tr F F = -(1/2) F^a F^a
+  holds  for T = u u of two systems with the Lorentz factor chi: u_A.u_B = chi, and 2 [T_A:T_B - (1/2) Tr T_A Tr T_B] = 2 chi^2 - 1, the cyclic contraction of Supplementary Note 12; at relative rest it is 1
+  holds  for a conserved symmetric T, h = hbar - (1/2) eta Tr hbar with (d_t^2 - nabla^2) hbar = -16 pi G T obeys the linearized equation of Einstein, G1[h] = 8 pi G T (twelve wave vectors)
+  holds  the field of one source on a second is (16 pi G/k^2) [T:T' - (1/2) Tr T Tr T']: the same contraction
+  holds  at relative rest T:T' - (1/2) Tr T Tr T' is half the product of the two densities of rest energy, so that 8 pi G times it is 4 pi G rho rho': the law of d = 0 of Table 1 with G in the place of g_0 hbar c/E^2
+  holds  of the ten rotations gamma_s gamma_t/2, six commute with gamma_h and four anticommute with it; the commutator of two of the four is one of the six; Tr(gamma_h gamma_a gamma_b gamma_c gamma_d) = 4 times the sign of the order
+  holds  for constant potentials the curvature of A = (1/4) omega^{ab} gamma_a gamma_b + (1/2L) theta^a gamma_h gamma_a is (1/4)(R^{ab} - theta^a theta^b/L^2) gamma_a gamma_b + (1/2L) T^a gamma_h gamma_a
+  holds  the trace with gamma_h of the square of the curvature, less its part of the six rotations alone, is -(1/L^2)(R - 6/L^2) times the volume, up to the sign of the orientation: linear in the curvature, with a uniform term; the torsion does not enter
+  holds  the curvature vanishes for R^{ab} = theta^a theta^b/L^2 with no torsion, where R = 12/L^2 = 4 Lambda with Lambda = 3/L^2
+  holds  Tr(gamma_h F gamma_h ^ F) = Tr(F ^ F) + (2/L^2) T^a ^ T^a, with Tr(gamma_h gamma_a gamma_h gamma_b) = -4 delta_ab
+  holds  carried by H_k, the matrices beta^0 = gamma_h and beta^j = gamma_h gamma_j of Note 12 are -gamma_h (i gamma_k) and gamma_h gamma_j, and the generators gamma_j/2 = [beta^0, beta^j]/4 of its changes of motion are (i gamma_k) gamma_j/2: the four that move h and three of the six, with i gamma_k in the place of gamma_k; the rotations among C are unchanged
+  holds  with Gamma_k = i gamma_k and Gamma_j = gamma_j: Gamma_a Gamma_b + Gamma_b Gamma_a = -2 eta_ab, the four gamma_h Gamma_a obey the relations of the beta^mu, the relations of the ten rotations hold with Gamma_a for gamma_a, six of the ten are anti-Hermitian and four Hermitian, and Tr(gamma_h Gamma_a Gamma_b Gamma_c Gamma_d) = 4i times the sign of the order
+  holds  for unit directions U, V of the five observables, the outcome I - V after U carried by H_k^2 = i gamma_k has the probability (1/8) Tr[(I - V) gamma_k (I + U) gamma_k] = (1 + u.v - 2 u_k v_k)/2: on the four steps other than h the form is -eta, the step k against the three of C (two hundred pairs)
+  holds  with Gamma_a for gamma_a and the indices lowered with -eta, the curvature of the transport by the ten is again (1/4)(R^{ab} - theta^a theta^b/L^2) Gamma_a Gamma_b + (1/2L) T^a gamma_h Gamma_a, and its trace with gamma_h, less the part of the six alone, is -(i/L^2)(R - 6/L^2) times the volume, up to the sign of the orientation
+  holds  D(E, r) = D(E/r, 1), and along its zero dE/d ln r = E; at r = 1 the zero is R, the level s_* included
+
+Main text, the two spins (n = 2): the statements of the section 'Two spins as system and detector'
+  holds  Theta^2 = -I; Theta turns 'up' into 'down' and every state into the orthogonal one; two spins in the same state give no detection, two in opposite states give one with certainty
+  holds  the state of the pair that defines a detection is the singlet state, and p(v, w) = 2 |<Omega|v (x) w>|^2
+  holds  the rotations of both spins together commute with Theta, preserve every probability of detection and leave the singlet state unchanged
+  holds  in the singlet state 'the first reads up' and 'the second reads up' each have the probability 1/2 and never occur together; 'the first reads up' and 'the second reads down' are one event (probability 1/2)
+  holds  the three operators sigma_s (x) sigma_s commute and their product is -I; their joint eigenstates are the four Bell states, each with an odd number of the answers 'opposite'; the singlet state has 'opposite' along all three axes
+  holds  a half-turn of one spin about an axis leads from each joint outcome to another, keeps the answer for that axis and reverses the two others
+  holds  Theta sigma_s = - sigma_s Theta for the three Pauli matrices; no projector of rank one commutes with Theta, and the least outcome on which two spins agree that contains a given state is the whole space
+  holds  for three equivalent steps the matrix (2/3) J - I is unitary, squares to I and commutes with the permutations: the amplitude 2/3 for each of the two other half-turns and -1/3 for the one just made
+
+Main text, the two spins: 8 statements
+Note 1: 20 statements
+Note 2: 11 statements
+Note 3: 13 statements
+Note 4: 12 statements
+Note 5: 10 statements
+Note 5a: 16 statements
+Note 6: 11 statements
+Note 7: 9 statements
+Note 8: 14 statements
+Note 9: 24 statements
+Note 10: 23 statements
+Note 11: 13 statements
+Note 12: 10 statements
+Note 13: 23 statements
+Note 14: 12 statements
+Note 15: 16 statements
+Note 16: 9 statements
+Note 17: 25 statements
+279 statements; all hold

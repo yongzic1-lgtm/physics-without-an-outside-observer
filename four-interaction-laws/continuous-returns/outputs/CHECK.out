@@ -1,0 +1,130 @@
+PART 1: ONE SYSTEM
+[ok] five Hermitian matrices with gamma_s gamma_t + gamma_t gamma_s = 2 delta_st on C^4
+[ok] one J, up to a factor, with J conj(gamma_s) = gamma_s J for the five
+[ok] J is unitary and antisymmetric: Theta^2 = J conj(J) = -1; <Theta v|v> = 0 for every v
+[ok] P_v = |v><v| + |Theta v><Theta v| has rank two and commutes with Theta
+[ok] 2 P_v - 1 = sum_s x_s gamma_s with x a unit vector of R^5 (a random v)
+[ok] the hypothesis as one equation, E_b = lambda_b rho_b with sum_b lambda_b rho_b = 1: for an orthonormal basis w_b of detector states the effects are the states |Theta w_b><Theta w_b| (lambda_b = 1) and p_b = Tr(rho rho_b) = |<Theta w_b|v>|^2, symmetric in the two states; the two outcomes of (7) are the states P_v/2, P_v'/2 with lambda_b = 2
+[ok] Theta^2 = +1 (K = 1): |<Theta v|v>| = |v^T v| runs through every value from 1 to 0 along v = (cos t, i sin t, 0, 0)
+[ok] n = 3, 5: an antisymmetric K has determinant zero, so none is unitary; rank of P_v and of 1 - P_v: (2, 0) for n = 2, (2, 2) for n = 4, (2, 4) for n = 6: two minimal outcomes for n = 4 only
+[ok] one pair state Omega with (gamma_s x gamma_s) Omega = Omega for all s
+[ok] Omega is antisymmetric under the exchange of the two parties
+[ok] sixteen orthonormal pair states |S>, with gamma_s x gamma_s = -1 exactly for s in S
+[ok] (gamma_t x 1)|S> = +-|S ^ complement(t)>: the Clebsch graph (16 vertices of degree 5, no triangle, two common neighbours for non-adjacent vertices; spectrum 5, 1 (x10), -3 (x5)); sign -1 around every four-cycle
+[ok] the eigenvalues of the adjacency matrix are the values 5 - 2|S| of sum_s gamma_s x gamma_s on the sixteen pair states, and (1 + 4u^2) - 5u vanishes at u = 1/4: the least zero of the law belongs to the eigenvalue 5, that of Omega
+[ok] Xi_5 = (2/5) J - 1 is unitary and squares to 1
+[ok] without Xi^2 ~ 1 one angle is free: e^{ia}[1 + (e^{ib} - 1) J/5] is unitary and commutes with the permutations for every b; its square is proportional to 1, with Xi not proportional to 1, for b = pi only
+[ok] 80 arcs, 320 transitions; psi = B psi / 4 has the one solution psi uniform
+[ok] one step as one operator, U = [sum_s (gamma_s x 1) x |s><s|](1 x 1 x Xi) on H x H x C^5: the eighty arcs |S> x |t> are a basis; U (|S> x |t>) = sum_s +-Xi_st |S ^ complement(s)> x |s>; U^+ U = 1 x 1 x Xi^+ Xi, so U is unitary exactly when Xi is; for Xi_5 the probabilities are 9/25 back along the edge of arrival and 4/25 on each other edge, 1/4 given a change of edge
+[ok] the same operator with the table of transitions (J - 1) in the place of Xi has the entries +-1 on the 320 transitions, with squares B; every eigenvector of B with an eigenvalue other than 4 has entries of zero sum, so psi = u B psi has a solution psi >= 0, psi != 0 at u = 1/4 only: the least zero of det(1 - uB)
+[ok] det(1 - uB) = (1-u^2)^24 (1-u)(1-4u)(1-u+4u^2)^10 (1+3u+4u^2)^5; zeros of modulus 1/4 (one, simple), 1/2 and 1
+     factor i on the steps along D = {h} only: spectral radius 3.5195 (not 4)
+     factor i on the steps along D = {h, k} only: spectral radius 3.3438 (not 4)
+     factor i on the steps along D = {C} only: spectral radius 3.3438 (not 4)
+[ok] with the factor i^d on every step the zero of least modulus is u_d = i^(-d)/4 and is simple, d = 0, 1, 2, 3
+[ok] e_0 = Omega, e_t = i (gamma_t x 1) Omega: an orthonormal basis of the six antisymmetric pair states
+[ok] the purity of either party on sum_a xi_a e_a is 1/2 - |sum_a xi_a^2|^2 / 4 (fifty random states)
+[ok] the rotations that preserve the form of signature (6 - d, d) and the division: so(6 - d) + so(d), of dimension 15, 10, 7, 6; a centre for d = 2 only; gamma_h gamma_k acts on the six as the rotation of the plane of e_h and e_k
+[ok] Q = n_k - (1/3) sum_C n_a on the sixteen: 0, 1, -1/3 (x3), 2/3 (x3), -2/3 (x3), 1/3 (x3), -1, 0; sum of Q and of Q^3 zero
+
+PART 2: TWO SYSTEMS
+[ok] N = 16; M = 296, of which 60 along h and 59 along each other edge; f = 10 (3/50)^2 = 9/250
+[ok] twelve traceless mode mixings preserve the split {h, k} | C: three change h; of the nine that leave h, eight act within C and one commutes with all nine: the charge Q = (0, 1, -1/3, -1/3, -1/3)
+[ok] statement (i): R_3 leaves h, k and the set C; R_2 leaves h alone; R_1 and R_0 leave no edge
+[ok] the span of the marked edges D under R_d has dimension 0, 2, 2, 3 for d = 0, 1, 2, 3
+[ok] first returns to Omega: F(z) = z^4 (1+z)/(16 - 8z - 3z^2 - 3z^3) without the signs, Phi(z) = -z^4/(16 + 3z^2) with them; Phi(i) = -1/13
+[ok] F(1) = 1, F'(1) = 16, Phi(1) = -1/19, Phi(i) = -1/13
+[ok] unequal first and last lines: F_join(1) = 100/121, Phi_join(1)/Phi(1) = 4/5, F_join(-1/4) = 100/616839
+[ok] -Phi(z)/[(5 - z^2)(1 + Phi(z))] = 1/72 at the four points z = 4 u_d (z^4 = 1); at z = +-i the divisor is 6
+[ok] positions 0, 1, 2, 3, x with mean separation N/2 = 8: x = 19 or its mirror image -16
+[ok] the ten separations are 1, 1, 1, 2, 2, 3, 16, 17, 18, 19 for both
+[ok] the sum over repeated returns is real, with positive terms, the j-th below 256^(1-j)
+[ok] of the 25 pairs (n', n): a^2/n = f for (5, 10) only; a^2/n = s/(6(1-s)), s = 1/13, for (3, 8) only
+     H = 0.999971049329686427   N_cal = 0.0770811681114685327
+     delta = 7.57357266385e-6   1/(1 - delta) = 1.00000757363002329   W = 0.999627356150368896
+     g_3 = 0.117851130197757921
+     1/g_2 = 137.035999177079398
+     g_1 E^2 = 1.02682685871911e-5
+     g_0 E^2 = 5.90615249377146e-39      g_0/g_1 = 5.751848468e-34
+[ok] the four couplings as printed: 72^(-1/2); 137.035999177079; 1.02682685872e-5; 5.90615249377e-39
+     g_3 = 0.11785113019775792073347406035080817321413932294808
+     1/g_2 = 137.03599917707939803911835198730262515737856034471
+     g_1 = 1.0268268587191061068373978458963974987325245024934e-5
+     g_0 = 5.9061524937714610760366769059217914735482822391625e-39
+[ok] the same four to fifty significant digits (equation (24) with equation (29); the sum over repeated returns to 59 terms)
+[ok] the closed forms agree with the values printed by the constraint solver in every digit that it prints (0.117851130197758; 137.035999177079; 1.02682685872e-05; 5.90615249377e-39)
+
+     m | (m-1)/(2m) = 2/m | b_m = m-2 | (m-2)(m-3) = (m+1)(m-4)^2 | (m-1)^2 = 2^(m-1)
+      3 | False | False | None | True
+      5 | True | True | True | True
+      7 | False | False | False | False
+      9 | False | False | False | False
+     11 | False | False | False | False
+[ok] all agree for m = 5 and for no other m tried
+
+PART 3: THE LONG-WAVELENGTH FORM
+[ok] displacements: five vectors with zero sum, v_s.v_t = delta_st - 1/5, sum_t |v_t|^2 = 4, permuted by the relabellings
+[ok] on a plane wave the largest eigenvalue of the step is real, the larger root of lambda^2 - |sum_t e^{i eps p.v_t}| lambda + 4, and equals 4 - (2/3) eps^2 p^2 + O(eps^4): 1 - u lambda = (eps^2/6)(mu^2 + p^2) for 1/4 - u = eps^2 mu^2/24
+[ok] the factor 4/3 of Table 2: sum_a T_a T_a = (4/3) 1 for the eight generators of su(3) with Tr T_a T_b = delta_ab / 2
+
+COMPARISON (CODATA 2022; for G_F and alpha_s the Review of Particle Physics of 2026)
+     alpha_s: 0.1178511302   measured 0.1180(9): -0.17 sigma (-0.165)
+     1/alpha: 137.0359991771   measured 137.035999177(21): +0.004 sigma (+0.0038)
+     E from G_F: 0.93827222(24) GeV   proton 0.93827208943(29): +0.53 sigma; relative difference 1.4e-7
+        E = 0.93827221801 GeV, uncertainty 2.41e-7 GeV (half the relative uncertainty of G_F), E - m_p c^2 = 1.286e-7 GeV: +0.533 sigma
+     G/G_F: 5.7518485e-34   measured 5.751847e-34(1.3e-38): +0.01 sigma
+        g_0/g_1 = 5.751848468e-34; measured G hbar^2/(G_F c^2) = 5.75184706e-34, relative uncertainty 2.248e-5 (G: 2.24743e-5; G_F: 5.14413e-7): +0.0109 sigma
+     G from the measured G_F: 6.674302e-11 m^3 kg^-1 s^-2 (relative uncertainty 5.1e-7)
+        G = 6.6743016e-11, G - G(CODATA) = 1.63e-17, G - G(BIPM) = -1.2384e-14; G/(hbar c^5) = 6.708832388e-39 GeV^-2 (measured G: 6.708830746e-39 GeV^-2)
+     its uncertainty 3.4e-17; CODATA uncertainty / this: 43.7; against the BIPM torsion-balance result 6.67554(16)e-11: -7.7 sigma
+     1/alpha against the caesium recoil value 137.035999046(27): +4.9 sigma; against the rubidium value 137.035999206(11): -2.6 sigma
+        differences 1.31079e-7 and -2.89206e-8: +4.85 and -2.63 sigma; against the BIPM result -7.74 sigma of that result
+[ok] the three values of 'Comparison with experiment': G = 6.674302(3)e-11, about forty times more precise than CODATA and 7.7 sigma below the BIPM result; 1/alpha 4.9 sigma above caesium and 2.6 sigma below rubidium
+     the relation without the unit and without the value of H: g_0/g_1 = (9 W/(10 M^2))^-1 g_0 fixes W, hence sqrt(H)
+        (10 M^2/9) g_0 = 5.749705077e-34;  W = 0.99962760075;  sqrt(H) = 0.999985534064 +- 8.73e-7  (computed from (29): 0.99998552456, -0.011 sigma)
+        1/alpha from the measured G hbar^2/(G_F c^2): 137.0359991771 +- 1.8e-9   (measured 137.035999177(21))
+[ok] W increases with H up to W = 1 at H = 1, so the measured ratio g_0/g_1 fixes H; with it equation (24) gives 1/alpha = 137.0359991771(18), and the H computed from (29) lies within 0.03 sigma of the H so fixed
+
+PART 4: COMPLETENESS OF THE DESCRIPTION
+[ok] the table |<Theta w|v>|^2 of states and detectors has rank 16 = 4^2, and that of product states of a pair detected by products 256 = 16^2: the dimensions of the descriptions used, which therefore have no surplus
+[ok] closed experiments of a pair (a word of the gamma_s x 1 on Omega, read by Omega; 781 x 781 words of length 0 to 4): the table has rank 16, as amplitudes and as probabilities: the sixteen pair states
+[ok] with the step of the walk (no return along the edge of arrival, probability 1/4) the states reached and the tests each span 80 dimensions and the table has rank 80: the eighty arcs
+[ok] the second description (words in five letters and a sign) has the same table on all 19531 words of length 0 to 6, and the description built from that table alone is the first one under a change of names: T'_a = G T_a G^-1 for the five steps
+
+PART 5: THE RESULT FROM THE READINGS OF A DESCRIPTION AND FROM NOTHING ELSE
+[ok] four descriptions, each used only as a function word -> reading (five matrices; a rotation of the five; five letters and a sign; other names under a random complex G): the same reading on all 19531 words of length 0 to 6
+[ok] a solver that receives the readings of a description (3906 words of up to five letters) and nothing else finds the sixteen pair states as classes of words, the five edges at each with the sign -1 around every four-cycle, the law (13), the returns (27), M, M_s, f, x, the pairs of statement (iii) and the four couplings: identical in the four descriptions, and equal to the values of Part 2 to forty-eight digits
+     g_3 = 0.11785113019775792073347406035080817321413932294808
+     1/g_2 = 137.03599917707939803911835198730262515737856034471
+     g_1 = 0.000010268268587191061068373978458963974987325245024934
+     g_0 = 5.9061524937714610760366769059217914735482822391625e-39
+[ok] which letters are h and k is a name: the twenty choices give the same four couplings
+[ok] equation (19) solved on the readings (the overlap Tr(rho_1 rho_2) of the two parties on the six states): among c = e^(i j pi/12), j = 0..23, the marking done twice changes no reading and done once changes one for j = 6 and 18 only, c = +-i, for D = {h}, {h, k}, C; for |c| = 1, 'Q o q_D real' and 'done twice, no reading changes' are c^4 = 1
+[ok] names of the frame: c -> -c with every state conjugated changes no reading; the marking of the complementary set of the six states is c times the conjugate marking, and a permutation of the six changes no reading: of the 64 markings four differ by more than names, d = 0, 1, 2, 3 marked states (mean overlap over the real states 1/4, 17/48, 5/12, 7/16)
+[ok] the first factor of equation (28) a second time: with the entries of B on a set of transitions multiplied by e^j the logarithm of its largest eigenvalue moves at the rate |set|/320; the shares 1, M_h/M and 1/M (one transition; squared for the two systems at d = 1) are the ratios of the rates for the invariant transitions to the rate for the M transitions of the system
+[ok] s = -Phi(i) = 1/13 is a probability: the first returns that never pass from one of the ten vertices at distance two to another have 4 + 2j steps with probability (1/16)(3/16)^j, in all 1/13, each with the sign (-1)^(j+1); the signed returns that do pass between two of the ten cancel at every length (counted exactly up to 200 steps)
+[ok] the third factor of equation (28) a second time: 1/(1 - delta) is the first entry of the inverse of the matrix [[1, b], [b, 1 + M + N_cal]] with b^2 = nu H, so that 1/g_2 = (M/M_h)[1/f - H/(N(1 + M + N_cal))]; W is the mean of H^(n/2) over the return that holds a step taken at random, summed over the counted returns up to 1500 steps; the exponent l of d = 0 is the expectation over one return of the sum of the logarithms that its transitions carry
+[ok] the simplest names: the gamma_s are Pauli operators on two qubits, the sixteen pair states are the products of two Bell states (joint eigenstates of X1 X1', Z1 Z1', X2 X2', Z2 Z2'), each a string of four bits; an observable of one party changes the string by a fixed flip, the five flips add up to zero and any four are independent; on each of the sixteen sign patterns of the flips (k = 0, 2, 4 signs -1) the step is D(J - 1), five by five, with det(1 - uD(J - 1)) = (1 + u)^(4-k) (1 - u)^(k-1) [1 - (5 - 2k)u + 4u^2], (1 + u)^4 (1 - 4u) for k = 0
+[ok] equation (13) as a product over the sixteen pair states, (1 - u^2)^24 prod_S [1 - a_S u + 4u^2] with a_S = 5 - 2|S|; the couplings with the numbers of the solution: g_3^2 = 1/72, 1/g_2 = (3700/27)(1 - delta), g_1 = 9W/(10 M^2), g_0 = (2/5)^96 (295/296)^18, with delta = 7.6e-6 and 1 - W = 3.7e-4
+[ok] a factor (det q_D)^k on every step: one least zero for k = 0, the two zeros +-1/4 for k = 2, the four of equation (20) for k = 1 and their complex conjugates for k = 3
+
+PART 6: THE CONSTRAINTS ON TWO SYSTEMS
+[ok] the six own arcs eliminated: det S_h(u) = det(1 - uB) with S_h = 1 - u B_kk - u^2 B_ke B_ek - u^3 B_ke B_ee B_ek on the 74 other arcs (B_ee^2 = 0); at u = 1/4, 1 - S_h is doubly stochastic; the walk from transition to transition, the passage through the own arcs included, is doubly stochastic on the M = 296 transitions with the simple eigenvalue 1, and a transition lasts 320/296 steps on average
+[ok] one detection and two: between two sources in the same uniform state on a set T of transitions the pole of (1 - zP)^-1 at z = 1 has the coefficient |T|/M (1 for all, M_h/M for those along h), which is also the rate at which the largest eigenvalue moves; for sources on two different transitions a, b the mixed second derivative of -log det(1 - zP) is G_ab G_ba, with the double pole of coefficient 1/M^2
+[ok] the role map of a frame, Theta_D = gamma_D Theta: Theta_D^2 = -1 for D = {} and {h}, where the pair state (gamma_D x 1) Omega is antisymmetric and no state detects itself, <Theta_D v|v> = 0; Theta_D^2 = +1 for D = {h, k} and C, where it is symmetric and a state detects itself: two events for d = 0, 1 and one event for d = 2, 3
+[ok] between two recurrences of a transition the walk passes every other transition once on average (M - 1 in all, the recurrence time M); H is the cube of the overlap sum_tau sqrt(p_+ p_-) of the two normalized distributions p_+- ~ e^(-+ nu tau/4) of the two orientations c = +-i, unchanged when they are exchanged; the mean of (2/5)^(3n) over the first returns, in the place of the rate along one walk, would give g_0 = 1.3e-12
+[ok] the position x in three expressions, 3 + N (the four places 0, 1, 2, 3 of the factor c on a step, and one return later), 1/|Phi(1)| and the value that gives the ten separations the mean N/2: all three are 19, and the first and the third agree for N = 16 only; the weight of an edge other than h in two expressions, m M_k/M = 1 - 1/M, because M_h = M_k + 1 (the own arc at the other end of h): counted for m = 3, 5, 7, 9 edges
+[ok] the quantities of the walk: the four other edges once each are a step along h, gamma_k gamma_a gamma_b gamma_c = +-gamma_h; the zero of 1 - (1 + f) F(z) moves by log z = -f/F'(1) to first order, nu = f/N; under B -> D B D^-1 with a positive diagonal D the zero stays, r -> D r, l -> l D^-1 and every product l_a r_a stays 1/80
+[ok] the four sectors by one function of the frame D, the same lines for each: R_d (10, 3, 1, 8 elements) leaves 0, 0, M_h, M of the M transitions; Theta_D^2 = -1, -1, +1, +1, two events or one; R_d acts on the marked edge h for d = 1 only; the transitions of one detection 1, 1/M, M_h/M, 1, once for one event and squared for two; (n', n) = (5, 1), (1, 10), (5, 10), (3, 8), the last two selected by statement (iii); the third factor 1, W, 1/(1 - delta), 1; the two systems meet on 0, 2, 2, 3 marked edges: the four couplings of equation (24), each to fifty digits
+[ok] Section S6: the own arcs are the arcs at the vertex of the system, five, and the arcs on its edge, two, with one in both: six; of the twelve mixings in an orthonormal basis the edge h responds to three, |X e_h|^2 = 4/5, 1/2, 1/2, and of the nine that leave h the edge k responds to one, 3/4, the charge; the marked edges on which the two systems meet span the same plane of h and k for d = 1 and d = 2: the same ten; on one state the exchange is the identity, and pi_0 is the square of the one amplitude e^l
+
+PART 7: THE AGREEMENT OF THE TWO PARTIES; THE COMPARISON IN PURE NUMBERS; ONE SYSTEM
+     p_10 + p_01 for three random projectors of rank 1, 2, 3: 0.500000, 0.656775, 0.500000; for P_v and 1 - P_v: 6.2e-31, 6.2e-31
+[ok] equation (6): both parties of Omega test P; (1 x P) Omega = (Theta P Theta^-1 x 1) Omega, and they disagree with the probability p_10 + p_01 = Tr[(P - Theta P Theta^-1)^2]/n; it vanishes for P_v and 1 - P_v and not for a random projector
+[ok] equation (23): s = -Phi(i) = 1/13 solves 16 s = 1 + 3 s, and s/(6 (1 - s)) = 1/72
+     g_1 = 1.02682685872e-5 ;  G_F m_p^2 c^4/(hbar c)^3 = 1.02682658e-5 +- 5.3e-12 ;  difference 2.814e-12 : +0.533 sigma
+     g_0 = 5.90615249377e-39 ;  G m_p^2/(hbar c) = 5.906149e-39 +- 1.3e-43 ;  difference 3.06e-45 : +0.023 sigma
+[ok] Table 2 in pure numbers, with the proton rest energy as the rest energy of the system: g_1 against G_F m_p^2 c^4/(hbar c)^3 = 1.02682658(53)e-5, +0.53 sigma; g_0 against G m_p^2/(hbar c) = 5.90615(13)e-39, +0.02 sigma
+     one system: a = -Phi(1)/t = 0.131578947368 ; s_* = -4.170990525671247e-5 ; R = 6M + M_h - (1/6) log t + s_* = 1836.152673412073769132
+     measured m_p/m_e = 1836.152673426(32): -0.435 sigma ;  g_1/R^2 = 3.04564752965e-12 ,  g_0/R^2 = 1.75181030762e-45
+[ok] equation (26): R = 6M + M_h - (1/6) log t + s_* = 1836.152673412074 with s_* the root of s + a^5 + a^6 H_b(s) = 0, a = 5/38; the measured proton-electron mass ratio 1836.152673426(32) lies 0.44 sigma above (SELF.py computes the parts)

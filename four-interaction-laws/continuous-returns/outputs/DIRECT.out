@@ -1,0 +1,191 @@
+DIRECT.py: walks of the one-system solution sampled and counted (Methods, "Sampling")
+Receives: equation (1) on C^n; the requirement of A2 on the role map Theta v = K conj(v), |<Theta v|v>| the same for
+  every unit vector v; the dimensions 2 to 6; the outcome P_v that tests for v, with the other outcome of the same
+  kind (A2); the requirements on the frame factor and on a scattering matrix that commutes with the permutations of
+  the edges; the rule of the walk; the arc (Omega, h) with the preceding edge k that specifies a system; the
+  expressions of equations (24), (28), (29) for the couplings, with (n', n) = (3, 8) at d = 3, n = 10 at d = 1 and
+  the position x = 3 + N entered; the seeds 20261112, 1, 2, 7.
+Does not receive: K, the five gamma_s, Omega, the pair states or B (all computed); the zeros of equation (13), F and Phi
+  of equation (27), N, M, M_h, M_k, f, H, N-cal, delta or W (computed from B or counted); any measured value (PART 4).
+
+PART 1: ONE SYSTEM, SOLVED BY THIS PROGRAM'S OWN METHODS
+
+Role map (equation (5); Table 1, row "Antiunitary")
+     Theta v = K conj(v) with K unitary.  A2 requires |<Theta v|v>|^2 to be the same for every unit vector v.  Solved by
+     minimizing its spread (the variance over 400 random unit vectors) with respect to K, by BFGS from four random
+     starts, in each dimension n = 2 to 6.
+     n = 2: least spread 2.53e-19; mean of |<Theta v|v>|^2 1.22e-09; |K + K^T| = 1.2e-04; |K conj(K) + I| = 1.2e-04
+     n = 3: least spread 2.82e-02; mean of |<Theta v|v>|^2 2.17e-01; |K + K^T| = 2.4e+00; |K conj(K) + I| = 2.4e+00
+     n = 4: least spread 3.62e-18; mean of |<Theta v|v>|^2 2.17e-09; |K + K^T| = 2.9e-04; |K conj(K) + I| = 2.9e-04
+     n = 5: least spread 3.85e-03; mean of |<Theta v|v>|^2 5.99e-02; |K + K^T| = 2.2e+00; |K conj(K) + I| = 2.2e+00
+     n = 6: least spread 6.86e-18; mean of |<Theta v|v>|^2 3.10e-09; |K + K^T| = 5.1e-04; |K conj(K) + I| = 5.1e-04
+[ok] the spread vanishes in the even dimensions 2, 4, 6 and in neither odd dimension 3, 5 (Table 1, row "Antiunitary")
+[ok] at each solution K is antisymmetric: Theta^2 = K conj(K) = -I and <Theta v|v> = 0 for every v (equation (5))
+[ok] with K replaced by the polar factor (unitary) of (K - K^T)/2, Theta^2 = -I to machine precision in dimensions 2, 4, 6
+
+Outcomes (equation (7); Table 1, row "Outcomes; dimension")
+     P_v = |v><v| + |Theta v><Theta v| is the smallest projector that contains v and commutes with Theta (v a random
+     unit vector); the other outcome of the measurement that tests for v is of the same kind (A2), I = P_v + P_v', so
+     that I - P_v has the same rank.
+     n = 2: rank of P_v 2, rank of I - P_v 0
+     n = 4: rank of P_v 2, rank of I - P_v 2
+     n = 6: rank of P_v 2, rank of I - P_v 4
+[ok] P_v has rank two and commutes with Theta; I - P_v has rank two in dimension four only: n = 4 (equation (7))
+
+Observables (equation (8))
+     The operators 2 P_v - I of 300 random unit vectors v span a real space; its dimension and an orthonormal basis
+     (Gram-Schmidt in the order of the vectors, inner product Tr(XY)/4) are computed.
+[ok] they span five real dimensions
+[ok] the orthonormal basis is five anticommuting Hermitian matrices, gamma_s gamma_t + gamma_t gamma_s = 2 delta_st I, equation (8) (largest residual 1.2e-14)
+[ok] each of the five commutes with Theta
+[ok] gamma_1 gamma_2 gamma_3 gamma_4 gamma_5 = I once the sign of gamma_5 is chosen
+
+The pair (pair states; Fig. 1a)
+     The operators on the pair that are invariant under g x g for every unitary g commuting with Theta, and under
+     Theta applied to one party, are computed as null spaces.
+[ok] unitaries g that commute with Theta have ten generators
+[ok] the operators invariant under g x g form a space of dimension three
+[ok] Theta applied to one party maps this space to itself with eigenvalues +1, +1, -1: two invariant operators
+[ok] they span I and L = I x I + sum_s gamma_s x gamma_s (residuals 1.3e-15, 1.8e-15)
+     eigenvalues of L: [6, 2, -2] with multiplicities [1, 10, 5]
+[ok] L has the eigenvalues 6, 2, -2 with multiplicities 1, 10, 5
+[ok] the eigenvalue 6 belongs to one pair state Omega, maximally entangled: the reduced state of each party is I/4
+[ok] Omega is not a product state: on 300 random product states v x w, 6 - <L> is at least 4 (least value 4.075)
+[ok] the sixteen pair states |S> = (gamma_S x I) Omega (times i where gamma_S is not Hermitian), S an even subset of the five edges, are orthonormal, with L = 6 - 2|S| on |S>
+
+Frames (equation (19))
+     The quadratic form Q on the six antisymmetric pair states is the polarized Pfaffian of a pair state written as an
+     antisymmetric 4 x 4 matrix, normalized to Q(Omega) = 1.  The frame factor is solved by least squares from 60
+     random starts.
+[ok] the six pair states Omega and (gamma_t x I) Omega are antisymmetric under the exchange of the two parties
+[ok] the form is diag(1, -1, -1, -1, -1, -1) on Omega, (gamma_t x I) Omega, that is Q(xi) = sum_a xi_a^2 on the basis e_0 = Omega, e_t = i (gamma_t x I) Omega
+     q equal to a off D and to b on D; |a| = |b| = 1 (q unitary), a^2 = 1 and b^2 = -1 (Q o q keeps Q off D and
+     reverses it on D: a real form different from Q).  Solutions (a, b): [((-1+0j), -1j), ((-1+0j), 1j), ((1+0j), -1j), ((1+0j), 1j)]
+[ok] up to a common sign q_D = I - P_D + c P_D with c = +-i, and det q_D = i^d for c = i (equation (19); Table 1, row "Frame factor")
+     divisions of the six basis vectors into d and 6 - d, d = 0..3: generators of so(6) that preserve the division,
+     that do not, and that commute with every preserving one: [(15, 0, 0), (10, 5, 0), (7, 8, 1), (6, 9, 0)]
+[ok] the algebras so(6-d) + so(d) that preserve the division have dimensions 15, 10, 7, 6; only for d = 2 is there a centre
+
+PART 2: THE WALK
+
+The step (equations (11) to (13))
+[ok] (gamma_s x I) takes each pair state |S> to the single pair state of the symmetric difference of S and s-bar (s-bar the complement of {s}), with a factor
+[ok] the factors are powers of i in this basis; gamma_s^2 = I, so a step back along the edge of arrival restores the pair state
+     zeros of det(I - uB): the least in modulus is u = 0.250000000000 +0.0e+00i; the next have modulus 0.500000
+[ok] u = 1/4 is the zero of least modulus and the only one with |u| < 1/2; each column of B sums to four (equations (12), (13))
+[ok] det(I - uB) = (1-u^2)^24 u^16 det[6 I - L + chi(u) I], chi(u) = (1-u)(1-4u)/u, L = 6 - 2|S|: the factorization of equation (13) (Ihara and Bass), at u = 0.137
+
+Frames and sectors (equation (20); Table 1, row "Frame factor")
+     h = edge 1, k = edge 2, C = edges 3, 4, 5 (labels, Table 1)
+[ok] gamma_h gamma_k gamma_h gamma_k = -I: the signs multiply to -1 around every cycle of length four along h and k
+     d = 0: every step weighted by i^d: least zero u = +0.2500 -0.0000i (modulus 0.2500); factor i on the steps along D only: spectral radius 4.0000
+     d = 1: every step weighted by i^d: least zero u = +0.0000 -0.2500i (modulus 0.2500); factor i on the steps along D only: spectral radius 3.5195
+     d = 2: every step weighted by i^d: least zero u = -0.2500 -0.0000i (modulus 0.2500); factor i on the steps along D only: spectral radius 3.3438
+     d = 3: every step weighted by i^d: least zero u = +0.0000 +0.2500i (modulus 0.2500); factor i on the steps along D only: spectral radius 3.3438
+[ok] with every step weighted by det q_D = i^d the least zero has modulus 1/4 for d = 0, 1, 2, 3, at the values printed, u_d = i^-d/4 (equation (20))
+[ok] with the factor i on the steps along D only the spectral radius is below 4 for d = 1, 2, 3: psi = B_D psi/4 has no solution (Table 1, row "Frame factor")
+
+The scattering matrix (equation (11); Table 1, row "Step")
+     X = p I + q J_m on m edges (J_m the all-ones matrix, so that X commutes with the permutations of the edges), p, q
+     real, with X^T X = I (for a real symmetric X: unitary with X^2 = I); solved by least squares from 40 random starts.
+     m = 5: solutions (p, q) = [(-1.0, -0.0), (-1.0, 0.4), (1.0, -0.4), (1.0, 0.0)]; the two with q != 0: transmitted amplitude |q| = 0.400000, kept amplitude |p + q| = 0.600000
+     m = 3: solutions (p, q) = [(-1.0, -0.0), (-1.0, 0.666666667), (1.0, -0.666666667), (1.0, 0.0)]; the two with q != 0: transmitted amplitude |q| = 0.666667, kept amplitude |p + q| = 0.333333
+[ok] the solutions with q != 0 are X = +-Xi_m, Xi_m = (2/m) J_m - I: transmitted amplitude 2/m and kept amplitude 1 - 2/m, (0.4000, 0.6000) for m = 5 and (0.6667, 0.3333) for m = 3
+[ok] Xi_5 at every vertex, written on the 80 arcs as U = (2/5) B - (3/5) R (R takes each arc back along its edge of arrival), is unitary
+
+The sampled walk (equations (12) and (27))
+     one walk of 40000000 steps from a random arc (seed 1; 38 s)
+[ok] no step repeats the edge of arrival; the four other edges are drawn with equal probability (the next edge in cyclic order has the frequency 1/4 within 1e-3)
+[ok] the product of the factors along every first return to Omega is +1 or -1
+     first returns to Omega counted: 2500763; mean length 15.9951, from B 16.000000; mean sign counted -0.052595, from B Phi(1) = -0.052632
+[ok] from B every walk returns (F(1) = 1.000000000) with the mean length N = F'(1) = 16; the counted mean length is within 0.1 per cent of N (equation (27))
+[ok] the counted distribution of the lengths of first returns follows f_n computed from B (largest difference 3.3e-04 for n < 60; equation (27))
+
+The own arcs of a system and the M transitions that do not start from them (two systems; equation (28))
+     A system is the arc (Omega, h) with the preceding edge k; its own arcs are the five arcs into Omega and the arc at
+     the other end of h.  The transitions that do not start from an own arc are counted in the sampled walk.
+     counted: 296 distinct transitions; fraction along h 0.202685, along k 0.199298; weights between 0.9913/M and 1.0106/M
+     from B: 74 arcs that are not own arcs, M = 296 transitions, M_h = 60 along h, M_k = 59 along k
+[ok] the walk reduced to the 74 arcs is doubly stochastic: each of the M = 296 transitions has the weight 1/M
+[ok] counted in the walk: 296 transitions of equal weight within 2 per cent, the fraction along h within 4e-4 of M_h/M = 60/296
+
+Long-wavelength limit (Methods, "Long-wavelength limit")
+     A step along the edge t displaces by +eps v_t from one of two kinds of vertex and by -eps v_t from the other, with
+     v_t = e_t - (1/5) sum_s e_s.  By the factorization of det(I - uB) the factor of a plane wave of wave vector p is
+     u^2 [(chi(u) + 5)^2 - |a(p)|^2], a(p) = sum_t exp(i eps v_t.p), chi(u) = (1-u)(1-4u)/u.
+[ok] at u = 1/4 - eps^2 mu^2/24, [(chi(u) + 5)^2 - |a(p)|^2]/(5 eps^2) = mu^2 + p^2, the form (mu^2 - nabla^2) (value 1.360000 for mu = 0.6, |p| = 1, eps = 1e-3)
+     The static response at u = 1/4 between two vertices at rest, on a torus of 80^3 cells: the displacements are
+     projected on the three directions orthogonal to v_h (a distribution constant along v_h; a step along h does not
+     displace).  The sum of the entries of (I - B(p)/4)^-1 over the ten arcs of a cell, p != 0, is transformed back to
+     the cells and fitted, for 4 <= r <= 20 along four lattice directions, by C/(4 pi r) + c_0 + c_2 r^2 (the torus
+     adds the last two terms).
+     coefficient C of 1/(4 pi r) in four lattice directions: 30.211, 29.779, 29.928, 30.126
+[ok] the static response is C/(4 pi r), the same in every direction (spread 1.5 per cent)
+
+The fractions s_d of equation (28): the fraction of transitions on which the detection takes place
+[ok] s_2 = M_h/M: with the factor e^j on the transitions along h, d log(lambda)/dj = 0.202703 = 60/296; on one transition 0.003378 = 1/296 (lambda the largest eigenvalue of the reduced walk)
+[ok] the same fraction from the pole at z = 1: (1 - z) X_h.(I - z P)^-1 X_h at z = 1 - 1e-7, X_h the normalized indicator of the transitions along h and P the step from transition to transition, is 0.202703 = 60/296
+[ok] s_1 = 1/M^2: for factors on one transition of each system, (1 - z)^2 times the mixed second derivative of -log det(I - zW) at the pole z -> 1 is the product of their fractions (1.1418e-05, 1/M^2 = 1.1413e-05)
+[ok] between two recurrences of one transition the walk passes each other transition once on average (the M of 1 + M + N-cal, equation (29))
+
+f, n equivalent states, the positions, H, N-cal and W (equations (28) and (29))
+[ok] started uniformly on the fifty arcs of the ten vertices at distance two from Omega, the walk is on these vertices after one step with probability 0.600000 = 1 - 2/5, on each alike; two such walks coincide with f = 0.036000 = (3/5)^2/10
+[ok] two independent uniform recorded labels: the positive same-label effect gives 1/n, and its complement gives 1 - 1/n (n = 10: 0.10 and 0.90)
+     positions 0, 1, 2, 3, x in steps, with x = 3 + N = 19 (x/4 = 4.7500); 1/|Phi(1)| = 19.0000
+     the ten separations tau: mean N/2 = 8 steps; tau/4: mean 2.0000, variance 3.812500; H = 0.99997104933 (equation (29), nu = f/N)
+[ok] x = 3 + N = 19 = 1/|Phi(1)|; the ten separations have the mean N/2 (equation (29)); tau/4 has the mean 2 and the variance 61/16
+[ok] equal first and last lines: 433886/2500763 sampled (0.1735014 +/- 0.0002323); from B 0.173553719 = 21/121. These words enter only at j=1.
+[ok] W(H) = sqrt(H) F'(sqrt(H))/N: the mean of H^(l/2), l the length of the first return that contains a uniformly chosen step (2 x 10^7 steps, seed 7), agrees with W(H) from B within five standard errors for H = 0.99997, 0.999, 0.99, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4
+[ok] N-cal(H), with the repeated joins tested on sampled first and last lines, agrees with the labelled graph within five standard errors for the same ten values of H
+     at H of equation (29): N-cal = 0.0770811681, W = 0.9996273562
+
+PART 3: TWO SYSTEMS, COUNTED
+     a second walk of 40000000 steps from a random arc (seed 2)
+
+d = 2
+     paired time blocks: 40, covering 39999999 adjacent transitions (last block 999999); complete returns are assigned to the block of their closing step
+     steps with both walks on the ten vertices at distance two from Omega: 15625332; a walk on them is on them after the step with probability 0.599999; both on the same one: f = 0.036014 +- 3.9e-05
+     given that both are on the ten after the step: the same vertex 0.100057 (1/n), a different one 0.899943 (1 - 1/n), n = 10
+     g_2 = s_2 f/(1 - delta): s_2, f, M, N and N-cal counted, and H from the counted N and f (equations (24), (29))
+     counted in the sampled walks: 1/g_2 = 136.995 +- 0.150
+     computed from B:              1/g_2 = 137.0359991771   (1/(1 - delta) = 1 + 7.57363e-06)
+[ok] the counted 1/g_2 agrees with the computed one within three standard errors (equation (24); Table 2, row d = 2)
+
+d = 3
+     The expression -Phi(z)/[(5 - z^2)(1 + Phi(z))] has the value 1/72 = (1/3)^2/8 at each of the four values
+     z = 4 u_d, z^4 = 1 (Supplementary Information, Section S6).  The article writes it at z = i, where 5 - z^2 = 6
+     and s = -Phi(i); the sampled walk is the walk at z = 1, where 5 - z^2 = 4, so the program counts Phi(1).
+     from the kept amplitude 1/3 of Xi_3 and n = 8: g_3 = ((1/3)^2/8)^(1/2) = 0.1178511302; counted from the signed first returns, g_3^2 = -Phi(1)/(4 (1 + Phi(1))) with Phi(1) the mean sign: g_3 = 0.11781 +- 0.00089
+     separate crossing-free reading of the same walk: successes at the five arrival marks and the h departure [38449, 38376, 38506, 38561, 38810, 38272]; stops 2768732 (terminal line summed)
+     mean successes per mark per stop = 0.01390372 +- 0.00003468; analytic 1/72. The counted g_3 above uses signed returns at z = 1.
+[ok] the two agree within three standard errors; with Phi computed from B, -Phi(1)/(4 (1 + Phi(1))) at z = 1 and -Phi(i)/(6 (1 + Phi(i))) at z = i both equal (1/3)^2/8; per-mark successes per stop agree with 1/72 within three standard errors (equation (24); Table 2, row d = 3)
+
+d = 1
+     g_1 = (1 - 1/n) W/M^2 with n = 10 (equation (24)); 1 - 1/n, M and W counted (W at H computed from B); a pure number
+     that multiplies E-cal^-2
+     counted: g_1 = 1.026762e-05 +- 1.3e-09 ; computed from B: 1.0268268587e-05
+[ok] the counted g_1 agrees with the computed one within three standard errors (equation (24); Table 2, row d = 1)
+     E-cal, the rest energy of the system, from the measured G_F: PART 4
+
+d = 0
+     ell = 3N [ln(2/5) + q_h ln(5 c_k)] (Methods, "Two systems"), 3 the number of edges of C and
+     N = 1/sum_t psi(Omega, t) = 16.000000, psi the eigenvector of B/4 with eigenvalue one, normalized to sum one (the
+     400-term series F'(1) does not enter ell); q_h is the fraction of all steps that are transitions along h not
+     starting from an own arc, c_k the fraction of the transitions not starting from an own arc that go along k;
+     g_0 = e^(2 ell).
+     mean logarithm per step, ln(2/5) + q_h ln(5 c_k): counted -0.91694956 +- 6.0e-05 ; from B (q_h = M_h/320, c_k = M_k/M) -0.91692525
+     g_0 = e^(2 ell), a pure number that multiplies E-cal^-2: counted 5.8924e-39 (relative error 0.6 per cent) ; computed from B 5.9061524938e-39
+[ok] the counted g_0 agrees with the computed one within three standard errors (equation (24); Table 2, row d = 0)
+
+PART 4: COUNTED, COMPUTED, MEASURED (Table 2; measured values enter here only, Methods "Comparison with measurement")
+     with the measured G_F/(hbar c)^3 = 1.1663785(6)e-5 GeV^-2 and g_1 = G_F E-cal^2/(hbar c)^3: E-cal = 0.93824 +- 0.00006 GeV counted ; 0.938272218 GeV computed from B
+     paired log-ratio of g_0/g_1: 40 blocks, relative Monte Carlo standard error 0.00571562. Counted uncertainties hold measured inputs fixed.
+     d                 counted in the sampled walks   computed from B    measured
+     3   g_3           0.1178 +- 0.0009               0.1178511302       alpha_s(M_Z) = 0.1180(9)
+     2   1/g_2         136.995 +- 0.150               137.0359991771     1/alpha = 137.035999177(21)
+     1   E-cal [GeV]   0.93824 +- 0.00006             0.938272218        m_p c^2 = 0.93827208943(29)
+     0   g_0/g_1       5.7388e-34 +- 3.3e-36          5.7518485e-34      G hbar^2/(G_F c^2) = 5.751847(130)e-34
+[ok] computed from B, as in Table 2: g_3 = 0.1178511302, 1/g_2 = 137.0359991771, E-cal = 0.938272218 GeV, g_0/g_1 = 5.7518485e-34
+[ok] E-cal from the measured G_F equals m_p c^2 within 0.53 standard uncertainties (Table 2, row d = 1)
+
+53 statements checked: 53 [ok], 0 [FAIL]; run time 67 s

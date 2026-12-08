@@ -1,0 +1,132 @@
+CONSTRAINTS.py: the constraints A1 and A2 of the article, solved by general-purpose numerical solvers
+receives:  the setting (H = C^n with n = 2 to 6, pairs on H x H, outcome probabilities by equation (1) with its
+           normalization); the form of one step (the scattering matrix Xi at a vertex, then the move (gamma_s x I)
+           along the edge of departure); the function A1 (the components of an unknown on which no outcome
+           probability may depend) and the function A2 (g(x) - x for maps g that preserve all outcome probabilities);
+           for two systems, the 75 equations of statements (i) to (iii) and of equations (24), (28), (29), with
+           coefficients computed from the solution for one system
+does not receive:  n, Theta, the observables, Xi, u, psi, c or the couplings; no closed form and no measured value
+solver domain:  reciprocal reflections; degrees 1 to 5 and label counts 1, 3, 6, 8, 10 in the joint fit.
+           The one-channel modulus is 1. CLOSURE.py checks phase saturation and the positive-integer endpoint equations.
+solvers:   null spaces by singular-value decomposition; least squares from random starts; the eigenvectors of (6)
+
+PART 1: ONE SYSTEM (the rows of Table 1)
+Role map Theta and dimension n (equations (5) to (8); Table 1, rows 1 and 2)
+     n = 2: K exists (largest |K + K^T| 5e-16); no observable commutes with Theta and has no part along I
+     n = 3: no unitary K with |<Theta v|v>| the same for every v
+     n = 4: K exists (largest |K + K^T| 5e-16); 5 observables commute with Theta and have no part along I; their squares are multiples of I
+     n = 5: no unitary K with |<Theta v|v>| the same for every v
+     n = 6: K exists (largest |K + K^T| 1e-15); 14 observables commute with Theta and have no part along I; their squares are not all multiples of I
+[ok] (3) a solution for n = 4 only among n = 2 to 6: a role map exists and every observable that commutes with Theta and has no part along I squares to a multiple of I (a measurement with two outcomes)
+[ok] (2) n = 4: K unitary and |<Theta v|v>| the same for every v give <Theta v|v> = 0 and K^T = -K (largest |K + K^T| 5e-16); with K unitary, Theta^2 = K conj(K) = -I
+[ok] (4) 5 orthonormal observables (Tr gamma_s gamma_t = 4 delta_st) commute with Theta and have no part along I; each and each sum of two squares to a multiple of I, so gamma_s gamma_t + gamma_t gamma_s = 2 delta_st I
+Pair states and their graph (Fig. 1a)
+[ok] one pair state Omega with (gamma_s x gamma_s) Omega = Omega for every s (A2; a null space of dimension one)
+[ok] the observables (gamma_t x I) of one party take Omega to 16 pair states (the vertices), each with 5 edges, (gamma_t x I)|S> = +-|S'>; the step on the 80 arcs has real entries with these signs, and (gamma_t x I)^2 = I on them: every edge has two ends
+[ok] one observable L on pair states (up to a factor) invariant under the common rotations of both parties and under the exchange of the detector role of the second, with no part along I; its value is largest on Omega (used in Part 2 to find the ten vertices at distance two from Omega)
+One step (equation (11); Table 1, row 4)
+[ok] transition probabilities at a vertex: invariant under the exchange of two edges (A2), zero for the return along the edge of arrival (A1): one solution up to a factor, for m = 5 and for m = 2
+     the stationarity condition on this table at one vertex: each of the four other edges with probability 0.250000000000
+[ok] (5) the scattering matrix at a vertex of m edges: invariant under the exchange of two edges (A2), its square with no part other than a multiple of I (A1), at Tr(Xi^T Xi) = m; the solutions that pass amplitude between edges are +Xi and -Xi, with the same probabilities |Xi_st|^2 (m = 2, 3, 4, 5); the sign is fixed by the eigenvalue +1 on the constant vector
+     Xi_m off the diagonal | on the diagonal:  m = 2  1.000000000000 | 0.000000000000;  m = 3  0.666666666667 | -0.333333333333;  m = 4  0.500000000000 | -0.500000000000;  m = 5  0.400000000000 | -0.600000000000
+     Xi_5: 0.400000000000 off the diagonal, -0.600000000000 on the diagonal
+[ok] one table at every vertex: with an unknown table at each of the 16 vertices, invariance under the relabellings of the graph (A2) and no return along the edge of arrival (A1) leave one solution, the same table at every vertex
+Stationarity (equations (12), (13); Table 1, row 5)
+[ok] (6) psi = u B psi with psi >= 0 on the 80 arcs (320 transitions), as an eigenvector problem: one solution, psi uniform, u = 0.250000000000
+[ok] (6) the same condition as the invariance of psi under the step (A2), solved as a null space: one solution, the same psi; with a source s, phi = s + (i/2) u B_signed phi by a linear solve and as a null space: the same phi
+[ok] u from the normalization of (1): the four transitions out of an arc carry probability one, and A1 removes the remainder 1 - 4u on each of the 80 arcs: u = 0.250000000000
+[ok] u from Xi_5: |Xi_st| / (1 + |Xi_tt|) = 0.250000000000, the probability of each of the four other edges given a change of edge
+[ok] psi from the relabellings of the graph: the 5 moves of every vertex along one edge and the 10 exchanges of two edge labels commute with B, and the one distribution invariant under them (A2) is psi
+[ok] (7) the zeros of det(I - uB), the inverse eigenvalues of B: the least, u = 0.250000000000, is simple; the moduli are 0.25, 0.5, 1
+Frames and sectors (equations (19), (20); Table 1, row 6)
+[ok] the pair states that change sign under the exchange of the two parties span 6 dimensions, with the basis e_0 = Omega, e_t = i (gamma_t x I) Omega
+[ok] the overlap Tr(rho_1 rho_2) of the reduced states of the two parties on sum_a xi_a e_a is 1/2 - |Q(xi)|^2 / 4, Q(xi) = sum_a xi_a^2 (24 random states)
+[ok] (8) the frame factor c of q_D = I - P_D + c P_D: q_D unitary and Q o q_D real give 4 solutions; Q o q_D different from Q leaves 2: c = +1 i, -1 i
+     the four sets D (empty; h; h, k; C): the real rotations of the six that preserve the form and the division, so(6-d) + so(d), have dimensions 15, 10, 7, 6
+[ok] a centre exists for d = 2 only (D = {h, k}); it is the rotation of the plane of e_h and e_k, and exp(0.3 gamma_h gamma_k) on both parties rotates that plane only: the centre is generated by gamma_h gamma_k
+     signature of Q o q_D (positive | negative) for d = 0, 1, 2, 3:  6 | 0,  5 | 1,  4 | 2,  3 | 3
+[ok] e_0 + e_a (a in D) is a null vector of Q o q_D; on the directions orthogonal to it and to its image under the form, the form has (negative | positive)  0 | 4,  1 | 3,  2 | 2  for d = 1, 2, 3; at d = 2 that of Minkowski space
+[ok] (9) with each step weighted by det q_D = c^d, the stationarity condition returns u_d = c^(-d) u; with the factor c on the steps along D only, the spectral radius of the weighted step is below that of B
+     u_d for d = 0, 1, 2, 3:  0.25-2.776e-17i,  0-0.25i,  -0.25+2.776e-17i,  0+0.25i
+     the factor c on the steps along D only, d = 1, 2, 3: spectral radius 3.5195, 3.3438, 3.3438 (that of B: 4)
+     labels: here h = gamma_1, k = gamma_2 and c = +1 i; the 40 choices of h, k and the sign of c are solved in Part 2
+
+PART 2: TWO SYSTEMS (statements (i) to (iii); equations (24), (28), (29); Table 2)
+Structures returned by A1 and A2 (h = gamma_1, k = gamma_2, c = +1 i)
+[ok] own arcs: the relabellings that exchange two arcs into Omega, or the two ends of h, do not distinguish from (Omega, h) 6 arcs (A2): the five arcs into Omega and the arc at the other end of h
+[ok] For n = 1, 3, 6, 8, 10 the invariant witnesses belong to span(I,P). On recorded product labels their diagonals agree with the positive effects E_same = sum_j |jj><jj| and I-E_same used in the fit.
+[ok] the charge Q: the 10 mode mixings that preserve the split {h, k} | C and leave h unchanged have a centre with no part along I of dimension 1; with q_k = 1, q = (+0.0000, +1.0000, -0.3333, -0.3333, -0.3333) on the modes h, k and C
+[ok] R_3, the 8 mixings within C: the real matrices that commute with their adjoint action are the multiples of I (the 8 are equivalent); the sum over R_3 of X^+ X is 2.666666666667 on each edge of C, twice 4/3, the quadratic Casimir invariant of the triplet
+     the sets R_d (d = 0, 1, 2, 3): 10, 3, 1, 8 transformations; edges that they leave unchanged: 0, 0, 1, 5
+[ok] (i), (ii) the sign of (gamma_D x I) Omega under the exchange of the two parties, d = 0, 1, 2, 3: -1, -1, +1, +1; one event (+1) exactly in the sectors whose R_d leaves an edge unchanged, two events (-1) in the others
+     R_d acts on the marked edge h (the contact at d = 1): no, yes, no, no;  marked edges on which the two systems meet: 0, 2, 2, 3
+The joint system (Methods, 'Numerical solution of the constraints')
+     unknowns 1 to 14:   M;  N;  f;  nu;  x - N;  H;  N-cal;  Z;  1/(1 - delta);  W;  5 M_k/M;  mean log per step;  ell;  s/[6(1 - s)]
+     unknowns 15 to 18:  log g_0, log g_1, log g_2, log g_3
+     unknowns 19 to 68:  a weight w(n', n) on each of the 25 pairs, n' = 1 to 5 and n = 1, 3, 6, 8, 10, at d = 2 and at d = 3
+     E1        M = the number of transitions that do not start from an own arc (A1 removes the own arcs)
+     E2        N psi(Omega) = 1, psi(Omega) = sum_t psi(Omega, t)
+     E3        f = Tr(Pi_+ w x w), w the probabilities on the ten vertices at distance two after one step from their 50 arcs
+     E4        nu N = f
+     E5        (1/10) sum_tau tau = N/2, tau the ten separations of the positions 0, 1, 2, 3, x (counted in steps)
+     E6        H = [sum_tau (p+_tau p-_tau)^(1/2)]^|C|, p+-_tau proportional to exp(-+ nu tau/4)
+     E7        N-cal = -Phi(z_1) + sum_(even j >= 2) F_join(z_j) - sum_(odd j >= 3) Phi_join(z_j); join means unequal first and last lines, z_j = 4 (c sqrt(H)/4)^j, cutoff |term| < 1e-18
+     E8        Z = 1 + M + N-cal
+     E9        [1/(1 - delta)] (Z - nu H) = Z
+     E10       W N = sqrt(H) F'(sqrt(H))
+     E11-E14   (5 M_k/M) (fraction of the 320 transitions along s) = (fraction of the M transitions along s), s != h
+     E15       mean log per step = (1/320) sum over the 320 transitions of [log Xi_st + log(5 M_k/M) on the M_h along h]
+     E16       ell = |C| N (mean log per step)
+     E17       [s/(6(1 - s))] (5 - Re c^6) (1 - s) = s,  s = -Phi(c^3)
+     E18-E43   at d = 2: sum of the 25 weights = 1;  (a^2/n - f) w(n', n) = 0 for each pair
+     E44-E69   at d = 3: sum of the 25 weights = 1;  (a^2/n - s/[6(1 - s)]) w(n', n) = 0 for each pair
+     E70       log g_0 = 2 log s_0 + 2 ell + log Tr(Pi_+ + Pi_-) at n = 1;  s_0 = 1 (every transition)
+     E71       log g_1 = 2 log(1/M) + log Tr(Pi_- T x T) at n' = 1, n = 10 + log W
+     E72       log g_2 = log(M_h/M) + log(sum w(n', n) a^2/n) + log(1/(1 - delta))
+     E73       2 log g_3 = log s_3 + log(sum w(n', n) a^2/n);  g_3 is the coherent octet amplitude; s_3 = 1
+     E74       M_h/M = the fraction of the M transitions with Q(S) + Q(S') = 0
+     E75       sum w(n', n) a^2/n at d = 3 = Tr(E_same t x t), t = (1/3)/8 on each of the eight elements of R_3
+     start 1: largest residual 7.1e-15 after 79 evaluations
+     start 2: largest residual 5.2e-01 after 2000 evaluations
+     start 3: largest residual 5.2e-01 after 2000 evaluations
+     start 4: largest residual 1.4e-02 after 2000 evaluations
+     start 5: largest residual 8.9e-16 after 39 evaluations
+     start 6: largest residual 1.0e-16 after 22 evaluations
+     start 7: largest residual 1.1e-16 after 84 evaluations
+     start 8: largest residual 1.9e-01 after 2000 evaluations
+[ok] 68 unknowns and 75 equations solved jointly by least squares from 8 random starts: largest residual 7.1e-15 (start 1); the starts 1, 5, 6, 7 reach the solution (largest component difference scaled by max(1, |y_i|): 4e-16); x - N = 3 at each; the Jacobian there has rank 68, the number of unknowns (least singular value 1e-04 of the largest, each unknown in its own scale)
+     the solution:  M = 296;  N = 16;  f = 0.036;  nu = 0.00225;  x - N = 3;  x = 19
+                    H = 0.99997104933;  N-cal = 0.0770811681115;  Z = 297.077081168;  1/(1 - delta) = 1.00000757363;  W = 0.99962735615
+                    5 M_k/M = 0.996621621622;  mean log per step = -0.916925250246;  ell = -44.0124120118;  s/[6(1 - s)] = 0.0138888888889
+[ok] (iii) the pairs (n', n) that keep their weight: d = 2: (5, 10);  d = 3: (3, 8); one pair in each of the two sectors with one event
+     n' in the sectors d = 0, 1, 2, 3: 5, 1, 5, 3;  n: 1, 10, 10, 8  (for d = 0 and d = 1 set by the form of E70 and E71)
+The four calculated response coefficients (Methods M9 and M10)
+     d = 3:  normalized coherent octet return, Casimir 4/3: g_3   = 0.117851130197758
+     d = 2:  V = g_2 Q_1 Q_2 hbar c/r               1/g_2 = 137.035999177079
+     d = 1:  contact, strength g_1 (hbar c)^3/E^2   g_1   = 1.02682685872e-05
+     d = 0:  V = -g_0 (hbar c/E^2) m_1 m_2 c^4/r    g_0   = 5.90615249377e-39
+     (g_1 and g_0 are pure numbers that multiply E^-2, with E the rest energy of the system)
+[ok] the logarithm of the least zero of det(I - uB) moves by the mean over the transitions: with the entries of a random set T of transitions multiplied by exp(j), -d(log u)/dj is the fraction of the stationary transitions in T (five random sets; largest difference 1e-07)
+[ok] labels (Table 1, row 9): solved anew for each of the 40 choices of h, of k and of the sign of c, the system returns the same four couplings (largest relative difference 3e-11)
+
+PART 3: THE INDEPENDENT TEST (Methods, 'Solution in closed form'; Table 1, row 7; Supplementary Section S8)
+     the graphs of the even subsets of m edge labels, step weight 1/(m - 1); each quantity through the walk of one system | directly at a vertex
+     the weight transmitted at a vertex:                  m = 3  1/3 | 2/3;  m = 5  2/5 | 2/5;  m = 7  3/7 | 2/7;  m = 9  4/9 | 2/9
+     the weight kept:                                     m = 3  1/3 | 1/3;  m = 5  3/5 | 3/5;  m = 7  5/7 | 5/7;  m = 9  7/9 | 7/9
+     the weight kept among the edges other than h and k:  m = 3  - | -;  m = 5  1/3 | 1/3;  m = 7  3/5 | 3/5;  m = 9  5/7 | 5/7
+     the coincidence after one step:                      m = 3  4/27 | 1/27;  m = 5  9/250 | 9/250;  m = 7  0 | 25/1029;  m = 9  0 | 49/2916
+     the repeated signed returns:                         m = 3  1/8 | -;  m = 5  1/72 | 1/72;  m = 7  1/240 | 3/200;  m = 9  1/560 | 25/2352
+     the position x, in steps:                            m = 3  5 | 5;  m = 5  19 | 19;  m = 7  41 | 69;  m = 9  71 | 263
+     the pairs (n', n), n' = 2 to m and n among the numbers of equivalent states of the graph, with a^2/n equal to the value of the walk
+     (repeated signed returns | coincidence):  m = 3  none | none;  m = 5  (3, 8) | (5, 10);  m = 7  none | none;  m = 9  none | none
+[ok] the six pairs agree for m = 5 only among m = 3, 5, 7, 9, and only there do pairs (n', n) exist for both values
+[ok] the equations in m: (m - 1)/(2m) = 2/m has the single integer solution m = 5, and (m - 2)(m - 3) = (m + 1)(m - 4)^2 the single integer solution m = 5; the walk and vertex values above equal the closed forms of Supplementary Section S8
+
+PART 4: THE LONG-WAVELENGTH FORM (Methods, 'Long-wavelength limit')
+[ok] the displacements v_t of the five edges: their Gram matrix v_s.v_t invariant under the exchange of two edges (A2), with sum_t v_t = 0 (A1): one solution up to a factor; the five v_t span 4 dimensions
+[ok] on a plane wave exp(i p.x) the largest eigenvalue lambda(p) of the step has no term of first order in p; its second-order term is real and the same in every direction: lambda(p) = 4 (1 + k p^2/2 + ...), k = -0.333333333333
+     1 - u lambda(p) is proportional to mu^2 + p^2 with mu^2 = 24 x (1/4 - u), lengths in units of the displacement
+     (the static response exp(-mu r)/(4 pi r) of (mu^2 - nabla^2) in three dimensions is not computed here)
+
+calls of the constraint functions: A1 627, A2 570
+34 statements checked, 0 failed; run time 134 s
