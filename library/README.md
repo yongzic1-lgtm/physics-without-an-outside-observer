@@ -30,10 +30,12 @@ library has done, two what is left:
 Only the rows that are missing are what the derivation lacks. A scope is not a gap, and an open row is
 not one either.
 
-The two assumptions are formal relations of the first module, and the first layer of the derivation (the pair
-of systems) is proved from them as such. In the later layers a theorem states how an assumption applies to
-the thing it studies as a condition, or the application is written into a definition; the derivation of
-these conditions from the two assumptions is on paper and is listed among the open rows of `STATUS.md`.
+The two assumptions have one form each (the module `TwoAssumptions`): A1 is the domain of the facts, A2 the
+one constraint on it, for every change of the detector. The derivation repeats one pattern: an unknown in a
+domain, the constraint for a named change, its solution. The first layer (the pair of systems) is proved
+so, and so are the junction, the walk and the reference of a turn. In the other places a theorem still
+states the application as a condition, or it is written into a definition: section 0 of `STATUS.md` lists
+them, with the rules that the derivation states in words.
 
 ## The four notions
 
@@ -41,15 +43,18 @@ Things are observed by things, and an observation has a result, a probability. T
 nothing else; in particular they do not use the amplitudes and matrices of quantum theory, which enter
 later as one set of names for the things.
 
-- **Existence (A1).** A physical distinction exists precisely when two alternatives give different
-  probabilities for some accessible outcome. This is one statement about everything in a description:
-  states, operations, settings, detectors, laws, and every further thing that the derivation introduces.
-  In Lean it is one relation, `Kind.Indistinguishable`, for an arbitrary kind of thing; what exists of a
-  kind is `Kind.Physical`.
-- **Fact (A2).** An exchange is a bijection of the things that keeps every result; a fact is what every
-  exchange keeps. Two participants that are indistinguishable as detectors under A1 can be exchanged
-  together with their settings and readings, and the probability of every record is kept:
-  `Description.A2`.
+- **Existence (A1): the domain.** A description returns the probability of the outcome of a measurement
+  on each of its elements, such as a state, a relation or a history. Two elements are identical exactly
+  when every measurement gives them the same outcome probabilities. This is one statement about
+  everything in a description. In Lean: `Kind.Indistinguishable` for an arbitrary kind of thing;
+  `Kind.A1` is the property of being a domain; what exists of a kind, `Kind.domain`, is a domain, and
+  everything in it obeys A1.
+- **Fact (A2): the constraint on the domain.** A change of the detector to another system of the same
+  kind (a second system in any state and frame, the system itself as it was earlier, the system in place
+  of its detector) acts on the elements and on the measurements with their outcomes, and every outcome
+  probability is kept. A fact is what every such change keeps. In Lean: `Kind.Changes.A2`, one constraint
+  for a family of changes; the exchange of two participants of a closed description is one change
+  (`Description.A2`).
 - **The smallest unit.** A response can be refined without end; a distinction cannot. A system is one
   distinction with no finer one beside it.
 - **Completeness.** A description names the things. It is complete when two things have one name
@@ -155,23 +160,25 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the twenty-two modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the thirty-three modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
-whole. If a run stops with Lean's exit code 137, running the command again continues the build.
+whole. If a run stops with Lean's exit code 137, running the command again continues the build. The
+module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
+memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 3179
-named declarations of the twenty-two modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 4684
+named declarations of the thirty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 3179, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 4684, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (5257 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (7535 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

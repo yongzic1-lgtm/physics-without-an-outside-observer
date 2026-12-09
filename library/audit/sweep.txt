@@ -1,4 +1,5 @@
-SWEEP_CONSTANTS 5257
+SWEEP_CONSTANTS 7535
+SWEEP_INST ClosedDescription.ClosedShapes.ClosedShape.instDecidableNext : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Description.instMonoidOperation : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Description.instMulActionOperation : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.EndpointWeights.instDecidablePredFlagInClassA : [propext, Classical.choice, Quot.sound]
@@ -6,6 +7,10 @@ SWEEP_INST ClosedDescription.EndpointWeights.instDecidablePredFlagInClassB : [pr
 SWEEP_INST ClosedDescription.EndpointWeights.instDecidablePredFlagIsRecorded : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.EndpointWeights.instNonemptyRetained : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.EndpointWeights.instNonemptyTurn : [propext, Quot.sound]
+SWEEP_INST ClosedDescription.Kind.instGroupExchange : [propext, Classical.choice, Quot.sound]
+SWEEP_INST ClosedDescription.Kind.instInvExchange : [propext, Classical.choice, Quot.sound]
+SWEEP_INST ClosedDescription.Kind.instMulExchange : [propext, Classical.choice, Quot.sound]
+SWEEP_INST ClosedDescription.Kind.instOneExchange : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Reading.instCountableExc : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Reading.instDecidableInC : []
 SWEEP_INST ClosedDescription.Reading.instDecidableLeaves : []
@@ -19,4 +24,4 @@ SWEEP_INST ClosedDescription.Recurrence.instDecidablePredTurnRetained : [propext
 SWEEP_INST ClosedDescription.Transport.instDecidableIsDiagonal : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.instDecidableEqParticipant : []
 SWEEP_INST ClosedDescription.instReprParticipant : []
-SWEEP_SUMMARY constants=5257 std=4404 part_of_std=853 off_std=0
+SWEEP_SUMMARY constants=7535 std=6454 part_of_std=1081 off_std=0

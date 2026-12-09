@@ -7,13 +7,27 @@ Things are observed by things. An observation has a result, a probability. Nothi
 particular way of writing the things (amplitudes, matrices, words): those are names, and
 `ClosedDescription` treats them as descriptions of the same things (section "Completeness" below).
 
-**A1 (existence).** A physical distinction exists precisely when two alternatives give different
-probabilities for some accessible outcome.
+Everything rests on two assumptions. A description returns the probability `p_b(C[x])` of the outcome
+`b` of a measurement `C` on each of its elements `x`, such as a state, a relation or a history.
+
+**A1 (existence).** What exists is what some outcome probability depends on:
+`x = y ⟺ p_b(C[x]) = p_b(C[y])` for all `C` and `b`.
+
+**A2 (physical fact).** A physical fact is what is the same for every system, whichever is the
+detector: `p_{gb}((gC)[gx]) = p_b(C[x])` for all `g`, where `g` changes the detector, with its
+measurements and outcomes, to another system of the same kind: a second system in any state and frame,
+the system itself as it was earlier, or the system in place of its detector.
+
+A1 gives the domain of the facts and A2 the constraint on it. This module has the pieces. The two
+assumptions in this form, the domain (`Kind.A1`, `Kind.domain`) and the one constraint for a family of
+changes of the detector (`Kind.Changes.A2`), are the module `TwoAssumptions`; every later chapter names
+its domain and its changes there.
 
 A1 is one statement about everything in a description: states, operations, laws, detectors, and every
 further thing that a derivation introduces (a marking, a path, a label at an endpoint, the description
-itself). It is therefore written once, for an arbitrary *kind* of thing (`Kind`): the alternatives of
-that kind, the accessible contexts in which an alternative can stand, and the result of each context.
+itself). It is therefore written once, for an arbitrary *kind* of thing (`Kind`): the elements of that
+kind, the measurements with their outcomes in which an element can stand (its contexts), and the result
+of each.
 
 * `Kind.Indistinguishable`: the one relation of A1. `Kind.Physical`, the alternatives up to that
   relation, is what exists of the kind; `Kind.physical_ne_iff` is the sentence above.
@@ -28,13 +42,13 @@ quantity has a value in every complete description exactly when it is physical
 (`Kind.Naming.Complete.factors_iff`). So a statement that holds in one complete description holds in
 every other, in its names.
 
-**A2 (physical facts).** An exchange is a bijection of the things that keeps every result
-(`Kind.Exchange`); a fact is what every exchange keeps (`Kind.IsFact`). What observes is among the
-things: a closed description (`Description`) holds the participants and their recorded operations and
-nothing else, and A2 says that two participants which are indistinguishable as detectors under A1 can
-be exchanged (`Description.A2`).
-
-A1 says which pairs can be exchanged; A2 constrains the law for each such exchange.
+**Exchanges.** An exchange is a bijection of the elements together with a bijection of the contexts that
+keeps every result (`Kind.Exchange`), and `Kind.IsFact` is what every exchange keeps. An exchange leaves
+the action on the contexts free; a change of the detector acts on the elements and on the measurements
+as one thing, and A2 is stated for families of such changes in `TwoAssumptions` (`Kind.Changes`). What
+observes is among the things: a closed description (`Description`) holds the participants and their
+recorded operations and nothing else. `Description.A2` is the constraint for one change, a participant
+in place of another that A1 makes the same kind of detector.
 
 Thing: a closed description (no thing yet).
 Unknown: none (no thing yet).
