@@ -32,7 +32,10 @@ not one either.
 
 The two assumptions have one form each (the module `TwoAssumptions`): A1 is the domain of the facts, A2 the
 one constraint on it, for every change of the detector. Where a theorem still states an application of an
-assumption as a condition, or a definition holds its result, section 0 of `STATUS.md` says so.
+assumption as a condition, or a definition holds its result, section 0 of `STATUS.md` says so. One formula
+of the derivation stands in the library as it is written, the matrix of a source and its own history
+inside the second strength; and the law between two sources at rest on space, the strength over the
+distance, is not yet a theorem. Both are said there, with the numbers.
 
 ## The line
 
@@ -66,11 +69,22 @@ assumption constrains the one new unknown of the stage, and the solution leaves 
   records, the probability is forced: a record names the transition on which the detection lies and the
   state of each of the two ends, and a weight that every change keeps is uniform (`DetectionRecords`).
   What the system itself finds is one law, the shift of the root of the equation of a cycle: what the
-  cycle carries over its norm (`OneShift`).
+  cycle carries over its norm (`OneShift`). The labels of the two ends are obtained separately, so that
+  their weights multiply on every joint state (`SeparateLabels`); a return made again is the same word
+  made twice, a record of the walk (`TraversedWord`); and the rest energy is the rate of one phase that
+  a completed turn gives to three operations, so that its three terms add (`RecurrencePhase`,
+  `ThreeOperations`).
 
 That the stages hold one unit is a theorem: the shared observables of square one are exactly the differences
 of the two outcomes of the unit, a step is such a difference applied, and the solved succession, the marking
 that both systems carry and the test of the two ends have the same form (`OneUnit`).
+
+From the two assumptions to the two numbers the line is one statement: under the constraint for the exchange of
+the two systems and the selection of the smallest unit there are a frame and a direction that the renamings
+leave unchanged; the entry of the walk is what passes to one other line over all that does not stay; the
+strength of the law of two marked lines is its formula in constructed quantities, with its sum on records
+over the recurrences and its enclosure; the rest energy is its formula, the mean record and the rate of the
+phase of a return, with its enclosure (`FromTwoAssumptions.from_two_assumptions`).
 
 Every variable is of one of two sorts: of the domain, which some outcome probability depends on, or of the
 description, a name that can be changed with every probability unchanged (`TwoSorts`). The table of the
@@ -220,7 +234,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the fifty-three modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the sixty-two modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -228,17 +242,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5681
-named declarations of the fifty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 6060
+named declarations of the sixty-two modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 5681, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 6060, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (8839 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (9384 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

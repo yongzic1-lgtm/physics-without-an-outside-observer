@@ -26,16 +26,21 @@ import ClosedDescription.ReturnTables
 import ClosedDescription.RepeatedReturns
 import ClosedDescription.Strengths
 import ClosedDescription.Recurrence
+import ClosedDescription.LongWavelength
+import ClosedDescription.StaticKernel
 import ClosedDescription.Detection
 import ClosedDescription.Constraints
 import ClosedDescription.Histories
 import ClosedDescription.EndStates
 import ClosedDescription.PathReturns
+import ClosedDescription.TraversedWord
 import ClosedDescription.RegisteredStrengths
 import ClosedDescription.JointSystem
 import ClosedDescription.CompleteReturn
 import ClosedDescription.Motion
 import ClosedDescription.Reading
+import ClosedDescription.RecurrencePhase
+import ClosedDescription.ThreeOperations
 import ClosedDescription.WalkNumbers
 import ClosedDescription.Markings
 import ClosedDescription.MarkingsWalk
@@ -45,7 +50,10 @@ import ClosedDescription.TwoDetectors
 import ClosedDescription.MarkNumbers
 import ClosedDescription.ReadingNumbers
 import ClosedDescription.OneShift
+import ClosedDescription.HistoryRealization
 import ClosedDescription.DetectionRecords
+import ClosedDescription.SeparateLabels
+import ClosedDescription.EndNumbers
 import ClosedDescription.Transport
 import ClosedDescription.TransportTurns
 import ClosedDescription.Propagation
@@ -53,3 +61,4 @@ import ClosedDescription.Invariants
 import ClosedDescription.Grades
 import ClosedDescription.PointResponse
 import ClosedDescription.ClosedShapes
+import ClosedDescription.FromTwoAssumptions
