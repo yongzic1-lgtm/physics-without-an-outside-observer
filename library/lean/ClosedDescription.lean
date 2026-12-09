@@ -16,12 +16,15 @@ import ClosedDescription.RestEnergy
 import ClosedDescription.CommonPhase
 import ClosedDescription.Source
 import ClosedDescription.Reference
+import ClosedDescription.ClosedDomain
+import ClosedDescription.EarlierRecord
 import ClosedDescription.EndpointWeights
 import ClosedDescription.ReturnTables
 import ClosedDescription.RepeatedReturns
 import ClosedDescription.Strengths
 import ClosedDescription.Recurrence
 import ClosedDescription.Constraints
+import ClosedDescription.EndStates
 import ClosedDescription.PathReturns
 import ClosedDescription.RegisteredStrengths
 import ClosedDescription.CompleteReturn

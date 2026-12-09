@@ -164,6 +164,8 @@ structure Parts (ι : Type u) (S : Type v) (O : Type w) (P : Type*) [DecidableEq
   supp : List (ι × S × O) → Finset P
   /-- a renaming that fixes every part of a record fixes the record -/
   act_of_fix : ∀ π h, (∀ a ∈ supp h, π a = a) → act π h = h
+  /-- a renaming of a record renames the parts that occur in it -/
+  supp_act : ∀ (π : Equiv.Perm P) (h : List (ι × S × O)), supp (act π h) = (supp h).image π
 
 section TheAssumption
 
@@ -236,6 +238,15 @@ def participantParts {ι : Type u} {S : Type v} {O : Type w} [DecidableEq ι] : 
     have hmem : x.1 ∈ (h.map fun x => x.1).toFinset :=
       List.mem_toFinset.2 (List.mem_map.2 ⟨x, hx, rfl⟩)
     exact Prod.ext (hfix x.1 hmem) rfl
+  supp_act π h := by
+    show ((h.map fun x => (π x.1, x.2)).map fun x => x.1).toFinset = (h.map fun x => x.1).toFinset.image π
+    ext a
+    simp only [List.mem_toFinset, List.mem_map, Finset.mem_image]
+    constructor
+    · rintro ⟨y, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨x.1, ⟨x, hx, rfl⟩, rfl⟩
+    · rintro ⟨b, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨(π x.1, x.2), ⟨x, hx, rfl⟩, rfl⟩
 
 /-- **The exchange of two participants is that of the first module.** -/
 theorem participantParts_act_swap {ι : Type u} {S : Type v} {O : Type w} [DecidableEq ι] (a b : ι)
@@ -556,6 +567,30 @@ noncomputable def lineParts : Parts Participant SharedSetting Bool (Fin 5) where
     rw [List.map_append]
   supp := recordLines
   act_of_fix π h hfix := renameRecord_eq_of_fix π h hfix
+  supp_act π h := by
+    show recordLines (h.map fun a => (a.1, renameSetting π a.2.1, a.2.2)) = (recordLines h).image π
+    have hs : ∀ s : SharedSetting, settingLines (renameSetting π s) = (settingLines s).image π := by
+      intro s
+      cases s with
+      | apply x =>
+        ext t
+        simp only [renameSetting, settingLines, Direction.rename, Finset.mem_filter, Finset.mem_univ,
+          true_and, Finset.mem_image, Function.comp_apply]
+        constructor
+        · intro ht
+          exact ⟨π.symm t, ht, Equiv.apply_symm_apply π t⟩
+        · rintro ⟨u, hu, rfl⟩
+          rwa [Equiv.symm_apply_apply]
+      | test s =>
+        show ({π s} : Finset (Fin 5)) = ({s} : Finset (Fin 5)).image π
+        rw [Finset.image_singleton]
+    induction h with
+    | nil => exact (Finset.image_empty _).symm
+    | cons x h ih =>
+      show settingLines (renameSetting π x.2.1) ∪
+          recordLines (h.map fun a => (a.1, renameSetting π a.2.1, a.2.2)) =
+        (settingLines x.2.1 ∪ recordLines h).image π
+      rw [Finset.image_union, hs, ih]
 
 section Lines
 
