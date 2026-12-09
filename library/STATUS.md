@@ -13,11 +13,13 @@ detections; a source in its own history; two systems at rest; a complete return;
 
 A statement is listed as a theorem when its module has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built
-so in ONE tree, in one piece: the modules of `Problem` and the fifteen modules of `ClosedDescription`
+so in ONE tree, in one piece: the modules of `Problem` and the twenty modules of `ClosedDescription`
 (`Assumptions`, `Pairing`, `SharedMeasurement`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`,
-`RestEnergy`, `CommonPhase`, `Source`, `ReturnTables`, `RepeatedReturns`, `Strengths`, `CompleteReturn`,
-`Motion`). Each of the 1159 declarations of the fifteen (912 theorems, 247 definitions and other
-declarations) rests on the three standard axioms or on a part of them, by `#print axioms` of every one
+`RestEnergy`, `CommonPhase`, `Source`, `EndpointWeights`, `ReturnTables`, `RepeatedReturns`, `Strengths`,
+`Recurrence`, `CompleteReturn`, `Motion`, `Markings`, `Transport`, `Propagation`). Each of the 2705 named
+declarations of the twenty (2123 theorems, 582 definitions and other declarations) rests on the three
+standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 4507
+constants of the built environment whose name lies under `ClosedDescription`, the generated ones included
 (`audit/`). In the files of `Problem` no proof uses `sorry` or `native_decide` and no axiom is declared;
 their finite facts are decided by the kernel.
 
@@ -35,13 +37,13 @@ theorem of the library depends on them.
 | 4 | the sixteen joint outcomes and their transitions | `Problem.Pair`, `Problem.Graph` | theorem |
 | 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns` | theorem |
 | 6 | the finite source equation and the readings at two distinct turns | `RestEnergy` (the response of a source), `Source` | theorem |
-| 7 | distinguishable displacements and the propagation pole | `Motion.one_step`, `Problem.Clifford` | theorem in part; the rest open |
-| 8 | return probabilities and the rank of a phase shift | `Problem.Charges` (the phase of a marking), `CommonPhase.common_phase` | theorem in part; the rest open |
-| 9 | equating the endpoint and path probabilities | — | open |
-| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths` | theorem |
+| 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step` | theorem; the far field as a limit open |
+| 8 | return probabilities and the rank of a phase shift | `Markings`, `Problem.Charges`, `CommonPhase.common_phase` | theorem |
+| 9 | equating the endpoint and path probabilities | `EndpointWeights` | theorem; the equating itself open |
+| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence` | theorem; the static laws on space open |
 | 11 | first-return phase and the lowest energy of the charged source | `RestEnergy`, `CompleteReturn`, `CommonPhase` | theorem |
 | 12 | inertial and gravitational mass, charge and weak contact | `Motion` | theorem in part (the emitted phase at the origin and the weak contact: open) |
-| 13 | finite transport, its variation and ordered colour rotations | — | open |
+| 13 | finite transport, its variation and ordered colour rotations | `Transport` | theorem; the sum over the turns and the limits open |
 | 14 | complete descriptions and the signed-word calculation | `Assumptions`, `Uniqueness`, `TwoDescriptions`, `Paths` | theorem |
 | 15 | independent endpoint and walk tests of the five-line solution | `Problem.Family`, `Problem.Main` | theorem in part |
 | 16 | simultaneous numerical solution and direct path sampling | programs, not Lean | — |
@@ -135,7 +137,7 @@ These statements use only things, observations and their results. No amplitudes 
 |---|---|---|
 | a unitary scattering that commutes with the permutations of the lines: one free phase | `Problem.Unit.theorem2_free_angle` | theorem |
 | it is the reflection `2J/k - 1` exactly when it is an involution | `Problem.Tables.P6a_reflection` | theorem |
-| the phase is fixed by two endpoint records | — | open |
+| the phase of a junction is fixed by an endpoint record: the return probability at `m` lines alike is `(1 - 2/m)² + (4(m-1)/m²) cos²(δ/2)`; with the weight `9/250` among ten labels at five lines and `1/72` among eight at three, both phases are `π` | `EndpointWeights.retProb_formula`, `junction_phases` | theorem |
 | the walk of changes of line: rows and columns sum to four; every fixed vector is constant; `u = 1/4` | `Problem.Graph.P7a_row_column_sums`, `Problem.Fixed.P7d_fixed_vectors` | theorem |
 | the determinant of order eighty and its zeros | `Problem.Det80.det80`, `det80_zeros` | theorem |
 | the first returns `F` and `Φ` as power series of the walk; `F(1) = 1`, `F'(1) = 16`, `Φ(1) = -1/19` for the rational functions | `Problem.Returns.F_identity`, `Phi_identity`, `Problem.System.F_one`, `F_hasDerivAt_one`, `Phi_one` | theorem |
@@ -154,20 +156,42 @@ These statements use only things, observations and their results. No amplitudes 
 | the response of a turn to itself, `H_b(s) = (3/2)/(4-s) + (1/2)/(8-s)` | `RestEnergy.response_source`, `response_eq` | theorem |
 | the passage balance on a graph with `d` lines at each point has exactly one solution; eliminating the directed passages gives the source equation `(L - s) φ = b`, `s = d - (d-1)/z - z`; the net passage along a line is the difference of the field; at `z = 1` the net passage out of a set is the source inside it | `Source.PassageBalance`, `passage_unique`, `passage_exists`, `source_equation`, `passage_flow`, `passage_gauss` | theorem |
 | a second source reads the field of the first as the first reads the field of the second; on the sixteen every solution reads `(3/2)/(4-s) + (1/2)/(8-s)` at the emitting turn and `2/((4-s)(8-s))` at a turn on two of the three other lines (`7/16` and `1/16` at `s = 0`) | `Source.reading_reciprocal`, `reading_emitting_turn`, `reading_second_turn`, `readings_at_zero` | theorem |
-| position from the counts of steps; the long-distance field `1/(4πr)` | — | open |
+| the count of a word (alternating along the word): it adds with the parity of what stands before, a line twice at once changes nothing, and the end of a word is read off its count modulo two | `Propagation.altCount`, `altCount_append`, `altCount_append_cons_cons`, `walkEnd_eq` | theorem |
+| what the second system tells apart: with its answers two words to the same end overlap with `cos²[θ (n_j(w) - n_j(w'))]` at equal parity and not at all at opposite parity; if no answer tells two words apart their counts are equal | `Propagation.answer_eq`, `overlap_sq`, `quarter_trace_answer_odd`, `overlap_words`, `altCount_eq_of_answers` | theorem |
+| position: a reading of position is additive in the count, four dimensions; with the lines alike the five displacements have `v_s · v_t = δ_st - 1/5`, forced by the relabelling and the rank; the position determines the count; the words of even and of odd length stand on two sheets that do not meet | `Propagation.Reading.eq_dot_count`, `finrank_readings`, `gram_alpha_beta`, `IsDirections`, `altCount_eq_of_position_eq`, `range_altCount`, `sheets_disjoint` | theorem |
+| the field on the positions: summing over the positions with one outcome commutes with the step; for `s < 0` the series of the neighbour sums is the one bounded solution; a wave on the two sheets has the values `5 ∓ |Z|`, the lower within `ϑ²/3` of `ϑ/2` | `Propagation.fibreSum_nbrSum`, `neumann_solves`, `bounded_solution_unique`, `waveSymbol_eigen`, `band` | theorem |
+| two sources at relative rest: across their common displacement the positions are the body-centred cubic lattice, with the cell `ε³/2` | `Propagation.axis`, `uvec_dot`, `bcc_iff`, `proj_sheet_iff`, `cell_volume` | theorem |
+| propagation after a shared scattering: the amplitude after `n` scatterings is the Chebyshev polynomial of the neighbour sum over five; the pole `[(5/2)(z + 1/z) - A_⊥(p)]⁻¹`, exact for `0 < |z| < 1`; on the lower band `|ω² - ϑ/5| ≤ ϑ²/5`; with a rest phase `|ω_m² - (θ₀² + q²)| ≤ (θ₀² + q²)²` | `Propagation.dEmb_adj_Upow_dEmb`, `wavepole`, `Bjl_resolvent`, `dispersion`, `common_clock` | theorem |
+| the energy of two sources for a symmetric kernel: `W = ½ Σ q φ`, fixed by `∂W/∂q = φ` and `W(0) = 0`; two opposite unit fluxes have the work `-(2/ε) K(x₁, x₂)`; the constants of the far field, `ε/(8π)` and `1/(4π)` | `Propagation.energy_unique`, `work_opposite`, `far_constant`, `green_constant` | theorem |
+| the far field of a unit flux as a limit, `r φ → ε/(8π)`, hence `1/(4πr)` (the asymptotic of the sum over paths on the lattice); the convergence of the series for summable sources | — | open |
 
 ## 6. Frames, endpoint records, strengths
 
 | statement | Lean | state |
 |---|---|---|
 | the phase of a marking is `i` or `-i` when its square is real and not one | `Problem.Charges.unitPhase`, `P9a_phase` | theorem |
-| that the square of the phase of a marking is real, for any proper part set apart; the four markings | — | open |
-| the factor of a step in a marked frame; the weights `u_d` | — | open |
+| the six states odd under the exchange, and the overlap of the two marginals of a state among them: `r(ξ) = 1/2 - |Q(ξ)|²/4`, `Q(ξ) = Σ ξ_a²` | `Markings.finrank_antisymmSub`, `marginals_vecA`, `overlap_vecA` | theorem |
+| **the phase of a marking is derived**: a phase `c` on a proper part of the six that changes some overlap at its first use, restores every overlap at its second, and whose second use is not a multiple of one, has a real part and `c² = -1`, `c = ±i` | `Markings.phase_of_marking`, `restoration_all`, `probe_readings` | theorem |
+| telling the splits apart: the rank up to complement is `0, 1, 2, 3`; `d(6 - d)` pairs return with one half; the four markings of a turn, and their products on all eight supports | `Markings.rankMod_values`, `split_count`, `turnMarking`, `invariant_marking`, `marking_factorization` | theorem |
+| the factor of a step in a marked frame: two participants with the same marking carry `(-1)^{[t ∈ D]} = (-1)^d g(S')/g(S)`, for every set of lines; around a closed path `(-1)^{dL}`; the common phase has `χ² = (-1)^d`, from a square and the five lines in a row; the weight of a step is `u_d = c^{-d}/4`, the root of least modulus | `Markings.pairSign_eq`, `pairSign_closed`, `chi_sq`, `character_marking`, `sector_weight`, `marked_zeros` | theorem |
+| with the phase only on the steps along the marked lines every root is below `4` | `Markings.line_marking_below_four` | theorem |
+| an internal reading of the phase: the signed cycles of the six and of the five read `det q_D = c^d` | `Markings.sixCycle_marking`, `fiveCycle_marking`, `cycle_return` | theorem |
+| the marked form on real coefficients: for two lines four plus and two minus; on its null vectors the chart has the form `Σ_C dy² - dy_k²`; the generators that keep a marking are the rotations of each part; the rotation of the marked plane takes a null vector to a timelike one | `Markings.signature_hk`, `chart_tangent`, `finrank_kD`, `centre_so`, `form_L_neg` | theorem |
+| the charge and the mixings of the lines: `Q`, `T₃`, `Y` are diagonal on the sixteen outcomes, `Y = j/2 - l/3`; the twelve mixings that keep the plane of `h` and `k` split orthogonally into three that move `ε_h`, the charge, and the eight mixings of the three other lines; the charge has the values `+1, -1, 0` on the three; the common rotations are ten | `Markings.charge_eigen`, `finrank_l`, `finrank_R`, `R1_eq`, `R2_eq`, `R3_eq`, `ZQ_eq`, `charge_commutator`, `finrank_R0` | theorem |
+| that a relabelling of the lines leaves the common phase unchanged on the walk (a hypothesis of `character_is_det_power`); the marginal in the fifteen signs; the time orientation kept by the whole component of the identity | — | open |
 | the counts `296`, `60`, `59` | `Problem.FirstSteps.P12a_counts` | theorem |
 | the endpoint numbers `9/250`, `1/13`, `1/72`; the marks `19`, `-16`; the pairs `(5,10)`, `(3,8)` among twenty-five | `Problem.System.P12b_first`, `P12b_second`, `P13_o`, `P13_marks`, `P13_weights_two`, `P13_weights_three` | theorem |
 | the test of five lines among the odd numbers of lines | `Problem.Family` | theorem |
-| one event or two: the sign of the pairing in a marked frame | — | open |
-| the matching of the endpoint records; the two scattering phases equal to `π` | — | open |
+| one event or two: the pairing in the frame marked by `d` lines squares to `-(-1)^{d(d-1)/2}`, which is `+1` exactly for two and for three lines, exactly where a marking leaves some transitions unchanged | `EndpointWeights.thetaD_sq`, `thetaSign_values`, `agree` | theorem |
+| the two ends of a return each record a label: the effects for equal and for unequal labels are forced, `Π₊ = Σ_p |pp⟩⟨pp|`; for uniform ends `Tr[Π₊(T ⊗ T)] = a²/n` and `Tr[Π₋(T ⊗ T)] = a²(1 - 1/n)` | `EndpointWeights.LabelTest`, `LabelTest.plus_eq`, `trace_plus_uniform`, `trace_minus_uniform` | theorem |
+| which transitions a marking leaves unchanged, by the criterion on its generators (given here by their definitions): all 296 retained ones for the three lines, the 60 along `h` for the two, none for one line or for none | `EndpointWeights.FixesReading`, `leaves_R3`, `leaves_R2`, `leaves_R1`, `leaves_R0`, `card_unchangedTurns` | theorem |
+| the stationary shares: the transfer on the 296 retained turns has rows and columns that add up to one and only constant fixed vectors; a set of `M'` of them has the share `M'/296`; `s₃ = 1`, `s₂ = 60/296`, `s₁ = 1/296²`, `s₀ = 1` | `EndpointWeights.traced`, `traced_row_sum`, `traced_col_sum`, `traced_fixed_const`, `traced_pole_sum`, `share_counts` | theorem |
+| the same two records along the path: each of the ten outcomes with two lines is reached with `3/50` (the sum of the squares is `9/250`); a first return that never passes directly between two of the ten has the probability `1/13`, as a sum over paths, and with the signs the returns that do pass cancel at every length; the mark per stop is `1/72` | `EndpointWeights.layer_arrival_prob`, `hasSum_crossingFree`, `cfCount_even`, `coeff_Phi_abs`, `marks_values`, `r3_formula` | theorem |
+| the labels alike: `(5, 10)` is the only pair of positive integers for `9/250`; for `1/72` there are five, of which only `(3, 8)` has at most sixteen records; `n` records told apart with certainty need `n` dimensions; one common angle gives the reflection and both pairs together | `EndpointWeights.selection_first`, `reflectionWeight_second_iff`, `selection_second`, `records_le_dim`, `joint_solution` | theorem |
+| the weight registered by the two ends in each marking, `π_d = s_d Tr[Π_d (T_d ⊗ T_d)] c_d`: equal labels where the pairing squares to `+1`, unequal labels at one line, the sole label at none | `EndpointWeights.registeredWeight`, `weightZero` to `weightThree` | definition |
+| its values: `π₀ = a₀² c₀`, `π₁ = (1/296)² (9/10) c₁`, `π₂ = (60/296)(9/250) c₂`, `π₃ = c₃/72`; the strength of the three-line sector is the amplitude `1/√72` | `EndpointWeights.weightZero_eq` to `weightThree_eq`, `strengthThree_eq_k` | theorem |
+| that one record weighs the same at the two ends and along the path (the matching) | — | open |
+| that a reading on a set of steps is unchanged exactly when its oriented volume is fixed, and the criterion on a generator as the derivative of that volume | — | open |
 | the weight of a detection on a step, the spans of the ten pairs of lines, their overlap | `RepeatedReturns.stepWeight`, `spans`, `overlap` | definition |
 | the overlap and the weight of the repeated returns, enclosed | `RepeatedReturns.overlap_enclosure`, `repeatedReturns_enclosure` | theorem |
 | the strength of the law between two sources at rest in terms of these | `RepeatedReturns.inverseStrength` | definition |
@@ -175,7 +199,19 @@ These statements use only things, observations and their results. No amplitudes 
 | one form for the four sectors: what is found on the transitions, what stays or passes at the meeting, the two among `n` alike, the source's own history, a fact or the amplitude of one | `Strengths.sectorStrength`, `strengthZero`, `strengthOne`, `strengthTwo`, `strengthThree` | definition |
 | the four numbers: `5.906152493e-39 < g₀ < 5.906152494e-39`, `1.0268268587e-5 < g₁ < 1.0268268588e-5`, `137.035999177079 < 1/g₂ < 137.035999177080`, `0.117851130197 < g₃ < 0.117851130198` | `Strengths.strengthZero_enclosure`, `strengthOne_enclosure`, `strengthTwo_enclosure`, `strengthThree_enclosure` | theorem |
 | the two strengths that stand with the square of the unit of energy, one over the other | `Strengths.ratio_enclosure` | theorem |
-| the derivation of the pieces of the four sectors from the two assumptions | — | open |
+| **each of the four strengths is the one form at pieces derived on the walk and on the pair**: what is found on the transitions (`320/320`; `1/296` for each of two records; `60/296`; `296/296`), what stays or passes at the meeting (`e^ℓ`; `|1 - 2/m|` at one, five and three lines), the two among `n` alike (`Tr 1/1²`, `Tr Π₋/10²`, `Tr Π₊/10²`, `Tr Π₊/8²`), the source's own history (`1`; `W`; the first entry of the inverse of the matrix of its two roles; `1`) | `Recurrence.strengths_one_form`, `strengthZero_derived` to `strengthThree_derived`, `sectorStrength_eq_endpointTrace` | theorem |
+| the first returns from uniform arrivals at the origin: a word of `n` lines has the probability `(4/5) 4^{-n}`; their series converges beyond the unit circle; the mean length is `16`, the second and third moments `412` and `15493`; the stationary weights of an arrival and of a turn are `1/80` and `1/320` | `Recurrence.wordProb_eq`, `hasSum_firstReturn`, `hasSum_steps_one`, `hasSum_moments_two_three`, `stationary_arcs`, `stationary_turns` | theorem |
+| the rate of a detection: a mark carried once by every return moves the pole of the series of returns at the rate `1/16`, so `ν = (9/250)/16 = 9/4000`; the five marks `0, 1, 2, 3, x` with separations adding up to `5 · 16` have `x = 19` or `-16`, and their ten separations are the spans | `Recurrence.pole_shift`, `stepWeight_eq_rate`, `separations_sum`, `separations_eq_spans` | theorem |
+| the overlap is a determinant: every one of the ten outcomes has the same cross weight, the overlap matrix of the three lines is that weight times one, and `H` is its determinant; `e^{-243/16000} ≤ H < 1` | `Recurrence.crossWeight_eq_amp`, `overlapMatrix_eq`, `overlap_eq_det`, `overlap_lt_one`, `overlap_ge` | theorem |
+| the norm of one step: `16 W = √H F'(√H) = Σ n f_n H^{n/2}`, `0 < W < 1` | `Recurrence.hasSum_stepNorm`, `stepNorm_bounds'` | theorem |
+| the source's own history: the interval to the next detecting turn holds `296` retained turns on average; eliminating the history from the matrix of the two roles gives `Σ δ^j = D/(D - νH)`, `δ = νH/(1 + 296 + 𝒩)`, `0 < δ < 10⁻⁵`; `1/g₂ = (3700/27)(1 - δ)`; `1.00000757363002 < 1/(1 - δ) < 1.00000757363003` | `Recurrence.mean_retained_return`, `historyMatrix_inv`, `recurrenceFactor_eq`, `recurrenceWeight_bounds`, `inverse_strengthTwo`, `recurrenceFactor_enclosure` | theorem |
+| the repeated returns after `J` traversals: the rest is positive and below `(256/2805) 256^{-J}` | `Recurrence.repeatedReturns_tail` | theorem |
+| the whole frame: between two returns to the origin every arrival is occupied `1/5` on average and every turn `1/20` (sixteen steps, three of them retained departures along `h`); `(59/296)/(64/320) = 295/296`; `e^ℓ = (2/5)^48 (295/296)^9` | `Recurrence.occupation_eq`, `occupation_exists`, `occupation_sums`, `upsilon`, `exp_meanLogTransmission` | theorem |
+| propagation between two distinct records, the finite steps: the transfer on two sheets with a phase on each change of line; on vectors constant in the outcome the root obeys `λ² - |Z| λ + 4 = 0`, with `dλ/d|Z| = 4/3` at `|Z| = 5` and the coefficient `-2/3` of `ε²|p|²` | `Recurrence.twoSheetsP`, `twoSheet_eqs`, `twoSheet_branch`, `branch_root`, `pole_expansion` | theorem |
+| the factors at the two ends: the displacement of `ε_h` under the twelve mixings has the spectrum `1/2, 1/2, 4/5` on three of them and vanishes on the others; the charge of a line state is `-q_t`; the contraction of the generators at a triplet and its conjugate is `(1/6) 1 - (3/2) P₁` (`-4/3` and `1/6`) | `Recurrence.displacement_spectrum`, `displacement_off_R1`, `charge_line_state`, `colourContraction_eq`, `colour_eigenvalues` | theorem |
+| the contact at a momentum differs from its value at rest by at most `(15493/40) ε²|p|²`, given the bound on the displacement after `j` steps | `Recurrence.contact_bound`, `contact_constant` | theorem |
+| the kernel `e^{-μr}/(4πr)`: `(rG)''/r = μ² G` away from the origin, and its flux tends to one | `Recurrence.kernel_radial`, `kernel_flux`, `kernel_flux_limit` | theorem |
+| the static laws on space (the kernel as the inverse of `μ² - ∇²` with a point source; the potentials of two sources); the remainder of the propagation pole and the uniqueness of its branch | — | open |
 
 ## 7. The rest energy of a complete return
 
@@ -212,7 +248,14 @@ These statements use only things, observations and their results. No amplitudes 
 | the detections emitted at the sixteen joint outcomes over one return: `0`, `100`, and fourteen times `124` | `Motion.emission_eq`, `sum_emission` | theorem |
 | **the same number in three places**: with `θ(v) = -arg E e^{-ivY}` the phase of the complete return and `v` that of the reference turn, the ratio of the rest frequencies `θ(v)/v`, the inverse ratio of the curvatures `tan θ(v)/tan v`, and the residue of the pole between two ends over that of one end all tend to the mean reading `E Y` (rest energy, inertia, strength as a source) | `Motion.hasDerivAt_neg_arg_charFun`, `tendsto_rest_frequency_ratio`, `tendsto_curvature_ratio`, `tendsto_renewal_residue` | theorem |
 | the complete return in the place of the turn in one step with a displacement (its phase `θ(v)` in the place of `θ`), joined to the three limits above in one statement | — | open |
-| transports, the forty squares and the coefficient of the closed sum | — | open |
+| the sign of a step is real, the same in both directions and opposite on the two ways across a square; 80 pairs of opposite corners, 40 squares | `Transport.sign`, `ph_eq_sign`, `sign_back`, `sign_two_paths`, `card_opposite_pairs`, `card_square` | theorem |
+| with a transport on every line the table of the lines squared is `5 + E`, `E` joining opposite corners only, the two ways differing by what is carried around the square; `Tr(A E) = 0`; `det(c - A) det(c + A) = det(c² - 5 - E)`; a change of frame at every point changes no determinant | `Transport.Transport.table_mul_table`, `E_opposite`, `trace_table_mul_E`, `det_paired`, `det_table_change` | theorem |
+| **the formula on the squares**: `Tr(E E) = 8 Σ Tr[1 - (W + W⁻¹)/2]` over the forty squares, for every transport with an inverse; for a unitary one it is `8 Σ Re Tr(1 - W) ≥ 0`, for a real positive factor `≤ 0`: the sign follows the kind of transport | `Transport.Transport.trace_E_mul_E_squares`, `Transport.UnitaryTransport.trace_E_mul_E_re`, `trace_E_mul_E_nonneg`, `Transport.RealTransport.trace_E_mul_E_nonpos` | theorem |
+| the determinant with a transport: `det(1 - uB) = (1 - u²)^{24n} det[(1 + 4u²) - uA]` for every `u`; the weights `u` and `-u` together; the coefficient of the sum over the squares is `1/200` for no or two lines set apart and `1/98` for one or three | `Transport.Transport.bass`, `bass_paired`, `half_trace_X_sq`, `kappa_marking` | theorem |
+| the current of a field with a transport reverses with the step, and its sum over the five lines at a point is `[φ_S, b_S]`: conserved where there is no source; the two variations of the sum over the turns cancel | `Transport.Transport.current_reverse`, `sum_current`, `cut_prop`, `cut_end`, `cut_sum` | theorem |
+| a loop through third degree: `Re Tr(1 - U) = -½ Tr X² - Tr(X Y)` on the terms to the third degree; a single phase has no cubic term; two generators that do not commute give `½ λ³ |[Y₂, Y₁]|²` | `Transport.re_trace_third`, `phase_second_order`, `noncommuting_cubic`, `noncommuting_cubic_pos` | theorem |
+| the signed response to mixings of the three lines: `C₃(U) = (|Tr U|² - 1)/576 = (9 P₁ - 1)/576`, at most `1/72`, negative exactly for `|Tr U| < 1` | `Transport.C3_eq`, `C3_eq_singlet`, `C3_le_C3_one`, `C3_neg_iff`, `C3_omega` | theorem |
+| the sum over the two ends of every turn, `Σ_w B_w B_w† = 2(25 - A²)` and its response `ζ dim`; the rest of the sum over the squares beyond the second order; the derivatives at rest of the signed response | — | open |
 | the field as the variable (the Legendre transform of the response) | — | open |
 | the long-wavelength equations of the four responses | — | open |
 

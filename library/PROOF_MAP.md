@@ -16,16 +16,22 @@ flowchart TD
   L --> C["the count is the phase;<br/>one common phase"]:::thm
   L --> R["repeated returns: the last line<br/>differs from the first"]:::thm
   L --> P["the field of a source:<br/>the source equation, two readings"]:::thm
-  L --> M["markings; endpoint and<br/>first-return weights"]:::open
-  L --> Q["position and propagation;<br/>the pole between two sources"]:::open
+  L --> M["markings: the phase is i or -i, derived;<br/>the sign of each law; 3, 1, 8"]:::thm
+  G --> TR["transport on every line: the formula<br/>on the forty squares and its sign"]:::thm
+  L --> EW["what the two ends of a return register:<br/>9/250, 1/13, 1/72; both junction phases pi"]:::thm
+  L --> Q["position and propagation;<br/>the pole between two sources"]:::thm
   R --> G4["the four strengths in one form, enclosed;<br/>1/g2 = 137.035999177079..."]:::thm
+  L --> RC["the recurrence of a detection:<br/>each piece of the four derived"]:::thm
+  RC --> G4
   M -.-> G4
+  EW -.-> G4
   C --> E["the rest energy of the complete return:<br/>R = 1836.152673412..."]:::thm
   R --> E
   P --> E
   O --> V["motion: Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
   E --> V
-  Q --> LW["transport between two systems;<br/>the long-wavelength field equations"]:::open
+  Q --> LW["the far field 1/(4 pi r) as a limit;<br/>the long-wavelength field equations"]:::open
+  TR --> LW
   V --> LW
   E --> MT["SCOPE, not yet taken up:<br/>the table of all kinds of matter"]:::scope
 
@@ -37,11 +43,12 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the fifteen modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the twenty modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
-The four strengths are theorems from the definitions of their pieces, written in one form; the derivation of the
-pieces from the markings and the endpoint records (the dashed arrow) is open. Of the rest energy, the value, the
+The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the
+pair (`Recurrence.strengths_one_form`). The dashed arrows are what is open: the statements that join the weight
+of a step in each marked frame (`Markings`) and what the two ends register (`EndpointWeights`) to the four in Lean. Of the rest energy, the value, the
 count as the phase and the pieces of the complete return are theorems; the reading of a return as a function on
 the first-return words of the walk is open.
 

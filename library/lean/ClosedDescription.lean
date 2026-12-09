@@ -10,8 +10,13 @@ import ClosedDescription.Paths
 import ClosedDescription.RestEnergy
 import ClosedDescription.CommonPhase
 import ClosedDescription.Source
+import ClosedDescription.EndpointWeights
 import ClosedDescription.ReturnTables
 import ClosedDescription.RepeatedReturns
 import ClosedDescription.Strengths
+import ClosedDescription.Recurrence
 import ClosedDescription.CompleteReturn
 import ClosedDescription.Motion
+import ClosedDescription.Markings
+import ClosedDescription.Transport
+import ClosedDescription.Propagation

@@ -119,10 +119,14 @@ does not pass the theorem.
    `Problem.Returns`); repeated first returns (`ClosedDescription.RepeatedReturns`); the count is the
    phase (`ClosedDescription.CommonPhase`).
 5. A source: the field of a source on any graph with equally many lines at each point, and what a second
-   turn reads of it (`ClosedDescription.Source`). Position and propagation, the markings, and the
-   endpoint and first-return weights are open in Lean.
-6. The four strengths in one form, each enclosed from the definitions of its pieces
-   (`ClosedDescription.Strengths`). The derivation of the pieces from item 5 is open in Lean.
+   turn reads of it (`ClosedDescription.Source`); what the two ends of a return register
+   (`ClosedDescription.EndpointWeights`); the markings, with the phase `±i` derived, the sign of each law
+   and the multiplicities (`ClosedDescription.Markings`); position and propagation, with the pole between
+   two sources (`ClosedDescription.Propagation`); a transport on every line and the formula on the forty
+   squares (`ClosedDescription.Transport`). The far field `1/(4πr)` as a limit is open in Lean.
+6. The four strengths in one form, each enclosed (`ClosedDescription.Strengths`); every piece of the form
+   is derived on the walk and on the pair, and each strength is the form at the derived pieces
+   (`ClosedDescription.Recurrence`).
 7. The rest energy of a complete return: the first mass (`ClosedDescription.RestEnergy`,
    `ClosedDescription.CompleteReturn`).
 8. Motion: the Lorentz factor from three joint probabilities, the form of Dirac's equation, one step with
@@ -142,18 +146,21 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the fifteen modules of `ClosedDescription`. On two cores the build takes
-about three quarters of an hour once the compiled Mathlib has been fetched.
+the numbers: the finite part and the twenty modules of `ClosedDescription`. On a machine with twelve
+cores the build takes about a quarter of an hour once the compiled Mathlib has been fetched.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 1159 declarations of
-`ClosedDescription` shows `propext`, `Classical.choice` and `Quot.sound`, or a part of them, and nothing
-else; for example
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 2705
+named declarations of the twenty modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 1159, and `audit/axioms.txt` is what Lean printed
-for the tree as last built. From `lean/`, after the build:
+`audit/Audit.lean` asks for the axioms of every one of the 2705, and `audit/axioms.txt` is what Lean printed
+for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
+every constant whose name lies under `ClosedDescription` (4507 with the generated ones), and prints those
+that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean
+    lake env lean ../audit/Sweep.lean
