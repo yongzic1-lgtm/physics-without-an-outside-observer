@@ -1,24 +1,31 @@
 # The map of the proof
 
 What follows from what, and where each part stands. States as in `STATUS.md`: an assumption; a scope (the thing
-studied: chosen, not derived); a theorem; open (derived on paper, not yet stated in Lean).
+studied: chosen, not derived); a theorem; open (derived on paper, not yet stated in Lean). The two assumptions
+give one smallest unit, at the bottom; above it the unit accumulates (a step, a history, a frame, a
+detection), and at each stage the first assumption says which accumulations are one element and the second
+constrains the one new unknown (`FRAME.md`, its first section).
 
 ```mermaid
 flowchart TD
   A1["A1: existence"]:::asm --> D["a closed description;<br/>sameness and what follows;<br/>equivalent descriptions"]:::thm
   A2["A2: physical facts"]:::asm --> D
-  D --> S["SCOPE: the smallest unit<br/>(a pair of systems with the<br/>smallest shared measurement)"]:::scope
+  D --> S["THE UNIT, one outcome of a measurement:<br/>the smallest unit, selected in the domain<br/>of a pair of systems"]:::thm
   S --> F["four amplitudes;<br/>the pairing squares to -1"]:::thm
   F --> O["five shared observables,<br/>anticommuting; product +1 or -1"]:::thm
   O --> W["two descriptions are equivalent:<br/>words, signed paths, matrices"]:::thm
   O --> G["sixteen joint outcomes,<br/>five lines at each"]:::thm
-  G --> L["a step and the walk:<br/>u = 1/4, det(1 - uB) = 0,<br/>first returns"]:::thm
+  G --> H["A HISTORY, the unit in succession:<br/>a step is a shared observable applied once;<br/>the histories are the sixteen joint outcomes"]:::thm
+  H --> L["a step and the walk:<br/>u = 1/4, det(1 - uB) = 0,<br/>first returns"]:::thm
   L --> C["the count is the phase;<br/>one common phase"]:::thm
   L --> R["repeated returns: the last line<br/>differs from the first"]:::thm
   L --> P["the field of a source:<br/>the source equation, two readings"]:::thm
-  L --> M["markings: the phase is i or -i, derived;<br/>the sign of each law; 3, 1, 8"]:::thm
+  L --> M["A FRAME, the unit asked of the states that<br/>one step reaches: the phase is i or -i; four frames;<br/>the sign of each law; 3, 1, 8"]:::thm
   G --> TR["transport on every line: the formula<br/>on the forty squares and its sign"]:::thm
-  L --> EW["what the two ends of a return register:<br/>9/250, 1/13, 1/72; both junction phases pi"]:::thm
+  L --> EW["A DETECTION, the unit asked of a step that follows a step,<br/>by the other system or by the system as it was earlier:<br/>9/250, 1/13, 1/72; both junction phases pi"]:::thm
+  M --> EW
+  EW --> CT["the count of a turn: the mean of the one<br/>observable that the frames and the roles keep"]:::thm
+  CT --> E
   L --> Q["position and propagation;<br/>the pole between two sources"]:::thm
   R --> G4["the four strengths in one form, enclosed;<br/>1/g2 = 137.035999177079..."]:::thm
   L --> RC["the recurrence of a detection:<br/>each piece of the four derived"]:::thm
@@ -43,7 +50,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the thirty-nine modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the forty-three modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the

@@ -31,11 +31,44 @@ Only the rows that are missing are what the derivation lacks. A scope is not a g
 not one either.
 
 The two assumptions have one form each (the module `TwoAssumptions`): A1 is the domain of the facts, A2 the
-one constraint on it, for every change of the detector. The derivation repeats one pattern: an unknown in a
-domain, the constraint for a named change, its solution. The first layer (the pair of systems) is proved
-so, and so are the junction, the walk and the reference of a turn. In the other places a theorem still
-states the application as a condition, or it is written into a definition: section 0 of `STATUS.md` lists
-them, with the rules that the derivation states in words.
+one constraint on it, for every change of the detector. Where a theorem still states an application of an
+assumption as a condition, or a definition holds its result, section 0 of `STATUS.md` says so.
+
+## The line
+
+The derivation has one unknown: what stands for the detector. A description returns the probability of an
+outcome of a measurement on an element. What detects is described as what responds, a system in a state, so
+that the measurements are themselves among the elements.
+
+The two assumptions give one smallest unit, at the bottom: one outcome of a measurement against the rest, a
+test with two outcomes of the same kind. Nothing above it has a unit of its own; everything above is this
+unit, accumulated. At each stage the first assumption says which accumulations are one element, the second
+assumption constrains the one new unknown of the stage, and the solution leaves no parameter free.
+
+- **The unit: one outcome of a measurement.** The elements are the states of a pair of systems, each the
+  detector of the other. The unit is the least answer on which the two agree, selected in the domain. The
+  constraint is the exchange of the two roles. The solution: four amplitudes, a pairing that squares to minus
+  one, five shared observables, sixteen joint outcomes (`SmallestUnit`, `ClosedDomain`).
+- **A history: the unit in succession.** One system applies one of the five shared observables: a step.
+  Two histories are one exactly when they end on the same joint outcome; next to the empty history stand the
+  five steps, and every other element is two of them. The new unknown is the amplitude with which a step
+  follows a step: the constraint for the renamings of the lines leaves one phase, and the constraint for the
+  detector as a second system, or as the system itself as it was earlier, fixes it (`Histories`).
+- **A frame: the unit asked of the states that one step reaches.** Six states change sign when the two
+  systems are exchanged; a frame marks a part of them. The new unknown is the phase that one system carries
+  on the marked states. The constraint is that both systems carry it. The solution is `±i`: together the two
+  carry the difference of the two outcomes, marked and not marked. The sign and the complement are names, so
+  that there are four frames (`Frames`).
+- **A detection: the unit asked of a step that follows a step**, by the other system or by the system itself
+  as it was earlier. The new unknown is the probability of the detection. The two kinds of detector give
+  one probability. The solution is the strength of each of the four laws, and the rest energy. Every piece of
+  this stage is a theorem (`EndpointWeights`, `Constraints`, `EndStates`, `Recurrence`,
+  `RegisteredStrengths`, `Comparison`, `Reading`); the chapter that states it in the form of the others is
+  in progress.
+
+The table of the stages, with the Lean name of every entry, is the first section of `FRAME.md`. The other
+chapters are lemmas of this line. A system of equations in intermediate quantities that are chosen for a
+computation is one of them (`JointSystem`); it is not a stage.
 
 ## The four notions
 
@@ -131,22 +164,27 @@ does not pass the theorem.
 4. A step and the walk: the scattering at a junction of equivalent lines; the stationary law, the
    determinant and the first returns (`Problem.Tables`, `Problem.Fixed`, `Problem.Det80`,
    `Problem.Returns`); repeated first returns (`ClosedDescription.RepeatedReturns`); the count is the
-   phase (`ClosedDescription.CommonPhase`).
+   phase (`ClosedDescription.CommonPhase`). The histories of a pair, their domain and their smallest
+   unit, the step (`ClosedDescription.Histories`).
 5. A source: the field of a source on any graph with equally many lines at each point, and what a second
    turn reads of it (`ClosedDescription.Source`); what the two ends of a return register
    (`ClosedDescription.EndpointWeights`); the markings, with the phase `±i` derived, the sign of each law
-   and the multiplicities (`ClosedDescription.Markings`); position and propagation, with the pole between
+   and the multiplicities (`ClosedDescription.Markings`); the frames as a domain, with one marking as its
+   smallest unit (`ClosedDescription.Frames`); position and propagation, with the pole between
    two sources (`ClosedDescription.Propagation`); a transport on every line and the formula on the forty
    squares (`ClosedDescription.Transport`). The far field `1/(4πr)` as a limit is open in Lean.
 6. The four strengths in one form, each enclosed (`ClosedDescription.Strengths`); every piece of the form
    is derived on the walk and on the pair, and each strength is the form at the derived pieces
    (`ClosedDescription.Recurrence`). The weight that the two ends of a return register in each marking is
    the strength of its law, squared where the law holds an amplitude
-   (`ClosedDescription.RegisteredStrengths`).
+   (`ClosedDescription.RegisteredStrengths`). The equations in the intermediate quantities of this computation
+   have exactly one solution (`ClosedDescription.JointSystem`).
 7. The rest energy of a complete return: the first mass (`ClosedDescription.RestEnergy`,
    `ClosedDescription.CompleteReturn`). The first returns to the reference turn are a probability space
    on the words of the walk; the rest energy is the mean of the reading on it, and the slope of the root
-   of the series of returns is that mean, with nothing assumed (`ClosedDescription.Reading`).
+   of the series of returns is that mean, with nothing assumed (`ClosedDescription.Reading`). The count of a turn is the mean on
+   the pair of the one observable that the changes of frame and of the roles keep
+   (`ClosedDescription.EarlierRecord`, `ClosedDescription.Comparison`).
 8. Motion: the Lorentz factor from three joint probabilities, the form of Dirac's equation, one step with
    a displacement, and one number in three places: rest energy, inertia and strength as a source
    (`ClosedDescription.Motion`). The long-wavelength equations of the four responses are open in Lean.
@@ -164,7 +202,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the thirty-nine modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the forty-three modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -172,17 +210,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 4985
-named declarations of the thirty-nine modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5328
+named declarations of the forty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 4985, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 5328, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (7955 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (8433 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean
