@@ -18,6 +18,7 @@ import ClosedDescription.Recurrence
 import ClosedDescription.RegisteredStrengths
 import ClosedDescription.CompleteReturn
 import ClosedDescription.Motion
+import ClosedDescription.Reading
 import ClosedDescription.Markings
 import ClosedDescription.Transport
 import ClosedDescription.Propagation

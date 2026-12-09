@@ -25,7 +25,7 @@ flowchart TD
   RC --> G4
   M -.-> G4
   EW --> G4
-  C --> E["the rest energy of the complete return:<br/>R = 1836.152673412..."]:::thm
+  C --> E["the rest energy of the complete return,<br/>the mean reading over its first returns:<br/>R = 1836.152673412..."]:::thm
   R --> E
   P --> E
   O --> V["motion: Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
@@ -43,15 +43,17 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the twenty-one modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the twenty-two modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the
 pair (`Recurrence.strengths_one_form`), and each is the weight that the two ends of a return register in its
 marking (`RegisteredStrengths.strengths_registered`). The dashed arrow is what is open: the statement that joins
 the weight of a step in each marked frame (`Markings`) to the four in Lean. Of the rest energy, the value, the
-count as the phase and the pieces of the complete return are theorems; the reading of a return as a function on
-the first-return words of the walk is open.
+count as the phase, the pieces of the complete return and the reading of a return as a function on the
+first-return words of the walk are theorems: the rest energy is the mean reading over the first returns
+(`Reading.mean_readY`), and the slope of the root of the series of returns is that mean over the mean length,
+with nothing assumed (`Reading.root_slope_walk`).
 
 ## What the formal library is for
 
