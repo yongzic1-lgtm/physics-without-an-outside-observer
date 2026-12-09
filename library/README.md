@@ -126,7 +126,9 @@ does not pass the theorem.
    squares (`ClosedDescription.Transport`). The far field `1/(4πr)` as a limit is open in Lean.
 6. The four strengths in one form, each enclosed (`ClosedDescription.Strengths`); every piece of the form
    is derived on the walk and on the pair, and each strength is the form at the derived pieces
-   (`ClosedDescription.Recurrence`).
+   (`ClosedDescription.Recurrence`). The weight that the two ends of a return register in each marking is
+   the strength of its law, squared where the law holds an amplitude
+   (`ClosedDescription.RegisteredStrengths`).
 7. The rest energy of a complete return: the first mass (`ClosedDescription.RestEnergy`,
    `ClosedDescription.CompleteReturn`).
 8. Motion: the Lorentz factor from three joint probabilities, the form of Dirac's equation, one step with
@@ -146,20 +148,23 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the twenty modules of `ClosedDescription`. On a machine with twelve
-cores the build takes about a quarter of an hour once the compiled Mathlib has been fetched.
+the numbers: the finite part and the twenty-one modules of `ClosedDescription`. On a machine with twelve
+cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
+Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
+machine with twelve the command can stop at that module (Lean exits with code 137), and a second run of
+the same command completes the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 2705
-named declarations of the twenty modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 2728
+named declarations of the twenty-one modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 2705, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 2728, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (4507 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (4546 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

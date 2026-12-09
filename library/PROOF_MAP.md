@@ -24,7 +24,7 @@ flowchart TD
   L --> RC["the recurrence of a detection:<br/>each piece of the four derived"]:::thm
   RC --> G4
   M -.-> G4
-  EW -.-> G4
+  EW --> G4
   C --> E["the rest energy of the complete return:<br/>R = 1836.152673412..."]:::thm
   R --> E
   P --> E
@@ -43,12 +43,13 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the twenty modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the twenty-one modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the
-pair (`Recurrence.strengths_one_form`). The dashed arrows are what is open: the statements that join the weight
-of a step in each marked frame (`Markings`) and what the two ends register (`EndpointWeights`) to the four in Lean. Of the rest energy, the value, the
+pair (`Recurrence.strengths_one_form`), and each is the weight that the two ends of a return register in its
+marking (`RegisteredStrengths.strengths_registered`). The dashed arrow is what is open: the statement that joins
+the weight of a step in each marked frame (`Markings`) to the four in Lean. Of the rest energy, the value, the
 count as the phase and the pieces of the complete return are theorems; the reading of a return as a function on
 the first-return words of the walk is open.
 

@@ -3,7 +3,7 @@ import ClosedDescription
 open Lean
 
 /-! For every constant of the environment whose name lies under `ClosedDescription` (the declarations of
-the twenty modules, the instances whose names are generated, and all auxiliary constants), the axioms it
+its modules, the instances whose names are generated, and all auxiliary constants), the axioms it
 depends on, by the function behind `#print axioms`. Printed: every constant that is not on the three
 standard axioms `propext`, `Classical.choice`, `Quot.sound` (or a part of them); every instance; the counts. -/
 

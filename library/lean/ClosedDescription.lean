@@ -15,6 +15,7 @@ import ClosedDescription.ReturnTables
 import ClosedDescription.RepeatedReturns
 import ClosedDescription.Strengths
 import ClosedDescription.Recurrence
+import ClosedDescription.RegisteredStrengths
 import ClosedDescription.CompleteReturn
 import ClosedDescription.Motion
 import ClosedDescription.Markings

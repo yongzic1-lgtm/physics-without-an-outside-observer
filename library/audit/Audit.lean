@@ -1,6 +1,6 @@
 import ClosedDescription
 
-/-! The axioms of every theorem of the twenty modules of `ClosedDescription`, and of every
+/-! The axioms of every theorem of the modules of `ClosedDescription`, and of every
 definition, abbreviation, instance, structure and inductive type there. -/
 
 -- ClosedDescription.Assumptions
@@ -1628,6 +1628,31 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.Recurrence.displacement_off_R1
 #print axioms ClosedDescription.Recurrence.lineCharge
 #print axioms ClosedDescription.Recurrence.charge_line_state
+
+-- ClosedDescription.RegisteredStrengths
+#print axioms ClosedDescription.RegisteredStrengths.equalLabels_eq_plusEffect
+#print axioms ClosedDescription.RegisteredStrengths.unequalLabels_eq_compl
+#print axioms ClosedDescription.RegisteredStrengths.endState_eq_uniformEnd
+#print axioms ClosedDescription.RegisteredStrengths.endpointTrace_eq_trace
+#print axioms ClosedDescription.RegisteredStrengths.labelTest_eq
+#print axioms ClosedDescription.RegisteredStrengths.registeredWeight_eq_endpointTrace
+#print axioms ClosedDescription.RegisteredStrengths.sectorStrength_eq_registeredWeight
+#print axioms ClosedDescription.RegisteredStrengths.mem_retainedTurns
+#print axioms ClosedDescription.RegisteredStrengths.mem_K_iff
+#print axioms ClosedDescription.RegisteredStrengths.retainedTurns_eq_map
+#print axioms ClosedDescription.RegisteredStrengths.retainedTurns_map_eq_firstSteps
+#print axioms ClosedDescription.RegisteredStrengths.retained_same
+#print axioms ClosedDescription.RegisteredStrengths.marked_same
+#print axioms ClosedDescription.RegisteredStrengths.share_eq_found
+#print axioms ClosedDescription.RegisteredStrengths.share_eq_records
+#print axioms ClosedDescription.RegisteredStrengths.weightZero_registered
+#print axioms ClosedDescription.RegisteredStrengths.weightOne_registered
+#print axioms ClosedDescription.RegisteredStrengths.weightTwo_registered
+#print axioms ClosedDescription.RegisteredStrengths.weightThree_registered
+#print axioms ClosedDescription.RegisteredStrengths.strengthThree_eq_sqrt
+#print axioms ClosedDescription.RegisteredStrengths.strengthThree_eq_kOct
+#print axioms ClosedDescription.RegisteredStrengths.strengths_registered
+#print axioms ClosedDescription.RegisteredStrengths.registered_derivedPieces
 
 -- ClosedDescription.CompleteReturn
 #print axioms ClosedDescription.CompleteReturn.hasSum_of_fixed_point

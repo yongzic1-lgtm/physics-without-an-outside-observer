@@ -13,12 +13,12 @@ detections; a source in its own history; two systems at rest; a complete return;
 
 A statement is listed as a theorem when its module has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built
-so in ONE tree, in one piece: the modules of `Problem` and the twenty modules of `ClosedDescription`
+so in ONE tree, by one command: the modules of `Problem` and the twenty-one modules of `ClosedDescription`
 (`Assumptions`, `Pairing`, `SharedMeasurement`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`,
 `RestEnergy`, `CommonPhase`, `Source`, `EndpointWeights`, `ReturnTables`, `RepeatedReturns`, `Strengths`,
-`Recurrence`, `CompleteReturn`, `Motion`, `Markings`, `Transport`, `Propagation`). Each of the 2705 named
-declarations of the twenty (2123 theorems, 582 definitions and other declarations) rests on the three
-standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 4507
+`Recurrence`, `RegisteredStrengths`, `CompleteReturn`, `Motion`, `Markings`, `Transport`, `Propagation`). Each
+of the 2728 named declarations of the twenty-one (2146 theorems, 582 definitions and other declarations) rests on the three
+standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 4546
 constants of the built environment whose name lies under `ClosedDescription`, the generated ones included
 (`audit/`). In the files of `Problem` no proof uses `sorry` or `native_decide` and no axiom is declared;
 their finite facts are decided by the kernel.
@@ -39,8 +39,8 @@ theorem of the library depends on them.
 | 6 | the finite source equation and the readings at two distinct turns | `RestEnergy` (the response of a source), `Source` | theorem |
 | 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step` | theorem; the far field as a limit open |
 | 8 | return probabilities and the rank of a phase shift | `Markings`, `Problem.Charges`, `CommonPhase.common_phase` | theorem |
-| 9 | equating the endpoint and path probabilities | `EndpointWeights` | theorem; the equating itself open |
-| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence` | theorem; the static laws on space open |
+| 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths` | theorem; the equating itself open |
+| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence`, `RegisteredStrengths` | theorem; the static laws on space open |
 | 11 | first-return phase and the lowest energy of the charged source | `RestEnergy`, `CompleteReturn`, `CommonPhase` | theorem |
 | 12 | inertial and gravitational mass, charge and weak contact | `Motion` | theorem in part (the emitted phase at the origin and the weak contact: open) |
 | 13 | finite transport, its variation and ordered colour rotations | `Transport` | theorem; the sum over the turns and the limits open |
@@ -200,6 +200,7 @@ These statements use only things, observations and their results. No amplitudes 
 | the four numbers: `5.906152493e-39 < g₀ < 5.906152494e-39`, `1.0268268587e-5 < g₁ < 1.0268268588e-5`, `137.035999177079 < 1/g₂ < 137.035999177080`, `0.117851130197 < g₃ < 0.117851130198` | `Strengths.strengthZero_enclosure`, `strengthOne_enclosure`, `strengthTwo_enclosure`, `strengthThree_enclosure` | theorem |
 | the two strengths that stand with the square of the unit of energy, one over the other | `Strengths.ratio_enclosure` | theorem |
 | **each of the four strengths is the one form at pieces derived on the walk and on the pair**: what is found on the transitions (`320/320`; `1/296` for each of two records; `60/296`; `296/296`), what stays or passes at the meeting (`e^ℓ`; `|1 - 2/m|` at one, five and three lines), the two among `n` alike (`Tr 1/1²`, `Tr Π₋/10²`, `Tr Π₊/10²`, `Tr Π₊/8²`), the source's own history (`1`; `W`; the first entry of the inverse of the matrix of its two roles; `1`) | `Recurrence.strengths_one_form`, `strengthZero_derived` to `strengthThree_derived`, `sectorStrength_eq_endpointTrace` | theorem |
+| **what the two ends of a return register is the four strengths**: the tests of equal and of unequal labels, the unresolved end and the endpoint trace are the same things in both chapters, and every pair of effects that tests the labels is these two; the retained turns, the turns that start outside the recorded arrivals and the first steps are one set of `296`, the `60` marked turns are the transitions that the marking of two lines leaves unchanged; the four shares are what is found on the transitions, squared where two independent records are found; `π₀ = g₀` with `a₀ = e^ℓ`, `π₁ = g₁` with `c₁ = W`, `π₂ = g₂` with `c₂` the first entry of the inverse of the matrix of the two roles, `π₃ = g₃²`, `g₃ = k` | `RegisteredStrengths.equalLabels_eq_plusEffect`, `unequalLabels_eq_compl`, `labelTest_eq`, `endpointTrace_eq_trace`, `sectorStrength_eq_registeredWeight`, `retained_same`, `marked_same`, `share_eq_found`, `share_eq_records`, `weightZero_registered` to `weightThree_registered`, `strengths_registered`, `registered_derivedPieces`, `strengthThree_eq_sqrt`, `strengthThree_eq_kOct` | theorem |
 | the first returns from uniform arrivals at the origin: a word of `n` lines has the probability `(4/5) 4^{-n}`; their series converges beyond the unit circle; the mean length is `16`, the second and third moments `412` and `15493`; the stationary weights of an arrival and of a turn are `1/80` and `1/320` | `Recurrence.wordProb_eq`, `hasSum_firstReturn`, `hasSum_steps_one`, `hasSum_moments_two_three`, `stationary_arcs`, `stationary_turns` | theorem |
 | the rate of a detection: a mark carried once by every return moves the pole of the series of returns at the rate `1/16`, so `ν = (9/250)/16 = 9/4000`; the five marks `0, 1, 2, 3, x` with separations adding up to `5 · 16` have `x = 19` or `-16`, and their ten separations are the spans | `Recurrence.pole_shift`, `stepWeight_eq_rate`, `separations_sum`, `separations_eq_spans` | theorem |
 | the overlap is a determinant: every one of the ten outcomes has the same cross weight, the overlap matrix of the three lines is that weight times one, and `H` is its determinant; `e^{-243/16000} ≤ H < 1` | `Recurrence.crossWeight_eq_amp`, `overlapMatrix_eq`, `overlap_eq_det`, `overlap_lt_one`, `overlap_ge` | theorem |

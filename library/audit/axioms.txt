@@ -1588,6 +1588,47 @@
 'ClosedDescription.Recurrence.displacement_off_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedDescription.Recurrence.lineCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedDescription.Recurrence.charge_line_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.equalLabels_eq_plusEffect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.unequalLabels_eq_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.endState_eq_uniformEnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.endpointTrace_eq_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.labelTest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.registeredWeight_eq_endpointTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.sectorStrength_eq_registeredWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.mem_retainedTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.mem_K_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.retainedTurns_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.retainedTurns_map_eq_firstSteps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.retained_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.marked_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.share_eq_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.share_eq_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.weightZero_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.weightOne_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.weightTwo_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.weightThree_registered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClosedDescription.RegisteredStrengths.strengthThree_eq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.strengthThree_eq_kOct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.strengths_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedDescription.RegisteredStrengths.registered_derivedPieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ClosedDescription.CompleteReturn.hasSum_of_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedDescription.CompleteReturn.walkR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedDescription.CompleteReturn.killR' depends on axioms: [propext, Classical.choice, Quot.sound]
