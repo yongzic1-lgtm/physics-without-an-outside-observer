@@ -62,7 +62,11 @@ assumption constrains the one new unknown of the stage, and the solution leaves 
 - **A detection: the unit asked of a step that follows a step**, by the other system or by the system itself
   as it was earlier. The new unknown is the probability of the detection. The two kinds of detector give
   one probability. The solution is the strength of each of the four laws, and the rest energy
-  (`TwoDetectors`; the two terms are the shift and the residue of one pole, `Detection`).
+  (`TwoDetectors`; the two terms are the shift and the residue of one pole, `Detection`). Defined on
+  records, the probability is forced: a record names the transition on which the detection lies and the
+  state of each of the two ends, and a weight that every change keeps is uniform (`DetectionRecords`).
+  What the system itself finds is one law, the shift of the root of the equation of a cycle: what the
+  cycle carries over its norm (`OneShift`).
 
 That the stages hold one unit is a theorem: the shared observables of square one are exactly the differences
 of the two outcomes of the unit, a step is such a difference applied, and the solved succession, the marking
@@ -160,6 +164,11 @@ the repeated returns is proved equal to the sum over these paths (`weight_eq`); 
 (`inverseStrength_enclosure`). A closed expression that sums over anything but the paths of the walk
 does not pass the theorem.
 
+Where a definition writes a number, a theorem ties the number to the quantity that derives it: the
+definition is proved equal to itself with the constructed quantity in the place of the number
+(`WalkNumbers`, `MarkNumbers`, `ReadingNumbers`). With the tie, a wrong number in a definition is
+refused.
+
 ## The order of the derivation
 
 1. Existence, fact, completeness; a closed description (`ClosedDescription.Assumptions`).
@@ -184,7 +193,10 @@ does not pass the theorem.
    (`ClosedDescription.Recurrence`). The weight that the two ends of a return register in each marking is
    the strength of its law, squared where the law holds an amplitude
    (`ClosedDescription.RegisteredStrengths`). The equations in the intermediate quantities of this computation
-   have exactly one solution (`ClosedDescription.JointSystem`).
+   have exactly one solution (`ClosedDescription.JointSystem`). The detection of a transition by the two
+   kinds of detector (`ClosedDescription.TwoDetectors`), its probability on records
+   (`ClosedDescription.DetectionRecords`), and the one law of what the system itself finds
+   (`ClosedDescription.OneShift`).
 7. The rest energy of a complete return: the first mass (`ClosedDescription.RestEnergy`,
    `ClosedDescription.CompleteReturn`). The first returns to the reference turn are a probability space
    on the words of the walk; the rest energy is the mean of the reading on it, and the slope of the root
@@ -208,7 +220,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the forty-nine modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the fifty-three modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -216,17 +228,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5554
-named declarations of the forty-nine modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5681
+named declarations of the fifty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 5554, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 5681, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (8693 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (8839 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

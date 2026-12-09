@@ -42,6 +42,10 @@ import ClosedDescription.MarkingsWalk
 import ClosedDescription.Frames
 import ClosedDescription.OneUnit
 import ClosedDescription.TwoDetectors
+import ClosedDescription.MarkNumbers
+import ClosedDescription.ReadingNumbers
+import ClosedDescription.OneShift
+import ClosedDescription.DetectionRecords
 import ClosedDescription.Transport
 import ClosedDescription.TransportTurns
 import ClosedDescription.Propagation
