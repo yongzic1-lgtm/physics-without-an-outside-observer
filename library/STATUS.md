@@ -31,8 +31,8 @@ statements, and `pathDescription_A2` proves A2 for the description by signed pat
 theorem states how an assumption applies to the thing it studies as a condition (for example, that the
 scattering at a point commutes with the permutations of its lines), or the application is written into a
 definition (for example, the count of the detections on a turn). The derivation of each such condition from
-the two assumptions is on paper, in the Notes; it is not yet a theorem of the library. These links are open
-rows below; their list is being completed chapter by chapter.
+the two assumptions is on paper, in the Notes; it is not yet a theorem of the library. These links are the
+rows of section 0.
 
 ## The complete derivation, Note by Note
 
@@ -59,6 +59,37 @@ theorem of the library depends on them.
 | 15 | independent endpoint and walk tests of the five-line solution | `Problem.Family`, `Problem.Main` | theorem in part |
 | 16 | simultaneous numerical solution and direct path sampling | programs, not Lean | — |
 | 17 | receiving clock, source contractions and local curvature equations | `Motion` (the three limits) | theorem in part; the rest open |
+
+## 0. Where an application of an assumption stands as a hypothesis or a definition
+
+Read off the library and the Notes, place by place. Each row is a conclusion that the derivation on paper draws
+from A1 or A2, the form in which it stands in the library now, and the results that pass through it. A theorem
+that closes a row needs a closed description of the thing at that step (the lines at a point, the arrivals of
+the walk, the labels at the two ends of a return, the system with its own earlier record) whose probabilities
+are those of the pair. The library constructs so far the two descriptions of the pair only (by matrices and by
+signed paths); the construction of the others is the work in progress.
+
+| what the derivation concludes from the assumption | how it stands in the library now | results that pass through it | state |
+|---|---|---|---|
+| the records of the source: by A2 the five arrivals at the origin are alike and the reversal of the recorded line keeps it, so the source records six arrivals | the definitions `RestEnergy.sourceArrivals`, `Problem.FirstSteps.K`, `Recurrence.Retained` (proved to be one set: `RegisteredStrengths.retained_same`) | `296`, `60`, `1836`, the rest energy, the four strengths | open |
+| the lines at a point are alike: the scattering commutes with their permutations, and every change of line is equally likely | the hypothesis `Problem.Tables.CommutesPerm` of `Problem.Unit.theorem2_free_angle` and `Problem.Tables.P6a_reflection`; the equal weights written into the entries of `Problem.Graph.B`, of `RestEnergy.turnWalk` (`1/4`) and of `F` | the weight `1/4` of a step, `1836` as a mean, the rest energy, `g₀`, `g₁`, `g₂` | open |
+| the scattering is the reflection: `2/m` passes to each other line, `1 - 2/m` stays, the phase is `π` | the hypotheses `IsScalar (Ξ * Ξ)` and `¬ IsScalar Ξ` of `P6a_reflection`; the values `2/5`, `3/5`, `1/3`, `5/38` written into `RestEnergy.transmission`, `levelEquation`, `Recurrence.turnTransmission`, `Strengths.strengthTwo`, `strengthThree`, `EndpointWeights.weightTwo`, `weightThree` | `g₀`, `g₂`, `g₃`, the rest energy | open |
+| the unresolved end among `n` labels that are alike is uniform | the definitions `EndpointWeights.uniformEnd`, `Recurrence.endState` | the four strengths | open |
+| which test of the two recorded labels belongs to each marking (equal labels for two and for three lines, unequal labels for one, the sole label for none), and the numbers of labels | written into `EndpointWeights.weightOne` to `weightThree` and `Recurrence.derivedPieces` (`EndpointWeights.agree` proves where the pairing squares to one; no theorem selects the test from it) | the four strengths | open |
+| a reading on a set of lines is unchanged exactly when its oriented volume is fixed, and the criterion on a generator as the derivative of that volume | the definition `EndpointWeights.FixesReading` | `60`, `g₂`, `g₃` | open |
+| the count of the detections on a turn: the system's earlier record stands in the role of the detector, one for each of its six arrivals and the overlap with the line of departure | the definition `RestEnergy.detections` (`6`, and one more along the line of departure) | `1836`, the rest energy | open |
+| one record weighs the same at the two ends and along the path (the matching) | the hypotheses `h5`, `h3` of `EndpointWeights.junction_phases` and of `joint_solution` | the phase of the junction | open |
+| the return amplitude of a scattering with one free phase | the definition `EndpointWeights.retAmp` (joined to the family of the unitary scatterings by `junction_diag`; not composed with `theorem2_free_angle`) | the phase of the junction | open |
+| a closed path on the three other lines has no distinguished first step: the weight `1/m` of a path of `m` arrivals | written into `Reading.readX` and into the series of `CompleteReturn.transmissionLog_eq_closed_returns` | the rest energy | open |
+| the source in its two roles, the detecting end and its own history | the definitions `Recurrence.historyMatrix`, `historyLength`, `roundTrip` | `g₂` | open |
+| with no line set apart every turn can register | the entry `share 0 = 1` of `EndpointWeights.share` | `g₀` | open |
+
+Sixteen further places where the derivation on paper invokes an assumption carry none of the numbers above; in
+each a hypothesis or a definition stands for the application in the same way (among them the detectable
+second use of a marking in `Markings.phase_of_marking`, the paired sign of a step in `Markings.chi_sq`, the
+form of the directions in `Propagation.IsDirections`, the inverse transport of a retraced segment in
+`Transport.Transport`). The theorems that take such a condition as a hypothesis lie beside the results: the
+strengths and the rest energy use the values, written into definitions.
 
 ## 1. Existence, fact, completeness
 
@@ -148,7 +179,6 @@ These statements use only things, observations and their results. No amplitudes 
 |---|---|---|
 | a unitary scattering that commutes with the permutations of the lines: one free phase | `Problem.Unit.theorem2_free_angle` | theorem |
 | it is the reflection `2J/k - 1` exactly when it is an involution | `Problem.Tables.P6a_reflection` | theorem |
-| that the scattering at a point commutes with the permutations of its lines, from A2 for the description of the junction (in the theorems above it is a condition, `Problem.Tables.CommutesPerm`); that its square is a multiple of one | — | open |
 | the phase of a junction is fixed by an endpoint record: the return probability at `m` lines alike is `(1 - 2/m)² + (4(m-1)/m²) cos²(δ/2)`; with the weight `9/250` among ten labels at five lines and `1/72` among eight at three, both phases are `π` | `EndpointWeights.retProb_formula`, `junction_phases` | theorem |
 | the walk of changes of line: rows and columns sum to four; every fixed vector is constant; `u = 1/4` | `Problem.Graph.P7a_row_column_sums`, `Problem.Fixed.P7d_fixed_vectors` | theorem |
 | the determinant of order eighty and its zeros | `Problem.Det80.det80`, `det80_zeros` | theorem |
@@ -202,8 +232,6 @@ These statements use only things, observations and their results. No amplitudes 
 | the labels alike: `(5, 10)` is the only pair of positive integers for `9/250`; for `1/72` there are five, of which only `(3, 8)` has at most sixteen records; `n` records told apart with certainty need `n` dimensions; one common angle gives the reflection and both pairs together | `EndpointWeights.selection_first`, `reflectionWeight_second_iff`, `selection_second`, `records_le_dim`, `joint_solution` | theorem |
 | the weight registered by the two ends in each marking, `π_d = s_d Tr[Π_d (T_d ⊗ T_d)] c_d`: equal labels where the pairing squares to `+1`, unequal labels at one line, the sole label at none | `EndpointWeights.registeredWeight`, `weightZero` to `weightThree` | definition |
 | its values: `π₀ = a₀² c₀`, `π₁ = (1/296)² (9/10) c₁`, `π₂ = (60/296)(9/250) c₂`, `π₃ = c₃/72`; the strength of the three-line sector is the amplitude `1/√72` | `EndpointWeights.weightZero_eq` to `weightThree_eq`, `strengthThree_eq_k` | theorem |
-| that one record weighs the same at the two ends and along the path (the matching) | — | open |
-| that a reading on a set of steps is unchanged exactly when its oriented volume is fixed, and the criterion on a generator as the derivative of that volume | — | open |
 | the weight of a detection on a step, the spans of the ten pairs of lines, their overlap | `RepeatedReturns.stepWeight`, `spans`, `overlap` | definition |
 | the overlap and the weight of the repeated returns, enclosed | `RepeatedReturns.overlap_enclosure`, `repeatedReturns_enclosure` | theorem |
 | the strength of the law between two sources at rest in terms of these | `RepeatedReturns.inverseStrength` | definition |
@@ -231,7 +259,6 @@ These statements use only things, observations and their results. No amplitudes 
 | statement | Lean | state |
 |---|---|---|
 | the count of detections on a turn; their sum `1836` | `RestEnergy.detections`, `sum_detections` | theorem |
-| the count of the detections on a turn, `6 + [along h]`, from A2 (the system's earlier record in the role of the detector: one for each of the six arrivals of its turn and the overlap with the line of departure); in the library the count is a definition, `RestEnergy.detections` | — | open |
 | every turn occurs once on average between two occurrences of a given turn; the mean number of detections is `1836` | `RestEnergy.mean_visits_eq_one`, `mean_detections` | theorem |
 | the transmission at the recorded endpoint: `2/5` with the weight `1/6`; `0.1527151219790 < (1/6) ln(5/2) < 0.1527151219791` | `RestEnergy.transmission_spectrum`, `transmissionLog_enclosure` | theorem |
 | the equation of the lowest level has one negative root; `-4.17099052567125e-5 < s* < -4.17099052567124e-5` | `RestEnergy.level_unique`, `level_enclosure` | theorem |
