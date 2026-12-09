@@ -1,0 +1,17 @@
+name = "closed_description"
+version = "0.1.0"
+defaultTargets = ["ClosedDescription"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Problem"
+
+[[lean_lib]]
+name = "ClosedDescription"

@@ -20,6 +20,8 @@ The divisions put this variable at $1/4,i/4,-1/4,-i/4$. The first return, the tr
 
 **Papers of November 2026.** [`papers/README.md`](papers/README.md) lists every paper of this work with its source and programs: the three posted on alphaXiv (11, 17 and 23 November 2026), the manuscript *A closed quantum description of a system and its detector* ([`closed-description`](closed-description), with its Lean proofs), the manuscript *The spectrum of a matter resonator*, and a course paper on the EPR paradox and Bell's inequality ([`term-paper-AP40025`](term-paper-AP40025)).
 
+**The library (December 2026).** [`library`](library) holds the derivation that starts from two assumptions about measurement and ends in the strengths of the four interactions and the first rest energy, with its mathematics formalized in Lean 4 with Mathlib. One command builds the whole chain, and no theorem of it rests on an axiom beyond the three standard ones. Start with [`library/FRAME.md`](library/FRAME.md).
+
 ## Start with the article
 
 The final main text is [ARTICLE.pdf](docs/ARTICLE.pdf), with its exact source [ARTICLE.tex](docs/ARTICLE.tex). The organized Supplemental Material is [SUPPLEMENTAL.pdf](docs/SUPPLEMENTAL.pdf), with the complete REVTeX source [SUPPLEMENTAL.tex](docs/SUPPLEMENTAL.tex).
@@ -135,6 +137,7 @@ lake env lean Comparison/System/Audit/Axioms.lean
 | `lean/` | The complete Lean development |
 | `papers/` | The papers of November 2026 with their sources and programs; index in `papers/README.md` |
 | `closed-description/` | The manuscript *A closed quantum description of a system and its detector* (November 2026), its programs, outputs and Lean proofs |
+| `library/` | The Lean library of the derivation from two assumptions about measurement to the strengths of the four interactions and the first rest energy (December 2026): the frame, the map of the proof, the status of every statement, the Lake package and the audit of its axioms |
 | `term-paper-AP40025/` | A course paper on the EPR paradox and Bell's inequality, with its sources and check |
 | `CITATION.cff` | How to cite this repository |
 | `LICENSE`, `LICENSE-CC-BY-4.0.md` | MIT for the programs and the Lean development; CC BY 4.0 for the article, documents, data and outputs |
