@@ -1370,6 +1370,41 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.Reference.reach_alongLine
 #print axioms ClosedDescription.Reference.reference_eq_reach
 
+-- ClosedDescription.TwoSorts
+#print axioms ClosedDescription.Kind.IsName
+#print axioms ClosedDescription.Kind.pullback
+#print axioms ClosedDescription.Kind.isRearrangement_swap
+#print axioms ClosedDescription.Kind.isPhysical_iff_forall_isRearrangement
+#print axioms ClosedDescription.Kind.isPhysical_iff_rearrangements_keeps
+#print axioms ClosedDescription.Kind.two_sorts
+#print axioms ClosedDescription.Kind.isName_iff_exists_isRearrangement
+#print axioms ClosedDescription.Kind.isName_prob
+#print axioms ClosedDescription.Kind.isPhysical_isName_const
+#print axioms ClosedDescription.Kind.isName_iff_forall_physical
+#print axioms ClosedDescription.Kind.pullback_indistinguishable_iff
+#print axioms ClosedDescription.Kind.pullback_fst_isPhysical
+#print axioms ClosedDescription.Kind.pullback_snd_isName
+#print axioms ClosedDescription.Kind.pullback_indistinguishable_iff_fst
+#print axioms ClosedDescription.Kind.pullbackPhysicalEquiv
+#print axioms ClosedDescription.Kind.pullbackPhysicalEquiv_toPhysical
+#print axioms ClosedDescription.Kind.existsUnique_pullbackPhysicalEquiv
+#print axioms ClosedDescription.Kind.twoThings
+#print axioms ClosedDescription.Kind.twoThings_indistinguishable_iff
+#print axioms ClosedDescription.Kind.exists_moved_not_isName
+#print axioms ClosedDescription.Parts.card_supp_act
+#print axioms ClosedDescription.Parts.notMem_supp_act_swap
+#print axioms ClosedDescription.Parts.mem_supp_act_swap
+#print axioms ClosedDescription.Description.kindChanges_keeps_card
+#print axioms ClosedDescription.Description.swap_mem_sameKind
+#print axioms ClosedDescription.Description.kindChanges_not_keeps_mem
+#print axioms ClosedDescription.Description.kindChanges_A2_of_A2For
+#print axioms ClosedDescription.Description.two_sorts_parts
+#print axioms ClosedDescription.participantParts_supp_single
+#print axioms ClosedDescription.lineParts_supp_apply
+#print axioms ClosedDescription.sharedDescription_aloneIndistinguishable_participants
+#print axioms ClosedDescription.sharedDescription_participants_two_sorts
+#print axioms ClosedDescription.sharedDescription_lines_two_sorts
+
 -- ClosedDescription.EarlierRecord
 #print axioms ClosedDescription.EarlierRecord.lineCorr
 #print axioms ClosedDescription.EarlierRecord.turnCount
@@ -1928,6 +1963,40 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.EndpointWeights.hasSum_gLine
 #print axioms ClosedDescription.EndpointWeights.hasSum_C_entry
 #print axioms ClosedDescription.EndpointWeights.agree
+
+-- ClosedDescription.OrientedVolume
+#print axioms ClosedDescription.EndpointWeights.volumeComponent
+#print axioms ClosedDescription.EndpointWeights.FixesVolume
+#print axioms ClosedDescription.EndpointWeights.sum_orderEmbOfFin
+#print axioms ClosedDescription.EndpointWeights.submatrix_mul_of_keeps
+#print axioms ClosedDescription.EndpointWeights.spanOrder
+#print axioms ClosedDescription.EndpointWeights.blockTriangular_iff_keeps
+#print axioms ClosedDescription.EndpointWeights.exp_keepsSpan
+#print axioms ClosedDescription.EndpointWeights.volumeComponent_exp_of_ne
+#print axioms ClosedDescription.EndpointWeights.hasDerivAt_exp_apply
+#print axioms ClosedDescription.EndpointWeights.hasDerivAt_volumeComponent
+#print axioms ClosedDescription.EndpointWeights.hasDerivAt_volumeComponent_self
+#print axioms ClosedDescription.EndpointWeights.card_insert_erase
+#print axioms ClosedDescription.EndpointWeights.exists_perm_of_exchange
+#print axioms ClosedDescription.EndpointWeights.exists_exchange_deriv
+#print axioms ClosedDescription.EndpointWeights.hasDerivAt_volumeComponent_exchange
+#print axioms ClosedDescription.EndpointWeights.sign_of_moves
+#print axioms ClosedDescription.EndpointWeights.hasDerivAt_volumeComponent_exchange_sign
+#print axioms ClosedDescription.EndpointWeights.first_order
+#print axioms ClosedDescription.EndpointWeights.eq_exp_of_mul
+#print axioms ClosedDescription.EndpointWeights.volumeComponent_exp_add
+#print axioms ClosedDescription.EndpointWeights.volumeComponent_exp_self
+#print axioms ClosedDescription.EndpointWeights.exp_span_kept
+#print axioms ClosedDescription.EndpointWeights.det_exp_smul
+#print axioms ClosedDescription.EndpointWeights.fixesReading_iff_fixesVolume
+#print axioms ClosedDescription.EndpointWeights.fixesVolume_turnSet_R3
+#print axioms ClosedDescription.EndpointWeights.fixesVolume_turnSet_R2_iff
+#print axioms ClosedDescription.EndpointWeights.not_fixesVolume_turnSet_R1
+#print axioms ClosedDescription.EndpointWeights.not_fixesVolume_turnSet_R0
+#print axioms ClosedDescription.EndpointWeights.mem_unchangedTurns_three_volume
+#print axioms ClosedDescription.EndpointWeights.mem_unchangedTurns_two_volume
+#print axioms ClosedDescription.EndpointWeights.mem_unchangedTurns_one_volume
+#print axioms ClosedDescription.EndpointWeights.mem_unchangedTurns_zero_volume
 
 -- ClosedDescription.ReturnTables
 #print axioms ClosedDescription.ReturnTables.lcls
@@ -2519,6 +2588,82 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.Recurrence.displacement_off_R1
 #print axioms ClosedDescription.Recurrence.lineCharge
 #print axioms ClosedDescription.Recurrence.charge_line_state
+
+-- ClosedDescription.Detection
+#print axioms ClosedDescription.Detection.weighted
+#print axioms ClosedDescription.Detection.uniformProj
+#print axioms ClosedDescription.Detection.marked
+#print axioms ClosedDescription.Detection.law
+#print axioms ClosedDescription.Detection.offPole
+#print axioms ClosedDescription.Detection.mulVec_apply_real
+#print axioms ClosedDescription.Detection.vecMul_apply_real
+#print axioms ClosedDescription.Detection.row_sum_real
+#print axioms ClosedDescription.Detection.col_sum_real
+#print axioms ClosedDescription.Detection.sum_const_flag
+#print axioms ClosedDescription.Detection.sum_B
+#print axioms ClosedDescription.Detection.sum_B_mul
+#print axioms ClosedDescription.Detection.entry_turn
+#print axioms ClosedDescription.Detection.entry_eq_one_iff
+#print axioms ClosedDescription.Detection.turn_injective
+#print axioms ClosedDescription.Detection.turnEquiv
+#print axioms ClosedDescription.Detection.exists_exchange
+#print axioms ClosedDescription.Detection.exists_turnMap_eq
+#print axioms ClosedDescription.Detection.KeptByExchanges
+#print axioms ClosedDescription.Detection.keptByExchanges_iff
+#print axioms ClosedDescription.Detection.eq_of_kept
+#print axioms ClosedDescription.Detection.eq_of_turnMap_kept
+#print axioms ClosedDescription.Detection.kept_eq_share
+#print axioms ClosedDescription.Detection.kept_sum_share
+#print axioms ClosedDescription.Detection.mulVec_ones
+#print axioms ClosedDescription.Detection.ones_vecMul
+#print axioms ClosedDescription.Detection.eq_smul_ones_of_mulVec
+#print axioms ClosedDescription.Detection.reverse
+#print axioms ClosedDescription.Detection.reverse_apply
+#print axioms ClosedDescription.Detection.reverse_reverse
+#print axioms ClosedDescription.Detection.B_reverse
+#print axioms ClosedDescription.Detection.eq_smul_ones_of_vecMul
+#print axioms ClosedDescription.Detection.uniformProj_apply
+#print axioms ClosedDescription.Detection.B_mul_uniformProj
+#print axioms ClosedDescription.Detection.uniformProj_mul_B
+#print axioms ClosedDescription.Detection.uniformProj_mul_self
+#print axioms ClosedDescription.Detection.isUnit_quarter
+#print axioms ClosedDescription.Detection.resolvent_mul_uniformProj
+#print axioms ClosedDescription.Detection.offPole_eq
+#print axioms ClosedDescription.Detection.offPole_quarter
+#print axioms ClosedDescription.Detection.isUnit_offPole_quarter
+#print axioms ClosedDescription.Detection.resolvent_pole
+#print axioms ClosedDescription.Detection.residue_identity
+#print axioms ClosedDescription.Detection.tendsto_residue
+#print axioms ClosedDescription.Detection.weighted_eq
+#print axioms ClosedDescription.Detection.weighted_one
+#print axioms ClosedDescription.Detection.weighted_one_apply
+#print axioms ClosedDescription.Detection.weighted_empty
+#print axioms ClosedDescription.Detection.weighted_of_forall_mem
+#print axioms ClosedDescription.Detection.eigen_of_forall_mem
+#print axioms ClosedDescription.Detection.marked_apply_eq
+#print axioms ClosedDescription.Detection.sum_marked
+#print axioms ClosedDescription.Detection.eigenvalue_rate_of_components
+#print axioms ClosedDescription.Detection.eigenvalue_rate
+#print axioms ClosedDescription.Detection.deriv_zero_eq
+#print axioms ClosedDescription.Detection.zero_rate
+#print axioms ClosedDescription.Detection.det_eq_zero_of_eigen
+#print axioms ClosedDescription.Detection.det_law_zero
+#print axioms ClosedDescription.Detection.sum_weighted
+#print axioms ClosedDescription.Detection.hasDerivAt_law_u
+#print axioms ClosedDescription.Detection.hasDerivAt_law_j
+#print axioms ClosedDescription.Detection.ones_dKu_ones
+#print axioms ClosedDescription.Detection.ones_dKj_ones
+#print axioms ClosedDescription.Detection.residue_eq_div
+#print axioms ClosedDescription.Detection.tendsto_residue_div
+#print axioms ClosedDescription.Detection.shift_eq_div
+#print axioms ClosedDescription.Detection.shift_eq_share
+#print axioms ClosedDescription.Detection.share_outside
+#print axioms ClosedDescription.Detection.share_outsideAlong
+#print axioms ClosedDescription.Detection.share_two_eq
+#print axioms ClosedDescription.Detection.share_three_eq
+#print axioms ClosedDescription.Detection.share_counts_two
+#print axioms ClosedDescription.Detection.share_counts_three
+#print axioms ClosedDescription.Detection.shift_ratio_eq_share_two
 
 -- ClosedDescription.Constraints
 #print axioms ClosedDescription.PairState.description_exchange_of_symm
@@ -3467,6 +3612,47 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.Reading.norm_of_gram
 #print axioms ClosedDescription.Reading.norm_displacement_le
 
+-- ClosedDescription.WalkNumbers
+#print axioms ClosedDescription.WalkNumbers.turnWalk_of_target
+#print axioms ClosedDescription.WalkNumbers.cast_turnWalk_of_target
+#print axioms ClosedDescription.WalkNumbers.inv_cast_turnWalk_of_target
+#print axioms ClosedDescription.WalkNumbers.ofReal_turnWalk_of_target
+#print axioms ClosedDescription.WalkNumbers.turnWalk_eq_prob
+#print axioms ClosedDescription.WalkNumbers.returnPMF_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.wordSum_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.returnProb_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.signedReturn_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.departure_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.wt_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.contSum_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.contSumN_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.incOp_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.endVec_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.pathGen_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.retFrom_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.retTerm_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.excRho_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.arrivalValue_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.turnOccupation_eq_turnWalk
+#print axioms ClosedDescription.WalkNumbers.junction_entry
+#print axioms ClosedDescription.WalkNumbers.card_univ_five
+#print axioms ClosedDescription.WalkNumbers.junction_five_ne
+#print axioms ClosedDescription.WalkNumbers.junction_five_self
+#print axioms ClosedDescription.WalkNumbers.junction_three_self
+#print axioms ClosedDescription.WalkNumbers.norm_junction_five_ne
+#print axioms ClosedDescription.WalkNumbers.norm_junction_five_self
+#print axioms ClosedDescription.WalkNumbers.norm_junction_three_self
+#print axioms ClosedDescription.WalkNumbers.transmission_eq_junction
+#print axioms ClosedDescription.WalkNumbers.turnTransmission_eq_junction
+#print axioms ClosedDescription.WalkNumbers.framePassage_eq_junction
+#print axioms ClosedDescription.WalkNumbers.strengthTwo_eq_junction
+#print axioms ClosedDescription.WalkNumbers.strengthThree_eq_junction
+#print axioms ClosedDescription.WalkNumbers.historyLength_eq_meanInterval
+#print axioms ClosedDescription.WalkNumbers.stepNorm_eq_meanSteps
+#print axioms ClosedDescription.WalkNumbers.upsilon_cast
+#print axioms ClosedDescription.WalkNumbers.turnTransmission_eq_counts
+#print axioms ClosedDescription.WalkNumbers.framePassage_eq_counts
+
 -- ClosedDescription.Markings
 #print axioms ClosedDescription.Markings.omega
 #print axioms ClosedDescription.Markings.marg₁
@@ -3955,6 +4141,58 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.Frames.turnMarking_rank_same
 #print axioms ClosedDescription.Frames.ne_zero_of_sq_eq_neg_one
 #print axioms ClosedDescription.Frames.frame_weight
+
+-- ClosedDescription.OneUnit
+#print axioms ClosedDescription.OneUnit.IsDifference
+#print axioms ClosedDescription.OneUnit.conj_half
+#print axioms ClosedDescription.OneUnit.isDifference_iff
+#print axioms ClosedDescription.OneUnit.test_eq_half
+#print axioms ClosedDescription.OneUnit.isDifference_form
+#print axioms ClosedDescription.OneUnit.plane_eq_pairing
+#print axioms ClosedDescription.OneUnit.indivisible_half_add
+#print axioms ClosedDescription.OneUnit.sharedObservable_sq_one_iff
+#print axioms ClosedDescription.OneUnit.sharedObservable_eq_smul
+#print axioms ClosedDescription.OneUnit.line_is_unit
+#print axioms ClosedDescription.OneUnit.step_is_unit
+#print axioms ClosedDescription.OneUnit.lineInst_outcomes
+#print axioms ClosedDescription.OneUnit.uniform_test
+#print axioms ClosedDescription.OneUnit.junction_isDifference
+#print axioms ClosedDescription.OneUnit.marking_mul_self_iff
+#print axioms ClosedDescription.OneUnit.marking_mul_self_isDifference
+#print axioms ClosedDescription.OneUnit.reversal_isDifference
+#print axioms ClosedDescription.OneUnit.labelTest_isDifference
+#print axioms ClosedDescription.OneUnit.one_unit
+
+-- ClosedDescription.TwoDetectors
+#print axioms ClosedDescription.TwoDetectors.transitions_once
+#print axioms ClosedDescription.TwoDetectors.wordSum_finsetSum
+#print axioms ClosedDescription.TwoDetectors.found_in_records
+#print axioms ClosedDescription.TwoDetectors.one_element
+#print axioms ClosedDescription.TwoDetectors.unchanged_transitions
+#print axioms ClosedDescription.TwoDetectors.antisymm_of_form_eq_zero
+#print axioms ClosedDescription.TwoDetectors.form_eq_zero_iff
+#print axioms ClosedDescription.TwoDetectors.exists_fixed
+#print axioms ClosedDescription.TwoDetectors.exists_fixed_empty
+#print axioms ClosedDescription.TwoDetectors.exists_fixed_fails
+#print axioms ClosedDescription.TwoDetectors.frame_events
+#print axioms ClosedDescription.TwoDetectors.frame_events_lines
+#print axioms ClosedDescription.TwoDetectors.frame_events_empty
+#print axioms ClosedDescription.TwoDetectors.frameTest
+#print axioms ClosedDescription.TwoDetectors.frameTest_zero_one
+#print axioms ClosedDescription.TwoDetectors.frameTest_one
+#print axioms ClosedDescription.TwoDetectors.frameTest_two
+#print axioms ClosedDescription.TwoDetectors.frameTest_three
+#print axioms ClosedDescription.TwoDetectors.weights_frameTest
+#print axioms ClosedDescription.TwoDetectors.one_share
+#print axioms ClosedDescription.TwoDetectors.two_outcomes
+#print axioms ClosedDescription.TwoDetectors.return_probability
+#print axioms ClosedDescription.TwoDetectors.one_probability
+#print axioms ClosedDescription.TwoDetectors.exp_add_two_pi
+#print axioms ClosedDescription.TwoDetectors.retAmp_add_two_pi
+#print axioms ClosedDescription.TwoDetectors.retModulus_add_two_pi
+#print axioms ClosedDescription.TwoDetectors.weights_at_solution
+#print axioms ClosedDescription.TwoDetectors.same_two_lines
+#print axioms ClosedDescription.TwoDetectors.two_terms
 
 -- ClosedDescription.Transport.Squares
 #print axioms ClosedDescription.Transport.step_val

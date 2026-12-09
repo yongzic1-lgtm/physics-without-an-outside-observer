@@ -61,10 +61,16 @@ assumption constrains the one new unknown of the stage, and the solution leaves 
   that there are four frames (`Frames`).
 - **A detection: the unit asked of a step that follows a step**, by the other system or by the system itself
   as it was earlier. The new unknown is the probability of the detection. The two kinds of detector give
-  one probability. The solution is the strength of each of the four laws, and the rest energy. Every piece of
-  this stage is a theorem (`EndpointWeights`, `Constraints`, `EndStates`, `Recurrence`,
-  `RegisteredStrengths`, `Comparison`, `Reading`); the chapter that states it in the form of the others is
-  in progress.
+  one probability. The solution is the strength of each of the four laws, and the rest energy
+  (`TwoDetectors`; the two terms are the shift and the residue of one pole, `Detection`).
+
+That the stages hold one unit is a theorem: the shared observables of square one are exactly the differences
+of the two outcomes of the unit, a step is such a difference applied, and the solved succession, the marking
+that both systems carry and the test of the two ends have the same form (`OneUnit`).
+
+Every variable is of one of two sorts: of the domain, which some outcome probability depends on, or of the
+description, a name that can be changed with every probability unchanged (`TwoSorts`). The table of the
+variables with their sort is the second section of `FRAME.md`.
 
 The table of the stages, with the Lean name of every entry, is the first section of `FRAME.md`. The other
 chapters are lemmas of this line. A system of equations in intermediate quantities that are chosen for a
@@ -202,7 +208,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the forty-three modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the forty-nine modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -210,17 +216,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5328
-named declarations of the forty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 5554
+named declarations of the forty-nine modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 5328, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 5554, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (8433 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (8693 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean
