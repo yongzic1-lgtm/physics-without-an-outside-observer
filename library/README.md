@@ -48,13 +48,16 @@ later as one set of names for the things.
   when every measurement gives them the same outcome probabilities. This is one statement about
   everything in a description. In Lean: `Kind.Indistinguishable` for an arbitrary kind of thing;
   `Kind.A1` is the property of being a domain; what exists of a kind, `Kind.domain`, is a domain, and
-  everything in it obeys A1.
+  everything in it obeys A1. What lies outside the domain can be rearranged (`Kind.IsRearrangement`);
+  the measurements are themselves elements of the domain when the table of the description is closed
+  (`Kind.IsClosedTable`).
 - **Fact (A2): the constraint on the domain.** A change of the detector to another system of the same
   kind (a second system in any state and frame, the system itself as it was earlier, the system in place
   of its detector) acts on the elements and on the measurements with their outcomes, and every outcome
   probability is kept. A fact is what every such change keeps. In Lean: `Kind.Changes.A2`, one constraint
   for a family of changes; the exchange of two participants of a closed description is one change
-  (`Description.A2`).
+  (`Description.A2`); in general, parts of one sort that are indistinguishable when each is taken alone
+  can be exchanged everywhere (`Description.A2For`).
 - **The smallest unit.** A response can be refined without end; a distinction cannot. A system is one
   distinction with no finer one beside it.
 - **Completeness.** A description names the things. It is complete when two things have one name
@@ -160,7 +163,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the thirty-three modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the thirty-six modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -168,17 +171,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 4684
-named declarations of the thirty-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 4843
+named declarations of the thirty-six modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 4684, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 4843, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (7535 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (7754 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

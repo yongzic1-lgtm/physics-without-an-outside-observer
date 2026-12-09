@@ -43,7 +43,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the thirty-three modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the thirty-six modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the

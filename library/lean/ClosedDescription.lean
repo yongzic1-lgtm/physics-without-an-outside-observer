@@ -4,12 +4,14 @@ import ClosedDescription.Assumptions
 import ClosedDescription.TwoAssumptions
 import ClosedDescription.Pairing
 import ClosedDescription.SharedMeasurement
+import ClosedDescription.SmallestUnit
 import ClosedDescription.Observables
 import ClosedDescription.Uniqueness
 import ClosedDescription.TwoDescriptions
 import ClosedDescription.Paths
 import ClosedDescription.Step
 import ClosedDescription.SharedRecords
+import ClosedDescription.ExchangeOfParts
 import ClosedDescription.RestEnergy
 import ClosedDescription.CommonPhase
 import ClosedDescription.Source
@@ -19,6 +21,7 @@ import ClosedDescription.ReturnTables
 import ClosedDescription.RepeatedReturns
 import ClosedDescription.Strengths
 import ClosedDescription.Recurrence
+import ClosedDescription.Constraints
 import ClosedDescription.PathReturns
 import ClosedDescription.RegisteredStrengths
 import ClosedDescription.CompleteReturn

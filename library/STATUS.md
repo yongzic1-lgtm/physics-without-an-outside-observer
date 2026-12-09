@@ -16,10 +16,10 @@ detections; a source in its own history; two systems at rest; a complete return;
 
 A statement is listed as a theorem when its module has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built
-so in ONE tree, by one command: the modules of `Problem` and the thirty-three modules of `ClosedDescription`
-(`Assumptions`, `TwoAssumptions`, `Pairing`, `SharedMeasurement`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`, `Step`, `SharedRecords`, `RestEnergy`, `CommonPhase`, `Source`, `Reference`, `EndpointWeights`, `ReturnTables`, `RepeatedReturns`, `Strengths`, `Recurrence`, `PathReturns`, `RegisteredStrengths`, `CompleteReturn`, `Motion`, `Reading`, `Markings`, `MarkingsWalk`, `Transport`, `TransportTurns`, `Propagation`, `Invariants`, `Grades`, `PointResponse`, `ClosedShapes`). Each of the 4684 named declarations of the thirty-three (3691 theorems, 993 definitions and other
+so in ONE tree, by one command: the modules of `Problem` and the thirty-six modules of `ClosedDescription`
+(`Assumptions`, `TwoAssumptions`, `Pairing`, `SharedMeasurement`, `SmallestUnit`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`, `Step`, `SharedRecords`, `ExchangeOfParts`, `RestEnergy`, `CommonPhase`, `Source`, `Reference`, `EndpointWeights`, `ReturnTables`, `RepeatedReturns`, `Strengths`, `Recurrence`, `Constraints`, `PathReturns`, `RegisteredStrengths`, `CompleteReturn`, `Motion`, `Reading`, `Markings`, `MarkingsWalk`, `Transport`, `TransportTurns`, `Propagation`, `Invariants`, `Grades`, `PointResponse`, `ClosedShapes`). Each of the 4843 named declarations of the thirty-six (3822 theorems, 1021 definitions and other
 declarations) rests on the three
-standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 7535
+standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 7754
 constants of the built environment whose name lies under `ClosedDescription`, the generated ones included
 (`audit/`). In the files of `Problem` no proof uses `sorry` or `native_decide` and no axiom is declared;
 their finite facts are decided by the kernel.
@@ -33,8 +33,14 @@ keeps. The derivation repeats one pattern: an unknown in a domain, the constrain
 solution. In the first layer the constraint is used so (`PairState.reciprocal_of_A2`,
 `PairState.four_amplitudes_of_assumptions`; the exchange of two participants is one change,
 `Description.exchangeInvariant_iff_A2`, the change of frame of a pair another, `PairState.frameChanges_A2`).
-Three later applications are theorems of constructed descriptions: the junction (`Step`), the walk
-(`SharedRecords`), the reference of a turn (`Reference`). The others still stand as a condition of a
+The second assumption in general is one statement for every sort of part of a description (participants,
+lines, labels): parts that are indistinguishable when each is taken alone can be exchanged everywhere
+(`ExchangeOfParts`: `Description.A2For`; `Description.A2` is its case of the participants), and what lies
+outside the domain can be rearranged (`Kind.IsRearrangement`). Three applications are stated as the
+constraint for a named change with exactly its solution (`Constraints`): the pair
+(`PairState.swapChanges_A2_iff`), the junction (`renameChanges_A2_iff_freeXi`) and its phase
+(`detectorChange_A2_iff_phases`). Three more are theorems of constructed descriptions: the junction
+(`Step`), the walk (`SharedRecords`), the reference of a turn (`Reference`). The others still stand as a condition of a
 theorem or inside a definition: the rows of section 0. And the derivation states some rules in words in
 every one of its texts: they are listed after that table.
 
@@ -46,15 +52,15 @@ theorem of the library depends on them.
 
 | Note | what it derives | in the library | state |
 |---|---|---|---|
-| 1 | reciprocal pair, common marginal, conditional amplitude | `Pairing`, `SharedMeasurement`, `TwoAssumptions` | theorem |
-| 2 | indivisible shared outcomes and the dimension | `SharedMeasurement` | theorem |
+| 1 | reciprocal pair, common marginal, conditional amplitude | `Pairing`, `SharedMeasurement`, `TwoAssumptions`, `Constraints` | theorem |
+| 2 | indivisible shared outcomes and the dimension | `SharedMeasurement`, `SmallestUnit` | theorem |
 | 3 | five independent directions for shared binary measurements | `Observables` | theorem |
 | 4 | the sixteen joint outcomes and their transitions | `Problem.Pair`, `Problem.Graph`, `SharedRecords` | theorem |
-| 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns`, `Step`, `SharedRecords`, `PathReturns` | theorem |
+| 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns`, `Step`, `SharedRecords`, `PathReturns`, `Constraints` | theorem |
 | 6 | the finite source equation and the readings at two distinct turns | `RestEnergy` (the response of a source), `Source` | theorem |
 | 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step` | theorem; the far field as a limit open |
 | 8 | return probabilities and the rank of a phase shift | `Markings`, `Problem.Charges`, `CommonPhase.common_phase`, `MarkingsWalk` | theorem |
-| 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths`, `Reference` | theorem; the equating itself open |
+| 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths`, `Reference`, `Constraints` | theorem; the equating itself open |
 | 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence`, `RegisteredStrengths` | theorem; the static laws on space open |
 | 11 | first-return phase and the lowest energy of the charged source | `RestEnergy`, `CompleteReturn`, `CommonPhase`, `Reading` | theorem |
 | 12 | inertial and gravitational mass, charge and weak contact | `Motion`, `Reading` | theorem in part (the weak contact on the sixteen records and its sums over spins, the pole between two ends beyond rest: open) |
@@ -76,7 +82,7 @@ the construction of the others is the work in progress.
 
 | what the derivation concludes from the assumption | how it stands in the library now | results that pass through it | state |
 |---|---|---|---|
-| the two assumptions themselves: A1 the domain of the facts, A2 the one constraint on it for every change of the detector | `TwoAssumptions`: `Kind.A1`, `Kind.domain`, `Kind.domain_A1`; `Kind.Changes`, `Kind.Changes.A2`, `Changes.toDomain`; the exchange of two participants and the change of frame of a pair as instances | everything | theorem (the form); each row below is one use of the constraint and is to be stated as one |
+| the two assumptions themselves: A1 the domain of the facts, A2 the one constraint on it for every change of the detector | `TwoAssumptions`: `Kind.A1`, `Kind.domain`, `Kind.domain_A1`; `Kind.Changes`, `Kind.Changes.A2`, `Changes.toDomain`; the exchange of two participants and the change of frame of a pair as instances; `ExchangeOfParts`: `Kind.IsRearrangement`, `Description.A2For` (the second assumption for every sort of part); `SmallestUnit`: `Kind.IsClosedTable` (the measurements as elements of the domain) | everything | theorem (the form); each row below is one use of the constraint and is to be stated as one |
 | the records of the source: by A2 the five arrivals at the origin are alike and the reversal of the recorded line keeps it, so the source records six arrivals | the definitions `RestEnergy.sourceArrivals`, `Problem.FirstSteps.K`, `Recurrence.Retained` (proved to be one set: `RegisteredStrengths.retained_same`) | `296`, `60`, `1836`, the rest energy, the four strengths | theorem (`Reference`: the reference of a turn is the union of two orbits of the exchanges of the walk, `reference_eq`, `reference_originTurn`; for every turn `counts_outside`, `sum_reference`); the three definitions named here are that set (`K_eq_compl_reference`, `retained_iff`) |
 | the lines at a point are alike: the scattering commutes with their permutations, and every change of line is equally likely | the hypothesis `Problem.Tables.CommutesPerm` of `Problem.Unit.theorem2_free_angle` and `Problem.Tables.P6a_reflection`; the equal weights written into the entries of `Problem.Graph.B`, of `RestEnergy.turnWalk` (`1/4`) and of `F` | the weight `1/4` of a step, `1836` as a mean, the rest energy, `g₀`, `g₁`, `g₂` | theorem (`Step.junction_commutesPerm` for the constructed junction; `SharedRecords.unchanged_sq`, `next_arrival`, `prob_ruleSteps_given_changes`: the weights `1/5` and `1/4`, the table `B/4` and the probability of a word are probabilities of records of one description of the pair) |
 | the scattering is the reflection: `2/m` passes to each other line, `1 - 2/m` stays, the phase is `π` | the hypotheses `IsScalar (Ξ * Ξ)` and `¬ IsScalar Ξ` of `P6a_reflection`; the values `2/5`, `3/5`, `1/3`, `5/38` written into `RestEnergy.transmission`, `levelEquation`, `Recurrence.turnTransmission`, `Strengths.strengthTwo`, `strengthThree`, `EndpointWeights.weightTwo`, `weightThree` | `g₀`, `g₂`, `g₃`, the rest energy | theorem for the constructed junction (`Step.junction_eq`, `Step.nextLine_five`, `SharedRecords.both_apply`); that the values written into the definitions named here are those of this junction: open |
@@ -84,7 +90,7 @@ the construction of the others is the work in progress.
 | which test of the two recorded labels belongs to each marking (equal labels for two and for three lines, unequal labels for one, the sole label for none), and the numbers of labels | written into `EndpointWeights.weightOne` to `weightThree` and `Recurrence.derivedPieces` (`EndpointWeights.agree` proves where the pairing squares to one; no theorem selects the test from it) | the four strengths | open |
 | a reading on a set of lines is unchanged exactly when its oriented volume is fixed, and the criterion on a generator as the derivative of that volume | the definition `EndpointWeights.FixesReading` | `60`, `g₂`, `g₃` | open |
 | the count of the detections on a turn: the system's earlier record stands in the role of the detector, one for each of its six arrivals and the overlap with the line of departure | the definition `RestEnergy.detections` (`6`, and one more along the line of departure) | `1836`, the rest energy | open |
-| one record weighs the same at the two ends and along the path (the matching) | the hypotheses `h5`, `h3` of `EndpointWeights.junction_phases` and of `joint_solution` | the phase of the junction | open |
+| one record weighs the same at the two ends and along the path (the matching) | the hypotheses `h5`, `h3` of `EndpointWeights.junction_phases` and of `joint_solution` | the phase of the junction | theorem (`Constraints`: the two equalities are the constraint for the change 'the second system, or the system itself as it was earlier', `detectorChange_A2_iff`; it holds exactly at the phase `π`, `detectorChange_A2_iff_phases`; the constructed step satisfies it, `step_detectorChange_five`, `step_detectorChange_three`); the numbers of labels and the end states on the side of the ends: definitions |
 | the return amplitude of a scattering with one free phase | the definition `EndpointWeights.retAmp` (joined to the family of the unitary scatterings by `junction_diag`; not composed with `theorem2_free_angle`) | the phase of the junction | open |
 | a closed path on the three other lines has no distinguished first step: the weight `1/m` of a path of `m` arrivals | written into `Reading.readX` and into the series of `CompleteReturn.transmissionLog_eq_closed_returns` | the rest energy | open |
 | the source in its two roles, the detecting end and its own history | the definitions `Recurrence.historyMatrix`, `historyLength`, `roundTrip` | `g₂` | open |
@@ -147,10 +153,16 @@ These statements use only things, observations and their results. No amplitudes 
 | without the fourth relation: 5, 9, 13, ... letters; without the third: 2, 3, 4, 5 | `Problem.Words.without_E4`, `without_E3` | theorem |
 | **by amplitudes**: the description of a pure pair of systems; a setting is an instrument on one system | `Instrument`, `PairState.description` | theorem |
 | A1 and A2 give reciprocity of the joint probabilities | `PairState.reciprocal_of_A2` | theorem |
+| the exchange of the two systems as a change of the detector: with the smallest shared measurement its constraint holds exactly for the antisymmetric pairing; the four amplitudes with the constraint in the place of a hypothesis | `PairState.swapChanges_A2_of_transpose_eq_neg`, `swapChanges_A2_iff`, `four_amplitudes_of_swapChanges_A2` | theorem |
+| what lies outside the domain can be rearranged: a rearrangement keeps every probability, is the identity on the domain, and in a domain there is none but the identity | `Kind.IsRearrangement.prob_eq`, `Kind.rearrangements_A2`, `Kind.isRearrangement_iff`, `Kind.isRearrangement_iff_eq_refl` | theorem |
+| the second assumption in general: parts of one sort that are indistinguishable when each is taken alone can be exchanged everywhere; the first module's form is its case of the participants; it has content (a pair that A1 allows and A2 excludes); the constructed description of the shared records satisfies it for its five lines and its two systems | `Description.A2For`, `Description.A2For_participantParts_iff`, `Description.A2For_iff_partsChanges`, `PairState.exists_alone_not_A2For`, `sharedDescription_A2For_lineParts`, `sharedDescription_A2For_participantParts` | theorem |
+| the measurements as elements of the domain: a table of elements registered by elements; its classes form a closed table when the table is symmetric, and in general exactly when 'indistinguishable as systems' and 'indistinguishable as detectors' are one relation (there are tables where they differ) | `Kind.IsClosedTable`, `Kind.closedTable_of_symm`, `Kind.isClosedTable_lift_iff`, `Kind.exists_table_not_closed` | theorem |
 | the two systems are indistinguishable as detectors iff their states alone agree | `PairState.detectors_indistinguishable_iff` | theorem |
 | a reciprocal pair has a symmetric or an antisymmetric matrix of coefficients | `PairState.transpose_eq_or_neg` | theorem |
 | shared answer; indivisible shared answer | `PairState.Shared`, `Indivisible` | definition |
-| **the thing studied: the smallest unit.** A pair of systems in which every pure state has a binary shared test with both answers indivisible and one of them certain: the smallest question that can be put to a system. It is what is asked for; the unknowns are the pairing and the number of amplitudes that permit it | `PairState.SmallestSharedMeasurement` | scope |
+| **the thing studied: the smallest unit.** A pair of systems in which every pure state has a binary shared test with both answers indivisible and one of them certain: the smallest question that can be put to a system. It is what is asked for; the unknowns are the pairing and the number of amplitudes that permit it | `PairState.SmallestSharedMeasurement`; as a selection in the domain, `PairState.SelectsSmallestUnit` (for every state the least shared answer that is certain on it exists, and the rest of its test is the least shared answer of another state, with the same weight); the two are equivalent for a reciprocal pair, `smallest_iff_selects` | scope (the equivalence: theorem) |
+| a finer answer is a statement about records; an indivisible answer is a shared answer with none below it; in the solution the least shared answer of a state is the projector on it and its partner, of trace two; the four amplitudes from the selection | `PairState.below_iff_posSemidef`, `below_iff_mul_eq`, `indivisible_iff_below`, `isLeastShared_iff`, `trace_leastShared`, `four_amplitudes_of_selects` | theorem |
+| the sign of the pairing from the second assumption alone: if the probability that the two systems are found in the same state does not depend on the state, the pairing is antisymmetric (two amplitudes or more) | `PairState.transpose_eq_neg_of_sameState` | theorem |
 | **four amplitudes**: a reciprocal pair with the smallest shared measurement has `n = 4`, the uniform state of one system and antisymmetric coefficients | `PairState.four_amplitudes` | theorem |
 | the same from A1 for the two as detectors and A2, both stated for a closed description | `PairState.four_amplitudes_of_assumptions` | theorem |
 | the pairing squares to minus one; every state is orthogonal to its partner | `PairState.pairing_pairing`, `pairing_orthogonal` | theorem |
@@ -197,6 +209,8 @@ These statements use only things, observations and their results. No amplitudes 
 | a unitary scattering that commutes with the permutations of the lines: one free phase | `Problem.Unit.theorem2_free_angle` | theorem |
 | it is the reflection `2J/k - 1` exactly when it is an involution | `Problem.Tables.P6a_reflection` | theorem |
 | the phase of a junction is fixed by an endpoint record: the return probability at `m` lines alike is `(1 - 2/m)² + (4(m-1)/m²) cos²(δ/2)`; with the weight `9/250` among ten labels at five lines and `1/72` among eight at three, both phases are `π` | `EndpointWeights.retProb_formula`, `junction_phases` | theorem |
+| the junction as the constraint for the renamings of the lines: for a unitary matrix on three or more lines the constraint is the commutation with the permutations, and its solutions are exactly the family with one free phase; on two lines it is weaker; the constructed junction satisfies it | `renameChanges_A2_iff_commutesPerm`, `renameChanges_A2_iff_freeXi`, `renameChanges_two_lines`, `junction_renameChanges_A2` | theorem |
+| the phase as the constraint for the change 'the second system, or the system itself as it was earlier': the equality of the two probabilities; it holds exactly at the phase `π`; the constructed step satisfies it, and its weight of a repetition is the return probability at that phase | `detectorChange_A2_iff`, `detectorChange_A2_iff_phases`, `step_detectorChange_five`, `step_detectorChange_three`, `retProb_pi_eq_nextLine` | theorem |
 | the walk of changes of line: rows and columns sum to four; every fixed vector is constant; `u = 1/4` | `Problem.Graph.P7a_row_column_sums`, `Problem.Fixed.P7d_fixed_vectors` | theorem |
 | the determinant of order eighty and its zeros | `Problem.Det80.det80`, `det80_zeros` | theorem |
 | the first returns `F` and `Φ` as power series of the walk; `F(1) = 1`, `F'(1) = 16`, `Φ(1) = -1/19` for the rational functions | `Problem.Returns.F_identity`, `Phi_identity`, `Problem.System.F_one`, `F_hasDerivAt_one`, `Phi_one` | theorem |
