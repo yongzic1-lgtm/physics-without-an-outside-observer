@@ -30,6 +30,11 @@ library has done, two what is left:
 Only the rows that are missing are what the derivation lacks. A scope is not a gap, and an open row is
 not one either.
 
+The two assumptions are formal relations of the first module, and the first layer of the derivation (the pair
+of systems) is proved from them as such. In the later layers a theorem states how an assumption applies to
+the thing it studies as a condition, or the application is written into a definition; the derivation of
+these conditions from the two assumptions is on paper and is listed among the open rows of `STATUS.md`.
+
 ## The four notions
 
 Things are observed by things, and an observation has a result, a probability. The foundations use

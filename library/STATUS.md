@@ -24,6 +24,16 @@ constants of the built environment whose name lies under `ClosedDescription`, th
 (`audit/`). In the files of `Problem` no proof uses `sorry` or `native_decide` and no axiom is declared;
 their finite facts are decided by the kernel.
 
+**How the two assumptions enter.** In the first layer (the pair of systems) the assumptions are used as the
+formal relations of `Assumptions`: `PairState.reciprocal_of_A2`, `PairState.four_amplitudes_of_assumptions` and
+`PairState.detectors_indistinguishable_iff` have `Kind.Indistinguishable` and `Description.A2` in their
+statements, and `pathDescription_A2` proves A2 for the description by signed paths. In the later layers a
+theorem states how an assumption applies to the thing it studies as a condition (for example, that the
+scattering at a point commutes with the permutations of its lines), or the application is written into a
+definition (for example, the count of the detections on a turn). The derivation of each such condition from
+the two assumptions is on paper, in the Notes; it is not yet a theorem of the library. These links are open
+rows below; their list is being completed chapter by chapter.
+
 ## The complete derivation, Note by Note
 
 The derivation written out on paper is the Supplementary Information of a manuscript in preparation:
@@ -138,6 +148,7 @@ These statements use only things, observations and their results. No amplitudes 
 |---|---|---|
 | a unitary scattering that commutes with the permutations of the lines: one free phase | `Problem.Unit.theorem2_free_angle` | theorem |
 | it is the reflection `2J/k - 1` exactly when it is an involution | `Problem.Tables.P6a_reflection` | theorem |
+| that the scattering at a point commutes with the permutations of its lines, from A2 for the description of the junction (in the theorems above it is a condition, `Problem.Tables.CommutesPerm`); that its square is a multiple of one | — | open |
 | the phase of a junction is fixed by an endpoint record: the return probability at `m` lines alike is `(1 - 2/m)² + (4(m-1)/m²) cos²(δ/2)`; with the weight `9/250` among ten labels at five lines and `1/72` among eight at three, both phases are `π` | `EndpointWeights.retProb_formula`, `junction_phases` | theorem |
 | the walk of changes of line: rows and columns sum to four; every fixed vector is constant; `u = 1/4` | `Problem.Graph.P7a_row_column_sums`, `Problem.Fixed.P7d_fixed_vectors` | theorem |
 | the determinant of order eighty and its zeros | `Problem.Det80.det80`, `det80_zeros` | theorem |
@@ -220,6 +231,7 @@ These statements use only things, observations and their results. No amplitudes 
 | statement | Lean | state |
 |---|---|---|
 | the count of detections on a turn; their sum `1836` | `RestEnergy.detections`, `sum_detections` | theorem |
+| the count of the detections on a turn, `6 + [along h]`, from A2 (the system's earlier record in the role of the detector: one for each of the six arrivals of its turn and the overlap with the line of departure); in the library the count is a definition, `RestEnergy.detections` | — | open |
 | every turn occurs once on average between two occurrences of a given turn; the mean number of detections is `1836` | `RestEnergy.mean_visits_eq_one`, `mean_detections` | theorem |
 | the transmission at the recorded endpoint: `2/5` with the weight `1/6`; `0.1527151219790 < (1/6) ln(5/2) < 0.1527151219791` | `RestEnergy.transmission_spectrum`, `transmissionLog_enclosure` | theorem |
 | the equation of the lowest level has one negative root; `-4.17099052567125e-5 < s* < -4.17099052567124e-5` | `RestEnergy.level_unique`, `level_enclosure` | theorem |
