@@ -70,3 +70,6 @@ import ClosedDescription.ResponseBetweenEnds
 import ClosedDescription.ReturnInMotion
 import ClosedDescription.HistoryGram
 import ClosedDescription.FarField
+import ClosedDescription.TwoSources
+import ClosedDescription.PathsAndField
+import ClosedDescription.MarkedOpenResponse

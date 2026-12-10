@@ -35,9 +35,12 @@ one constraint on it, for every change of the detector. Where a theorem still st
 assumption as a condition, or a definition holds its result, section 0 of `STATUS.md` says so. The matrix
 of a source and its own history inside the second strength is the Gram matrix of two vectors on records,
 the detector and the history (`HistoryGram`). The kernel of the static law between two sources at rest is a
-theorem, with its far field `1/(4πr)` for the unit flux (`FarField`); that two registered sources at a
-separation have the registered weight as the coefficient of that kernel, the strength over the distance,
-is not yet one. Both are said there, with the numbers.
+theorem, with its far field `1/(4πr)` for the unit flux (`FarField`), and so are the part of the energy of
+two sources that depends on both, with a coefficient (`TwoSources`), the marked response between two ends
+(`MarkedOpenResponse`) and the relation of the walk along the lines to that kernel (`PathsAndField`). That
+the coefficient of each law is its strength, the registered weight of the two endpoints, is written as the
+derivation writes it; the residue between the two ends of a registered pair, with which it would be a
+theorem, is not yet stated. Both are said there, with the numbers.
 
 ## The line
 
@@ -238,7 +241,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the seventy modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the seventy-three modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -246,17 +249,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 6468
-named declarations of the seventy modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 6572
+named declarations of the seventy-three modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 6468, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 6572, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (9968 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (10090 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean
