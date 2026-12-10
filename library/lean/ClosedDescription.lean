@@ -84,3 +84,13 @@ import ClosedDescription.FinerRecord
 import ClosedDescription.Curvature
 import ClosedDescription.CarriedFrame
 import ClosedDescription.ClosedLoops
+import ClosedDescription.Kernel
+import ClosedDescription.OneDenominator
+import ClosedDescription.DirectedSource
+import ClosedDescription.EarlyEnd
+import ClosedDescription.CommonAnswer
+import ClosedDescription.ThirdMeeting
+import ClosedDescription.ReadingControl
+import ClosedDescription.KeptTurns
+import ClosedDescription.RootMotions
+import ClosedDescription.SuperposedSources

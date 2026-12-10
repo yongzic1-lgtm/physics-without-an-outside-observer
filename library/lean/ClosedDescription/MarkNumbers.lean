@@ -33,7 +33,7 @@ the number. A different number in the body would make the equation false.
   `spanSum_eq_pairs`; through `Recurrence.separations_eq_spans` and `Recurrence.sum_pairs_eq_spans`).
 * **The rate per quarter turn.** The insertion of one marked step into the walk is the probability of a
   step, the nonzero entry of the walk on the transitions (`Recurrence.step_insertion`;
-  `stepInsertion_eq_turnWalk`). The weight `ν/4` that a held outcome accumulates per quarter turn divides
+  `stepInsertion_eq_turnWalk`). The weight `ν/4` of a held outcome for each quarter turn divides
   the rate by the inverse of that probability: in the held amplitudes, in the two sums `Z₊`, `Z₋` and in
   the normalized weights (`heldRight_eq_turnWalk` to `pMinus_eq_turnWalk`).
 * **The overlap.** Its `10` is the number of the two-line outcomes (`Recurrence.card_pairsLT`), its `3`

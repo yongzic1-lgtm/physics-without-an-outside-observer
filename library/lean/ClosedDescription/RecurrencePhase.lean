@@ -8,7 +8,7 @@ import ClosedDescription.Reading
 /-!
 # The phase of a recurrence
 
-Between two occurrences of a transition a system accumulates a phase. In one recurrence it has three parts:
+Between two occurrences of a transition a system has a phase. In one recurrence it has three parts:
 one unit for each detection; the transmission at the origin, where the pair is found again; and the level of
 the transition in its own field. The amplitude of a recurrence at the phase `v` is the product of the three,
 and the rest energy is the rate of that phase.

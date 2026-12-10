@@ -9,23 +9,23 @@ import ClosedDescription.EndpointWeights.Labels
 import ClosedDescription.EndpointWeights.Frames
 
 /-!
-# One smallest unit, at the bottom, and what is made of it
+# One smallest unit: the solved unknowns have one form
 
 The two assumptions give one smallest unit of a measurement: one outcome against the rest, a test with two
 outcomes. A test is a Hermitian projector `E`; its two outcomes are `E` and `1 - E`, and the difference of the
-two outcomes is `X = E - (1 - E)` (`IsDifference`). Nothing above the bottom has a unit of its own: what is
-solved for at every stage above it has this one form.
+two outcomes is `X = E - (1 - E)` (`IsDifference`). There is no second unit: the junction, the marking and
+the test of the two ends have this one form.
 
 * **The form.** `X` is such a difference exactly when it is Hermitian with `X X = 1`; the test is then
   `E = (1 + X)/2`, fixed by the difference (`isDifference_iff`, `test_eq_half`, `isDifference_form`).
-* **The unit at the bottom.** For a pair of systems with the smallest shared measurement, the shared
+* **The unit.** For a pair of systems with the smallest shared measurement, the shared
   observables of square one are exactly the differences `R - (1 - R)` of an indivisible shared answer `R`
   against its rest `1 - R`, which is indivisible too (`sharedObservable_sq_one_iff`); every shared observable
   is a real multiple of such a difference (`sharedObservable_eq_smul`).
 * **A step is the unit applied.** The observable of every unit direction of a frame is such a difference;
   along each line the two outcomes are `(1 ± γ_t)/2`, the two one-sided readings of the line
   (`step_is_unit`, `line_is_unit`, `lineInst_outcomes`).
-* **The same form above the bottom.** The solved succession of two steps on three or on five lines is the
+* **The same form elsewhere.** The solved succession of two steps on three or on five lines is the
   difference with the test `𝐉/m`, the projector on the uniform combination of the lines
   (`junction_isDifference`). A marking carried twice is `(1 - P) - P` exactly when `c² = -1`: the
   difference of the outcomes not marked and marked (`marking_mul_self_iff`, `marking_mul_self_isDifference`);
@@ -33,7 +33,7 @@ solved for at every stage above it has this one form.
   unequal labels at the two ends of a return are the two outcomes of one test (`labelTest_isDifference`).
 * **One statement**: `one_unit`. Each of the four is Hermitian and squares to one.
 
-Thing: the smallest unit of a measurement, one outcome against the rest; what is made of it.
+Thing: the smallest unit of a measurement, one outcome against the rest; the other solved unknowns.
 Unknown: the form of the step, of the solved succession of two steps, of a marking carried by both systems, of the test of the two ends.
 Uses: `PairState`, `PairState.Indivisible`, `PairState.Reciprocal`, `PairState.SmallestSharedMeasurement`, `PairState.pairing`, `PairState.indivisible_iff` (`SharedMeasurement`); `Problem.OneSpace.isUnitVec_single`; `PairState.isPairing_of_solution` (`Uniqueness`); `IsSharedObservable`, `IsSharedObservable.sq`, `isSharedObservable_smul`, `isSharedObservable_neg`, `ofReal_smul_matrix`, `plane`, `answer_difference`, `exists_plane_of_sq_one` (`Observables`); `IsFrame` (`TwoDescriptions`); `lineSum`, `lineSum_isSharedObservable`, `lineSum_mul_self`, `IsFrame.line_sq`, `lineInst`, `lineInst_true`, `lineInst_false` (`SharedRecords`); `Step.junction`, `Step.junction_eq`, `Step.UnchangedOn`, `Step.ones_mul_ones`, `Step.card_ne_zero_of` (`Step`); `Problem.Tables.ones`; `Markings.marking`, `Markings.marking_mul`, `Markings.proj_facts`, `Markings.PD_herm`, `Markings.PD_idem` (`Markings`); `Problem.Charges.PD`, `EndpointWeights.qPhase`, `EndpointWeights.reversal_eq` (`EndpointWeights.Frames`); `EndpointWeights.LabelTest`, `EndpointWeights.plusEffect`, `LabelTest.plus_eq` (`EndpointWeights.Labels`); Mathlib (matrices, positive semidefinite matrices and their trace, the order of the complex numbers, the square root).
 Gives: `IsDifference`, `isDifference_iff`, `test_eq_half`, `isDifference_form`; `sharedObservable_sq_one_iff`; `sharedObservable_eq_smul`; `step_is_unit`, `line_is_unit`, `lineInst_outcomes`; `junction_isDifference`; `marking_mul_self_iff`, `marking_mul_self_isDifference`, `reversal_isDifference`; `labelTest_isDifference`; `one_unit`.
@@ -90,7 +90,7 @@ theorem isDifference_form (X : Matrix n n ℂ) :
 
 end Form
 
-/-! ## The unit at the bottom -/
+/-! ## The unit -/
 
 section Pair
 

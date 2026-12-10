@@ -2687,7 +2687,7 @@ theorem clockRot_mul {Q : Matrix (Fin 4) (Fin 4) ℂ} (hQ : Q * Q = 1) (a b : �
     push_cast
     ring
 
-/-- **Every route accumulates the clock angle `nδ`**. -/
+/-- **Every route of `n` steps has the clock angle `nδ`**. -/
 theorem clockRot_pow {Q : Matrix (Fin 4) (Fin 4) ℂ} (hQ : Q * Q = 1) (δ : ℝ) (n : ℕ) :
     clockRot Q δ ^ n = clockRot Q (n * δ) := by
   induction n with

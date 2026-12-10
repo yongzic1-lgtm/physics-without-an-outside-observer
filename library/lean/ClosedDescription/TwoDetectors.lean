@@ -19,12 +19,12 @@ import ClosedDescription.Detection
 /-!
 # The detection of a transition, by the other system or by the system itself as it was earlier
 
-One outcome of a measurement against the rest is the smallest unit. Applied once it is a step; steps in
-succession are a history; a step that follows a step is a transition, a turn of the walk. This file states the
-last stage in one place: what has accumulated, which accumulations are one element, the constraint on the
-probability with which a transition is detected, and its solution.
+One outcome of a measurement against the rest is the smallest unit. Applied once it is a step; a step that
+follows a step is a transition, a turn of the walk. This file states the detection of a transition in one
+place: what is there, which of it is one element, the constraint on the probability with which a transition
+is detected, and its solution.
 
-* **What has accumulated.** The transitions are the entries one of the walk; in a first return to a turn every
+* **What is there.** The transitions are the entries one of the walk; in a first return to a turn every
   transition occurs once on average and the return has `320` of them on average (`transitions_once`). For a set
   `T` of transitions the number of times a first return takes one of them has the mean `|T|`, so `|T|/320` per
   transition (`found_in_records`).
@@ -67,7 +67,7 @@ open scoped Kronecker ENNReal
 
 noncomputable section
 
-/-! ## A. What has accumulated: a step that follows a step -/
+/-! ## A. What is there: a step that follows a step -/
 
 /-- **The transitions, and how often a first return takes them.** The transitions are exactly the entries one
 of the walk; in a first return to the reference turn every transition occurs once on average; a first return
@@ -115,7 +115,7 @@ theorem found_in_records (h k : Fin 5) (hk : h ≠ k) (T : Finset RestEnergy.Tur
   refine ⟨hi, he, ?_⟩
   rw [he, Reading.mean_turns h k hk]
 
-/-! ## B. Which accumulations are one element (the first assumption) -/
+/-! ## B. Which transitions are one element (the first assumption) -/
 
 /-- **The transitions are one element.** The exchanges of the walk carry every transition to every
 transition; the reference of a turn is what the changes that keep its point and those that keep its line make

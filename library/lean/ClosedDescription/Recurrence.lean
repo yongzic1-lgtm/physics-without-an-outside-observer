@@ -704,8 +704,8 @@ theorem sum_pairs_eq_spans {M : Type*} [AddCommMonoid M] (φ : ℕ → M) :
 
 /-! ## The overlap `H`
 
-Holding the outcome `y` over its `τ_y` quarter turns, the held reading accumulates `ν/4` per quarter
-turn with opposite signs in the two orientations. -/
+For the outcome `y` held over its `τ_y` quarter turns, the held reading has the weight `ν/4` for each
+quarter turn, with opposite signs in the two orientations. -/
 
 /-- The step insertion on a marked continuation `T`: `-∂_j [1 - (B + (e^j - 1) B_T)/4]` at `j = 0`
 is `B_T/4`, entry by entry. -/

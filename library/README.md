@@ -1,25 +1,61 @@
 # A closed description of measurement: the library
 
 This library holds the derivation that starts from two assumptions about measurement and ends in the
-strengths of the four interactions and the rest energies of matter. Its mathematics is formalized in
-Lean 4 with Mathlib.
+strengths of the four interactions and the rest energy of a complete return. Its mathematics is formalized
+in Lean 4 with Mathlib.
 
 The question of the library: once it is said what exists and what counts as the same physical fact,
 which measurements and which interactions remain possible?
 
-Start with `FRAME.md`: one form for every chapter, six layers, and a card for each chapter (what it
-studies, what it solves for, what it uses, what it gives). `PROOF_MAP.md` is its picture, and `STATUS.md`
-lists every statement.
+## The line
 
-Every row of `STATUS.md` has one of seven states. Three say what the derivation starts from, two what the
-library has done, two what is left:
+The derivation has one unknown: what stands for the detector. What detects is described as what responds, a
+system in a state, so that the measurements are themselves among the elements of the description.
+
+The line has four parts and no others.
+
+1. **A scope**, in four clauses. It says of what the two assumptions are asked, and it is the only part that
+   is chosen: a pair of systems in a pure state with a test of two outcomes; a meeting that keeps its line in
+   and its line out; what two ends read back with one unit; a charged whole with one of its own turns as
+   reference.
+2. **The two assumptions.** A1 is the domain: two elements of a description are one exactly when no outcome
+   probability tells them apart. A2 is the constraint on the domain: a change of the detector to another
+   system of the same kind keeps every outcome probability.
+3. **Three unknowns, each solved with no parameter left free.** The smallest unit: four amplitudes, a pairing
+   that squares to minus one, five shared observables, sixteen joint outcomes. The junction: the amplitude
+   with which a line follows a line is the reflection. The marking: the phase that both systems carry is the
+   imaginary unit or its negative.
+4. **Three equations for one finite matrix of transfers with a count.** The kernel, one less the count times
+   the matrix: its null vectors are the loops that return to themselves, and it gives the response to a
+   source. Elimination: what is left on a kept part of the set is one less the first returns to that part.
+   One denominator: at a simple root the residue of the inverse and the motion of the root under a mark have
+   the same denominator. They are theorems for any finite matrix (`Kernel`, `OneDenominator`).
+
+Everything after that is one of the three equations on a matrix of the library: the 296 turns that a source
+keeps of the 320, the loops through the outcome of equal answers, the field at the points, the history of a
+source between two of its detections, the four strengths, the rest energy. Nothing in the line is followed in
+time: the joint outcomes, the arrivals and the turns are there at once, and the matrix that joins them is
+solved as a whole.
+
+The two numbers at the end of the line: the strength of the law of two marked lines,
+`137.035999177079 < 1/g₂ < 137.035999177080` (`RepeatedReturns.inverseStrength_enclosure`), and the rest energy
+of the complete return in units of the energy of its reference turn,
+`1836.152673412073 < R < 1836.152673412075` (`RestEnergy.restEnergyRatio_enclosure`). From the two assumptions
+to these numbers the line is one statement (`FromTwoAssumptions.from_two_assumptions`).
+
+**Read `FRAME.md` first.** Its first section is this line step by step: every step with what it follows from
+(an assumption with the change for which it is used, a clause of the scope, one of the three equations, the
+steps before it) and with its theorems. The rest of `FRAME.md` holds a card for each chapter (what it studies,
+what it solves for, what it uses, what it gives); the chapters are the lemmas of the line. `STATUS.md` lists
+every statement with its state, `PROOF_MAP.md` is a picture of the chapters, and `audit/` holds what Lean
+printed about the axioms of every declaration.
+
+## The states of a statement
+
+Every row of `STATUS.md` has one of seven states:
 
 - **assumption**: one of the two assumptions, A1 and A2;
-- **scope**: the thing that a part of the derivation studies (one system in its two roles; the smallest
-  question that can be put to it; two systems; a change and the next; a system at rest; a source and its
-  detections; a complete return). A scope is chosen, not derived: it says of what the two assumptions
-  are asked. For each scope the library proves that such a thing exists and that it is determined up to
-  names;
+- **scope**: a clause of the scope. It is chosen, not derived: it says of what the two assumptions are asked;
 - **definition**: a notion or a quantity introduced by its definition, a name;
 - **theorem**: proved in Lean from the statements before it;
 - **stated**: stated in Lean, its proof in progress;
@@ -27,90 +63,15 @@ library has done, two what is left:
 - **missing**: derived nowhere: a number, a sign or a multiplicity that the description must fix and that
   no derivation fixes yet.
 
-Only the rows that are missing are what the derivation lacks. A scope is not a gap, and an open row is
-not one either.
+No row is missing. Three rows are open. On the line: that the coefficient of the law between two sources at
+rest on space is the strength is the composition of four theorems (the response to the source that a marked
+step makes; the total of a source under elimination; the pole between two ends at long wavelength; the far
+field `1/(4πr)` of the unit flux) and is not yet one theorem about one matrix. Beyond the line: the kernel of
+the static law is proved against radial test functions only; the equations of the fields are proved at one
+wave vector and for operators, not yet as equations of fields of the position. The table of all kinds of
+matter is not yet taken up.
 
-The two assumptions have one form each (the module `TwoAssumptions`): A1 is the domain of the facts, A2 the
-one constraint on it, for every change of the detector. Where a theorem still states an application of an
-assumption as a condition, or a definition holds its result, section 0 of `STATUS.md` says so. The matrix
-of a source and its own history inside the second strength is the Gram matrix of two vectors on records,
-the detector and the history (`HistoryGram`). The kernel of the static law between two sources at rest is a
-theorem, with its far field `1/(4πr)` for the unit flux (`FarField`), and so are the part of the energy of
-two sources that depends on both, with a coefficient (`TwoSources`), the marked response between two ends
-(`MarkedOpenResponse`), the relation of the walk along the lines to that kernel (`PathsAndField`), the
-registered weight as the coefficient of the response between two ends on the records of a detection
-(`RegisteredResponse`) and the sign of the law (`ExchangeSign`). That the coefficient of the kernel between
-two sources at rest is that strength is written as the derivation writes it. The field as the variable
-(`FieldVariable`) and the equations of the two massless linear responses at one wave vector
-(`OneWaveVector`) are theorems, and so are, for operators, the curvature of covariant derivatives with its
-field equation (`Curvature`) and the generators of the carried frame (`CarriedFrame`); the equations as
-equations of fields of the position are not yet stated. All of this is said there, with the numbers.
-
-The line of the derivation is a scope in four clauses, one smallest unit with its junction and its marking,
-and three equations for one finite matrix: the kernel, elimination, and the residue with the motion of a
-simple root, which have one denominator. Nothing in it is followed in time. The first section of
-`FRAME.md` is that line, with the Lean name of every entry.
-
-## The line
-
-The derivation has one unknown: what stands for the detector. A description returns the probability of an
-outcome of a measurement on an element. What detects is described as what responds, a system in a state, so
-that the measurements are themselves among the elements.
-
-The two assumptions give one smallest unit, at the bottom: one outcome of a measurement against the rest, a
-test with two outcomes of the same kind. Nothing above it has a unit of its own; everything above is this
-unit, accumulated. At each stage the first assumption says which accumulations are one element, the second
-assumption constrains the one new unknown of the stage, and the solution leaves no parameter free.
-
-- **The unit: one outcome of a measurement.** The elements are the states of a pair of systems, each the
-  detector of the other. The unit is the least answer on which the two agree, selected in the domain. The
-  constraint is the exchange of the two roles. The solution: four amplitudes, a pairing that squares to minus
-  one, five shared observables, sixteen joint outcomes (`SmallestUnit`, `ClosedDomain`).
-- **A history: the unit in succession.** One system applies one of the five shared observables: a step.
-  Two histories are one exactly when they end on the same joint outcome; next to the empty history stand the
-  five steps, and every other element is two of them. The new unknown is the amplitude with which a step
-  follows a step: the constraint for the renamings of the lines leaves one phase, and the constraint for the
-  detector as a second system, or as the system itself as it was earlier, fixes it (`Histories`).
-- **A frame: the unit asked of the states that one step reaches.** Six states change sign when the two
-  systems are exchanged; a frame marks a part of them. The new unknown is the phase that one system carries
-  on the marked states. The constraint is that both systems carry it. The solution is `±i`: together the two
-  carry the difference of the two outcomes, marked and not marked. The sign and the complement are names, so
-  that there are four frames (`Frames`).
-- **A detection: the unit asked of a step that follows a step**, by the other system or by the system itself
-  as it was earlier. The new unknown is the probability of the detection. The two kinds of detector give
-  one probability. The solution is the strength of each of the four laws, and the rest energy
-  (`TwoDetectors`; the two terms are the shift and the residue of one pole, `Detection`). Defined on
-  records, the probability is forced: a record names the transition on which the detection lies and the
-  state of each of the two ends, and a weight that every change keeps is uniform (`DetectionRecords`).
-  What the system itself finds is one law, the shift of the root of the equation of a cycle: what the
-  cycle carries over its norm (`OneShift`). The labels of the two ends are obtained separately, so that
-  their weights multiply on every joint state (`SeparateLabels`); a return made again is the same word
-  made twice, a record of the walk (`TraversedWord`); the detecting end and its history are two vectors
-  on the records, and the weight of one recurrence is the squared cosine between them (`HistoryGram`);
-  and the rest energy is the rate of one phase that
-  a completed turn gives to three operations, so that its three terms add (`RecurrencePhase`,
-  `ThreeOperations`).
-
-That the stages hold one unit is a theorem: the shared observables of square one are exactly the differences
-of the two outcomes of the unit, a step is such a difference applied, and the solved succession, the marking
-that both systems carry and the test of the two ends have the same form (`OneUnit`).
-
-From the two assumptions to the two numbers the line is one statement: under the constraint for the exchange of
-the two systems and the selection of the smallest unit there are a frame and a direction that the renamings
-leave unchanged; the entry of the walk is what passes to one other line over all that does not stay; the
-strength of the law of two marked lines is its formula in constructed quantities, with its sum on records
-over the recurrences and its enclosure; the rest energy is its formula, the mean record and the rate of the
-phase of a return, with its enclosure (`FromTwoAssumptions.from_two_assumptions`).
-
-Every variable is of one of two sorts: of the domain, which some outcome probability depends on, or of the
-description, a name that can be changed with every probability unchanged (`TwoSorts`). The table of the
-variables with their sort is the second section of `FRAME.md`.
-
-The table of the stages, with the Lean name of every entry, is the first section of `FRAME.md`. The other
-chapters are lemmas of this line. A system of equations in intermediate quantities that are chosen for a
-computation is one of them (`JointSystem`); it is not a stage.
-
-## The four notions
+## The two assumptions in Lean
 
 Things are observed by things, and an observation has a result, a probability. The foundations use
 nothing else; in particular they do not use the amplitudes and matrices of quantum theory, which enter
@@ -132,8 +93,9 @@ later as one set of names for the things.
   for a family of changes; the exchange of two participants of a closed description is one change
   (`Description.A2`); in general, parts of one sort that are indistinguishable when each is taken alone
   can be exchanged everywhere (`Description.A2For`).
-- **The smallest unit.** A response can be refined without end; a distinction cannot. A system is one
-  distinction with no finer one beside it.
+- **Two sorts of variable.** Every variable is of the domain, when some outcome probability depends on it, or
+  of the description, a name that can be changed with every probability unchanged (`Kind.two_sorts`). The
+  table of the variables with their sort is the second section of `FRAME.md`.
 - **Completeness.** A description names the things. It is complete when two things have one name
   exactly when no observation tells them apart. Two complete descriptions differ by one bijection of
   their names, and a quantity has a value exactly when every such change of names keeps it
@@ -199,51 +161,6 @@ definition is proved equal to itself with the constructed quantity in the place 
 (`WalkNumbers`, `MarkNumbers`, `ReadingNumbers`). With the tie, a wrong number in a definition is
 refused.
 
-## The order of the derivation
-
-1. Existence, fact, completeness; a closed description (`ClosedDescription.Assumptions`).
-2. The smallest unit, in both descriptions: five lines, four amplitudes; the solution is unique up to
-   names (`ClosedDescription.Uniqueness`); the two descriptions are equivalent
-   (`ClosedDescription.TwoDescriptions`, `ClosedDescription.Paths`).
-3. The sixteen joint outcomes and their graph (`Problem.Graph`, `Problem.Pair`).
-4. A step and the walk: the scattering at a junction of equivalent lines; the stationary law, the
-   determinant and the first returns (`Problem.Tables`, `Problem.Fixed`, `Problem.Det80`,
-   `Problem.Returns`); repeated first returns (`ClosedDescription.RepeatedReturns`); the count is the
-   phase (`ClosedDescription.CommonPhase`). The histories of a pair, their domain and their smallest
-   unit, the step (`ClosedDescription.Histories`).
-5. A source: the field of a source on any graph with equally many lines at each point, and what a second
-   turn reads of it (`ClosedDescription.Source`); what the two ends of a return register
-   (`ClosedDescription.EndpointWeights`); the markings, with the phase `±i` derived, the sign of each law
-   and the multiplicities (`ClosedDescription.Markings`); the frames as a domain, with one marking as its
-   smallest unit (`ClosedDescription.Frames`); position and propagation, with the pole between
-   two sources (`ClosedDescription.Propagation`); a transport on every line and the formula on the forty
-   squares (`ClosedDescription.Transport`). The far field `1/(4πr)` as a limit is open in Lean.
-6. The four strengths in one form, each enclosed (`ClosedDescription.Strengths`); every piece of the form
-   is derived on the walk and on the pair, and each strength is the form at the derived pieces
-   (`ClosedDescription.Recurrence`). The weight that the two ends of a return register in each marking is
-   the strength of its law, squared where the law holds an amplitude
-   (`ClosedDescription.RegisteredStrengths`). The equations in the intermediate quantities of this computation
-   have exactly one solution (`ClosedDescription.JointSystem`). The detection of a transition by the two
-   kinds of detector (`ClosedDescription.TwoDetectors`), its probability on records
-   (`ClosedDescription.DetectionRecords`), and the one law of what the system itself finds
-   (`ClosedDescription.OneShift`).
-7. The rest energy of a complete return: the first mass (`ClosedDescription.RestEnergy`,
-   `ClosedDescription.CompleteReturn`). The first returns to the reference turn are a probability space
-   on the words of the walk; the rest energy is the mean of the reading on it, and the slope of the root
-   of the series of returns is that mean, with nothing assumed (`ClosedDescription.Reading`). The count of a turn is the mean on
-   the pair of the one observable that the changes of frame and of the roles keep
-   (`ClosedDescription.EarlierRecord`, `ClosedDescription.Comparison`).
-8. Motion: the Lorentz factor from three joint probabilities, the form of Dirac's equation, one step with
-   a displacement, and one number in three places: rest energy, inertia and strength as a source
-   (`ClosedDescription.Motion`). The weak contact with its sums over spins and its record on the pair, the
-   pole between two ends at a momentum and the charged mode are theorems (`ClosedDescription.ContactSums`,
-   `ClosedDescription.FinerRecord`, `ClosedDescription.PoleAtMomentum`, `ClosedDescription.ChargedMode`).
-   The long-wavelength equations of the four responses as equations of fields of the position are open in
-   Lean.
-9. Matter: first the table of all kinds, the complete returns that the law admits with the proof that
-   there are no others; then each property as one statement, proved once and evaluated on the whole
-   table. (Open.)
-
 ## Building
 
 Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.toml`).
@@ -254,7 +171,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the eighty-four modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the ninety-four modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -262,17 +179,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7315
-named declarations of the eighty-four modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7828
+named declarations of the ninety-four modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 7315, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 7828, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (11054 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (11768 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

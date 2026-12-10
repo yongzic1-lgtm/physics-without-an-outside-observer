@@ -1,47 +1,53 @@
 # The map of the proof
 
-What follows from what, and where each part stands. States as in `STATUS.md`: an assumption; a scope (the thing
-studied: chosen, not derived); a theorem; open (derived on paper, not yet stated in Lean). The two assumptions
-give one smallest unit, at the bottom; above it the unit accumulates (a step, a history, a frame, a
-detection), and at each stage the first assumption says which accumulations are one element and the second
-constrains the one new unknown (`FRAME.md`, its first section).
+What is used for what, and where each part stands. States as in `STATUS.md`. The line has four parts: a scope in
+four clauses, the two assumptions, three unknowns that are solved from them, and three equations for one finite
+matrix; everything after that is one of the three equations on a matrix of the library (`FRAME.md`, its first
+section, step by step). An arrow reads 'is used for'. Nothing in the map is an order in time: the outcomes, the
+arrivals and the turns are there at once.
 
 ```mermaid
 flowchart TD
-  A1["A1: existence"]:::asm --> D["a closed description;<br/>sameness and what follows;<br/>equivalent descriptions"]:::thm
-  A2["A2: physical facts"]:::asm --> D
-  D --> S["THE UNIT, one outcome of a measurement:<br/>the smallest unit, selected in the domain<br/>of a pair of systems"]:::thm
-  S --> F["four amplitudes;<br/>the pairing squares to -1"]:::thm
-  F --> O["five shared observables,<br/>anticommuting; product +1 or -1"]:::thm
-  O --> W["two descriptions are equivalent:<br/>words, signed paths, matrices"]:::thm
-  O --> G["sixteen joint outcomes,<br/>five lines at each"]:::thm
-  G --> H["A HISTORY, the unit in succession:<br/>a step is a shared observable applied once;<br/>the histories are the sixteen joint outcomes"]:::thm
-  H --> L["a step and the walk:<br/>u = 1/4, det(1 - uB) = 0,<br/>first returns"]:::thm
-  L --> C["the count is the phase;<br/>one common phase"]:::thm
-  L --> R["repeated returns: the last line<br/>differs from the first"]:::thm
-  L --> P["the field of a source:<br/>the source equation, two readings"]:::thm
-  L --> M["A FRAME, the unit asked of the states that<br/>one step reaches: the phase is i or -i; four frames;<br/>the sign of each law; 3, 1, 8"]:::thm
-  G --> TR["transport on every line: the formula<br/>on the forty squares and its sign"]:::thm
-  L --> EW["A DETECTION, the unit asked of a step that follows a step,<br/>by the other system or by the system as it was earlier:<br/>9/250, 1/13, 1/72; both junction phases pi"]:::thm
-  M --> EW
-  EW --> CT["the count of a turn: the mean of the one<br/>observable that the frames and the roles keep"]:::thm
-  CT --> E
-  L --> Q["position and propagation;<br/>the pole between two sources"]:::thm
-  R --> G4["the four strengths in one form, enclosed;<br/>1/g2 = 137.035999177079..."]:::thm
-  L --> RC["the recurrence of a detection:<br/>each piece of the four derived"]:::thm
-  RC --> G4
-  M -.-> G4
-  EW --> G4
-  C --> E["the rest energy of the complete return,<br/>the mean reading over its first returns:<br/>R = 1836.152673412..."]:::thm
-  R --> E
-  P --> E
-  O --> V["motion: Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
-  E --> V
-  Q --> FF["the static field between two sources at rest:<br/>its far field 1/(4 pi r) for the unit flux"]:::thm
-  FF --> LW["the law between two registered sources;<br/>the long-wavelength field equations"]:::open
-  TR --> LW
-  V --> LW
-  E --> MT["SCOPE, not yet taken up:<br/>the table of all kinds of matter"]:::scope
+  SC["THE SCOPE, four clauses:<br/>the pair and its test; the meeting;<br/>what two ends read back; the charged whole"]:::scope
+  A1["A1: the domain"]:::asm
+  A2["A2: the constraint on the domain,<br/>for every change of the detector"]:::asm
+  SC --> U
+  A1 --> U
+  A2 --> U
+  U["THE UNIT, solved:<br/>four amplitudes; the pairing squares to -1;<br/>five shared observables; sixteen joint outcomes"]:::thm
+  U --> J["THE JUNCTION, solved:<br/>the reflection, 2/m to each line;<br/>the matrix of the turns, 1/4 to each other line"]:::thm
+  A2 --> J
+  U --> MK["THE MARKING, solved:<br/>the phase is i or -i; four markings"]:::thm
+  A2 --> MK
+  J --> T["ONE MATRIX of transfers with a count:<br/>16 outcomes, 80 arrivals, 320 turns"]:::thm
+  T --> K["K: THE KERNEL, one less the count times the matrix:<br/>the loops that return to themselves;<br/>the response to a source"]:::thm
+  T --> E["E: ELIMINATION:<br/>one less the first returns to the kept part"]:::thm
+  T --> D["D: ONE DENOMINATOR:<br/>the residue of the inverse and<br/>the motion of a simple root"]:::thm
+  K --> FS["the field of a source at the points;<br/>the unit of flux; propagation,<br/>the pole in frequency and wave vector"]:::thm
+  E --> FS
+  E --> KT["the 296 turns that a source keeps of the 320;<br/>sixty along the marked line"]:::thm
+  MK --> EN["what two ends register:<br/>equal labels, the other answer, the one label;<br/>9/250 and 1/72"]:::thm
+  A2 --> EN
+  SC --> EN
+  K --> HS["a source and its own history:<br/>the loops as one inverse; no cross term;<br/>the factor of the recurrences"]:::thm
+  E --> HS
+  KT --> G4["THE FOUR STRENGTHS, enclosed:<br/>1/g2 = 137.035999177079..."]:::thm
+  EN --> G4
+  HS --> G4
+  D --> SM["the strength is the motion of the root<br/>and the coefficient of the response<br/>to a marked step"]:::thm
+  G4 --> SM
+  D --> RE["THE REST ENERGY of the complete return:<br/>the ratio of two motions of one root;<br/>R = 1836.152673412..."]:::thm
+  E --> RE
+  SC --> RE
+  FS --> FF["the static field of the unit flux:<br/>1/(4 pi r) far away"]:::thm
+  SM --> LW["the coefficient of the law on space is the strength:<br/>four theorems, not yet one"]:::open
+  FS --> LW
+  FF --> LW
+  U --> MV["motion: the Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
+  RE --> MV
+  MV --> FE["the equations of the fields:<br/>at one wave vector, and for operators"]:::thm
+  FE --> FP["the same as equations of<br/>fields of the position"]:::open
+  RE --> MT["not yet taken up:<br/>the table of all kinds of matter"]:::scope
 
   classDef asm fill:#ffffff,stroke:#444,stroke-width:1px;
   classDef scope fill:#ffffff,stroke:#444,stroke-dasharray: 4 3;
@@ -49,26 +55,24 @@ flowchart TD
   classDef open fill:#F1EFE8,stroke:#5F5E5A;
 ```
 
-Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
+Green: theorem. Grey: open. Dashed box: scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the eighty-four modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-four modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
-The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the
-pair (`Recurrence.strengths_one_form`), and each is the weight that the two ends of a return register in its
-marking (`RegisteredStrengths.strengths_registered`). The dashed arrow is what is open: the statement that joins
-the weight of a step in each marked frame (`Markings`) to the four in Lean. Of the rest energy, the value, the
-count as the phase, the pieces of the complete return and the reading of a return as a function on the
-first-return words of the walk are theorems: the rest energy is the mean reading over the first returns
-(`Reading.mean_readY`), and the slope of the root of the series of returns is that mean over the mean length,
-with nothing assumed (`Reading.root_slope_walk`).
+The three equations are theorems for any finite matrix (`Kernel`, `OneDenominator`). The four strengths are
+theorems: each is the value of one form at pieces that are derived (`Recurrence.strengths_one_form`), and each
+is the weight that the two ends of a return register in its marking
+(`RegisteredStrengths.strengths_registered`). The rest energy is the mean reading over the first returns to the
+reference turn (`Reading.mean_readY`), and the slope of the root of the series of returns is that mean over the
+mean length, with nothing assumed (`Reading.root_slope_walk`).
 
 ## What the formal library is for
 
 1. One chain that anyone can check: from the two assumptions to the numbers, every step a theorem, rebuilt by one
    command. A reader need not trust an author.
-2. Matter: each kind of matter is a scope (a complete return with its records). The general theorems are proved
-   once (the count is the phase; on the returns the slope is the mean reading; the level equation is an eigenvalue
+2. Matter: each kind of matter is a complete return with its records. The general theorems are proved once (the
+   count is the phase; on the returns the slope is the mean reading; the level equation is an eigenvalue
    condition; every turn occurs once on average between two occurrences of a given turn). The kinds are then
    taken together: first the table of all the complete returns that the law admits, with the proof that there
    are no others; then each property as one statement evaluated on the whole table. Where it does not close,
