@@ -62,3 +62,10 @@ import ClosedDescription.Grades
 import ClosedDescription.PointResponse
 import ClosedDescription.ClosedShapes
 import ClosedDescription.FromTwoAssumptions
+import ClosedDescription.TransverseSymbol
+import ClosedDescription.GaussianKernel
+import ClosedDescription.FarFieldIntegral
+import ClosedDescription.StaticField
+import ClosedDescription.ResponseBetweenEnds
+import ClosedDescription.ReturnInMotion
+import ClosedDescription.HistoryGram
