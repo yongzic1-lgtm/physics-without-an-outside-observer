@@ -45,7 +45,7 @@ gives `ω² = ε²|p|²/5` up to `ϑ²/5` (`dispersion`), and the receiving cloc
 **The static field.** The two-step walk on the transverse graph has covariance `(2/5) ε² P_⊥` (`cov_eq`), the
 lattice covariance has `det Q = σ⁶/V_⊥²` (`det_cov_lattice`), and the constants of the far field combine to
 `ε/(8π)` per unit weight and `1/(4π)` per unit flux (`far_constant`, `green_constant`). The asymptotic
-`G₂(y) ~ V_⊥/(2πσ²|y|)` of the lattice Green function is not proved here. The energy of a source with a
+`G₂(y) ~ V_⊥/(2πσ²|y|)` of the lattice Green function is proved in `FarField`. The energy of a source with a
 symmetric kernel is the one scalar with `W(0) = 0` and differential `dq · φ` (`energy_unique`), and two opposite
 unit fluxes have the work `-(2/ε) K(x₁, x₂)` (`work_opposite`).
 

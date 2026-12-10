@@ -69,3 +69,4 @@ import ClosedDescription.StaticField
 import ClosedDescription.ResponseBetweenEnds
 import ClosedDescription.ReturnInMotion
 import ClosedDescription.HistoryGram
+import ClosedDescription.FarField

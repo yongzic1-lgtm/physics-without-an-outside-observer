@@ -37,7 +37,8 @@ flowchart TD
   P --> E
   O --> V["motion: Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
   E --> V
-  Q --> LW["the far field 1/(4 pi r) as a limit;<br/>the long-wavelength field equations"]:::open
+  Q --> FF["the static field between two sources at rest:<br/>its far field 1/(4 pi r) for the unit flux"]:::thm
+  FF --> LW["the law between two registered sources;<br/>the long-wavelength field equations"]:::open
   TR --> LW
   V --> LW
   E --> MT["SCOPE, not yet taken up:<br/>the table of all kinds of matter"]:::scope
@@ -50,7 +51,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: a scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the sixty-nine modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the seventy modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The four strengths are theorems: each is the value of one form at pieces that are derived on the walk and on the

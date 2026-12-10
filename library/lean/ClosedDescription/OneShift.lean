@@ -22,7 +22,7 @@ stated once, and the three are its cases.
   `shift_of_mark_exp`). At `j = 0` the equation reads `m 0 * G 1 = 1` (`value_of_root`). The hypotheses
   are met for every norm `D ≠ 0` and every `p`, by the series `1 + D (z - 1)` (`exists_root_family`).
 * **The cycle with both ends.** `z ↦ z R z` has the value `1` and the derivative `1 + R'(1)` at `1`
-  (`both_ends`): one occurrence more, the end that detects, adds one to the norm.
+  (`both_ends`): one occurrence more, the departure at the detection, adds one to the norm.
 * **The rate.** For the series `F` of the first returns (`F 1 = 1`, `F'(1) = 16`) and the probability
   `f = 9/250` that two arrivals give the same outcome, every root family moves at `-ν`, `ν = f/16` the
   weight of a detection on one step (`rate_of_detection`); the renewal pole marked once is the case
@@ -34,10 +34,11 @@ stated once, and the three are its cases.
   `recurrence_hypotheses_met`). The sum of the recurrences `Σ δ^j` and the entry at the detecting end of
   the inverse of `[[1, b], [b, D]]`, `b² = ν H`, are both `1/(1 - δ)`: the matrix is the elimination of
   the history written out (`recurrence_sum_eq_inverse`, `weight_of_recurrence`).
-* **The norm of a recurrence.** `D = 1 + M + 𝒩`: one for the end that detects (the factor `z` of the
-  cycle with both ends), the mean interval `M` to the next detecting transition, and the repeated returns
+* **The norm of a recurrence.** `D = 1 + M + 𝒩`: one for the departure at the detection, where the
+  recorded word is entered (the factor `z` of the cycle with both ends), the mean interval `M` to the next
+  detecting transition, and the repeated returns
   `𝒩`, the sum over the first returns that are paths of the walk, with its closed form
-  (`historyLength_three_terms`). Closed by the end that detects and carrying the mark, such a cycle moves
+  (`historyLength_three_terms`). Closed by that departure and carrying the mark, such a cycle moves
   at `-δ` (`recurrence_of_both_ends`).
 * **The share of a set of transitions.** The zero of the law of the walk weighted by `e^j` on a set `T`
   of transitions moves at `|T|/320`, the share of `T` for every share that the exchanges keep; the entries
@@ -163,7 +164,8 @@ theorem exists_root_family (D p : ℝ) (hD : D ≠ 0) :
 /-! ## The cycle with both ends -/
 
 /-- **The cycle with both ends.** If `R 1 = 1` and `R'(1) = D₀`, the cycle `z ↦ z R z` has the value `1`
-and the derivative `1 + D₀` at `1`: one occurrence more, the end that detects, adds one to the norm. -/
+and the derivative `1 + D₀` at `1`: one occurrence more, the departure at the detection, adds one to the
+norm. -/
 theorem both_ends (R : ℝ → ℝ) (D₀ : ℝ) (hR1 : R 1 = 1) (hR : HasDerivAt R D₀ 1) :
     (fun z : ℝ => z * R z) 1 = 1 ∧ HasDerivAt (fun z : ℝ => z * R z) (1 + D₀) 1 := by
   refine ⟨?_, ?_⟩
@@ -349,7 +351,8 @@ theorem weight_of_recurrence (e : ZMod 2) (G m zf : ℝ → ℝ) (z' : ℝ) (hG1
 /-! ## The norm of a recurrence -/
 
 /-- **The norm of a recurrence, three terms.** Under the first-passage equations of the mean visits `v`
-between two occurrences of a transition `α`: `D = 1 + M + 𝒩`. The term `1` is the end that detects: every
+between two occurrences of a transition `α`: `D = 1 + M + 𝒩`. The term `1` is the departure at the
+detection, where the recorded word is entered (the probabilities of the first returns add up to one): every
 cycle `R` without it (`R 1 = 1`, the norm `M + 𝒩`) becomes the cycle with both ends `z ↦ z R z`, of the norm
 `D`. The term `M` is the mean interval to the next detecting transition (the retained transitions, each met
 once on average). The term `𝒩` is the repeated returns: the real part of the sum over the traversals of the
@@ -389,8 +392,8 @@ theorem historyLength_three_terms (h : Fin 5) (α : RestEnergy.Turn) (v : RestEn
   rw [WalkNumbers.historyLength_eq_meanInterval h α v hv e]
   ring
 
-/-- **The recurrence with both ends.** A cycle `R` without the end that detects (`R 1 = 1`, the norm
-`M + 𝒩` of the mean interval and the repeated returns), closed by the end that detects (`z ↦ z R z`) and
+/-- **The recurrence with both ends.** A cycle `R` without the departure at the detection (`R 1 = 1`, the
+norm `M + 𝒩` of the mean interval and the repeated returns), closed by that departure (`z ↦ z R z`) and
 carrying the mark with the probability `ν H`: every root family moves at `-δ`. -/
 theorem recurrence_of_both_ends (h : Fin 5) (α : RestEnergy.Turn) (v : RestEnergy.Turn → ℚ)
     (hv : ∀ τ, τ ≠ α → v τ = RestEnergy.turnWalk τ α +

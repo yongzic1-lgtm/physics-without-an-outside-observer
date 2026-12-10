@@ -13,10 +13,10 @@ detections; a source in its own history; two systems at rest; a complete return;
 
 A statement is listed as a theorem when its module has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built
-so in ONE tree, by one command: the modules of `Problem` and the sixty-nine modules of `ClosedDescription`
-(`Assumptions`, `TwoAssumptions`, `Pairing`, `SharedMeasurement`, `SmallestUnit`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`, `Step`, `SharedRecords`, `ExchangeOfParts`, `RestEnergy`, `CommonPhase`, `Source`, `Reference`, `ClosedDomain`, `TwoSorts`, `EarlierRecord`, `Comparison`, `EndpointWeights`, `OrientedVolume`, `ReturnTables`, `RepeatedReturns`, `Strengths`, `Recurrence`, `Detection`, `Constraints`, `Histories`, `EndStates`, `PathReturns`, `RegisteredStrengths`, `JointSystem`, `CompleteReturn`, `Motion`, `Reading`, `WalkNumbers`, `Markings`, `MarkingsWalk`, `Frames`, `OneUnit`, `TwoDetectors`, `MarkNumbers`, `ReadingNumbers`, `OneShift`, `DetectionRecords`, `SeparateLabels`, `EndNumbers`, `TraversedWord`, `HistoryRealization`, `RecurrencePhase`, `ThreeOperations`, `LongWavelength`, `StaticKernel`, `FromTwoAssumptions`, `HistoryGram`, `TransverseSymbol`, `GaussianKernel`, `FarFieldIntegral`, `StaticField`, `ResponseBetweenEnds`, `ReturnInMotion`, `Transport`, `TransportTurns`, `Propagation`, `Invariants`, `Grades`, `PointResponse`, `ClosedShapes`). Each of the 6423 named declarations of the sixty-nine (5236 theorems, 1187 definitions and other
+so in ONE tree, by one command: the modules of `Problem` and the seventy modules of `ClosedDescription`
+(`Assumptions`, `TwoAssumptions`, `Pairing`, `SharedMeasurement`, `SmallestUnit`, `Observables`, `Uniqueness`, `TwoDescriptions`, `Paths`, `Step`, `SharedRecords`, `ExchangeOfParts`, `RestEnergy`, `CommonPhase`, `Source`, `Reference`, `ClosedDomain`, `TwoSorts`, `EarlierRecord`, `Comparison`, `EndpointWeights`, `OrientedVolume`, `ReturnTables`, `RepeatedReturns`, `Strengths`, `Recurrence`, `Detection`, `Constraints`, `Histories`, `EndStates`, `PathReturns`, `RegisteredStrengths`, `JointSystem`, `CompleteReturn`, `Motion`, `Reading`, `WalkNumbers`, `Markings`, `MarkingsWalk`, `Frames`, `OneUnit`, `TwoDetectors`, `MarkNumbers`, `ReadingNumbers`, `OneShift`, `DetectionRecords`, `SeparateLabels`, `EndNumbers`, `TraversedWord`, `HistoryRealization`, `RecurrencePhase`, `ThreeOperations`, `LongWavelength`, `StaticKernel`, `FromTwoAssumptions`, `HistoryGram`, `TransverseSymbol`, `GaussianKernel`, `FarFieldIntegral`, `StaticField`, `FarField`, `ResponseBetweenEnds`, `ReturnInMotion`, `Transport`, `TransportTurns`, `Propagation`, `Invariants`, `Grades`, `PointResponse`, `ClosedShapes`). Each of the 6468 named declarations of the seventy (5279 theorems, 1189 definitions and other
 declarations) rests on the three
-standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 9904
+standard axioms or on a part of them, by `#print axioms` of every one; and so does every one of the 9968
 constants of the built environment whose name lies under `ClosedDescription`, the generated ones included
 (`audit/`). In the files of `Problem` no proof uses `sorry` or `native_decide` and no axiom is declared;
 their finite facts are decided by the kernel.
@@ -79,7 +79,7 @@ phase of a return, with its enclosure (`FromTwoAssumptions.from_two_assumptions`
 | 4 | the sixteen joint outcomes and their transitions | `Problem.Pair`, `Problem.Graph`, `SharedRecords`, `Histories` | theorem |
 | 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns`, `Step`, `SharedRecords`, `PathReturns`, `Constraints`, `Histories`, `WalkNumbers` | theorem |
 | 6 | the finite source equation and the readings at two distinct turns | `RestEnergy` (the response of a source), `Source` | theorem |
-| 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step`, `StaticField`, `TransverseSymbol`, `GaussianKernel`, `FarFieldIntegral` | theorem; the far field as a limit: its four parts theorems, their join open |
+| 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step`, `StaticField`, `TransverseSymbol`, `GaussianKernel`, `FarFieldIntegral`, `FarField` | theorem; the field of a source of finite support by its total flux open |
 | 8 | return probabilities and the rank of a phase shift | `Markings`, `Problem.Charges`, `CommonPhase.common_phase`, `MarkingsWalk`, `Frames` | theorem |
 | 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths`, `Reference`, `Constraints`, `EndStates`, `JointSystem`, `Detection`, `OrientedVolume`, `TwoDetectors`, `DetectionRecords`, `SeparateLabels`, `EndNumbers` | theorem |
 | 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence`, `RegisteredStrengths`, `JointSystem`, `WalkNumbers`, `MarkNumbers`, `OneShift`, `TraversedWord`, `HistoryRealization`, `LongWavelength`, `StaticKernel`, `HistoryGram`, `ResponseBetweenEnds` | theorem; the law between two sources at rest on space open |
@@ -169,21 +169,26 @@ for the fifth, one mean first return later (`MarkNumbers.markN_eq_frameRanks_mea
 distinguishes of a set of lines their oriented volume (`EndpointWeights.turnSet`, the criterion being a
 theorem, `EndpointWeights.fixesReading_iff_fixesVolume`).
 
-**The laws on space.** The four strengths are numbers of the library; the law between two sources at rest, the
-strength over the distance, is not yet a theorem. There are: the pole of the walk at long wavelength
-(`LongWavelength.long_wavelength`) and the response between two ends there, the product of what each end has
-of the stationary state, times the pole (`ResponseBetweenEnds.response_between_ends`); the kernel with its
-point source against radial test functions and its radial transform (`StaticKernel.static_kernel`); the
-lattice of the positions across the common displacement of two sources at relative rest
-(`Propagation.bcc_iff`, `Propagation.cell_volume`); on that lattice the static field of a unit source, the sum
-over the paths, as an integral over the angles and as the limit of the fields at `s < 0`
-(`StaticField.static_field`), the bounds of its symbol (`TransverseSymbol.symbol_hypotheses`), the far limit
-of the comparison kernel (`GaussianKernel.gaussKernel_far`) and, for any function with those bounds, the
-integral far away against that kernel (`FarFieldIntegral.far_field_integral`); and the constants of the far
-field (`Propagation.far_constant`, `Propagation.green_constant`). The complete return in the place of the
-turn in motion is a theorem (`ReturnInMotion.complete_return_in_motion`). Open: the join of these four into
-the far field itself, `r φ → ε/(8π)`, and with it the join of the strength with the kernel; the
-long-wavelength equations of the four responses (sections 5, 6 and 8).
+**The laws on space.** The four strengths are numbers of the library, and the kernel of the static law is a
+theorem: on the lattice of the positions across the common displacement of two sources at relative rest
+(`Propagation.bcc_iff`, `Propagation.cell_volume`) the static field of a unit source, the sum over the paths,
+exists, solves the static equation and is the limit of the fields at `s < 0`
+(`FarField.static_field_unconditional`); far away `|y| K(y, a) → 1/(4π)` on both sheets, `|y|` in units of half
+the step, so that `r φ → ε/(8π)` and the unit flux has the field `1/(4πr)` (`FarField.staticField_far`,
+`FarField.staticField_far_step`); the same for a source at any vertex (`FarField.fieldFrom_far`); two opposite
+unit fluxes at the distance `r` have the work `-1/(4πr)` in the limit (`FarField.work_far`); and the static
+field is the only solution with the unit source that tends to zero (`FarField.staticField_unique`). Its
+parts: the static field as an integral over the angles (`StaticField.static_field`), the bounds of its
+symbol (`TransverseSymbol.symbol_hypotheses`), the far limit of the comparison kernel
+(`GaussianKernel.gaussKernel_far`) and, for any function with those bounds, the integral far away against
+that kernel (`FarFieldIntegral.far_field_integral`). Beside it stand the pole of the walk at long wavelength
+(`LongWavelength.long_wavelength`), the response between two ends there, the product of what each end has
+of the stationary state, times the pole (`ResponseBetweenEnds.response_between_ends`), the kernel in the
+continuum with its point source and its radial transform (`StaticKernel.static_kernel`), and the complete
+return in the place of the turn in motion (`ReturnInMotion.complete_return_in_motion`). NOT YET A THEOREM:
+the law itself, that two registered sources at rest at a separation have the registered weight as the
+coefficient of this kernel, the strength over the distance; the field of a source of finite support by its
+total flux; the long-wavelength equations of the four responses (sections 5, 6 and 8).
 
 **What was a definition and is a theorem.** The probability of a detection is defined on records (the
 transition on which the detection lies, the state of each of the two ends): a weight that the exchanges of
@@ -366,7 +371,8 @@ These statements use only things, observations and their results. No amplitudes 
 | the symbol of two steps, `D = (8/5)p - (16/25)(p² + S²)` with `p = 1 - cos cos cos`, `S = sin sin sin`: between `0` and `1`; on each of the three domains `D ≥ (16/(75π²)) \|θ\|²`, and zero only at zero; everywhere `\|D - (4/5)\|θ\|²\| ≤ (13/25)\|θ\|⁴` and, for its derivative in one angle, `\|D' - (8/5)θ_j\| ≤ (68/25)\|θ\|³`; the period `2π` in each angle | `TransverseSymbol.symbolD_nonneg`, `TransverseSymbol.symbolD_le_one`, `TransverseSymbol.symbolD_lower`, `TransverseSymbol.symbolD_eq_zero`, `TransverseSymbol.symbolD_taylor`, `TransverseSymbol.symbolD'_taylor`, `TransverseSymbol.hasDerivAt_symbolD`, `TransverseSymbol.symbolD_periodic`, `TransverseSymbol.symbol_hypotheses` | theorem |
 | the comparison kernel `e^{-κ\|θ\|²}/(κ\|θ\|²)` in three dimensions: integrable; its transform is `∫₁^∞ (π/(κt))^{3/2} e^{-\|y\|²/(4κt)} dt`; `\|y\|` times the transform tends to `2π²/κ` | `GaussianKernel.integrable_gaussKernel`, `GaussianKernel.gaussKernel_transform`, `GaussianKernel.gaussKernel_far`, `GaussianKernel.gaussian_kernel` | theorem |
 | the integral far away, for any function `D(θ)` of three angles that is continuous with its derivative in one angle, has the period `2π` in it, is at least `c\|θ\|²` on the domain of that angle, and is `κ\|θ\|²` up to the fourth order with its derivative `2κθ_j` up to the third: one integration by parts in that angle, where the ends of the period cancel because that component of the lattice point is an integer, and the Riemann-Lebesgue lemma give `y_j (∫ cos(y·θ)/D - ∫ cos(y·θ) e^{-κ\|θ\|²}/(κ\|θ\|²)) → 0`, the first integral over the domain and the second over the whole space | `FarFieldIntegral.integrableOn_inv_sqNorm`, `FarFieldIntegral.derivDifference_bound`, `FarFieldIntegral.integrable_derivDifference`, `FarFieldIntegral.integral_by_parts`, `FarFieldIntegral.riemann_lebesgue_sin`, `FarFieldIntegral.far_field_integral` | theorem |
-| the far field of a unit flux as a limit, `r φ → ε/(8π)`, hence `1/(4πr)`: the four rows above joined (the static field at a point of one parity by each of its three integrals, against the comparison kernel, on both sheets); a source at any vertex; the convergence of the series for summable sources | — | open |
+| **the far field of the static field**: on the points of one parity `\|y\| K(y, a) → 1/(4π)` on both sheets, `\|y\|` in units of half the step (on the sheet of the source by each of the three integrals against the comparison kernel, `\|y\| ≤ Σ \|y_j\|`; on the other sheet by the mean over the five neighbours); the field tends to zero; with the distance `r = (ε/2)\|y\|`, `r φ → ε/(8π)`, and for the unit flux `1/(4πr)`; a source at any vertex: a translation and the inversion carry every step to the same step, the field is symmetric in the source and the point, solves the static equation with its source there and has the same far field; two opposite unit fluxes at the distance `r` have the work `-1/(4πr)` in the limit; a solution of the equation without source that tends to zero vanishes, and the static field is the only solution with the unit source that tends to zero | `FarField.static_field_unconditional`, `FarField.difference_to_kernel`, `FarField.staticField_far_sheet_zero`, `FarField.staticField_far`, `FarField.staticField_tendsto_zero`, `FarField.staticField_far_step`, `FarField.fieldFrom_sheet_zero`, `FarField.fieldFrom_sheet_one`, `FarField.fieldFrom_symm`, `FarField.fieldFrom_equation`, `FarField.fieldFrom_far`, `FarField.work_opposite_fluxes`, `FarField.work_far`, `FarField.harmonic_decay_eq_zero`, `FarField.staticField_unique`, `FarField.far_field` | theorem |
+| a source of finite support: its field is the sum of the fields of its points, and `4π r φ` tends to its total flux; the two ends of a completed turn have no total flux | — | open |
 
 ## 6. Frames, endpoint records, strengths
 
