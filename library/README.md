@@ -42,8 +42,14 @@ registered weight as the coefficient of the response between two ends on the rec
 (`RegisteredResponse`) and the sign of the law (`ExchangeSign`). That the coefficient of the kernel between
 two sources at rest is that strength is written as the derivation writes it. The field as the variable
 (`FieldVariable`) and the equations of the two massless linear responses at one wave vector
-(`OneWaveVector`) are theorems; the equations as equations of fields on space-time are not yet stated. All
-of this is said there, with the numbers.
+(`OneWaveVector`) are theorems, and so are, for operators, the curvature of covariant derivatives with its
+field equation (`Curvature`) and the generators of the carried frame (`CarriedFrame`); the equations as
+equations of fields of the position are not yet stated. All of this is said there, with the numbers.
+
+The line of the derivation is a scope in four clauses, one smallest unit with its junction and its marking,
+and three equations for one finite matrix: the kernel, elimination, and the residue with the motion of a
+simple root, which have one denominator. Nothing in it is followed in time. The first section of
+`FRAME.md` is that line, with the Lean name of every entry.
 
 ## The line
 
@@ -229,7 +235,11 @@ refused.
    (`ClosedDescription.EarlierRecord`, `ClosedDescription.Comparison`).
 8. Motion: the Lorentz factor from three joint probabilities, the form of Dirac's equation, one step with
    a displacement, and one number in three places: rest energy, inertia and strength as a source
-   (`ClosedDescription.Motion`). The long-wavelength equations of the four responses are open in Lean.
+   (`ClosedDescription.Motion`). The weak contact with its sums over spins and its record on the pair, the
+   pole between two ends at a momentum and the charged mode are theorems (`ClosedDescription.ContactSums`,
+   `ClosedDescription.FinerRecord`, `ClosedDescription.PoleAtMomentum`, `ClosedDescription.ChargedMode`).
+   The long-wavelength equations of the four responses as equations of fields of the position are open in
+   Lean.
 9. Matter: first the table of all kinds, the complete returns that the law admits with the proof that
    there are no others; then each property as one statement, proved once and evaluated on the whole
    table. (Open.)
@@ -244,7 +254,7 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
 
 The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
 returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the seventy-seven modules of `ClosedDescription`. On a machine with twelve
+the numbers: the finite part and the eighty-four modules of `ClosedDescription`. On a machine with twelve
 cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
 Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
 machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
@@ -252,17 +262,17 @@ whole. If a run stops with Lean's exit code 137, running the command again conti
 module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough).
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 6792
-named declarations of the seventy-seven modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7315
+named declarations of the eighty-four modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
 them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 6792, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 7315, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (10354 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (11054 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

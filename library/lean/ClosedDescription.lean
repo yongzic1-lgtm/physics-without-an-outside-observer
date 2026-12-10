@@ -77,3 +77,10 @@ import ClosedDescription.RegisteredResponse
 import ClosedDescription.ExchangeSign
 import ClosedDescription.FieldVariable
 import ClosedDescription.OneWaveVector
+import ClosedDescription.ContactSums
+import ClosedDescription.ChargedMode
+import ClosedDescription.PoleAtMomentum
+import ClosedDescription.FinerRecord
+import ClosedDescription.Curvature
+import ClosedDescription.CarriedFrame
+import ClosedDescription.ClosedLoops
