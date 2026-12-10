@@ -73,3 +73,7 @@ import ClosedDescription.FarField
 import ClosedDescription.TwoSources
 import ClosedDescription.PathsAndField
 import ClosedDescription.MarkedOpenResponse
+import ClosedDescription.RegisteredResponse
+import ClosedDescription.ExchangeSign
+import ClosedDescription.FieldVariable
+import ClosedDescription.OneWaveVector
