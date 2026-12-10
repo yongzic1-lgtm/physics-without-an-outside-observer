@@ -40,7 +40,7 @@ flowchart TD
   E --> RE
   SC --> RE
   FS --> FF["the static field of the unit flux:<br/>1/(4 pi r) far away"]:::thm
-  SM --> LW["the coefficient of the law on space is the strength:<br/>four theorems, not yet one"]:::open
+  SM --> LW["on the turns of the two sheets at a wave vector:<br/>the coefficient of the pole between two ends<br/>is the strength"]:::thm
   FS --> LW
   FF --> LW
   U --> MV["motion: the Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
@@ -57,7 +57,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-four modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-five modules,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The three equations are theorems for any finite matrix (`Kernel`, `OneDenominator`). The four strengths are
