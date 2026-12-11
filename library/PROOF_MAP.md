@@ -3,49 +3,50 @@
 What is used for what, and where each part stands. States as in `STATUS.md`. The line has four parts: a scope in
 four clauses, the two assumptions, three unknowns that are solved from them, and three equations for one finite
 matrix; everything after that is one of the three equations on a matrix of the library (`FRAME.md`, its first
-section, step by step). An arrow reads 'is used for'. Nothing in the map is an order in time: the outcomes, the
+section, step by step). The name in brackets in a box is the folder of `lean/ClosedDescription` that holds
+its chapters. An arrow reads 'is used for'. Nothing in the map is an order in time: the outcomes, the
 arrivals and the turns are there at once.
 
 ```mermaid
 flowchart TD
   SC["THE SCOPE, four clauses:<br/>the pair and its test; the meeting;<br/>what two ends read back; the charged whole"]:::scope
-  A1["A1: the domain"]:::asm
-  A2["A2: the constraint on the domain,<br/>for every change of the detector"]:::asm
+  A1["A1: the domain<br/>(Assumptions)"]:::asm
+  A2["A2: the constraint on the domain,<br/>for every change of the detector<br/>(Assumptions)"]:::asm
   SC --> U
   A1 --> U
   A2 --> U
-  U["THE UNIT, solved:<br/>four amplitudes; the pairing squares to -1;<br/>five shared observables; sixteen joint outcomes"]:::thm
-  U --> J["THE JUNCTION, solved:<br/>the reflection, 2/m to each line;<br/>the matrix of the turns, 1/4 to each other line"]:::thm
+  U["THE UNIT, solved (Unit):<br/>four amplitudes; the pairing squares to -1;<br/>five shared observables; sixteen joint outcomes"]:::thm
+  U --> J["THE JUNCTION, solved (Turns):<br/>the reflection, 2/m to each line;<br/>the matrix of the turns, 1/4 to each other line"]:::thm
   A2 --> J
-  U --> MK["THE MARKING, solved:<br/>the phase is i or -i; four markings"]:::thm
+  U --> MK["THE MARKING, solved (Ends):<br/>the phase is i or -i; four markings"]:::thm
   A2 --> MK
-  J --> T["ONE MATRIX of transfers with a count:<br/>16 outcomes, 80 arrivals, 320 turns"]:::thm
-  T --> K["K: THE KERNEL, one less the count times the matrix:<br/>the loops that return to themselves;<br/>the response to a source"]:::thm
-  T --> E["E: ELIMINATION:<br/>one less the first returns to the kept part"]:::thm
-  T --> D["D: ONE DENOMINATOR:<br/>the residue of the inverse and<br/>the motion of a simple root"]:::thm
-  K --> FS["the field of a source at the points;<br/>the unit of flux; propagation,<br/>the pole in frequency and wave vector"]:::thm
+  J --> T["ONE MATRIX of transfers with a count (Turns):<br/>16 outcomes, 80 arrivals, 320 turns"]:::thm
+  T --> K["K: THE KERNEL (Equations), one less the count times the matrix:<br/>the loops that return to themselves;<br/>the response to a source"]:::thm
+  T --> E["E: ELIMINATION (Equations):<br/>one less the first returns to the kept part"]:::thm
+  T --> D["D: ONE DENOMINATOR (Equations):<br/>the residue of the inverse and<br/>the motion of a simple root"]:::thm
+  K --> FS["(Field) the field of a source at the points;<br/>the unit of flux; propagation,<br/>the pole in frequency and wave vector"]:::thm
   E --> FS
-  E --> KT["the 296 turns that a source keeps of the 320;<br/>sixty along the marked line"]:::thm
-  MK --> EN["what two ends register:<br/>equal labels, the other answer, the one label;<br/>9/250 and 1/72"]:::thm
+  E --> KT["(Ends) the 296 turns that a source keeps of the 320;<br/>sixty along the marked line"]:::thm
+  MK --> EN["what two ends register (Ends):<br/>equal labels, the other answer, the one label;<br/>9/250 and 1/72"]:::thm
   A2 --> EN
   SC --> EN
-  K --> HS["a source and its own history:<br/>the loops as one inverse; no cross term;<br/>the factor of the recurrences"]:::thm
+  K --> HS["a source and its own history (History):<br/>the loops as one inverse; no cross term;<br/>the factor of the recurrences"]:::thm
   E --> HS
-  KT --> G4["THE FOUR STRENGTHS, enclosed:<br/>1/g2 = 137.035999177079..."]:::thm
+  KT --> G4["THE FOUR STRENGTHS, enclosed (History):<br/>1/g2 = 137.035999177079..."]:::thm
   EN --> G4
   HS --> G4
-  D --> SM["the strength is the motion of the root<br/>and the coefficient of the response<br/>to a marked step"]:::thm
+  D --> SM["(Strength) the strength is the motion of the root<br/>and the coefficient of the response<br/>to a marked step"]:::thm
   G4 --> SM
-  D --> RE["THE REST ENERGY of the complete return:<br/>the ratio of two motions of one root;<br/>R = 1836.152673412..."]:::thm
+  D --> RE["THE REST ENERGY of the complete return (Return):<br/>the ratio of two motions of one root;<br/>R = 1836.152673412..."]:::thm
   E --> RE
   SC --> RE
-  FS --> FF["the static field of the unit flux:<br/>1/(4 pi r) far away"]:::thm
-  SM --> LW["on the turns of the two sheets at a wave vector:<br/>the coefficient of the pole between two ends<br/>is the strength"]:::thm
+  FS --> FF["(Field) the static field of the unit flux:<br/>1/(4 pi r) far away"]:::thm
+  SM --> LW["(Strength) on the turns of the two sheets at a wave vector:<br/>the coefficient of the pole between two ends<br/>is the strength"]:::thm
   FS --> LW
   FF --> LW
-  U --> MV["motion: the Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
+  U --> MV["(Laws) motion: the Lorentz factor, the form of<br/>Dirac's equation; the same R as rest energy,<br/>inertia and strength as a source"]:::thm
   RE --> MV
-  MV --> FE["the equations of the fields:<br/>at one wave vector, and for operators"]:::thm
+  MV --> FE["(Laws) the equations of the fields:<br/>at one wave vector, and for operators"]:::thm
   FE --> FP["the same as equations of<br/>fields of the position"]:::open
   RE --> MT["not yet taken up:<br/>the table of all kinds of matter"]:::scope
 
@@ -57,7 +58,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-five modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-five chapters,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The three equations are theorems for any finite matrix (`Kernel`, `OneDenominator`). The four strengths are

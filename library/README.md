@@ -32,10 +32,10 @@ The line has four parts and no others.
    the same denominator. They are theorems for any finite matrix (`Kernel`, `OneDenominator`).
 
 Everything after that is one of the three equations on a matrix of the library: the 296 turns that a source
-keeps of the 320, the loops through the outcome of equal answers, the field at the points, the history of a
-source between two of its detections, the four strengths, the rest energy. Nothing in the line is followed in
-time: the joint outcomes, the arrivals and the turns are there at once, and the matrix that joins them is
-solved as a whole.
+keeps of the 320, the loops through the outcome of equal answers, the field at the points, the cycle of a
+source between two occurrences of its turn, the four strengths, the rest energy. Nothing in the line is
+followed in time: the joint outcomes, the arrivals and the turns are there at once, and the matrix that joins
+them is solved as a whole.
 
 The two numbers at the end of the line: the strength of the law of two marked lines,
 `137.035999177079 < 1/g₂ < 137.035999177080` (`RepeatedReturns.inverseStrength_enclosure`), and the rest energy
@@ -43,12 +43,39 @@ of the complete return in units of the energy of its reference turn,
 `1836.152673412073 < R < 1836.152673412075` (`RestEnergy.restEnergyRatio_enclosure`). From the two assumptions
 to these numbers the line is one statement (`FromTwoAssumptions.from_two_assumptions`).
 
-**Read `FRAME.md` first.** Its first section is this line step by step: every step with what it follows from
-(an assumption with the change for which it is used, a clause of the scope, one of the three equations, the
-steps before it) and with its theorems. The rest of `FRAME.md` holds a card for each chapter (what it studies,
-what it solves for, what it uses, what it gives); the chapters are the lemmas of the line. `STATUS.md` lists
-every statement with its state, `PROOF_MAP.md` is a picture of the chapters, and `audit/` holds what Lean
-printed about the axioms of every declaration.
+## Where things are
+
+One arrangement holds for the pages and for the files: the line.
+
+- `FRAME.md`: read it first. Its first section is the line step by step: every step with what it follows
+  from (an assumption with the change for which it is used, a clause of the scope, one of the three
+  equations, the steps before it) and with its theorems. After it, the chapters folder by folder, one
+  sentence each.
+- `STATUS.md`: every statement with its state, folder by folder.
+- `PROOF_MAP.md`: a picture of the line.
+- `lean/ClosedDescription/`: the chapters, in folders that are the parts of the line. A chapter is one Lean
+  file, and it begins with its card: what it studies, what it solves for, what it uses, what it gives.
+
+| folder | the part of the line |
+|---|---|
+| `Assumptions` | the two assumptions and their domain |
+| `Unit` | the pair and its unit |
+| `Turns` | the junction and the matrix of the turns |
+| `Equations` | the three equations for one finite matrix |
+| `Field` | the field of a source, and propagation |
+| `Ends` | what two ends register |
+| `History` | a source and its own history |
+| `Strength` | the strength as the motion of a root and as the coefficient of a response |
+| `Laws` | the laws between two ends |
+| `Return` | the complete return and the rest energy |
+| `Beside` | chapters that no step of the line uses: other forms of a statement, controls, extensions |
+
+- `lean/Problem/`: the finite part (the words, the graph of the sixteen joint outcomes, the walk, the
+  returns), decided by the kernel of Lean.
+- `audit/`: what Lean printed about the axioms of every declaration.
+
+The name of a declaration does not carry its folder: `Kernel.schur` is `ClosedDescription.Kernel.schur`, in the
+file `lean/ClosedDescription/Equations/Kernel.lean`.
 
 ## The states of a statement
 
@@ -71,92 +98,40 @@ all kinds of matter is not yet taken up.
 ## The two assumptions in Lean
 
 Things are observed by things, and an observation has a result, a probability. The foundations use
-nothing else; in particular they do not use the amplitudes and matrices of quantum theory, which enter
-later as one set of names for the things.
+nothing else; the amplitudes and matrices of quantum theory enter later, as one set of names for the things.
 
-- **Existence (A1): the domain.** A description returns the probability of the outcome of a measurement
-  on each of its elements, such as a state, a relation or a history. Two elements are identical exactly
-  when every measurement gives them the same outcome probabilities. This is one statement about
-  everything in a description. In Lean: `Kind.Indistinguishable` for an arbitrary kind of thing;
-  `Kind.A1` is the property of being a domain; what exists of a kind, `Kind.domain`, is a domain, and
-  everything in it obeys A1. What lies outside the domain can be rearranged (`Kind.IsRearrangement`);
-  the measurements are themselves elements of the domain when the table of the description is closed
-  (`Kind.IsClosedTable`), and it is closed when the exchange of the two roles, system and detector,
-  keeps it (`Kind.closedTable_of_rolesChange`).
-- **Fact (A2): the constraint on the domain.** A change of the detector to another system of the same
-  kind (a second system in any state and frame, the system itself as it was earlier, the system in place
-  of its detector) acts on the elements and on the measurements with their outcomes, and every outcome
-  probability is kept. A fact is what every such change keeps. In Lean: `Kind.Changes.A2`, one constraint
-  for a family of changes; the exchange of two participants of a closed description is one change
-  (`Description.A2`); in general, parts of one sort that are indistinguishable when each is taken alone
-  can be exchanged everywhere (`Description.A2For`).
+- **A1, the domain.** A description returns the probability of the outcome of a measurement on each of its
+  elements. Two elements are identical exactly when every measurement gives them the same outcome
+  probabilities (`Kind.Indistinguishable`, `Kind.A1`); what exists of a kind is a domain, and everything in it
+  obeys A1 (`Kind.domain_A1`). The measurements are themselves elements of the domain when the exchange of
+  the two roles, system and detector, keeps the table of the description (`Kind.closedTable_of_rolesChange`).
+- **A2, the constraint on the domain.** A change of the detector to another system of the same kind (a second
+  system in any state and frame, the system itself as it was earlier, the system in place of its detector)
+  acts on the elements and on the measurements with their outcomes, and every outcome probability is kept
+  (`Kind.Changes.A2`). Parts of one sort that are indistinguishable when each is taken alone can be exchanged
+  everywhere (`Description.A2For`).
 - **Two sorts of variable.** Every variable is of the domain, when some outcome probability depends on it, or
   of the description, a name that can be changed with every probability unchanged (`Kind.two_sorts`). The
-  table of the variables with their sort is the second section of `FRAME.md`.
-- **Completeness.** A description names the things. It is complete when two things have one name
-  exactly when no observation tells them apart. Two complete descriptions differ by one bijection of
-  their names, and a quantity has a value exactly when every such change of names keeps it
-  (`Kind.Naming.exists_unique_change`, `Kind.Naming.Complete.factors_iff`). A statement proved in one
-  complete description therefore holds in every other.
+  table of the variables with their sort is in `FRAME.md`.
 
-## A closed description
+## Reading the Lean
 
-A closed description (`Description`) holds participants, the settings that a participant can choose,
-the readings that a setting can give, and the probability of every recorded sequence of operations.
-Nothing else enters: what observes is among the things, and the participants supply every record. Which
-records can follow which is the table itself (`Description.CanFollow`).
-
-Two descriptions are equivalent (`Description.Equivalent`) when each reproduces the other: a translation
-of the operations, in both directions, that keeps what follows what and the probability of every record.
-Equivalent descriptions have the same rank of their tables (`Description.rank_eq_of_equivalent`).
-
-## What a law is here
-
-A law is determined by constraints when two statements hold, and the library proves them separately:
-
-1. the constraints have a solution;
-2. every two solutions are equivalent descriptions: they differ by a change of names.
-
-For the pair of systems: `exists_smallest_shared_measurement` and `PairState.description_equivalent`,
-with `PairState.four_amplitudes` between them.
-
-A law of established physics can stand to this derivation in three ways, and a statement says which:
-it is proved exactly on the finite description; it is the limit of a finite statement, and then the
-statement names the quantity that tends to a limit and the equation that it reaches; or it is a name for
-the solved law written in another variable.
-
-## Two descriptions of the same things
-
-- **By words.** Letters for the distinctions of one system, with four relations; from them alone:
-  exactly five letters, thirty-two words, sixteen points with five lines at each (`Problem.words_main`).
-- **By amplitudes** (the names of quantum theory). A pair of systems in a pure state; the smallest
-  shared measurement exists only for four amplitudes, and the pairing of the two systems then squares
-  to minus one (`PairState.four_amplitudes`); five anticommuting observables
-  (`ClosedDescription.Observables`).
-
-That these are two descriptions of the same things and results is itself a statement of the library
-(`ClosedDescription.TwoDescriptions`; `STATUS.md`, section 3): five anticommuting shared observables are
-a set of names for the letters; the result of a word, a quarter of the trace of its matrix, is a
-function of the word alone; two such sets of names differ by one unitary change of basis; and the table
-of one system has the rank sixteen in both. The description by signed paths, with no matrix in it, is a
-closed description of its own, and it is equivalent to the description by matrices: every operation of
-the one is translated into one operation of the other, and every record keeps its probability
-(`ClosedDescription.Paths`, `PairState.description_equivalent_paths`). Everything after it is written
-on the things themselves: the sixteen points, their lines, the walk on the eighty arrivals.
-
-## From a definition on paths to a number
-
-`ClosedDescription.RepeatedReturns` is the pattern for every number of the library. A path of the walk
-is defined by the transfer matrix; a first return traversed twice in succession is again a path exactly
-when its last line differs from its first (`follows_twice_iff`); the closed expression for the weight of
-the repeated returns is proved equal to the sum over these paths (`weight_eq`); the value is enclosed
-(`inverseStrength_enclosure`). A closed expression that sums over anything but the paths of the walk
-does not pass the theorem.
-
-Where a definition writes a number, a theorem ties the number to the quantity that derives it: the
-definition is proved equal to itself with the constructed quantity in the place of the number
-(`WalkNumbers`, `MarkNumbers`, `ReadingNumbers`). With the tie, a wrong number in a definition is
-refused.
+- **A closed description** (`Description`) holds participants, the settings that a participant can choose,
+  the readings that a setting can give, and the probability of every recorded sequence of operations. Two
+  descriptions are equivalent when each reproduces the other (`Description.Equivalent`).
+- **A law is determined by constraints** when the constraints have a solution and every two solutions are
+  equivalent descriptions; the library proves the two separately (for the pair:
+  `exists_smallest_shared_measurement`, `PairState.description_equivalent`).
+- **Two descriptions of the same things**: by words (letters with four relations, `Problem.words_main`) and
+  by amplitudes (`PairState.four_amplitudes`, `Observables`); that they describe the same things is a theorem
+  (`TwoDescriptions`, `Paths`).
+- **A number is tied to what derives it.** Where a definition writes a number, a theorem proves the definition
+  equal to itself with the constructed quantity in the place of the number (`WalkNumbers`, `MarkNumbers`,
+  `ReadingNumbers`); a closed expression is proved equal to the sum that it stands for and then enclosed
+  (`RepeatedReturns.weight_eq`, `RepeatedReturns.inverseStrength_enclosure`).
+- **What a law of established physics is here**: it is proved exactly on the finite description; or it is
+  the limit of a finite statement, and the statement names the quantity that tends to a limit and the
+  equation that it reaches; or it is a name for the solved law written in another variable.
 
 ## Building
 
@@ -166,19 +141,16 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
     lake exe cache get
     lake build ClosedDescription
 
-The library `Problem` in the same package is the finite part (the words, the graph, the walk, the
-returns); `ClosedDescription` imports it. One command builds the whole chain, from the two assumptions to
-the numbers: the finite part and the ninety-five modules of `ClosedDescription`. On a machine with twelve
-cores and fifty-two gigabytes of memory the build takes about a quarter of an hour once the compiled
-Mathlib has been fetched. The module `Propagation` needs more than ten gigabytes while it compiles: on a
-machine with twelve, build it alone first (`lake build ClosedDescription.Propagation`) and then the
-whole. If a run stops with Lean's exit code 137, running the command again continues the build. The
-module `Grades` needs more than eleven gigabytes by itself: the whole tree needs a machine with more
-memory than that (fifty-two gigabytes are enough).
+One command builds the whole chain, from the two assumptions to the numbers: the finite part `Problem` and
+the ninety-five chapters of `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of
+memory the build takes about a quarter of an hour once the compiled Mathlib has been fetched. The chapter
+`Field/Propagation` needs more than ten gigabytes while it compiles, and `Beside/Grades` more than eleven:
+the whole tree needs a machine with more memory than that (fifty-two gigabytes are enough). If a run stops
+with Lean's exit code 137, running the command again continues the build.
 
 No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7903
-named declarations of the ninety-five modules shows `propext`, `Classical.choice` and `Quot.sound`, or a part of
-them, and nothing else; for example
+named declarations of the ninety-five chapters shows `propext`, `Classical.choice` and `Quot.sound`, or a part
+of them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
