@@ -3156,6 +3156,60 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.EndpointWeights.hasSum_C_entry
 #print axioms ClosedDescription.EndpointWeights.agree
 
+-- ClosedDescription.Ends.MarkingGenerators
+#print axioms ClosedDescription.MarkingGenerators.lComb_emb1
+#print axioms ClosedDescription.MarkingGenerators.lComb_emb2
+#print axioms ClosedDescription.MarkingGenerators.R1_zero_one
+#print axioms ClosedDescription.MarkingGenerators.R2_zero_one
+#print axioms ClosedDescription.MarkingGenerators.block_cases
+#print axioms ClosedDescription.MarkingGenerators.block_of_lineC
+#print axioms ClosedDescription.MarkingGenerators.R3_zero_one
+#print axioms ClosedDescription.MarkingGenerators.rename
+#print axioms ClosedDescription.MarkingGenerators.rename_apply
+#print axioms ClosedDescription.MarkingGenerators.submatrix_symm
+#print axioms ClosedDescription.MarkingGenerators.genR1a_rename
+#print axioms ClosedDescription.MarkingGenerators.genR1b_rename
+#print axioms ClosedDescription.MarkingGenerators.genR1c_rename
+#print axioms ClosedDescription.MarkingGenerators.genR2_rename
+#print axioms ClosedDescription.MarkingGenerators.R1_map_rename
+#print axioms ClosedDescription.MarkingGenerators.R2_map_rename
+#print axioms ClosedDescription.MarkingGenerators.mem_of_map_rename
+#print axioms ClosedDescription.MarkingGenerators.R1_rename
+#print axioms ClosedDescription.MarkingGenerators.R2_rename
+#print axioms ClosedDescription.MarkingGenerators.forall_rename
+#print axioms ClosedDescription.MarkingGenerators.antiHermitian_rename
+#print axioms ClosedDescription.MarkingGenerators.trace_rename
+#print axioms ClosedDescription.MarkingGenerators.col_rename
+#print axioms ClosedDescription.MarkingGenerators.mem_lineC_rename
+#print axioms ClosedDescription.MarkingGenerators.block_rename
+#print axioms ClosedDescription.MarkingGenerators.R3_rename_lines
+#print axioms ClosedDescription.MarkingGenerators.R3_rename
+#print axioms ClosedDescription.MarkingGenerators.exists_renaming
+#print axioms ClosedDescription.MarkingGenerators.generators_derived
+#print axioms ClosedDescription.MarkingGenerators.realAnti
+#print axioms ClosedDescription.MarkingGenerators.mem_realAnti
+#print axioms ClosedDescription.MarkingGenerators.genR0_mem_realAnti
+#print axioms ClosedDescription.MarkingGenerators.R0_le_realAnti
+#print axioms ClosedDescription.MarkingGenerators.realAnti_le_R0
+#print axioms ClosedDescription.MarkingGenerators.R0_eq_realAnti
+#print axioms ClosedDescription.MarkingGenerators.mem_R0_iff
+#print axioms ClosedDescription.MarkingGenerators.ofRealMat
+#print axioms ClosedDescription.MarkingGenerators.ofRealMat_apply
+#print axioms ClosedDescription.MarkingGenerators.ofRealMat_injective
+#print axioms ClosedDescription.MarkingGenerators.realAnti_eq_map
+#print axioms ClosedDescription.MarkingGenerators.finrank_R0
+#print axioms ClosedDescription.MarkingGenerators.R0_rename
+#print axioms ClosedDescription.MarkingGenerators.R0_eq
+#print axioms ClosedDescription.MarkingGenerators.derivedPart
+#print axioms ClosedDescription.MarkingGenerators.ip_comm
+#print axioms ClosedDescription.MarkingGenerators.ip_R1_R2
+#print axioms ClosedDescription.MarkingGenerators.ip_R1_R3
+#print axioms ClosedDescription.MarkingGenerators.ip_R2_R3
+#print axioms ClosedDescription.MarkingGenerators.derived_orthogonal
+#print axioms ClosedDescription.MarkingGenerators.R3_comm
+#print axioms ClosedDescription.MarkingGenerators.order_matters
+#print axioms ClosedDescription.MarkingGenerators.marking_generators
+
 -- ClosedDescription.Ends.OrientedVolume
 #print axioms ClosedDescription.EndpointWeights.volumeComponent
 #print axioms ClosedDescription.EndpointWeights.FixesVolume
@@ -4295,48 +4349,6 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.OneShift.share_of_set
 #print axioms ClosedDescription.OneShift.one_law
 
--- ClosedDescription.History.HistoryGram
-#print axioms ClosedDescription.HistoryGram.key_identity
-#print axioms ClosedDescription.HistoryGram.one_add_re_div
-#print axioms ClosedDescription.HistoryGram.one_add_re_div_sharp
-#print axioms ClosedDescription.HistoryGram.FirstReturn
-#print axioms ClosedDescription.HistoryGram.wordFactor
-#print axioms ClosedDescription.HistoryGram.joinWeight
-#print axioms ClosedDescription.HistoryGram.wordWeight
-#print axioms ClosedDescription.HistoryGram.repetitionSum
-#print axioms ClosedDescription.HistoryGram.norm_wordFactor_le
-#print axioms ClosedDescription.HistoryGram.joinWeight_nonneg
-#print axioms ClosedDescription.HistoryGram.joinWeight_lt_one
-#print axioms ClosedDescription.HistoryGram.wordProb_nonneg
-#print axioms ClosedDescription.HistoryGram.wordWeight_nonneg
-#print axioms ClosedDescription.HistoryGram.wordWeight_eq
-#print axioms ClosedDescription.HistoryGram.hasSum_repetitions
-#print axioms ClosedDescription.HistoryGram.repetition_term_eq_record
-#print axioms ClosedDescription.HistoryGram.hasSum_entrance
-#print axioms ClosedDescription.HistoryGram.hasSum_fibre
-#print axioms ClosedDescription.HistoryGram.hasSum_repetitionSum
-#print axioms ClosedDescription.HistoryGram.hasSum_wordWeight
-#print axioms ClosedDescription.HistoryGram.Flag
-#print axioms ClosedDescription.HistoryGram.flagWeight
-#print axioms ClosedDescription.HistoryGram.historyVector
-#print axioms ClosedDescription.HistoryGram.detector
-#print axioms ClosedDescription.HistoryGram.detection_weight_bounds
-#print axioms ClosedDescription.HistoryGram.flagWeight_nonneg
-#print axioms ClosedDescription.HistoryGram.hasSum_flagWeight
-#print axioms ClosedDescription.HistoryGram.hasSum_historyVector_sq
-#print axioms ClosedDescription.HistoryGram.history_squared_length
-#print axioms ClosedDescription.HistoryGram.sum_detector_sq
-#print axioms ClosedDescription.HistoryGram.sum_detector_mul
-#print axioms ClosedDescription.HistoryGram.gram_eq
-#print axioms ClosedDescription.HistoryGram.elimination
-#print axioms ClosedDescription.HistoryGram.roundTrip_lt
-#print axioms ClosedDescription.HistoryGram.isFirstReturn_w0
-#print axioms ClosedDescription.HistoryGram.sgnW_w0
-#print axioms ClosedDescription.HistoryGram.wordFactor_w0
-#print axioms ClosedDescription.HistoryGram.repetitionSum_w0
-#print axioms ClosedDescription.HistoryGram.exists_negative_repetition
-#print axioms ClosedDescription.HistoryGram.history_gram
-
 -- ClosedDescription.History.EarlyEnd
 #print axioms ClosedDescription.EarlyEnd.inner
 #print axioms ClosedDescription.EarlyEnd.equalTest
@@ -4492,8 +4504,46 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.ClosedLoops.windingTerm_zero
 #print axioms ClosedDescription.ClosedLoops.hasSum_windingTerm
 #print axioms ClosedDescription.ClosedLoops.join
-#print axioms ClosedDescription.ClosedLoops.join_history
 #print axioms ClosedDescription.ClosedLoops.closed_loops
+
+-- ClosedDescription.History.SourceCycle
+#print axioms ClosedDescription.SourceCycle.IsWeightedRootFunction
+#print axioms ClosedDescription.SourceCycle.weighted_smooth
+#print axioms ClosedDescription.SourceCycle.weighted_deriv
+#print axioms ClosedDescription.SourceCycle.weighted_rate_of_simpleRoot
+#print axioms ClosedDescription.SourceCycle.weighted_rate
+#print axioms ClosedDescription.SourceCycle.rootFunction_iff_weighted
+#print axioms ClosedDescription.SourceCycle.rootFunction_rate_of_weighted
+#print axioms ClosedDescription.SourceCycle.kernel_diagonal
+#print axioms ClosedDescription.SourceCycle.simpleRoot_rowStochastic
+#print axioms ClosedDescription.SourceCycle.weighted_rate_needs_columns
+#print axioms ClosedDescription.SourceCycle.det_kernel_one_mul_diagonal
+#print axioms ClosedDescription.SourceCycle.rate_exp
+#print axioms ClosedDescription.SourceCycle.weighted_rate_needs_simple
+#print axioms ClosedDescription.SourceCycle.weighted_rate_needs
+#print axioms ClosedDescription.SourceCycle.wholeC_rate
+#print axioms ClosedDescription.SourceCycle.motion_of_detection
+#print axioms ClosedDescription.SourceCycle.IsSourceTurn
+#print axioms ClosedDescription.SourceCycle.decidableIsSourceTurn
+#print axioms ClosedDescription.SourceCycle.registered
+#print axioms ClosedDescription.SourceCycle.sum_kept_one
+#print axioms ClosedDescription.SourceCycle.sum_registered
+#print axioms ClosedDescription.SourceCycle.isSourceTurn_not_retained
+#print axioms ClosedDescription.SourceCycle.card_sourceTurns
+#print axioms ClosedDescription.SourceCycle.motion_of_registered
+#print axioms ClosedDescription.SourceCycle.cycle_of_source
+#print axioms ClosedDescription.SourceCycle.loop_first_line
+#print axioms ClosedDescription.SourceCycle.woundLoopsFrom
+#print axioms ClosedDescription.SourceCycle.windingTermFrom
+#print axioms ClosedDescription.SourceCycle.woundLoopsFrom_eq
+#print axioms ClosedDescription.SourceCycle.windingTermFrom_eq
+#print axioms ClosedDescription.SourceCycle.hasSum_windingTermFrom
+#print axioms ClosedDescription.SourceCycle.ratio_320
+#print axioms ClosedDescription.SourceCycle.recurrence_is_ratio
+#print axioms ClosedDescription.SourceCycle.ratio_common_factor
+#print axioms ClosedDescription.SourceCycle.ratio_controls
+#print axioms ClosedDescription.SourceCycle.closed_equation
+#print axioms ClosedDescription.SourceCycle.source_cycle
 
 -- ClosedDescription.History.MarkNumbers
 #print axioms ClosedDescription.MarkNumbers.fifthMark_iff
@@ -7000,6 +7050,49 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.HistoryRealization.exists_held_family
 #print axioms ClosedDescription.HistoryRealization.overlap_limit
 #print axioms ClosedDescription.HistoryRealization.history_realization
+
+-- ClosedDescription.Beside.HistoryGram
+#print axioms ClosedDescription.HistoryGram.key_identity
+#print axioms ClosedDescription.HistoryGram.one_add_re_div
+#print axioms ClosedDescription.HistoryGram.one_add_re_div_sharp
+#print axioms ClosedDescription.HistoryGram.FirstReturn
+#print axioms ClosedDescription.HistoryGram.wordFactor
+#print axioms ClosedDescription.HistoryGram.joinWeight
+#print axioms ClosedDescription.HistoryGram.wordWeight
+#print axioms ClosedDescription.HistoryGram.repetitionSum
+#print axioms ClosedDescription.HistoryGram.norm_wordFactor_le
+#print axioms ClosedDescription.HistoryGram.joinWeight_nonneg
+#print axioms ClosedDescription.HistoryGram.joinWeight_lt_one
+#print axioms ClosedDescription.HistoryGram.wordProb_nonneg
+#print axioms ClosedDescription.HistoryGram.wordWeight_nonneg
+#print axioms ClosedDescription.HistoryGram.wordWeight_eq
+#print axioms ClosedDescription.HistoryGram.hasSum_repetitions
+#print axioms ClosedDescription.HistoryGram.repetition_term_eq_record
+#print axioms ClosedDescription.HistoryGram.hasSum_entrance
+#print axioms ClosedDescription.HistoryGram.hasSum_fibre
+#print axioms ClosedDescription.HistoryGram.hasSum_repetitionSum
+#print axioms ClosedDescription.HistoryGram.hasSum_wordWeight
+#print axioms ClosedDescription.HistoryGram.Flag
+#print axioms ClosedDescription.HistoryGram.flagWeight
+#print axioms ClosedDescription.HistoryGram.historyVector
+#print axioms ClosedDescription.HistoryGram.detector
+#print axioms ClosedDescription.HistoryGram.detection_weight_bounds
+#print axioms ClosedDescription.HistoryGram.flagWeight_nonneg
+#print axioms ClosedDescription.HistoryGram.hasSum_flagWeight
+#print axioms ClosedDescription.HistoryGram.hasSum_historyVector_sq
+#print axioms ClosedDescription.HistoryGram.history_squared_length
+#print axioms ClosedDescription.HistoryGram.sum_detector_sq
+#print axioms ClosedDescription.HistoryGram.sum_detector_mul
+#print axioms ClosedDescription.HistoryGram.gram_eq
+#print axioms ClosedDescription.HistoryGram.elimination
+#print axioms ClosedDescription.HistoryGram.roundTrip_lt
+#print axioms ClosedDescription.HistoryGram.isFirstReturn_w0
+#print axioms ClosedDescription.HistoryGram.sgnW_w0
+#print axioms ClosedDescription.HistoryGram.wordFactor_w0
+#print axioms ClosedDescription.HistoryGram.repetitionSum_w0
+#print axioms ClosedDescription.HistoryGram.exists_negative_repetition
+#print axioms ClosedDescription.HistoryGram.history_gram
+#print axioms ClosedDescription.HistoryGram.join_history
 
 -- ClosedDescription.Beside.TransportTurns
 #print axioms ClosedDescription.Transport.iota

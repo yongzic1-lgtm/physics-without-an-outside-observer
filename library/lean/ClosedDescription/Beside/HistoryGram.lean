@@ -4,6 +4,7 @@ import ClosedDescription.History.Recurrence
 import ClosedDescription.Return.RestEnergy
 import ClosedDescription.History.TraversedWord
 import ClosedDescription.History.OneShift
+import ClosedDescription.History.ClosedLoops
 
 /-!
 # The matrix of the detecting end and its history as a Gram matrix
@@ -35,10 +36,14 @@ two vectors, the detector and the history, and each entry is computed.
   detector of its inverse is `1/(1 - cos²)`, `cos² = b²/(1 + M + N) = δ` the squared cosine between the two
   (`elimination`). Together: `history_gram`.
 
+The squared length of the history is also `296` plus the sum over the windings of the loops of `ClosedLoops`
+(`join_history`). The weight of one recurrence is stated on the matrix of the turns in `SourceCycle`; this
+chapter is another form of it.
+
 Thing: the detecting end of a recurrence and the history between two occurrences of the detecting transition.
 Unknown: the weight of each word; the squared length of the history; the overlap of the detector with it.
-Uses: `RepeatedReturns` (`IsFirstReturn`, `Repeatable`, `amplitude`, `norm_amplitude`, `spell`, `travTerm`, `travTerm_zero`, `hasSum_travTerm`, `summable_firstReturns`, `hasSum_lists`, `words`, `FRset`, `norm_ratCast_eq`, `weight`, `stepWeight`, `overlap`, `overlap_le_one`, `repeatedReturns`); `Recurrence` (`wordProb`, `wordProb_firstReturn`, `coeff_F_eq_sum`, `firstReturn`, `hasSum_firstReturn_one`, `overlap_pos`, `retainedTurns`, `mean_retained_return`, `historyMatrix`, `historyLength`, `roundTrip`, `roundTrip_sq`, `recurrenceWeight`, `recurrenceWeight_eq`); `RestEnergy` (`Turn`, `turnWalk`, `mean_visits_eq_one`); `TraversedWord` (`recordTerm`, `traversalTerm_eq_record`); `OneShift` (`recurrence_sum_eq_inverse`); `Problem.Returns.sgnW`; Mathlib (sums over products, sums and subtypes, the geometric series).
-Gives: `HistoryGram.one_add_re_div`, `HistoryGram.one_add_re_div_sharp` (1); `HistoryGram.wordWeight_nonneg` (2); `HistoryGram.hasSum_repetitions` (3); `HistoryGram.hasSum_wordWeight` (4); `HistoryGram.history_squared_length` (5); `HistoryGram.sum_detector_sq`, `HistoryGram.sum_detector_mul` (6); `HistoryGram.gram_eq` (7); `HistoryGram.elimination` (8); `HistoryGram.roundTrip_lt`, `HistoryGram.exists_negative_repetition` (9); `HistoryGram.history_gram` (10).
+Uses: `RepeatedReturns` (`IsFirstReturn`, `Repeatable`, `amplitude`, `norm_amplitude`, `spell`, `travTerm`, `travTerm_zero`, `hasSum_travTerm`, `summable_firstReturns`, `hasSum_lists`, `words`, `FRset`, `norm_ratCast_eq`, `weight`, `stepWeight`, `overlap`, `overlap_le_one`, `repeatedReturns`); `Recurrence` (`wordProb`, `wordProb_firstReturn`, `coeff_F_eq_sum`, `firstReturn`, `hasSum_firstReturn_one`, `overlap_pos`, `retainedTurns`, `mean_retained_return`, `historyMatrix`, `historyLength`, `roundTrip`, `roundTrip_sq`, `recurrenceWeight`, `recurrenceWeight_eq`); `RestEnergy` (`Turn`, `turnWalk`, `mean_visits_eq_one`); `TraversedWord` (`recordTerm`, `traversalTerm_eq_record`); `OneShift` (`recurrence_sum_eq_inverse`); `ClosedLoops` (`windingTerm`, `hasSum_windingTerm`); `Problem.Returns.sgnW`; Mathlib (sums over products, sums and subtypes, the geometric series).
+Gives: `HistoryGram.one_add_re_div`, `HistoryGram.one_add_re_div_sharp` (1); `HistoryGram.wordWeight_nonneg` (2); `HistoryGram.hasSum_repetitions` (3); `HistoryGram.hasSum_wordWeight` (4); `HistoryGram.history_squared_length` (5); `HistoryGram.sum_detector_sq`, `HistoryGram.sum_detector_mul` (6); `HistoryGram.gram_eq` (7); `HistoryGram.elimination` (8); `HistoryGram.roundTrip_lt`, `HistoryGram.exists_negative_repetition` (9); `HistoryGram.history_gram` (10); `HistoryGram.join_history` (11).
 -/
 
 /-! With a hypothesis `α ∈ Recurrence.retainedTurns h` (a set of the `320` transitions, given by their enumeration)
@@ -673,5 +678,20 @@ theorem history_gram (h : Fin 5) (α : RestEnergy.Turn) (v : RestEnergy.Turn →
           1 / (1 - c2)) :=
   ⟨hasSum_wordWeight e, ⟨flagWeight_nonneg h α v e hv, hasSum_historyVector_sq h α v e hv hα⟩,
     gram_eq h α v e hv hα, elimination h α v e hv hα⟩
+
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
+/-- **The squared length of the history** (`HistoryGram.history_squared_length`) is `296` plus the sum over
+the windings of the loops. -/
+theorem join_history (h : Fin 5) (α : RestEnergy.Turn) (v : RestEnergy.Turn → ℚ) (e : ZMod 2)
+    (hv : ∀ τ, τ ≠ α → v τ = RestEnergy.turnWalk τ α +
+      ∑ σ ∈ Finset.univ.erase α, RestEnergy.turnWalk τ σ * v σ)
+    (hα : α ∈ Recurrence.retainedTurns h) :
+    HasSum (fun f : HistoryGram.Flag h => HistoryGram.historyVector h α v e f ^ 2)
+      (296 + (∑' j, ClosedLoops.windingTerm j).re) := by
+  have h1 := (HistoryGram.history_squared_length h α v e hv hα).2.1
+  rw [(ClosedLoops.hasSum_windingTerm e).tsum_eq, Complex.ofReal_re]
+  convert h1 using 1
+  ring
 
 end ClosedDescription.HistoryGram

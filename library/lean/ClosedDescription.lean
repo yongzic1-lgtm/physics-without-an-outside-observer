@@ -43,6 +43,7 @@ import ClosedDescription.Ends.Frames
 import ClosedDescription.Ends.CommonPhase
 import ClosedDescription.Ends.CommonAnswer
 import ClosedDescription.Ends.EndpointWeights
+import ClosedDescription.Ends.MarkingGenerators
 import ClosedDescription.Ends.OrientedVolume
 import ClosedDescription.Ends.Reference
 import ClosedDescription.Ends.Detection
@@ -59,9 +60,9 @@ import ClosedDescription.History.Recurrence
 import ClosedDescription.History.PathReturns
 import ClosedDescription.History.TraversedWord
 import ClosedDescription.History.OneShift
-import ClosedDescription.History.HistoryGram
 import ClosedDescription.History.EarlyEnd
 import ClosedDescription.History.ClosedLoops
+import ClosedDescription.History.SourceCycle
 import ClosedDescription.History.MarkNumbers
 import ClosedDescription.History.Strengths
 -- The strength as the motion of a root and as the coefficient of a response.
@@ -94,6 +95,7 @@ import ClosedDescription.Return.ReadingControl
 import ClosedDescription.Beside.JointSystem
 import ClosedDescription.Beside.MarkingsWalk
 import ClosedDescription.Beside.HistoryRealization
+import ClosedDescription.Beside.HistoryGram
 import ClosedDescription.Beside.TransportTurns
 import ClosedDescription.Beside.Invariants
 import ClosedDescription.Beside.Grades

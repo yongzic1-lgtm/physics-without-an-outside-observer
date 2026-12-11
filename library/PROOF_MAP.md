@@ -30,7 +30,7 @@ flowchart TD
   MK --> EN["what two ends register (Ends):<br/>equal labels, the other answer, the one label;<br/>9/250 and 1/72"]:::thm
   A2 --> EN
   SC --> EN
-  K --> HS["a source and its own history (History):<br/>the loops as one inverse; no cross term;<br/>the factor of the recurrences"]:::thm
+  K --> HS["a source and its own history (History):<br/>the loops as one inverse;<br/>the weight of one recurrence, a ratio of two motions of one root"]:::thm
   E --> HS
   KT --> G4["THE FOUR STRENGTHS, enclosed (History):<br/>1/g2 = 137.035999177079..."]:::thm
   EN --> G4
@@ -58,7 +58,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: scope. White: an assumption.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-five chapters,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-seven chapters,
 and no declaration rests on an axiom beyond the three standard ones.
 
 The three equations are theorems for any finite matrix (`Kernel`, `OneDenominator`). The four strengths are

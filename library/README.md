@@ -38,7 +38,7 @@ followed in time: the joint outcomes, the arrivals and the turns are there at on
 them is solved as a whole.
 
 The two numbers at the end of the line: the strength of the law of two marked lines,
-`137.035999177079 < 1/g₂ < 137.035999177080` (`RepeatedReturns.inverseStrength_enclosure`), and the rest energy
+`137.035999177079 < 1/g₂ < 137.035999177080` (`Strengths.strengthTwo_enclosure`), and the rest energy
 of the complete return in units of the energy of its reference turn,
 `1836.152673412073 < R < 1836.152673412075` (`RestEnergy.restEnergyRatio_enclosure`). From the two assumptions
 to these numbers the line is one statement (`FromTwoAssumptions.from_two_assumptions`).
@@ -142,23 +142,23 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
     lake build ClosedDescription
 
 One command builds the whole chain, from the two assumptions to the numbers: the finite part `Problem` and
-the ninety-five chapters of `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of
+the ninety-seven chapters of `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of
 memory the build takes about a quarter of an hour once the compiled Mathlib has been fetched. The chapter
 `Field/Propagation` needs more than ten gigabytes while it compiles, and `Beside/Grades` more than eleven:
 the whole tree needs a machine with more memory than that (fifty-two gigabytes are enough). If a run stops
 with Lean's exit code 137, running the command again continues the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7903
-named declarations of the ninety-five chapters shows `propext`, `Classical.choice` and `Quot.sound`, or a part
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7992
+named declarations of the ninety-seven chapters shows `propext`, `Classical.choice` and `Quot.sound`, or a part
 of them, and nothing else; for example
 
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
-    #print axioms ClosedDescription.RepeatedReturns.inverseStrength_enclosure
+    #print axioms ClosedDescription.Strengths.strengthTwo_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 7903, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 7992, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (11857 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (11970 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

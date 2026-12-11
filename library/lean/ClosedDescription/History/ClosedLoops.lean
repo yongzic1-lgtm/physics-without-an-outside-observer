@@ -1,5 +1,6 @@
 import Mathlib
-import ClosedDescription.History.HistoryGram
+import ClosedDescription.History.RepeatedReturns
+import ClosedDescription.History.Recurrence
 
 /-!
 # The closed loops through one pattern, as one inverse of a finite matrix
@@ -30,7 +31,7 @@ lines (`close`). The loops from the first line `s` to the last line `s'` are one
   either walk, its inverse in `Matrix` is `0` and the unsigned loops give `0`, while the rational form is `−5`.
 * **Loops wound several times** (`wound`): the entries of `T z true` and of its closing vectors to the power
   `j ≥ 1` are those at the weight `4 (z/4)^j`, of the signed figure for odd `j`, of the unsigned one for even `j`.
-* **The join** (`join`, `join_history`): the `j`-th term `RepeatedReturns.gTrav (√H/4) j` of the repeated returns
+* **The join** (`join`): the `j`-th term `RepeatedReturns.gTrav (√H/4) j` of the repeated returns
   at the overlap `H` is `(-1)^j` times the loops at `4 (i √H/4)^j`: all loops of the signed figure for `j = 1`,
   from `j = 2` on those whose last line differs from their first, signed for odd `j`. With the unsigned loops at
   `z = 1`, which add up to one, as the term of `j = 0`, the terms add up to `1 + N`, and the squared length
@@ -42,8 +43,8 @@ lines (`close`). The loops from the first line `s` to the last line `s'` are one
 
 Thing: the figure of the sixteen patterns with its lines, and the closed loops through one pattern.
 Unknown: the weight of the loops, and of the loops wound several times, as entries of one inverse.
-Uses: `RepeatedReturns` (`gTrav`, `hasSum_gTrav`, `weight`, `weight_im`, `repeatedReturns`, `overlap`, `overlap_enclosure`, `overlap_le_one`, `norm_Iq`, `FneC`, `PhineC`); `HistoryGram` (`Flag`, `historyVector`, `history_squared_length`); `Recurrence` (`historyLength`, `retainedTurns`); `RestEnergy` (`Turn`, `turnWalk`); `Problem.System.PhiC`; Mathlib (matrices and their inverses, `Matrix.exists_mulVec_eq_zero_iff`, the geometric series).
-Gives: `ClosedLoops.St`, `ClosedLoops.T`, `ClosedLoops.close`, `ClosedLoops.loop`, `ClosedLoops.card_St` (1); `ClosedLoops.loops_unsigned`, `ClosedLoops.loops_four` (2); `ClosedLoops.loops_signed` (3); `ClosedLoops.loops_ne` (4); `ClosedLoops.wound` (5); `ClosedLoops.join`, `ClosedLoops.join_history` (6); `ClosedLoops.share`, `ClosedLoops.share_control` (7); `ClosedLoops.closed_loops` (8).
+Uses: `RepeatedReturns` (`gTrav`, `hasSum_gTrav`, `weight`, `weight_im`, `repeatedReturns`, `overlap`, `overlap_enclosure`, `overlap_le_one`, `norm_Iq`, `FneC`, `PhineC`); `Recurrence` (`historyLength`); `Problem.System.PhiC`; Mathlib (matrices and their inverses, `Matrix.exists_mulVec_eq_zero_iff`, the geometric series).
+Gives: `ClosedLoops.St`, `ClosedLoops.T`, `ClosedLoops.close`, `ClosedLoops.loop`, `ClosedLoops.card_St` (1); `ClosedLoops.loops_unsigned`, `ClosedLoops.loops_four` (2); `ClosedLoops.loops_signed` (3); `ClosedLoops.loops_ne` (4); `ClosedLoops.wound` (5); `ClosedLoops.join` (6); `ClosedLoops.share`, `ClosedLoops.share_control` (7); `ClosedLoops.closed_loops` (8).
 -/
 
 namespace ClosedDescription.ClosedLoops
@@ -1008,21 +1009,6 @@ theorem join (e : ZMod 2) :
   have hL : Recurrence.historyLength e = 1 + 296 + RepeatedReturns.repeatedReturns e := rfl
   rw [(hasSum_windingTerm e).tsum_eq, hL]
   push_cast
-  ring
-
-set_option maxRecDepth 100000 in
-set_option linter.constructorNameAsVariable false in
-/-- **The squared length of the history** (`HistoryGram.history_squared_length`) is `296` plus the sum over
-the windings of the loops. -/
-theorem join_history (h : Fin 5) (α : RestEnergy.Turn) (v : RestEnergy.Turn → ℚ) (e : ZMod 2)
-    (hv : ∀ τ, τ ≠ α → v τ = RestEnergy.turnWalk τ α +
-      ∑ σ ∈ Finset.univ.erase α, RestEnergy.turnWalk τ σ * v σ)
-    (hα : α ∈ Recurrence.retainedTurns h) :
-    HasSum (fun f : HistoryGram.Flag h => HistoryGram.historyVector h α v e f ^ 2)
-      (296 + (∑' j, windingTerm j).re) := by
-  have h1 := (HistoryGram.history_squared_length h α v e hv hα).2.1
-  rw [(hasSum_windingTerm e).tsum_eq, Complex.ofReal_re]
-  convert h1 using 1
   ring
 
 /-! ## The chapter in one statement -/
