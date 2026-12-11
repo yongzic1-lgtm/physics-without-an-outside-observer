@@ -25,11 +25,22 @@ A finite complex matrix `T` has a simple root when there are a right vector `r` 
   at the rate `-i z'(0)/z(0) = c |A|/m`, at first order (`phase_mark`) and for the exponential
   (`phase_mark_exp`); no marked state gives `0`, every state marked with `c = 1` gives `1`
   (`phase_mark_controls`).
+* The source of a marked step is the first-order change of the closed branch: `K(z)⁻¹ r = (1 - z lam)⁻¹ r`
+  (`resolvent_right`); for a family `T(v)` with `T(0) = T` and the derivative `T'`, a response
+  `(1 - z T(v))⁻¹ x` changes at first order by `K(z)⁻¹ (z T') K(z)⁻¹ x` (`resolvent_response`), so
+  `(1 - z lam) (1 - z T(v))⁻¹ r` by `K(z)⁻¹ (z T') r` (`closed_branch_response`); for the phase
+  `T diag(e^{-i v c})` this is `-i K(z)⁻¹ (z T diag(c)) r` (`marked_source`).
+  At the root, `i` times its reading over the reading of `K(z)⁻¹ r` tends to `l ⬝ᵥ diag(c) r`, the number of
+  `sourced_ratio`: the marked source and the motion of the root are two readings of one family
+  (`source_is_response`).
+  The phase `diag(e^{-i v c}) T` makes the source `z lam diag(c) r` instead (`marked_source_other_side`), and
+  for a vector that `T` does not fix the change is another (`marked_source_controls`).
 
 Thing: a finite complex matrix with a simple root of `det (1 - z T)`, its right and left vectors, a mark.
 Unknown: the residue of `(1 - z T)⁻¹` at the root and the motion of the root under the mark.
 Uses: `Kernel` (`kernel`); Mathlib (the implicit function theorem `implicitFunctionOfBivariate`, the matrix determinant lemma).
-Gives: `SimpleRoot`, `proj`, `kernel_ker`, `resolvent_split`, `tendsto_residue`, `sourced_ratio`, `hasDerivAt_det`, `root_of_family`, `root_shift`, `one_denominator`, `phase_mark`, `phase_mark_exp`.
+Gives: `SimpleRoot`, `proj`, `kernel_ker`, `resolvent_split`, `tendsto_residue`, `sourced_ratio`, `hasDerivAt_det`, `root_of_family`, `root_shift`, `one_denominator`, `phase_mark`, `phase_mark_exp`,
+  `resolvent_right`, `resolvent_response`, `closed_branch_response`, `marked_source`, `source_is_response`.
 -/
 
 namespace ClosedDescription.OneDenominator
@@ -815,5 +826,314 @@ theorem phase_mark_exp {m : ℕ} (hm : Fintype.card ι = m) (hm0 : 0 < m)
     ring
 
 end Phase
+
+/-! ## The source of a marked step is the first-order change of the closed branch -/
+
+section MarkedSource
+
+/-- **The closed branch under the inverse of the kernel.** Where `T r = lam r`, `z lam ≠ 1` and the kernel is
+invertible, `K(z)⁻¹ r = (1 - z lam)⁻¹ r`. Of a simple root only `T r = lam r` is used. -/
+theorem resolvent_right {T : Matrix ι ι ℂ} {lam : ℂ} {r : ι → ℂ} (hr : T *ᵥ r = lam • r) {z : ℂ}
+    (hz : z * lam ≠ 1) (hK : IsUnit (kernel T z)) :
+    (kernel T z)⁻¹ *ᵥ r = (1 - z * lam)⁻¹ • r := by
+  have h1z : (1 - z * lam) ≠ 0 := sub_ne_zero.2 (Ne.symm hz)
+  have hdet : IsUnit (kernel T z).det := (Matrix.isUnit_iff_isUnit_det _).1 hK
+  have hKr : kernel T z *ᵥ r = (1 - z * lam) • r := by
+    rw [kernel_eq, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, hr, smul_smul, sub_smul,
+      one_smul]
+  have hKx : kernel T z *ᵥ ((1 - z * lam)⁻¹ • r) = r := by
+    rw [Matrix.mulVec_smul, hKr, smul_smul, inv_mul_cancel₀ h1z, one_smul]
+  calc (kernel T z)⁻¹ *ᵥ r = (kernel T z)⁻¹ *ᵥ (kernel T z *ᵥ ((1 - z * lam)⁻¹ • r)) := by rw [hKx]
+    _ = (1 - z * lam)⁻¹ • r := by
+      rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdet, Matrix.one_mulVec]
+
+/-- **The first-order change of a response.** For a family of matrices `T(v)` with `T(0) = T` whose entries have
+the derivatives `T'` at `0`, and a count `z` with `K(z)` invertible, the response `(1 - z T(v))⁻¹ x` to a source
+`x` has at `v = 0` the derivative `K(z)⁻¹ (z T') K(z)⁻¹ x`: the response to the marked step `z T'` taken on the
+response. No derivative of an inverse is taken: near `0` the kernel stays invertible, and
+`(1 - z T(v))⁻¹ - K(z)⁻¹ = (1 - z T(v))⁻¹ (z (T(v) - T)) K(z)⁻¹`. -/
+theorem resolvent_response (Tf : ℂ → Matrix ι ι ℂ) (T T' : Matrix ι ι ℂ) (hT0 : Tf 0 = T)
+    (hT' : ∀ i j, HasDerivAt (fun v => Tf v i j) (T' i j) 0) (z : ℂ) (hK : IsUnit (kernel T z))
+    (x : ι → ℂ) :
+    HasDerivAt (fun v => (kernel (Tf v) z)⁻¹ *ᵥ x)
+      ((kernel T z)⁻¹ *ᵥ ((z • T') *ᵥ ((kernel T z)⁻¹ *ᵥ x))) 0 := by
+  subst hT0
+  have hTc : ContinuousAt Tf 0 :=
+    continuousAt_pi.2 fun i => continuousAt_pi.2 fun j => (hT' i j).continuousAt
+  have hKc : ContinuousAt (fun v => kernel (Tf v) z) 0 := by
+    simp only [kernel_eq]
+    exact continuousAt_const.sub (hTc.const_smul z)
+  have hdet0 : (kernel (Tf 0) z).det ≠ 0 := ((Matrix.isUnit_iff_isUnit_det _).1 hK).ne_zero
+  have hGc : ContinuousAt (fun v => (kernel (Tf v) z)⁻¹) 0 := by
+    have h1 : ContinuousAt Ring.inverse (kernel (Tf 0) z).det := by
+      rw [Ring.inverse_eq_inv']
+      exact continuousAt_inv₀ hdet0
+    exact ContinuousAt.comp (x := (0 : ℂ)) (g := Inv.inv) (f := fun v => kernel (Tf v) z)
+      (continuousAt_matrix_inv _ h1) hKc
+  have hdetc : ContinuousAt (fun v => (kernel (Tf v) z).det) 0 :=
+    ContinuousAt.comp (x := (0 : ℂ)) (g := fun A : Matrix ι ι ℂ => A.det)
+      (f := fun v => kernel (Tf v) z) (continuous_id.matrix_det).continuousAt hKc
+  have hev : ∀ᶠ v in 𝓝 (0 : ℂ), (kernel (Tf v) z).det ≠ 0 := hdetc.eventually_ne hdet0
+  -- the difference quotient of the family tends to `T'`
+  have hslope : Tendsto (fun v : ℂ => (v - 0)⁻¹ • (Tf v - Tf 0)) (𝓝[≠] 0) (𝓝 T') := by
+    refine tendsto_pi_nhds.2 fun i => tendsto_pi_nhds.2 fun j => ?_
+    refine (hasDerivAt_iff_tendsto_slope.1 (hT' i j)).congr fun v => ?_
+    simp only [slope_def_module, Matrix.smul_apply, Matrix.sub_apply]
+  have hΦ : Continuous fun p : Matrix ι ι ℂ × Matrix ι ι ℂ =>
+      p.1 *ᵥ ((z • p.2) *ᵥ ((kernel (Tf 0) z)⁻¹ *ᵥ x)) :=
+    continuous_fst.matrix_mulVec ((continuous_snd.const_smul z).matrix_mulVec continuous_const)
+  have hpair : Tendsto (fun v : ℂ => ((kernel (Tf v) z)⁻¹, (v - 0)⁻¹ • (Tf v - Tf 0))) (𝓝[≠] 0)
+      (𝓝 ((kernel (Tf 0) z)⁻¹, T')) :=
+    (hGc.tendsto.mono_left nhdsWithin_le_nhds).prodMk_nhds hslope
+  have key : Tendsto (fun v : ℂ => (kernel (Tf v) z)⁻¹ *ᵥ ((z • ((v - 0)⁻¹ • (Tf v - Tf 0))) *ᵥ
+      ((kernel (Tf 0) z)⁻¹ *ᵥ x))) (𝓝[≠] 0)
+      (𝓝 ((kernel (Tf 0) z)⁻¹ *ᵥ ((z • T') *ᵥ ((kernel (Tf 0) z)⁻¹ *ᵥ x)))) :=
+    Filter.Tendsto.comp (f := fun v : ℂ => ((kernel (Tf v) z)⁻¹, (v - 0)⁻¹ • (Tf v - Tf 0)))
+      (hΦ.tendsto ((kernel (Tf 0) z)⁻¹, T')) hpair
+  rw [hasDerivAt_iff_tendsto_slope]
+  refine key.congr' ?_
+  filter_upwards [hev.filter_mono nhdsWithin_le_nhds] with v hv
+  have e1 : (kernel (Tf v) z)⁻¹ * kernel (Tf v) z = 1 :=
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hv)
+  have e2 : kernel (Tf 0) z * (kernel (Tf 0) z)⁻¹ = 1 :=
+    Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hdet0)
+  have hKd : kernel (Tf 0) z - kernel (Tf v) z = z • (Tf v - Tf 0) := by
+    rw [kernel_eq, kernel_eq, sub_sub_sub_cancel_left, smul_sub]
+  -- the two inverses differ by `(1 - z T(v))⁻¹ (z (T(v) - T)) K(z)⁻¹`
+  have hdiff : (kernel (Tf v) z)⁻¹ - (kernel (Tf 0) z)⁻¹ =
+      (kernel (Tf v) z)⁻¹ * (z • (Tf v - Tf 0)) * (kernel (Tf 0) z)⁻¹ := by
+    calc (kernel (Tf v) z)⁻¹ - (kernel (Tf 0) z)⁻¹
+        = (kernel (Tf v) z)⁻¹ * (kernel (Tf 0) z * (kernel (Tf 0) z)⁻¹) -
+            (kernel (Tf v) z)⁻¹ * kernel (Tf v) z * (kernel (Tf 0) z)⁻¹ := by
+          rw [e1, e2, mul_one, one_mul]
+      _ = (kernel (Tf v) z)⁻¹ * (kernel (Tf 0) z - kernel (Tf v) z) * (kernel (Tf 0) z)⁻¹ := by
+          rw [← mul_assoc, ← sub_mul, ← mul_sub]
+      _ = (kernel (Tf v) z)⁻¹ * (z • (Tf v - Tf 0)) * (kernel (Tf 0) z)⁻¹ := by
+          rw [hKd]
+  simp only [slope_def_module]
+  rw [← Matrix.sub_mulVec, hdiff, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    smul_comm z (v - 0)⁻¹ (Tf v - Tf 0), Matrix.smul_mulVec (v - 0)⁻¹ (z • (Tf v - Tf 0)) _,
+    Matrix.mulVec_smul]
+
+/-- **The first-order change of the closed branch.** For a family `T(v)` with `T(0) = T` whose entries have the
+derivatives `T'` at `0`, a vector with `T r = lam r`, and a count `z` with `z lam ≠ 1` and `K(z)` invertible:
+`(1 - z lam) (1 - z T(v))⁻¹ r` has at `v = 0` the derivative `K(z)⁻¹ (z T') r`, the response to the source
+`z T' r`. -/
+theorem closed_branch_response (Tf : ℂ → Matrix ι ι ℂ) (T T' : Matrix ι ι ℂ) (hT0 : Tf 0 = T)
+    (hT' : ∀ i j, HasDerivAt (fun v => Tf v i j) (T' i j) 0) (r : ι → ℂ) (lam : ℂ)
+    (hr : T *ᵥ r = lam • r) (z : ℂ) (hz : z * lam ≠ 1) (hK : IsUnit (kernel T z)) :
+    HasDerivAt (fun v => (1 - z * lam) • ((kernel (Tf v) z)⁻¹ *ᵥ r))
+      ((kernel T z)⁻¹ *ᵥ ((z • T') *ᵥ r)) 0 := by
+  have h1z : (1 - z * lam) ≠ 0 := sub_ne_zero.2 (Ne.symm hz)
+  refine ((resolvent_response Tf T T' hT0 hT' z hK r).const_smul (1 - z * lam)).congr_deriv ?_
+  rw [resolvent_right hr hz hK, Matrix.mulVec_smul, Matrix.mulVec_smul, smul_smul, mul_inv_cancel₀ h1z,
+    one_smul]
+
+/-- At `v = 0` the phase `e^{-i v c_j}` of the state `j` on every step `T_ij` is no phase. -/
+theorem mul_diagonal_phase_zero (T : Matrix ι ι ℂ) (c : ι → ℂ) :
+    (T * Matrix.diagonal fun i => Complex.exp (-Complex.I * 0 * c i)) = T := by
+  simp
+
+/-- The entries of `T diag(e^{-i v c})` have at `v = 0` the derivatives of `-i T diag(c)`. -/
+theorem mul_diagonal_phase_deriv (T : Matrix ι ι ℂ) (c : ι → ℂ) (i j : ι) :
+    HasDerivAt (fun v : ℂ => (T * Matrix.diagonal fun k => Complex.exp (-Complex.I * v * c k)) i j)
+      (((-Complex.I) • (T * Matrix.diagonal c)) i j) 0 := by
+  simp only [Matrix.mul_diagonal, Matrix.smul_apply, smul_eq_mul]
+  have h1 := ((((hasDerivAt_id' (0 : ℂ)).const_mul (-Complex.I)).mul_const (c j)).cexp).const_mul (T i j)
+  refine h1.congr_deriv ?_
+  simp only [mul_zero, zero_mul, Complex.exp_zero]
+  ring
+
+/-- At `v = 0` the phase `e^{-i v c_i}` of the state `i` on every step `T_ij` is no phase. -/
+theorem diagonal_phase_mul_zero (T : Matrix ι ι ℂ) (c : ι → ℂ) :
+    ((Matrix.diagonal fun i => Complex.exp (-Complex.I * 0 * c i)) * T) = T := by
+  simp
+
+/-- The entries of `diag(e^{-i v c}) T` have at `v = 0` the derivatives of `-i diag(c) T`. -/
+theorem diagonal_phase_mul_deriv (T : Matrix ι ι ℂ) (c : ι → ℂ) (i j : ι) :
+    HasDerivAt (fun v : ℂ => ((Matrix.diagonal fun k => Complex.exp (-Complex.I * v * c k)) * T) i j)
+      (((-Complex.I) • (Matrix.diagonal c * T)) i j) 0 := by
+  simp only [Matrix.diagonal_mul, Matrix.smul_apply, smul_eq_mul]
+  have h1 := ((((hasDerivAt_id' (0 : ℂ)).const_mul (-Complex.I)).mul_const (c i)).cexp).mul_const (T i j)
+  refine h1.congr_deriv ?_
+  simp only [mul_zero, zero_mul, Complex.exp_zero]
+  ring
+
+/-- **The marked source.** The mark as the phase `e^{-i v c_j}` of the state `j` on every step `T_ij`,
+`T(v) = T diag(e^{-i v c})`: for `T r = lam r`, `z lam ≠ 1` and `K(z)` invertible, `(1 - z lam) (1 - z T(v))⁻¹ r`
+has at `v = 0` the derivative `-i K(z)⁻¹ (z T diag(c)) r`. The source `(z T diag(c)) r` of the marked step is the
+first-order change of the closed branch. -/
+theorem marked_source (T : Matrix ι ι ℂ) (c r : ι → ℂ) (lam : ℂ) (hr : T *ᵥ r = lam • r) (z : ℂ)
+    (hz : z * lam ≠ 1) (hK : IsUnit (kernel T z)) :
+    HasDerivAt (fun v => (1 - z * lam) • ((kernel (T * Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) z)⁻¹ *ᵥ r))
+      ((-Complex.I) • ((kernel T z)⁻¹ *ᵥ ((z • (T * Matrix.diagonal c)) *ᵥ r))) 0 := by
+  refine (closed_branch_response (fun v => T * Matrix.diagonal fun i => Complex.exp (-Complex.I * v * c i))
+    T ((-Complex.I) • (T * Matrix.diagonal c)) (mul_diagonal_phase_zero T c) (mul_diagonal_phase_deriv T c) r
+    lam hr z hz hK).congr_deriv ?_
+  rw [smul_comm z (-Complex.I) (T * Matrix.diagonal c),
+    Matrix.smul_mulVec (-Complex.I) (z • (T * Matrix.diagonal c)) r, Matrix.mulVec_smul]
+
+/-- **The source is the response.** For a simple root, a weight `c` and a reading `jB` with `jB ⬝ᵥ r ≠ 0`: `i`
+times the reading of the first-order change of the closed branch under the phase `T diag(e^{-i v c})`, over the
+reading of the closed branch, tends at the root to `l ⬝ᵥ diag(c) r`, the number of `sourced_ratio`. Near the
+root, away from it, the kernel is invertible; nothing beyond the simple root and the reading is assumed. -/
+theorem source_is_response {T : Matrix ι ι ℂ} {lam : ℂ} {r l : ι → ℂ} (h : SimpleRoot T lam r l)
+    (c jB : ι → ℂ) (hjB : jB ⬝ᵥ r ≠ 0) :
+    Tendsto (fun z => (Complex.I * (jB ⬝ᵥ deriv (fun v => (1 - z * lam) • ((kernel (T * Matrix.diagonal
+        fun i => Complex.exp (-Complex.I * v * c i)) z)⁻¹ *ᵥ r)) 0)) / (jB ⬝ᵥ ((kernel T z)⁻¹ *ᵥ r)))
+      (𝓝[≠] lam⁻¹) (𝓝 (l ⬝ᵥ (Matrix.diagonal c *ᵥ r))) := by
+  have hI : Complex.I * -Complex.I = 1 := by rw [mul_neg, Complex.I_mul_I, neg_neg]
+  refine (sourced_ratio h (Matrix.diagonal c) jB hjB).congr' ?_
+  filter_upwards [(eventually_isUnit_N h).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with z hN hz
+  have hzne : z ≠ lam⁻¹ := hz
+  have hz' : z * lam ≠ 1 := mul_ne_one_of_ne hzne
+  rw [(marked_source T c r lam h.right z hz' (resolvent_split h hz' hN).1).deriv, dotProduct_smul, smul_eq_mul,
+    ← mul_assoc, hI, one_mul]
+
+/-- **The other side of the mark.** For the phase `e^{-i v c_i}` of the state `i` on every step `T_ij`,
+`diag(e^{-i v c}) T`, the first-order change of the closed branch is `-i K(z)⁻¹ (z diag(c) T) r`, and the source
+`(z diag(c) T) r` is `z lam diag(c) r`. -/
+theorem marked_source_other_side (T : Matrix ι ι ℂ) (c r : ι → ℂ) (lam : ℂ) (hr : T *ᵥ r = lam • r) (z : ℂ)
+    (hz : z * lam ≠ 1) (hK : IsUnit (kernel T z)) :
+    HasDerivAt (fun v => (1 - z * lam) • ((kernel ((Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) * T) z)⁻¹ *ᵥ r))
+      ((-Complex.I) • ((kernel T z)⁻¹ *ᵥ ((z • (Matrix.diagonal c * T)) *ᵥ r))) 0 ∧
+    (z • (Matrix.diagonal c * T)) *ᵥ r = (z * lam) • (Matrix.diagonal c *ᵥ r) := by
+  refine ⟨(closed_branch_response
+    (fun v => (Matrix.diagonal fun i => Complex.exp (-Complex.I * v * c i)) * T)
+    T ((-Complex.I) • (Matrix.diagonal c * T)) (diagonal_phase_mul_zero T c) (diagonal_phase_mul_deriv T c) r
+    lam hr z hz hK).congr_deriv ?_, ?_⟩
+  · rw [smul_comm z (-Complex.I) (Matrix.diagonal c * T),
+      Matrix.smul_mulVec (-Complex.I) (z • (Matrix.diagonal c * T)) r, Matrix.mulVec_smul]
+  · rw [Matrix.smul_mulVec, ← Matrix.mulVec_mulVec, hr, Matrix.mulVec_smul, smul_smul]
+
+/-- **The controls.** `T = [[1/2, 1/2], [1, 0]]`, the weight `c = (1, 0)`, the count `z = 1/2` and `lam = 1`, where
+`K(1/2)⁻¹ = [[8/5, 2/5], [4/5, 6/5]]`.
+(a) The side of the mark, `r₁ = (1, 1)` with `T r₁ = r₁`: the phase `diag(e^{-i v c}) T` makes the source
+`z diag(c) T r₁ = (1/2, 0)` and the first-order change `-i (4/5, 2/5)` of the closed branch; the phase
+`T diag(e^{-i v c})` makes `z T diag(c) r₁ = (1/4, 1/2)` and `-i (3/5, 4/5)`. The first family does not have the
+derivative `-i K(z)⁻¹ (z T diag(c)) r₁`.
+(b) The fixed vector, `r₂ = (1, 0)`, which `T` sends to `(1/2, 1)`, no multiple of `r₂`: for the phase
+`T diag(e^{-i v c})`, with `T' = -i T diag(c)`, the derivative of `(1 - z) (1 - z T(v))⁻¹ r₂` at `0` is
+`-i (12/25, 16/25)`, while `K(z)⁻¹ (z T') r₂ = -i (3/5, 4/5)`: without `T r = lam r` the first-order change of the
+closed branch is not the response to `z T' r`. -/
+theorem marked_source_controls (T : Matrix (Fin 2) (Fin 2) ℂ) (c r₁ r₂ : Fin 2 → ℂ) (z : ℂ)
+    (hT : T = !![1 / 2, 1 / 2; 1, 0]) (hc : c = ![1, 0]) (hz : z = 1 / 2) (hr₁ : r₁ = ![1, 1])
+    (hr₂ : r₂ = ![1, 0]) :
+    (kernel T z)⁻¹ = !![8 / 5, 2 / 5; 4 / 5, 6 / 5] ∧
+      T *ᵥ r₁ = (1 : ℂ) • r₁ ∧
+      (z • (Matrix.diagonal c * T)) *ᵥ r₁ = ![1 / 2, 0] ∧
+      (z • (T * Matrix.diagonal c)) *ᵥ r₁ = ![1 / 4, 1 / 2] ∧
+      HasDerivAt (fun v => (1 - z * 1) • ((kernel ((Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) * T) z)⁻¹ *ᵥ r₁)) ((-Complex.I) • ![4 / 5, 2 / 5]) 0 ∧
+      HasDerivAt (fun v => (1 - z * 1) • ((kernel (T * Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) z)⁻¹ *ᵥ r₁)) ((-Complex.I) • ![3 / 5, 4 / 5]) 0 ∧
+      ¬ HasDerivAt (fun v => (1 - z * 1) • ((kernel ((Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) * T) z)⁻¹ *ᵥ r₁))
+        ((-Complex.I) • ((kernel T z)⁻¹ *ᵥ ((z • (T * Matrix.diagonal c)) *ᵥ r₁))) 0 ∧
+      T *ᵥ r₂ = ![1 / 2, 1] ∧ (∀ μ : ℂ, T *ᵥ r₂ ≠ μ • r₂) ∧
+      HasDerivAt (fun v => (1 - z * 1) • ((kernel (T * Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) z)⁻¹ *ᵥ r₂)) ((-Complex.I) • ![12 / 25, 16 / 25]) 0 ∧
+      (kernel T z)⁻¹ *ᵥ ((z • ((-Complex.I) • (T * Matrix.diagonal c))) *ᵥ r₂) =
+        (-Complex.I) • ![3 / 5, 4 / 5] ∧
+      ¬ HasDerivAt (fun v => (1 - z * 1) • ((kernel (T * Matrix.diagonal fun i =>
+        Complex.exp (-Complex.I * v * c i)) z)⁻¹ *ᵥ r₂))
+        ((kernel T z)⁻¹ *ᵥ ((z • ((-Complex.I) • (T * Matrix.diagonal c))) *ᵥ r₂)) 0 := by
+  obtain ⟨G₀, hG₀⟩ : ∃ G₀ : Matrix (Fin 2) (Fin 2) ℂ, G₀ = !![8 / 5, 2 / 5; 4 / 5, 6 / 5] := ⟨_, rfl⟩
+  -- the inverse of the kernel at `z = 1/2`
+  have hKG : kernel T z * G₀ = 1 := by
+    subst hT hz hG₀
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [kernel_eq, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  have hG : (kernel T z)⁻¹ = G₀ := Matrix.inv_eq_right_inv hKG
+  have hK : IsUnit (kernel T z) :=
+    (Matrix.isUnit_iff_isUnit_det _).2 (Matrix.isUnit_det_of_right_inverse hKG)
+  have hz1 : z * 1 ≠ 1 := by
+    subst hz
+    norm_num
+  -- the vectors, in exact numbers
+  have hTr₁ : T *ᵥ r₁ = (1 : ℂ) • r₁ := by
+    subst hT hr₁
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hsL : (z • (Matrix.diagonal c * T)) *ᵥ r₁ = ![1 / 2, 0] := by
+    subst hT hc hz hr₁
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hsR : (z • (T * Matrix.diagonal c)) *ᵥ r₁ = ![1 / 4, 1 / 2] := by
+    subst hT hc hz hr₁
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecMul_diagonal]
+  have hGL : G₀ *ᵥ ![1 / 2, 0] = ![4 / 5, 2 / 5] := by
+    subst hG₀
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hGR : G₀ *ᵥ ![1 / 4, 1 / 2] = ![3 / 5, 4 / 5] := by
+    subst hG₀
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hTr₂ : T *ᵥ r₂ = ![1 / 2, 1] := by
+    subst hT hr₂
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hsR₂ : (z • (T * Matrix.diagonal c)) *ᵥ r₂ = ![1 / 4, 1 / 2] := by
+    subst hT hc hz hr₂
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecMul_diagonal]
+  have hGr₂ : G₀ *ᵥ r₂ = ![8 / 5, 4 / 5] := by
+    subst hG₀ hr₂
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hs₂ : (z • (T * Matrix.diagonal c)) *ᵥ ![8 / 5, 4 / 5] = ![2 / 5, 4 / 5] := by
+    subst hT hc hz
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecMul_diagonal]
+  have hGs₂ : G₀ *ᵥ ![2 / 5, 4 / 5] = ![24 / 25, 32 / 25] := by
+    subst hG₀
+    ext i
+    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hhalf : (1 - z * 1) • (![24 / 25, 32 / 25] : Fin 2 → ℂ) = ![12 / 25, 16 / 25] := by
+    subst hz
+    ext i
+    fin_cases i <;> norm_num
+  -- two derivatives that differ in the first entry differ
+  have hne : ∀ a b : Fin 2 → ℂ, a 0 ≠ b 0 → (-Complex.I) • a ≠ (-Complex.I) • b := by
+    intro a b hab h
+    apply hab
+    have h0 := congrFun h 0
+    simp only [Pi.smul_apply, smul_eq_mul] at h0
+    exact mul_left_cancel₀ (neg_ne_zero.2 Complex.I_ne_zero) h0
+  -- (a) the two sides of the mark
+  have hL := (marked_source_other_side T c r₁ 1 hTr₁ z hz1 hK).1
+  rw [hsL, hG, hGL] at hL
+  have hR := marked_source T c r₁ 1 hTr₁ z hz1 hK
+  rw [hsR, hG, hGR] at hR
+  -- (b) a vector that `T` does not fix
+  have hB := (resolvent_response (fun v => T * Matrix.diagonal fun i => Complex.exp (-Complex.I * v * c i))
+    T ((-Complex.I) • (T * Matrix.diagonal c)) (mul_diagonal_phase_zero T c) (mul_diagonal_phase_deriv T c) z
+    hK r₂).const_smul (1 - z * 1)
+  rw [hG, hGr₂, smul_comm z (-Complex.I) (T * Matrix.diagonal c),
+    Matrix.smul_mulVec (-Complex.I) (z • (T * Matrix.diagonal c)) _, hs₂, Matrix.mulVec_smul, hGs₂,
+    smul_comm (1 - z * 1) (-Complex.I), hhalf] at hB
+  have hV : (kernel T z)⁻¹ *ᵥ ((z • ((-Complex.I) • (T * Matrix.diagonal c))) *ᵥ r₂) =
+      (-Complex.I) • ![3 / 5, 4 / 5] := by
+    rw [hG, smul_comm z (-Complex.I) (T * Matrix.diagonal c),
+      Matrix.smul_mulVec (-Complex.I) (z • (T * Matrix.diagonal c)) r₂, hsR₂, Matrix.mulVec_smul, hGR]
+  refine ⟨hG.trans hG₀, hTr₁, hsL, hsR, hL, hR, ?_, hTr₂, ?_, hB, hV, ?_⟩
+  · intro h
+    have h2 := hL.unique h
+    rw [hG, hsR, hGR] at h2
+    exact hne _ _ (by norm_num) h2
+  · intro μ h
+    have h1 := congrFun h 1
+    rw [hTr₂, hr₂] at h1
+    simp at h1
+  · intro h
+    have h2 := hB.unique h
+    rw [hV] at h2
+    exact hne _ _ (by norm_num) h2
+
+end MarkedSource
 
 end ClosedDescription.OneDenominator

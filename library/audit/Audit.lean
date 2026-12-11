@@ -1602,6 +1602,17 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.OneDenominator.phase_mark
 #print axioms ClosedDescription.OneDenominator.phase_mark_controls
 #print axioms ClosedDescription.OneDenominator.phase_mark_exp
+#print axioms ClosedDescription.OneDenominator.resolvent_right
+#print axioms ClosedDescription.OneDenominator.resolvent_response
+#print axioms ClosedDescription.OneDenominator.closed_branch_response
+#print axioms ClosedDescription.OneDenominator.mul_diagonal_phase_zero
+#print axioms ClosedDescription.OneDenominator.mul_diagonal_phase_deriv
+#print axioms ClosedDescription.OneDenominator.diagonal_phase_mul_zero
+#print axioms ClosedDescription.OneDenominator.diagonal_phase_mul_deriv
+#print axioms ClosedDescription.OneDenominator.marked_source
+#print axioms ClosedDescription.OneDenominator.source_is_response
+#print axioms ClosedDescription.OneDenominator.marked_source_other_side
+#print axioms ClosedDescription.OneDenominator.marked_source_controls
 
 -- ClosedDescription.Field.Source
 #print axioms ClosedDescription.Source.arrivals

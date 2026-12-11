@@ -52,6 +52,8 @@ One arrangement holds for the pages and for the files: the line.
   equations, the steps before it) and with its theorems. After it, the chapters folder by folder, one
   sentence each.
 - `STATUS.md`: every statement with its state, folder by folder.
+- `VARIABLES.md`: every variable of the line with the channel through which it enters (the domain, a name,
+  a clause of the scope; or not yet in a channel), and every starting condition under its clause.
 - `PROOF_MAP.md`: a picture of the line.
 - `lean/ClosedDescription/`: the chapters, in folders that are the parts of the line. A chapter is one Lean
   file, and it begins with its card: what it studies, what it solves for, what it uses, what it gives.
@@ -148,7 +150,7 @@ memory the build takes about a quarter of an hour once the compiled Mathlib has 
 the whole tree needs a machine with more memory than that (fifty-two gigabytes are enough). If a run stops
 with Lean's exit code 137, running the command again continues the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 7992
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8003
 named declarations of the ninety-seven chapters shows `propext`, `Classical.choice` and `Quot.sound`, or a part
 of them, and nothing else; for example
 
@@ -156,9 +158,9 @@ of them, and nothing else; for example
     #print axioms ClosedDescription.Strengths.strengthTwo_enclosure
     #print axioms ClosedDescription.RestEnergy.restEnergyRatio_enclosure
 
-`audit/Audit.lean` asks for the axioms of every one of the 7992, and `audit/axioms.txt` is what Lean printed
+`audit/Audit.lean` asks for the axioms of every one of the 8003, and `audit/axioms.txt` is what Lean printed
 for the tree as last built. `audit/Sweep.lean` puts the same question to the built environment itself, for
-every constant whose name lies under `ClosedDescription` (11970 with the generated ones), and prints those
+every constant whose name lies under `ClosedDescription` (11981 with the generated ones), and prints those
 that are not on the three standard axioms: none (`audit/sweep.txt`). From `lean/`, after the build:
 
     lake env lean ../audit/Audit.lean

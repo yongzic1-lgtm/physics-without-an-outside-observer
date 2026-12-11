@@ -3,7 +3,8 @@
 Start here. This page is the whole structure in one arrangement, the line: first the line itself, step by
 step, with the theorems of every step; then the chapters, folder by folder, each folder a part of the line;
 then the sort of every variable, and the form of a chapter. `PROOF_MAP.md` is the picture of this page;
-`STATUS.md` lists every statement, by the same folders.
+`STATUS.md` lists every statement, by the same folders; `VARIABLES.md` lists every variable with the
+channel through which it enters, by the same folders.
 
 ## The line
 
@@ -22,7 +23,9 @@ A sum over a number of steps, where one appears, is a way of computing an invers
 ### 1. The scope
 
 The scope says of what the two assumptions are asked. It is chosen, not derived; it is the only part of the
-line that is chosen.
+line that is chosen. Every variable that is chosen stands under its clause in `VARIABLES.md`, section 'The
+starting conditions'; 5 conditions that the library uses fit no clause as the clauses are written, and are
+listed there.
 
 | | what is studied | where it stands |
 |---|---|---|
@@ -62,7 +65,7 @@ matrix.
 |---|---|---|
 | K | THE KERNEL `K(z) = 1 - z T`. A vector that the kernel sends to zero is a whole loop that returns to itself; a vector that the kernel sends to a source is the response to that source. | `Kernel.sourced` (an invertible kernel: one response to every source), `Kernel.closed` (a loop that returns to itself exists exactly where the determinant vanishes), `Kernel.series` (the sum over the numbers of steps is the inverse, where it converges), `Kernel.det_kernel_trace` (the determinant is the exponential of minus the closed loops, a loop of `m` steps with the divisor `m`) |
 | E | ELIMINATION. When a part of the set is eliminated, what is left on the kept part is one less the first returns to the kept part; the kept block of the inverse of the kernel is the inverse of that; the determinant factorizes. At the count one, unit sums of rows and of columns pass to the first returns, a source keeps its total, and a whole return counted on the kept part has the length of the whole set. | `Kernel.schur`, `Kernel.inv_kept`, `Kernel.det_kernel`, `Kernel.reduced_source`, `Kernel.reduced_row_sum`, `Kernel.reduced_col_sum`, `Kernel.reduced_source_total`, `Kernel.count_whole` |
-| D | ONE DENOMINATOR. At a simple root of the kernel, with its right and its left vector, the residue of the inverse and the motion of the root under a mark have the same denominator, the derivative of the kernel in the count taken between the two vectors. The response to the source that a marked step makes of the right vector, over the response to the right vector itself, tends to the mark taken between the two vectors, whatever reads it; where the rows and the columns of the matrix add up to one the right vector is the uniform one, the unit source. | `OneDenominator.tendsto_residue`, `OneDenominator.root_of_family`, `OneDenominator.one_denominator`, `OneDenominator.sourced_ratio`, `OneDenominator.phase_mark` |
+| D | ONE DENOMINATOR. At a simple root of the kernel, with its right and its left vector, the residue of the inverse and the motion of the root under a mark have the same denominator, the derivative of the kernel in the count taken between the two vectors. The source that a marked step makes of the right vector is the first-order change of the closed branch under the mark; the response to that source, over the response to the right vector itself, tends to the mark taken between the two vectors, whatever reads it: the open response and the motion of the root are two readings of one family. Where the rows and the columns of the matrix add up to one the right vector is the uniform one, the unit source. | `OneDenominator.tendsto_residue`, `OneDenominator.root_of_family`, `OneDenominator.one_denominator`, `OneDenominator.marked_source`, `OneDenominator.sourced_ratio`, `OneDenominator.source_is_response`, `OneDenominator.phase_mark` |
 
 ### 5. The line, step by step
 
@@ -129,7 +132,7 @@ directly.
 | | what is stated | from | theorems |
 |---|---|---|---|
 | 28 | the unit root of the matrix of the 320 turns and of the 296 kept turns is simple; a phase on the sixty moves it by `60/320` on the whole and by `60/296` on the kept turns, a phase on all the kept turns by `296/320` and by `1`; at the coefficient `(9/250) x` the motion of the sixty is the registered weight of two marked lines, which at the factor of the recurrences is the strength | D; steps 21, 22, 25 | `RootMotions.simpleRoot_whole`, `RootMotions.simpleRoot_kept`, `RootMotions.motion_whole_values`, `RootMotions.motion_kept_values`, `RootMotions.same_share`, `RootMotions.motion_registered`, `RegisteredStrengths.weightTwo_registered` |
-| 29 | the response of any reading to the source that the marked step makes of the stationary state, over its response to the unit source, tends to the strength; between two ends on the records the coefficient of the pole is the registered weight | D | `RootMotions.sourced_kept`, `MarkedOpenResponse.marked_open_response`, `RegisteredResponse.registered_limit_two` |
+| 29 | the source that a marked step makes of the stationary state is the first-order change of the closed branch under the mark; the response of any reading to it, over its response to the unit source, tends to the strength; between two ends on the records the coefficient of the pole is the registered weight | D | `OneDenominator.marked_source`, `OneDenominator.source_is_response`, `RootMotions.sourced_kept`, `MarkedOpenResponse.marked_open_response`, `RegisteredResponse.registered_limit_two` |
 | 30 | an elimination keeps the total of a source; a source of total zero, as the two ends of a turn, has a field of total zero | E | `Kernel.reduced_source_total`, `RootMotions.turn_source_total`, `RootMotions.turn_ends_total` |
 | 31 | at long wavelength what joins two ends is the product of their totals times the pole, on the arrivals and on the turns of the two sheets of positions; with the turns of the reference of a source eliminated at the wave vector, the response of any reading to the source that a marked first return makes of the stationary state, over its response to the unit source, tends to the strength: the coefficient of the pole between a registered source and any reading is the strength | D, E; steps 13, 21, 29 | `ResponseBetweenEnds.response_between_ends`, `LawOnSpace.down_mul_up`, `LawOnSpace.inv_push`, `LawOnSpace.turns_tendsto`, `LawOnSpace.kept_response`, `LawOnSpace.kept_tendsto`, `LawOnSpace.coefficient_is_strength`, `LawOnSpace.coefficient_registered` |
 
@@ -228,7 +231,7 @@ the line.
 | chapter | what it states | steps |
 |---|---|---|
 | `Kernel` | The kernel 1 − zT of a finite matrix of transfers gives the closed and the sourced equation; eliminating part of the indices leaves one less the first returns. | 30, c |
-| `OneDenominator` | At a simple root of det(1 − zT) the residue of the inverse of the kernel and the motion of the root under a mark have one denominator. | — |
+| `OneDenominator` | At a simple root of det(1 − zT) the residue of the inverse of the kernel and the motion of the root under a mark have one denominator, and the source of a marked step is the first-order change of the closed branch. | 29 |
 
 ### `Field`: the field of a source, and propagation
 
@@ -366,47 +369,31 @@ can be changed with every outcome probability unchanged, by a rearrangement of i
 (`Kind.isPhysical_iff_forall_isRearrangement`); every quantity is of the domain or is moved by one, never
 both (`Kind.two_sorts`); a name takes each of its values on every element up to indistinguishability
 (`Kind.IsName`, `Kind.isName_iff_forall_physical`); a quantity that mixes the two is a pair of variables, one
-of each sort (`Kind.pullback_indistinguishable_iff_fst`). The variables of the derivation, part by part:
+of each sort (`Kind.pullback_indistinguishable_iff_fst`). A variable enters the library through one of
+these two channels, or it is chosen in the scope.
 
-| part | variable | sort | the theorem |
-|---|---|---|---|
-| the unit | the number of amplitudes of a system | domain | `PairState.four_amplitudes_of_A2_selection` |
-| the unit | the square of the pairing | domain | `PairState.pairing_pairing` |
-| the unit | which of the two systems is called the first | description | `PairState.swapChanges_A2_iff`, `sharedDescription_participants_two_sorts` |
-| the unit | which of the two is the system and which its detector | description | `PairState.rolesChange_A2_iff_reciprocal` |
-| the unit | the basis of the amplitudes, the frame of the pair | description | `PairState.frameChanges_A2`, `PairState.description_equivalent` |
-| the unit | the number of shared observables | domain | `finrank_sharedObservables` |
-| the unit | which five lines are taken, and their names | description | `sharedDescription_eq`, `prob_rename`, `sharedDescription_lines_two_sorts` |
-| the unit | the number of joint outcomes | domain | `Problem.Graph.card_vertices` |
-| the junction | which of the two systems makes a history | description | `Histories.first_second_indistinguishable` |
-| the junction | the joint outcome on which a history ends | domain | `Histories.indistinguishable_iff_endpoint`, `Histories.domain_eq_outcomes` |
-| the junction | the word of a history beyond its end | description | `Histories.indistinguishable_iff_endpoint` |
-| the junction | the phase of the succession of two steps | domain | `detectorChange_A2_iff_phases` |
-| the junction | the probability of each other line given a change | domain | `Step.nextLine_five`, `next_arrival`, `WalkNumbers.turnWalk_eq_prob` |
-| the marking | the overall phase of a frame | description | `Frames.phase_isRearrangement` |
-| the marking | a marking that is not found | description | `Frames.unfound_indistinguishable` |
-| the marking | the square of the phase of a marking | domain | `Frames.frame_solution` |
-| the marking | the sign of the phase | description | `Frames.sign_indistinguishable` |
-| the marking | the marked part or its complement | description | `Frames.compl_indistinguishable` |
-| the marking | the number `d` of a frame | domain | `Frames.frame_rank_iff`, `Frames.turnMarking_rank` |
-| what is registered | the names of the states at an end | description | `EndStates.labelChanges_A2` |
-| what is registered | the state of an end off its real diagonal; the sign of the state of a label | description | `EndStates.labels_indistinguishable_iff`, `EndStates.signFlip_isRearrangement` |
-| what is registered | the state of an end that is not resolved | domain | `EndStates.existsUnique_fixed` |
-| what is registered | the frame of both systems and the roles, when a system is compared with its detector | description | `Comparison.keptByFrames_iff`, `Comparison.kept_by_frames_and_roles` |
-| what is registered | the count of a turn | domain | `Comparison.count_of_turn` |
-| what is registered | which transition, among the 320 | description | `Detection.exists_exchange` |
-| what is registered | the share of a set of transitions | domain | `Detection.kept_sum_share`, `TwoDetectors.found_in_records` |
-| what is registered | which test of the two ends belongs to a frame | domain | `TwoDetectors.form_eq_zero_iff`, `TwoDetectors.weights_frameTest` |
-| what is registered | the numbers of lines and of states at the two ends | domain | `EndpointWeights.joint_solution`, `TwoDetectors.weights_at_solution` |
-| what is registered | the state of each of the two ends among its equivalent states, at each end by itself | description | `DetectionRecords.ends_const`, `DetectionRecords.ends_together_not_const` |
-| what is registered | the probability of the event of a frame | domain | `DetectionRecords.frame_records`, `DetectionRecords.frame_one_records`, `DetectionRecords.frame_zero_records` |
-| what is registered | the rate at which the root of the equation of a cycle moves under a weight on a mark | domain | `OneShift.shift_of_mark` |
-| what is registered | which string of outcomes is the label of an end | description | `SeparateLabels.ends_const_met`, `SeparateLabels.n_labels_ends_const` |
-| what is registered | the two couplings of the detecting end to its history, up to a rescaling of the history | description | `HistoryRealization.history_rescaling`, `HistoryRealization.symmetric_coordinate` |
-| what is registered | the product of the two couplings | domain | `HistoryRealization.entry_of_product`, `HistoryRealization.entry_of_library` |
-| what is registered | the weight of one recurrence: the ratio of the motions of one root under the mark of a detection and under what the source registers on one cycle of its turn; a common factor of the two weights does not enter | domain | `SourceCycle.recurrence_is_ratio`, `SourceCycle.ratio_common_factor` |
-| what is registered | the phase that a completed turn gives to its operations | domain | `RecurrencePhase.hasDerivAt_amplitude`, `ThreeOperations.amplitude_eq_three_operations` |
-| what is registered | the strength of each law; the rest energy | domain | `RegisteredStrengths.strengths_registered`, `Reading.mean_readY`, `FromTwoAssumptions.from_two_assumptions` |
+Every variable of the eight folders of the line stands in `VARIABLES.md`, with the channel through which it
+enters the library as it is now: of the domain (stated with the change of the detector that fixes it; or in
+other words; or by one of its two contents), a name, a clause of the scope, or not yet in a channel: tied
+(written into a definition and proved equal to a quantity that the library constructs) or written (with no
+statement that derives it). The counts:
+
+| folder | variables | domain | domain, in other words | domain, half | name | name, in other words | scope | tied | written |
+|---|---|---|---|---|---|---|---|---|---|
+| `Unit` | 21 | 4 | 2 | 4 | 6 | 1 | 2 | 2 | 0 |
+| `Turns` | 18 | 5 | 5 | 2 | 3 | 1 | 0 | 2 | 0 |
+| `Field` | 43 | 1 | 0 | 5 | 2 | 7 | 2 | 16 | 10 |
+| `Ends` | 57 | 4 | 9 | 5 | 4 | 4 | 11 | 17 | 3 |
+| `History` | 38 | 1 | 1 | 1 | 1 | 1 | 4 | 23 | 6 |
+| `Strength` | 24 | 2 | 1 | 2 | 1 | 4 | 3 | 9 | 2 |
+| `Laws` | 41 | 2 | 0 | 0 | 2 | 3 | 3 | 18 | 13 |
+| `Return` | 30 | 1 | 1 | 8 | 1 | 3 | 6 | 8 | 2 |
+| all | 272 | 20 | 19 | 27 | 20 | 24 | 31 | 95 | 36 |
+
+A variable that is tied or written is work to be done: `VARIABLES.md` says for each what statement would bring
+it into a channel, and of what kind that statement is (a consequence of what is fixed; the second assumption
+for a named change; a starting condition to be named under its clause; a convention to be proved a name; a
+place that the derivation on paper leaves open too).
 
 ## The form of a chapter
 
