@@ -383,12 +383,12 @@ statement that derives it). The counts:
 | `Unit` | 21 | 4 | 2 | 4 | 6 | 1 | 2 | 2 | 0 |
 | `Turns` | 18 | 5 | 5 | 2 | 3 | 1 | 0 | 2 | 0 |
 | `Field` | 43 | 1 | 0 | 5 | 2 | 7 | 2 | 16 | 10 |
-| `Ends` | 57 | 4 | 9 | 5 | 4 | 4 | 11 | 17 | 3 |
+| `Ends` | 57 | 4 | 9 | 5 | 4 | 4 | 11 | 18 | 2 |
 | `History` | 38 | 1 | 1 | 1 | 1 | 1 | 4 | 23 | 6 |
 | `Strength` | 24 | 2 | 1 | 2 | 1 | 4 | 3 | 9 | 2 |
 | `Laws` | 41 | 2 | 0 | 0 | 2 | 3 | 3 | 18 | 13 |
 | `Return` | 30 | 1 | 1 | 8 | 1 | 3 | 6 | 8 | 2 |
-| all | 272 | 20 | 19 | 27 | 20 | 24 | 31 | 95 | 36 |
+| all | 272 | 20 | 19 | 27 | 20 | 24 | 31 | 96 | 35 |
 
 A variable that is tied or written is work to be done: `VARIABLES.md` says for each what statement would bring
 it into a channel, and of what kind that statement is (a consequence of what is fixed; the second assumption
