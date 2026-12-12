@@ -3,7 +3,7 @@
 What is used for what, and where each part stands. States as in `STATUS.md`. The line has four parts: a scope in
 four clauses, the two rules A1 and A2, the unknowns that are solved from them, and three equations for one finite
 matrix; everything after that is one of the three equations on a matrix of the library (`FRAME.md`, its first
-section, step by step). The name in brackets in a box is the folder of `lean/ClosedDescription` that holds
+section, row by row). The name in brackets in a box is the folder of `lean/ClosedDescription` that holds
 its chapters. An arrow reads 'is used for'. Nothing in the map is an order in time: the outcomes, the
 arrivals and the turns are there at once.
 
@@ -58,8 +58,9 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: scope. White: a rule of the logic under a physical name.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the one hundred and six modules,
-and no declaration rests on an axiom beyond the three standard ones.
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the one hundred and seven modules,
+and no declaration rests on an axiom beyond the three standard ones. From the pair to the numbers the line is
+one statement (`FromAxiomsToFacts.from_axioms_to_facts`).
 
 The three equations are theorems for any finite matrix (`Kernel`, `OneDenominator`). The four strengths are
 theorems: they are the four values of one weight equation whose factors are each defined on the figure

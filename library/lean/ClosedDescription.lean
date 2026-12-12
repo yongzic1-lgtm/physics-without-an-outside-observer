@@ -120,3 +120,4 @@ import ClosedDescription.Beside.Curvature
 import ClosedDescription.Beside.CarriedFrame
 -- The line in one statement.
 import ClosedDescription.FromTwoAssumptions
+import ClosedDescription.FromAxiomsToFacts

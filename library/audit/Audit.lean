@@ -8580,3 +8580,8 @@ definition, abbreviation, instance, structure and inductive type there. -/
 #print axioms ClosedDescription.FromTwoAssumptions.rest_energy
 #print axioms ClosedDescription.FromTwoAssumptions.from_two_assumptions
 #print axioms ClosedDescription.FromTwoAssumptions.from_two_assumptions_every_number
+
+-- ClosedDescription.FromAxiomsToFacts
+#print axioms ClosedDescription.FromAxiomsToFacts.OneProbabilityForThePair
+#print axioms ClosedDescription.FromAxiomsToFacts.oneProbabilityForThePair_iff
+#print axioms ClosedDescription.FromAxiomsToFacts.from_axioms_to_facts

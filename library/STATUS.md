@@ -10,15 +10,15 @@ unless they begin with `Problem`.
 The page follows the line (`FRAME.md`, first section): the scope, which is the only part of the derivation
 that is chosen; then one section for each folder of `lean/ClosedDescription`, the folders being the parts of
 the line; then the line in one statement, the finite part, and what lies beyond the line; last, the library
-beside the derivation on paper. In a section the rows follow the steps of the line that use them; rows that
-no step uses come after them.
+beside the derivation on paper. In a section the statements follow the rows of the line that use them; statements
+that no row uses come after them.
 
 A statement is listed as a theorem when its chapter has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built so
-in ONE tree, by one command: the files of `Problem` and the one hundred and six modules of
-`ClosedDescription`, which `FRAME.md` lists folder by folder. Each of their 8342 named declarations (6858
-theorems, 1484 definitions and other declarations) rests on the three standard axioms or on a part of them,
-by `#print axioms` of every one; and so does every one of the 12424 constants of the built environment whose
+in ONE tree, by one command: the files of `Problem` and the one hundred and seven modules of
+`ClosedDescription`, which `FRAME.md` lists folder by folder. Each of their 8345 named declarations (6860
+theorems, 1485 definitions and other declarations) rests on the three standard axioms or on a part of them,
+by `#print axioms` of every one; and so does every one of the 12427 constants of the built environment whose
 name lies under `ClosedDescription`, the generated ones included (`audit/`). In the files of `Problem` no
 proof uses `sorry` or `native_decide` and no axiom is declared; their finite facts are decided by the kernel.
 
@@ -59,7 +59,7 @@ named in the rows that it enters.
 | 1 | a pair of systems in a pure state whose exchange keeps what the two have in common; a test with two outcomes that has a definite common answer on every pure state, both answers possible, no answer divisible | `PairState.SmallestSharedMeasurement`, `PairState.SelectsSmallestUnit` (the section `Unit`) | scope |
 | 2 | a meeting keeps its line in and its line out; a marking carries the shortest phase of which one use changes an overlap and two uses restore every overlap; lines that are not told apart are compared by the oriented return of the whole set; the detector is a second system, or the system across its own record | the three hypotheses of `Markings.phase_of_marking`, which are the existence of the marking and the second assumption for the change in which both systems carry it (`Frames.marking_exists_iff`, `Frames.bothCarry_A2_iff`); `EndpointWeights.turnSet`, with the criterion a theorem (`EndpointWeights.fixesReading_iff_fixesVolume`); the change of the detector in `detectorChange_A2_iff` | scope |
 | 3 | what two ends read back with one unit: equal labels where a system can find itself again, the other answer of the same test where it cannot, the one label where there is one; the labels on one turn and the transfers across turns are kept separately; of a source that does not keep its line in, the sum over its lines in; with no marking, the transfer of the whole set of lines around a loop; of a registered return, one whole period of its phase and the next return to the same outcome; of a third meeting that leaves a rotation, its response to the two ends; against the weak current, spins not resolved and one leg without mass | the tests in `EndpointWeights.weightOne` to `weightThree`, selected by `TwoDetectors.frameTest`, with the ten states at one marked line (`TwoDetectors.same_two_lines`); `SeparateLabels.ten_labels`; `Source.source_equation`; `EndpointWeights.share`, `DetectionRecords.frame_zero_records`; `SourceCycle.registered`, `MarkNumbers.markN_eq_frameRanks_meanSteps`; `ThirdMeeting.insertion`; `ContactSums.spinSum_massless_leg` | scope |
-| 4 | a charged whole with one of its own turns as reference, and three readings on that one loop: the signs of its two ends, the closed loops of the three other lines, the directed return | `RestEnergy.restEnergyRatio`, `Reading.readY` (the section `Return`) | scope |
+| 4 | a charged whole with one of its own turns as reference, and three readings on that one loop: the signs of its two ends, the closed loops of the three other lines, the directed return | `RestRatio.restRatio`, `Reading.readY` (the section `Return`) | scope |
 
 ## The domain, and one fact has one probability (`Assumptions`)
 
@@ -396,7 +396,8 @@ named in the rows that it enters.
 
 | statement | in the library | state |
 |---|---|---|
-| **From the pair to the numbers, in one statement**: under the equation of A2 for the exchange of the two systems and the selection of the smallest unit, a pair with any number of amplitudes has four, with the reciprocity, the smallest shared measurement, `B B† = 1/4` and `Bᵀ = -B`; twice the coefficients is a pairing with a frame, and a direction that the renamings of the five lines leave unchanged, at which the junction keeps `3/5` of each line and passes `2/5` to each other one. The entry of the walk is what passes to one other line over all that does not stay, `(2/5)²/(1 - (3/5)²) = 1/4`; the strength of the law of two marked lines is its formula in constructed quantities and its sum on records over the recurrences, with `137.035999177079 < 1/g₂ < 137.035999177080`; the four strengths on records; the rest energy is its formula, the mean reading and the rate of the phase of a recurrence, with `1836.152673412073 < R < 1836.152673412075`; and the same for every number of amplitudes. | `FromTwoAssumptions.the_pair`, `FromTwoAssumptions.the_frame`, `FromTwoAssumptions.the_walk`, `FromTwoAssumptions.second_strength`, `FromTwoAssumptions.four_strengths`, `FromTwoAssumptions.rest_energy`, `FromTwoAssumptions.from_two_assumptions`, `FromTwoAssumptions.from_two_assumptions_every_number` | theorem |
+| **From mathematical axioms to physical facts, in one statement**: for a pure pair with any number of amplitudes whose probability is a function of the record without the names of its two systems, in exactly one way, and which admits the smallest shared test: the pair has four amplitudes, a frame of five shared observables and a direction that no renaming of the five lines changes; the entry of the matrix of the turns is what passes at the junction over all that does not stay; the marks of a turn are the sets of lines that hold none or all of its three other lines; the labels of an end are the ten joint outcomes with two lines; the four weights lie in their enclosures, with `137.035999177079 < 1/π₂ < 137.035999177080`, and the ratio of the rest energies in `1836.152673412073 < R < 1836.152673412075`. Every object of the conclusion is defined on the figure. The equation of the pair holds exactly when the exchange of the two systems keeps every probability. | `FromAxiomsToFacts.OneProbabilityForThePair`, `FromAxiomsToFacts.oneProbabilityForThePair_iff`, `FromAxiomsToFacts.from_axioms_to_facts` | theorem |
+| The same line with the definitions of the earlier chapters: under the equation of A2 for the exchange of the two systems and the selection of the smallest unit, a pair with any number of amplitudes has four, with the reciprocity, the smallest shared measurement, `B B† = 1/4` and `Bᵀ = -B`; twice the coefficients is a pairing with a frame, and a direction that the renamings of the five lines leave unchanged, at which the junction keeps `3/5` of each line and passes `2/5` to each other one. The entry of the walk is what passes to one other line over all that does not stay, `(2/5)²/(1 - (3/5)²) = 1/4`; the strength of the law of two marked lines is its formula in constructed quantities and its sum on records over the recurrences, with `137.035999177079 < 1/g₂ < 137.035999177080`; the four strengths on records; the rest energy is its formula, the mean reading and the rate of the phase of a recurrence, with `1836.152673412073 < R < 1836.152673412075`; and the same for every number of amplitudes. | `FromTwoAssumptions.the_pair`, `FromTwoAssumptions.the_frame`, `FromTwoAssumptions.the_walk`, `FromTwoAssumptions.second_strength`, `FromTwoAssumptions.four_strengths`, `FromTwoAssumptions.rest_energy`, `FromTwoAssumptions.from_two_assumptions`, `FromTwoAssumptions.from_two_assumptions_every_number` | theorem |
 
 ## The finite part (`Problem`)
 
@@ -428,7 +429,7 @@ returns. Its facts are decided by the kernel of Lean.
 
 ## Beyond the line
 
-Every step of the line is a theorem. Two statements beyond it are open, and one clause of the scope is
+Every row of the line is a theorem. Two statements beyond it are open, and one clause of the scope is
 not yet taken up.
 
 | statement | in the library | state |

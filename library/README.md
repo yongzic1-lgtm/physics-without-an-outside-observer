@@ -57,9 +57,15 @@ The two numbers at the end of the line: the strength of the law of two marked li
 `137.035999177079 < 1/g₂ < 137.035999177080` (`FourWeights.weight_enclosures`,
 `Strengths.strengthTwo_enclosure`), and the rest energy of the complete return in units of the energy of its
 reference turn, `1836.152673412073 < R < 1836.152673412075` (`RestRatio.restRatio_enclosure`,
-`RestEnergy.restEnergyRatio_enclosure`). From the pair to these numbers the line is one statement
-(`FromTwoAssumptions.from_two_assumptions`); its hypothesis on the pair, that the exchange of the two systems
-keeps every probability, is the equation of the first row of the table.
+`RestEnergy.restEnergyRatio_enclosure`).
+
+**The line is one statement**, `FromAxiomsToFacts.from_axioms_to_facts`: for every pure pair whose probability
+is a function of the record without the names of its two systems, in exactly one way
+(`FromAxiomsToFacts.OneProbabilityForThePair`, the equation of the first row of the table), and which admits
+the smallest shared test, the pair has four amplitudes, the entry of the matrix of the turns is what passes at
+the junction over all that does not stay, the marks of a turn and the labels of an end are the solutions of
+the table, and the four weights and the ratio of the rest energies lie in their enclosures. Every object of
+its conclusion is defined on the figure, and no definition among them holds a number of the result.
 
 ## The state of the rewriting
 
@@ -71,14 +77,16 @@ second half write some results into definitions and prove afterwards that each w
 the figure (`History/Strengths`, `Return/RestEnergy`, `WalkNumbers`, `MarkNumbers`, `EndNumbers`,
 `ReadingNumbers`); they are still in the tree, the new chapters prove their definitions equal to those, and they
 will leave the line. `Turns/TurnWalkBridge` and `Source/TurnMarksBridge` say that the new objects are the earlier
-ones, and exist for the time of the rewriting.
+ones, and exist for the time of the rewriting. The line in one statement is written in the objects of the new
+chapters (`FromAxiomsToFacts`); the same statement with the earlier definitions is `FromTwoAssumptions`.
 
 ## Where things are
 
 One arrangement holds for the pages and for the files: the line.
 
-- `FRAME.md`: read it first. Its first section is the line step by step: every step with what it follows from
-  and with its theorems. After it, the chapters folder by folder, one sentence each.
+- `FRAME.md`: read it first. Its first section is the line: the scope, the two rules, the three equations, and
+  one table of the unknowns that are solved, each with its equation, its solution and its theorems. After it,
+  the chapters folder by folder, one sentence each.
 - `STATUS.md`: every statement with its state, folder by folder.
 - `PROOF_MAP.md`: a picture of the line.
 - `lean/ClosedDescription/`: the chapters, in folders that are the parts of the line. A chapter is one Lean
@@ -120,7 +128,7 @@ Every row of `STATUS.md` has one of six states:
   no derivation fixes yet.
 
 No row is an assumption about nature: the two rules are a definition and a theorem. No row is missing, and
-every step of the line is a theorem. Two rows are open, both beyond the line: the kernel of the static law is
+every row of the line is a theorem. Two rows are open, both beyond the line: the kernel of the static law is
 proved against radial test functions only; the equations of the fields are proved at one wave vector and for
 operators, not yet as equations of fields of the position. The table of all kinds of matter is not yet taken up.
 
@@ -175,25 +183,26 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
     lake exe cache get
     lake build ClosedDescription
 
-One command builds the whole chain: the finite part `Problem` and the one hundred and six modules of
+One command builds the whole chain: the finite part `Problem` and the one hundred and seven modules of
 `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of memory the build takes about a
 quarter of an hour once the compiled Mathlib has been fetched. The chapter `Field/Propagation` needs more than
 ten gigabytes while it compiles, and `Beside/Grades` more than eleven: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough). If a run stops with Lean's exit code 137, running the command
 again continues the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8342
-named declarations of the one hundred and six modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8345
+named declarations of the one hundred and seven modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
 part of them, and nothing else; for example
 
     #print axioms ClosedDescription.OneProbability.invariant_iff_factors
     #print axioms ClosedDescription.PairState.four_amplitudes_of_assumptions
     #print axioms ClosedDescription.FourWeights.weight_enclosures
     #print axioms ClosedDescription.RestRatio.restRatio_enclosure
+    #print axioms ClosedDescription.FromAxiomsToFacts.from_axioms_to_facts
 
-The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 8342,
+The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 8345,
 and `audit/axioms.txt` is what Lean printed for the tree as last built. `audit/Sweep.lean` puts the same question
-to the built environment itself, for every constant whose name lies under `ClosedDescription` (12424 with the
+to the built environment itself, for every constant whose name lies under `ClosedDescription` (12427 with the
 generated ones), and prints those that are not on the three standard axioms: none (`audit/sweep.txt`). From
 `lean/`, after the build:
 
