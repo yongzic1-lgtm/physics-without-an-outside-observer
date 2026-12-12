@@ -63,8 +63,6 @@ import ClosedDescription.Source.TurnMarksBridge
 import ClosedDescription.History.ReturnTables
 import ClosedDescription.History.RepeatedReturns
 import ClosedDescription.History.Recurrence
-import ClosedDescription.History.PathReturns
-import ClosedDescription.History.TraversedWord
 import ClosedDescription.History.OneShift
 import ClosedDescription.History.EarlyEnd
 import ClosedDescription.History.ClosedLoops
@@ -78,19 +76,17 @@ import ClosedDescription.Weights.FourWeights
 -- The strength as the motion of a root and as the coefficient of a response.
 import ClosedDescription.Strength.RootMotions
 import ClosedDescription.Strength.MarkedOpenResponse
-import ClosedDescription.Strength.RegisteredResponse
 import ClosedDescription.Strength.ResponseBetweenEnds
 import ClosedDescription.Strength.LawOnSpace
 -- The laws between two ends.
 import ClosedDescription.Laws.Motion
 import ClosedDescription.Laws.ExchangeSign
 import ClosedDescription.Laws.ContactSums
-import ClosedDescription.Laws.EndNumbers
-import ClosedDescription.Laws.Transport
 import ClosedDescription.Laws.FieldVariable
 import ClosedDescription.Laws.OneWaveVector
 import ClosedDescription.Laws.SuperposedSources
 import ClosedDescription.Laws.ThirdMeeting
+import ClosedDescription.Laws.Transport.Colour
 -- The complete return and the rest energy.
 import ClosedDescription.Return.RestEnergy
 import ClosedDescription.Return.CompleteReturn
@@ -104,19 +100,6 @@ import ClosedDescription.Return.ReadingControl
 import ClosedDescription.Return.RestRatioLemmas
 import ClosedDescription.Return.RestRatio
 -- Beside the line: chapters that no step of the line uses.
-import ClosedDescription.Beside.JointSystem
-import ClosedDescription.Beside.MarkingsWalk
-import ClosedDescription.Beside.HistoryRealization
-import ClosedDescription.Beside.HistoryGram
-import ClosedDescription.Beside.TransportTurns
-import ClosedDescription.Beside.Invariants
-import ClosedDescription.Beside.Grades
-import ClosedDescription.Beside.PointResponse
-import ClosedDescription.Beside.ClosedShapes
-import ClosedDescription.Beside.ReturnInMotion
-import ClosedDescription.Beside.TwoSources
-import ClosedDescription.Beside.PathsAndField
-import ClosedDescription.Beside.FinerRecord
 import ClosedDescription.Beside.Curvature
 import ClosedDescription.Beside.CarriedFrame
 -- The line in one statement.

@@ -76,7 +76,7 @@ No definition of `TurnWalk`, `TurnMarks`, `LabelSet`, `Shares`, `FourWeights` or
 the result:
 a number is the value in a theorem. These chapters prove their quantities equal to those of the chapters
 written before them, which hold the computations that the rows cite (among them `History/Strengths` and
-`Return/RestEnergy`, which write a result into a definition, and `WalkNumbers`, `MarkNumbers`, `EndNumbers`,
+`Return/RestEnergy`, which write a result into a definition, and `WalkNumbers`, `MarkNumbers`,
 `ReadingNumbers`, which prove each written number equal to its quantity).
 
 **The pair and the figure.**
@@ -162,10 +162,8 @@ beyond the line: the kernel of the static law against test functions that are no
 of the four responses as equations of fields of the position (they are theorems at one wave vector and for
 operators). The table of all kinds of matter is not yet taken up.
 
-The chapters follow, folder by folder; they are the lemmas of this line. A chapter that neither a row nor a chapter of the line uses lies
-in the folder `Beside`: another form of a statement of the line, a control, or an extension. A system of
-equations in intermediate quantities that are chosen for a computation (`JointSystem`: sixty-eight
-unknowns, seventy-five equations, exactly one solution) is among them; it is not a part of the line.
+The chapters follow, folder by folder; they are the lemmas of this line. The files that the line does not use (other forms of a statement, controls, extensions) are
+kept in the folder `backup`, as they were; they are not built.
 
 ## The chapters, folder by folder
 
@@ -275,8 +273,6 @@ or, in `Beside`, stands beside the line.
 | `ReturnTables` | With a fixed first line the walk lumps onto eleven classes by one matrix, whose class vectors obey a recurrence of order seven; two symmetries carry the signed words. | — |
 | `RepeatedReturns` | A first return traversed again is a path exactly when its last line differs from its first; the traversals sum in closed form, and 1/g₂ is enclosed. | — |
 | `Recurrence` | On the walk of the sixteen joint outcomes and on the pair, each piece of the four strengths is derived, and each strength is the one form at these pieces. | 14, 23 |
-| `PathReturns` | The first returns of the walk are read off the results of signed paths; F and Φ are sums over paths of probabilities, with results, or quarter traces. | — |
-| `TraversedWord` | A first return made j times has the j-th powers of its signed word and amplitude, and probability (4/5)(1/4)^(jl) as a path; the repeated returns are a sum of records. | — |
 | `OneShift` | A cycle of the history with norm D that carries a mark with probability p moves its root at the rate p/D; three rates of the library are its cases. | — |
 | `EarlyEnd` | A kept turn starts away from the outcome of equal answers and a whole closed word starts at it, so their cross term vanishes for every continuation vanishing at zero. | c |
 | `ClosedLoops` | The closed loops through one pattern are one entry of the inverse of one less a matrix on 150 states, which gives four sums, the windings and the history length. | 10 |
@@ -298,7 +294,6 @@ or, in `Beside`, stands beside the line.
 |---|---|---|
 | `RootMotions` | The unit root of the 320 turns and of the 296 kept turns is simple; a phase on a set moves it at the share of the set. | 13, 15, 19, 21 |
 | `MarkedOpenResponse` | For a chain with unit sums and simple unit eigenvalue, one marked step between two resolvents gives a double pole whose coefficient is the fraction of marked states. | 15 |
-| `RegisteredResponse` | On the records of a detection the marked response between two ends has a double pole whose coefficient is the registered weight at the share of the marked transitions. | — |
 | `ResponseBetweenEnds` | At long wavelength the response between two ends on the two sheets tends to the product of their sums over 160 times the pole `1/(μ²+\|p\|²)`. | 21 |
 | `LawOnSpace` | At a wave vector, with the reference of a source eliminated, the coefficient of the pole between a registered source and any reading on the turns is the strength. | 15, 21 |
 
@@ -309,14 +304,7 @@ or, in `Beside`, stands beside the line.
 | `Motion` | Systems in motion: the Lorentz factor from three probabilities, energy and momentum, the line charges, the emission, and one number as rest energy, inertia and source strength. | 19, 20 |
 | `ExchangeSign` | Ends whose marked parts carry phases k_A and k_B multiply the pair amplitude by `k_A k_B`, so a bilinear coupling gives their mutual term the sign `-Re(k_A k_B)`. | 20 |
 | `ContactSums` | Two systems in motion, before and after the contact of the turn plane, have the spin sums `(b_i b_f + a_i a_f)/2` and, for its left-chiral part, `b_i b_f`. | 20 |
-| `EndNumbers` | Every number in the definitions of the ends of a return and of the pieces of the strengths equals, at every solution, the constructed quantity that derives it. | — |
-| `Transport` | A transport along the five lines of the sixteen joint outcomes: its table, what it carries around the forty squares, frame-independent determinants, conserved currents and the colour response. | — |
-| `Transport/Bass` | On the eighty arcs, with any transport, `det(1 - uB) = (1 - u²)^{24n} det[(1 + 4u²) - uA]`; the squares have the coefficient `1/200` or `1/98`. | — |
 | `Transport/Colour` | For mixings U of the three colour lines the octet response is `(\|Tr U\|² - 1)/576`: at most `1/72`, negative exactly when `\|Tr U\| < 1`. | 23 |
-| `Transport/Currents` | With the transport, the field of a source has step currents that reverse with the step and add to `[φ_S, b_S]`; the two variations of the turn sum cancel. | — |
-| `Transport/Loops` | Through third degree the real trace around a square is `-½ Tr X² - Tr(X Y)`; noncommuting transports add a cubic term, a single phase none. | — |
-| `Transport/Squares` | The steps on the sixteen joint outcomes: forty squares, eighty pairs of opposite corners, and a real sign of each step whose product around every square is `-1`. | — |
-| `Transport/Table` | With a transport the table of the lines squares to `5 + E`, and `Tr(E E)` is one sum over the squares: nonnegative for unitary, nonpositive for real transports. | — |
 | `FieldVariable` | With the field as variable, the form `φ·Kφ/(2g)` and the work of the source are transforms of each other; the form is stationary exactly at the field equation. | 22 |
 | `OneWaveVector` | At one wave vector, a conserved current and a conserved stress whose work has the pole `1/k²` have a potential and a perturbation that obey the field and linearized equations. | 22 |
 | `SuperposedSources` | The response between two sources is linear in each; four-velocities and their squares span vectors and symmetric tensors, so sources in uniform motion fix both contractions on all superpositions. | 22 |
@@ -338,23 +326,10 @@ or, in `Beside`, stands beside the line.
 | `RestRatio` | The ratio of the rest energies defined on the one figure: the mean count of a return, the share of one label times the closed loops of the three other lines, and the one negative level; it is the earlier ratio, enclosed. | 17, 18 |
 | `RestRatioLemmas` | The resolvent of the Laplacian of the sixteen joint outcomes, the determinant and the traces of a matrix with one entry, and the far end of a turn, as `RestRatio` uses them. | — |
 
-### `Beside`: chapters that no row of the line uses
+### `Beside`: chapters that support a statement beyond the line
 
 | chapter | what it states | rows |
 |---|---|---|
-| `JointSystem` | Seventy-five equations in sixty-eight unknowns of two systems at rest, with coefficients of the library, have exactly one solution, carrying the four strengths; seven equations follow from the others. | — |
-| `MarkingsWalk` | A marking gives phases to the turns whose character is a power of the determinant; both orientations occur, the marginal expands in fifteen signs, and a step maps joint outcomes. | — |
-| `HistoryRealization` | The entry at the detecting end of the source's two roles depends only on the couplings' product; the held weights and the overlap are limits of powers of a root. | — |
-| `HistoryGram` | Another form of the weight of one recurrence: the matrix of the detecting end and its history is the Gram matrix of detector and history on flags, and their squared cosine is δ. | — |
-| `TransportTurns` | For a unitary transport the turns sum to 2(25 − A²), squares beyond second degree have bounded remainders, and the signed colour response has second and third derivatives at rest. | — |
-| `Invariants` | Of joint records of three unrecorded lines, every mixing keeps nothing unless p − q is a multiple of three, else δ, ε or δδ; doublets and occupations are counted. | — |
-| `Grades` | Seen from one joint outcome the sixteen fall into three grades, 1 + 10 + 5; one signed first return acts on each, and two specified ratios are enclosed. | — |
-| `PointResponse` | The response of a turn on the sixteen points is solved and located; one closed word of 320 lines holds every turn once, with 1836 detections between occurrences. | — |
-| `ClosedShapes` | On every closed shape of the sixteen points the walk has stationary frequencies; the mean comparison count is 1836 on the whole, the only shape with repeated departure 1/4. | — |
-| `ReturnInMotion` | The complete return in the place of a turn, stepped with a displacement, has phase slope R; its rest frequency and inertia against the turn tend to R. | — |
-| `TwoSources` | A source of finite support has the far field of its total weight, a zero total gives none of order 1/r, and two point sources have cross energy Q₁Q₂/(4πr). | — |
-| `PathsAndField` | Non-backtracking paths weighted 1/5 then z/4 give the field of the source equation; at z = 1 they sum to three times the static field, less 4/5 at the source. | — |
-| `FinerRecord` | On the pair's joint vectors two modes span the plane of a turn; the states of its two senses carry helicities and give the chiral parts of the contact. | — |
 | `Curvature` | For covariant derivatives as matrices the curvature [D_μ, D_ν] is antisymmetric, cyclic and covariant; the stationary action gives E = cJ, and the source is covariantly conserved. | — |
 | `CarriedFrame` | With the line of the turn and three lines of space, four matrices obey the relations of four dimensions; ten generators, their brackets, traces and a carried probability follow. | — |
 

@@ -74,7 +74,7 @@ equation, and no definition holds a number of the result. Done in this form: the
 (`Turns/TurnWalk`), the marks of a turn (`Source/TurnMarks`), the labels of an end (`Weights/LabelSet`), the share
 of a mark (`Weights/Shares`), the four weights (`Weights/FourWeights`), the ratio of the rest energies (`Return/RestRatio`). The earlier chapters of the
 second half write some results into definitions and prove afterwards that each written number is a quantity of
-the figure (`History/Strengths`, `Return/RestEnergy`, `WalkNumbers`, `MarkNumbers`, `EndNumbers`,
+the figure (`History/Strengths`, `Return/RestEnergy`, `WalkNumbers`, `MarkNumbers`,
 `ReadingNumbers`); they are still in the tree, the new chapters prove their definitions equal to those, and they
 will leave the line. `Turns/TurnWalkBridge` and `Source/TurnMarksBridge` say that the new objects are the earlier
 ones, and exist for the time of the rewriting. The line in one statement is written in the objects of the new
@@ -106,11 +106,13 @@ One arrangement holds for the pages and for the files: the line.
 | `Strength` | the strength as the motion of a root and as the coefficient of a response |
 | `Laws` | the laws between two ends |
 | `Return` | the complete return and the rest energy |
-| `Beside` | chapters that no step of the line uses: other forms of a statement, controls, extensions |
+| `Beside` | chapters that support a statement beyond the line |
 
 - `lean/Problem/`: the finite part (the words, the graph of the sixteen joint outcomes, the walk, the
   returns), decided by the kernel of Lean.
 - `audit/`: what Lean printed about the axioms of every declaration.
+- `backup/`: the files that the line does not use (other forms of a statement, controls, extensions), kept as
+  they were; they are not built. `backup/README.md` lists them.
 
 The name of a declaration does not carry its folder: `Kernel.schur` is `ClosedDescription.Kernel.schur`, in the
 file `lean/ClosedDescription/Equations/Kernel.lean`.
@@ -183,15 +185,15 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
     lake exe cache get
     lake build ClosedDescription
 
-One command builds the whole chain: the finite part `Problem` and the one hundred and eight modules of
+One command builds the whole chain: the finite part `Problem` and the ninety-two modules of
 `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of memory the build takes about a
-quarter of an hour once the compiled Mathlib has been fetched. The chapter `Field/Propagation` needs more than
-ten gigabytes while it compiles, and `Beside/Grades` more than eleven: the whole tree needs a machine with more
+quarter of an hour once the compiled Mathlib has been fetched. The chapter `Field/Propagation` needs more than ten gigabytes while it compiles:
+the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough). If a run stops with Lean's exit code 137, running the command
 again continues the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8401
-named declarations of the one hundred and eight modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 6750
+named declarations of the ninety-two modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
 part of them, and nothing else; for example
 
     #print axioms ClosedDescription.OneProbability.invariant_iff_factors
@@ -200,9 +202,9 @@ part of them, and nothing else; for example
     #print axioms ClosedDescription.RestRatio.restRatio_enclosure
     #print axioms ClosedDescription.FromAxiomsToFacts.from_axioms_to_facts
 
-The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 8401,
+The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 6750,
 and `audit/axioms.txt` is what Lean printed for the tree as last built. `audit/Sweep.lean` puts the same question
-to the built environment itself, for every constant whose name lies under `ClosedDescription` (12499 with the
+to the built environment itself, for every constant whose name lies under `ClosedDescription` (9918 with the
 generated ones), and prints those that are not on the three standard axioms: none (`audit/sweep.txt`). From
 `lean/`, after the build:
 

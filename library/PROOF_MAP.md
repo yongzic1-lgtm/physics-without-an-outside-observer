@@ -58,7 +58,7 @@ flowchart TD
 
 Green: theorem. Grey: open. Dashed box: scope. White: a rule of the logic under a physical name.
 
-Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the one hundred and eight modules,
+Every green box is in one tree: `lake build ClosedDescription` compiles the finite part and the ninety-two modules,
 and no declaration rests on an axiom beyond the three standard ones. From the pair to the numbers the line is
 one statement (`FromAxiomsToFacts.from_axioms_to_facts`).
 
