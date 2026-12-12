@@ -14,6 +14,7 @@ import ClosedDescription.Ends.EndpointWeights
 import ClosedDescription.History.MarkNumbers
 import ClosedDescription.History.SourceCycle
 import ClosedDescription.Turns.WalkNumbers
+import ClosedDescription.Weights.Shares
 
 /-!
 # The four weights from the one weight equation
@@ -55,12 +56,15 @@ with written numbers (`weight_eq_strength`), with its value and its enclosure (`
 * The whole frame. Unknown: what passes of the three other lines over a return. Equation:
   `ℓ = 3 N ln a + 3 (N M_h/320) ln Υ`, `Υ` the ratio of the shares of a line. Solution: `Υ = 295/296`,
   `e^ℓ = (2/5)^48 (295/296)^9` (`upsilon_eq`, `transfer_eq`).
+* The shares. Unknown: the share of a mark. Equation: the leading pole of the closed walks of the first returns on
+  the kept turns with one visit of each marked type. Solution: `1`, `1/M²`, `M_h/M`, `1` (`share_values`,
+  `Shares.share_is_pole`).
 * The one weight equation. Unknown: the weight of each marking `d`. Equation: `π_d = s_d c_d a_d² Tr Π_d/n_d²`
   (`weight`). Solution: `π₀ = g₀`, `π₁ = g₁`, `π₂ = g₂`, `π₃ = g₃²` (`weight_eq_strength`).
 
 Thing: a turn among the 320, at the outcome of equal answers, arriving along `k` and leaving along `h ≠ k`; its kept turns, the junction on `m` lines, the labels of its two ends, its first returns and its own history.
 Unknown: the four weights of the markings of the turn, every factor a quantity of the figure.
-Uses: `Problem.Graph` (`Flag`, `vEmpty`, `B`); `Problem.Tables.ones`; `Problem.System` (`Fz`, `dists`); `TurnWalk` (`Turn`, `card_turn`, `otherLines`, `card_otherLines`, `junctionFive`, `junctionFive_apply`, `turnWalk`); `TurnWalkBridge.turnWalk_eq`; `TurnMarks` (`others`, `card_others`); `LabelSet` (`twoLine`, `card_twoLine`, `walkReading`, `walkReading_twoLine`); `Reference` (`reference`, `originTurn`, `retained_iff`); `Recurrence` (`retainedTurns`, `retainedTurns_counts`, `card_retainedTurns`, `card_turns_along`, `mean_retained_return`, `sameOutcome_eq`, `firstReturn`, `hasSum_steps_one`, `pole_shift`, `markN`, `pairsLT`, `separation`, `separations_eq_spans`, `equalLabels`, `unequalLabels`, `trace_equalLabels`, `trace_unequalLabels`, `historyLength`, `recurrenceWeight`, `recurrenceWeight_eq`, `recurrenceWeight_bounds`, `recurrenceFactor_eq`, `recurrenceFactor_enclosure`, `occupation_exists`, `occupation_sums`, `turnOccupation`, `markedTurns`, `meanLogTransmission`, `meanLogTransmission_eq`, `exp_meanLogTransmission`); `RepeatedReturns` (`stepWeight`, `spans`, `overlap`, `weight`, `repeatedReturns`, `repeatedReturns_enclosure`); `Strengths` (`sectorStrength_false_one`, `sectorStrength_true_one`, `framePassage`, `stepNorm`, `strengthZero` to `strengthThree`, `strengthZero_eq`, `strengthThree_eq`, `strengthThree_sq`, `overlap_bounds`, `stepNorm_bounds`, `strengthZero_enclosure` to `strengthThree_enclosure`); `MarkNumbers.fifthMark_iff`; `SourceCycle` (`IsSourceTurn`, `isSourceTurn_not_retained`, `registered`, `sum_registered`); `WalkNumbers.upsilon_cast`; `EndpointWeights.share`, `EndpointWeights.share_three`; Mathlib.
+Uses: `Problem.Graph` (`Flag`, `vEmpty`, `B`); `Problem.Tables.ones`; `Problem.System` (`Fz`, `dists`); `TurnWalk` (`Turn`, `card_turn`, `otherLines`, `card_otherLines`, `junctionFive`, `junctionFive_apply`, `turnWalk`); `TurnWalkBridge.turnWalk_eq`; `TurnMarks` (`others`, `card_others`); `LabelSet` (`twoLine`, `card_twoLine`, `walkReading`, `walkReading_twoLine`); `Reference` (`reference`, `originTurn`, `retained_iff`); `Recurrence` (`retainedTurns`, `retainedTurns_counts`, `card_retainedTurns`, `card_turns_along`, `mean_retained_return`, `sameOutcome_eq`, `firstReturn`, `hasSum_steps_one`, `pole_shift`, `markN`, `pairsLT`, `separation`, `separations_eq_spans`, `equalLabels`, `unequalLabels`, `trace_equalLabels`, `trace_unequalLabels`, `historyLength`, `recurrenceWeight`, `recurrenceWeight_eq`, `recurrenceWeight_bounds`, `recurrenceFactor_eq`, `recurrenceFactor_enclosure`, `occupation_exists`, `occupation_sums`, `turnOccupation`, `markedTurns`, `meanLogTransmission`, `meanLogTransmission_eq`, `exp_meanLogTransmission`); `RepeatedReturns` (`stepWeight`, `spans`, `overlap`, `weight`, `repeatedReturns`, `repeatedReturns_enclosure`); `Strengths` (`sectorStrength_false_one`, `sectorStrength_true_one`, `framePassage`, `stepNorm`, `strengthZero` to `strengthThree`, `strengthZero_eq`, `strengthThree_eq`, `strengthThree_sq`, `overlap_bounds`, `stepNorm_bounds`, `strengthZero_enclosure` to `strengthThree_enclosure`); `MarkNumbers.fifthMark_iff`; `SourceCycle` (`IsSourceTurn`, `isSourceTurn_not_retained`, `registered`, `sum_registered`); `WalkNumbers.upsilon_cast`; `EndpointWeights.share`, `EndpointWeights.share_three`; `Shares` (`shareReal`, `shareReal_values`, `share_is_pole`); Mathlib.
 Gives: `kept`, `kept_eq`, `M_eq`, `along_line_out`, `along_other`, `junctionOn_five`, `stays_five`, `stays_three`, `stays_one`, `passes_eq`, `labelsTwo_eq`, `labelsThree_eq`, `sameLabel_eq`, `meanLength_eq`, `rate_eq`, `period_eq`, `placements_eq`, `lastPlacement_iff`, `separations_perm`, `overlap_eq`, `stepNorm_eq`, `repeated_eq`, `history_eq`, `history_eq_registered`, `delta_eq`, `closed_equation`, `upsilon_eq`, `transfer_eq`, `share_values`, `weight`, `weight_eq_strength`, `weight_values`, `weight_enclosures`.
 -/
 
@@ -603,22 +607,16 @@ theorem transfer_eq {h k : Fin 5} (hhk : h ≠ k) : transfer h k hhk = Strengths
 
 /-! ## The one weight equation -/
 
-/-- **The shares**: no mark, every turn; the mark of one line, the two ends register a type each; the mark of two
-lines, the kept turns along the line out; the mark of three lines, all the kept turns. -/
-def share (h k : Fin 5) (hhk : h ≠ k) : Fin 4 → ℝ :=
-  ![1, (1 / (M h k hhk : ℝ)) ^ 2, (along h k hhk h : ℝ) / M h k hhk, (M h k hhk : ℝ) / M h k hhk]
+/-- **The shares**: the share of the mark `d` is the product, over the types that its record registers, of
+the number of the turns of the type over the number of the kept turns; it is the leading pole of the closed
+walks of the first returns on the kept turns with one visit of each marked type (`Shares.share_is_pole`). -/
+def share (h k : Fin 5) (_hhk : h ≠ k) : Fin 4 → ℝ := fun d => Shares.shareReal h d
 
 /-- The values of the shares: `1`, `(1/296)²`, `60/296`, `1`. -/
 theorem share_values {h k : Fin 5} (hhk : h ≠ k) :
     share h k hhk 0 = 1 ∧ share h k hhk 1 = (1 / 296) ^ 2 ∧ share h k hhk 2 = 60 / 296 ∧
-      share h k hhk 3 = 1 := by
-  refine ⟨rfl, ?_, ?_, ?_⟩
-  · show (1 / (M h k hhk : ℝ)) ^ 2 = (1 / 296) ^ 2
-    norm_num [M_eq hhk]
-  · show (along h k hhk h : ℝ) / M h k hhk = 60 / 296
-    norm_num [M_eq hhk, along_line_out hhk]
-  · show (M h k hhk : ℝ) / M h k hhk = 1
-    norm_num [M_eq hhk]
+      share h k hhk 3 = 1 :=
+  Shares.shareReal_values h
 
 /-- **The shares are the library's `EndpointWeights.share`.** -/
 theorem share_eq_present {h k : Fin 5} (hhk : h ≠ k) : share h k hhk = EndpointWeights.share := by

@@ -71,8 +71,8 @@ its conclusion is defined on the figure, and no definition among them holds a nu
 
 The second half of the line is being rewritten so that every quantity enters once, as the solution of an
 equation, and no definition holds a number of the result. Done in this form: the matrix of the turns
-(`Turns/TurnWalk`), the marks of a turn (`Source/TurnMarks`), the labels of an end (`Weights/LabelSet`), the four
-weights (`Weights/FourWeights`), the ratio of the rest energies (`Return/RestRatio`). The earlier chapters of the
+(`Turns/TurnWalk`), the marks of a turn (`Source/TurnMarks`), the labels of an end (`Weights/LabelSet`), the share
+of a mark (`Weights/Shares`), the four weights (`Weights/FourWeights`), the ratio of the rest energies (`Return/RestRatio`). The earlier chapters of the
 second half write some results into definitions and prove afterwards that each written number is a quantity of
 the figure (`History/Strengths`, `Return/RestEnergy`, `WalkNumbers`, `MarkNumbers`, `EndNumbers`,
 `ReadingNumbers`); they are still in the tree, the new chapters prove their definitions equal to those, and they
@@ -183,15 +183,15 @@ Lean 4 `v4.35.0` with Mathlib `v4.35.0` (`lean/lean-toolchain`, `lean/lakefile.t
     lake exe cache get
     lake build ClosedDescription
 
-One command builds the whole chain: the finite part `Problem` and the one hundred and seven modules of
+One command builds the whole chain: the finite part `Problem` and the one hundred and eight modules of
 `ClosedDescription`. On a machine with twelve cores and fifty-two gigabytes of memory the build takes about a
 quarter of an hour once the compiled Mathlib has been fetched. The chapter `Field/Propagation` needs more than
 ten gigabytes while it compiles, and `Beside/Grades` more than eleven: the whole tree needs a machine with more
 memory than that (fifty-two gigabytes are enough). If a run stops with Lean's exit code 137, running the command
 again continues the build.
 
-No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8345
-named declarations of the one hundred and seven modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
+No proof uses `sorry` or `native_decide`, and no file declares an axiom. `#print axioms` of any of the 8401
+named declarations of the one hundred and eight modules shows `propext`, `Classical.choice` and `Quot.sound`, or a
 part of them, and nothing else; for example
 
     #print axioms ClosedDescription.OneProbability.invariant_iff_factors
@@ -200,9 +200,9 @@ part of them, and nothing else; for example
     #print axioms ClosedDescription.RestRatio.restRatio_enclosure
     #print axioms ClosedDescription.FromAxiomsToFacts.from_axioms_to_facts
 
-The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 8345,
+The first of these prints `Quot.sound` alone. `audit/Audit.lean` asks for the axioms of every one of the 8401,
 and `audit/axioms.txt` is what Lean printed for the tree as last built. `audit/Sweep.lean` puts the same question
-to the built environment itself, for every constant whose name lies under `ClosedDescription` (12427 with the
+to the built environment itself, for every constant whose name lies under `ClosedDescription` (12499 with the
 generated ones), and prints those that are not on the three standard axioms: none (`audit/sweep.txt`). From
 `lean/`, after the build:
 

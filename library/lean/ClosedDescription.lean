@@ -73,6 +73,7 @@ import ClosedDescription.History.MarkNumbers
 import ClosedDescription.History.Strengths
 -- The weights: the labels of an end and the one weight equation.
 import ClosedDescription.Weights.LabelSet
+import ClosedDescription.Weights.Shares
 import ClosedDescription.Weights.FourWeights
 -- The strength as the motion of a root and as the coefficient of a response.
 import ClosedDescription.Strength.RootMotions

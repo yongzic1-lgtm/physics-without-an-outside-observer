@@ -1,4 +1,4 @@
-SWEEP_CONSTANTS 12427
+SWEEP_CONSTANTS 12499
 SWEEP_INST ClosedDescription.ClosedShapes.ClosedShape.instDecidableNext : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Description.instMonoidOperation : [propext, Classical.choice, Quot.sound]
 SWEEP_INST ClosedDescription.Description.instMulActionOperation : [propext, Classical.choice, Quot.sound]
@@ -25,4 +25,4 @@ SWEEP_INST ClosedDescription.Transport.instDecidableIsDiagonal : [propext, Class
 SWEEP_INST ClosedDescription.TurnWalk.instNonemptyTurn : [propext, Quot.sound]
 SWEEP_INST ClosedDescription.instDecidableEqParticipant : []
 SWEEP_INST ClosedDescription.instReprParticipant : []
-SWEEP_SUMMARY constants=12427 std=10805 part_of_std=1622 off_std=0
+SWEEP_SUMMARY constants=12499 std=10875 part_of_std=1624 off_std=0
