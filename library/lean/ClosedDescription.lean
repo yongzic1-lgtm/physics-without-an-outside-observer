@@ -7,6 +7,7 @@ import ClosedDescription.Assumptions.ExchangeOfParts
 import ClosedDescription.Assumptions.ClosedDomain
 import ClosedDescription.Assumptions.TwoSorts
 import ClosedDescription.Assumptions.Constraints
+import ClosedDescription.Assumptions.OneProbability
 -- The pair and its unit.
 import ClosedDescription.Unit.Pairing
 import ClosedDescription.Unit.SharedMeasurement
@@ -23,6 +24,8 @@ import ClosedDescription.Unit.OneUnit
 import ClosedDescription.Turns.Step
 import ClosedDescription.Turns.Histories
 import ClosedDescription.Turns.WalkNumbers
+import ClosedDescription.Turns.TurnWalk
+import ClosedDescription.Turns.TurnWalkBridge
 -- The three equations for one finite matrix.
 import ClosedDescription.Equations.Kernel
 import ClosedDescription.Equations.OneDenominator
@@ -53,6 +56,9 @@ import ClosedDescription.Ends.TwoDetectors
 import ClosedDescription.Ends.EndStates
 import ClosedDescription.Ends.RegisteredStrengths
 import ClosedDescription.Ends.KeptTurns
+-- The source: what a turn can mark.
+import ClosedDescription.Source.TurnMarks
+import ClosedDescription.Source.TurnMarksBridge
 -- A source and its own history.
 import ClosedDescription.History.ReturnTables
 import ClosedDescription.History.RepeatedReturns
@@ -65,6 +71,9 @@ import ClosedDescription.History.ClosedLoops
 import ClosedDescription.History.SourceCycle
 import ClosedDescription.History.MarkNumbers
 import ClosedDescription.History.Strengths
+-- The weights: the labels of an end and the one weight equation.
+import ClosedDescription.Weights.LabelSet
+import ClosedDescription.Weights.FourWeights
 -- The strength as the motion of a root and as the coefficient of a response.
 import ClosedDescription.Strength.RootMotions
 import ClosedDescription.Strength.MarkedOpenResponse
@@ -91,6 +100,8 @@ import ClosedDescription.Return.ThreeOperations
 import ClosedDescription.Return.ChargedMode
 import ClosedDescription.Return.PoleAtMomentum
 import ClosedDescription.Return.ReadingControl
+import ClosedDescription.Return.RestRatioLemmas
+import ClosedDescription.Return.RestRatio
 -- Beside the line: chapters that no step of the line uses.
 import ClosedDescription.Beside.JointSystem
 import ClosedDescription.Beside.MarkingsWalk

@@ -1,9 +1,11 @@
 # Status of every statement of the derivation
 
-States: **assumption** (A1, A2), **scope** (a clause of the scope: chosen, not derived), **definition** (a
-name), **theorem** (proved in Lean), **stated** (stated in Lean, proof in progress), **open** (derived on
-paper, not yet stated in Lean: work of the library), **missing** (derived nowhere and stated nowhere). Lean
-names are relative to `ClosedDescription` unless they begin with `Problem`.
+States: **scope** (a clause of the scope: chosen, not derived), **definition** (a name), **theorem** (proved
+in Lean), **stated** (stated in Lean, proof in progress), **open** (derived on paper, not yet stated in Lean:
+work of the library), **missing** (derived nowhere and stated nowhere). No row is an assumption about nature:
+A1 and A2, 'the first assumption' and 'the second assumption' of the rows below, are the names of two rules
+of the logic, a definition and a theorem (`OneProbability`). Lean names are relative to `ClosedDescription`
+unless they begin with `Problem`.
 
 The page follows the line (`FRAME.md`, first section): the scope, which is the only part of the derivation
 that is chosen; then one section for each folder of `lean/ClosedDescription`, the folders being the parts of
@@ -13,31 +15,35 @@ no step uses come after them.
 
 A statement is listed as a theorem when its chapter has been built with no error, no `sorry` and no axiom
 beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`). The whole library is built so
-in ONE tree, by one command: the files of `Problem` and the ninety-seven chapters of `ClosedDescription`, which
-`FRAME.md` lists folder by folder. Each of the 8003 named declarations of the ninety-seven (6596 theorems,
-1407 definitions and other declarations) rests on the three standard axioms or on a part of them, by
-`#print axioms` of every one; and so does every one of the 11981 constants of the built environment whose
+in ONE tree, by one command: the files of `Problem` and the one hundred and six modules of
+`ClosedDescription`, which `FRAME.md` lists folder by folder. Each of their 8342 named declarations (6858
+theorems, 1484 definitions and other declarations) rests on the three standard axioms or on a part of them,
+by `#print axioms` of every one; and so does every one of the 12424 constants of the built environment whose
 name lies under `ClosedDescription`, the generated ones included (`audit/`). In the files of `Problem` no
 proof uses `sorry` or `native_decide` and no axiom is declared; their finite facts are decided by the kernel.
 
-**How the two assumptions enter.** They have one form each (`TwoAssumptions`). A1 is the DOMAIN: the
-elements of a description are identical exactly when no outcome probability tells them apart (`Kind.A1`),
-what exists of a kind is a domain, and everything in it obeys A1 (`Kind.domain_A1`). A2 is the CONSTRAINT
-on that domain, one for every change of the detector: the change acts on the elements and on the
-measurements, and every outcome probability is kept (`Kind.Changes.A2`); a fact is what every change
-keeps. The derivation repeats one pattern: an unknown in a domain, the constraint for a named change, its
-solution. In the first layer the constraint is used so (`PairState.reciprocal_of_A2`,
+**How the two rules enter.** Neither is an assumption about nature: each is a rule of the logic under a
+physical name (`OneProbability`). A1 is the construction of the DOMAIN: the elements of a description are
+identical exactly when no outcome probability tells them apart (`Kind.A1`), what exists of a kind is the
+quotient by that relation, and everything in it obeys A1 (`Kind.domain_A1`, `Kind.toPhysical_eq_iff`). A2
+says that ONE FACT HAS ONE PROBABILITY: for a change of the detector, 'the change keeps every outcome
+probability' (`Kind.Changes.A2`) is 'the probability is a function of the record without the names', in
+exactly one way (`Kind.Changes.A2_iff_factors`, `OneProbability.invariant_iff_factors`); a fact is what every
+change keeps. For a candidate this is an equation, and the derivation repeats one pattern: an unknown, the
+equation for a named change, its solution. In the first layer it is used so (`PairState.reciprocal_of_A2`,
 `PairState.four_amplitudes_of_assumptions`; the exchange of two participants is one change,
-`Description.exchangeInvariant_iff_A2`, the change of frame of a pair another, `PairState.frameChanges_A2`).
-The second assumption in general is one statement for every sort of part of a description (participants,
-lines, labels): parts that are indistinguishable when each is taken alone can be exchanged everywhere
-(`ExchangeOfParts`: `Description.A2For`; `Description.A2` is its case of the participants), and what lies
-outside the domain can be rearranged (`Kind.IsRearrangement`). The measurements are themselves elements of
-the domain when the exchange of the two roles, system and detector, keeps the table of the description
-(`ClosedDomain`: `Kind.closedTable_of_rolesChange`; the first assumption alone does not give it); for
-the pair that constraint is the reciprocity, and the first assumption on the answers of a system holds
-exactly when the coefficients are invertible (`PairState.isClosedTable_iff`). Three applications are stated as the
-constraint for a named change with exactly its solution (`Constraints`): the pair
+`Description.exchangeInvariant_iff_A2`, `Description.exchangeInvariant_iff_factors`; the change of frame of a
+pair another, `PairState.frameChanges_A2`). Elements that no outcome probability tells apart in the whole
+description can be rearranged with every probability kept (`Kind.IsRearrangement`,
+`Kind.rearrangements_A2`). The step from parts that are indistinguishable when each is taken alone to their
+exchange everywhere (`ExchangeOfParts`: `Description.A2For`; `Description.A2` is its case of the
+participants) is a property that a description has or lacks, and it is not assumed: where the line uses it,
+it is the equation of that step, and a pair that lacks it is `PairState.exists_alone_not_exchangeInvariant`.
+The measurements are themselves elements of the domain when the exchange of the two roles, system and
+detector, keeps the table of the description (`ClosedDomain`: `Kind.closedTable_of_rolesChange`; A1 alone
+does not give it); for the pair that equation is the reciprocity, and A1 on the answers of a system holds
+exactly when the coefficients are invertible (`PairState.isClosedTable_iff`). Three applications are stated
+as the equation for a named change with exactly its solution (`Constraints`): the pair
 (`PairState.swapChanges_A2_iff`), the junction (`renameChanges_A2_iff_freeXi`) and its phase
 (`detectorChange_A2_iff_phases`). Three more are theorems of constructed descriptions: the junction
 (`Step`), the walk (`SharedRecords`), the reference of a turn (`Reference`). Every other use is a row of
@@ -45,9 +51,8 @@ the sections below.
 
 ## The scope
 
-It says of what the two assumptions are asked. It is chosen, not derived, and nothing else on
-this page is chosen: each clause is named in the rows that it enters. Every variable that is chosen stands
-under its clause in `VARIABLES.md`, section 'The starting conditions'.
+It says what is described. It is chosen, not derived, and nothing else on this page is chosen: each clause is
+named in the rows that it enters.
 
 | clause | what is studied | where it enters | state |
 |---|---|---|---|
@@ -56,13 +61,13 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | 3 | what two ends read back with one unit: equal labels where a system can find itself again, the other answer of the same test where it cannot, the one label where there is one; the labels on one turn and the transfers across turns are kept separately; of a source that does not keep its line in, the sum over its lines in; with no marking, the transfer of the whole set of lines around a loop; of a registered return, one whole period of its phase and the next return to the same outcome; of a third meeting that leaves a rotation, its response to the two ends; against the weak current, spins not resolved and one leg without mass | the tests in `EndpointWeights.weightOne` to `weightThree`, selected by `TwoDetectors.frameTest`, with the ten states at one marked line (`TwoDetectors.same_two_lines`); `SeparateLabels.ten_labels`; `Source.source_equation`; `EndpointWeights.share`, `DetectionRecords.frame_zero_records`; `SourceCycle.registered`, `MarkNumbers.markN_eq_frameRanks_meanSteps`; `ThirdMeeting.insertion`; `ContactSums.spinSum_massless_leg` | scope |
 | 4 | a charged whole with one of its own turns as reference, and three readings on that one loop: the signs of its two ends, the closed loops of the three other lines, the directed return | `RestEnergy.restEnergyRatio`, `Reading.readY` (the section `Return`) | scope |
 
-## The two assumptions and their domain (`Assumptions`)
+## The domain, and one fact has one probability (`Assumptions`)
 
 | statement | in the library | state |
 |---|---|---|
 | A1 and A2 in one form for every kind of element: the elements up to indistinguishability form a domain in which A1 holds, and A2 is one constraint on a family of changes of the detector (every change keeps every outcome probability), under which the family acts on the domain and the constraint holds there again. The exchange of two participants, a change of frame that keeps a pair and the exchange of two parts of one sort are instances of the constraint, and the measurements are elements of the domain. | `Kind.A1`, `Kind.domain_A1`, `Kind.Changes.A2`, `Kind.Changes.toDomain_A2`, `Description.exchangeInvariant_iff_A2`, `PairState.frameChanges_A2`, `Description.A2For_iff_kindChanges`, `Kind.closedTable_of_rolesChange` | theorem |
 | A kind of thing: its alternatives, the accessible contexts in which an alternative can stand, and the result of each context with each alternative. | `Kind` | definition |
-| A1: two alternatives are indistinguishable when every accessible context gives them the same result; one relation for every kind. | `Kind.Indistinguishable` | assumption |
+| A1, the domain: two alternatives are indistinguishable when every accessible context gives them the same result; one relation for every kind. What exists of a kind is the quotient by it. | `Kind.Indistinguishable` | definition |
 | What exists of a kind is its alternatives up to indistinguishability; a physical distinction exists exactly when some result differs. | `Kind.Physical`, `Kind.physical_ne_iff` | theorem |
 | A closed description: the participants, their settings and readings, and the probability of every recorded sequence given its settings; the readings of a setting exhaust. | `Description` | definition |
 | Recorded sequences as operations: two sequences are told apart by what is recorded before and after them. | `Description.segments` | definition |
@@ -70,7 +75,11 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | A translation of the operations of one description into sequences of operations of another, participant by participant and operation by operation: a joined sequence translates into the joined translations. | `Description.translate`, `Description.translate_append` | theorem |
 | Two descriptions are equivalent when each reproduces the other, that is, when a translation in each direction keeps the probability of every record; this is an equivalence relation. | `Description.Reproduces`, `Description.Reproduces.trans`, `Description.Equivalent`, `Description.Equivalent.refl`, `Description.Equivalent.symm`, `Description.Equivalent.trans` | theorem |
 | The rank of the table of a description, the dimension of the span of its rows, is the same for equivalent descriptions. | `Description.rank`, `Description.rank_eq_of_equivalent` | theorem |
-| A2: participants that are indistinguishable as detectors can be exchanged together with their settings and readings, every probability kept. | `Description.exchange`, `Description.A2` | assumption |
+| The exchange of two participants together with their settings and readings; a description has the property A2 when participants that are indistinguishable as detectors can be so exchanged with every probability kept. It is a property that a description has or lacks, and for a candidate it is an equation. | `Description.exchange`, `Description.A2` | definition |
+| One fact has one probability: for a change of names acting on the writings of a record, every change keeps the probability exactly when the probability is a function of the record without the names, and that function is the only one. This holds for any function and any family of changes, and it rests on the soundness of quotients alone. | `OneProbability.Unlabelled`, `OneProbability.unlabel`, `OneProbability.unlabel_act`, `OneProbability.unlabel_surjective`, `OneProbability.invariant_of_factors`, `OneProbability.invariant_iff_factors` | theorem |
+| A1 as substitution: two alternatives that the domain makes one can replace each other in every function of what exists, and a quantity is a function of what exists, in exactly one way, precisely when it is physical. | `Kind.substitution`, `Kind.isPhysical_iff_factors` | theorem |
+| The cases of 'one fact has one probability': the constraint on a family of changes of the detector; the exchange of two participants, which is A1 applied to the whole description and its copy with the two names exchanged; the two systems of a pair. | `Kind.Changes.A2_iff_factors`, `Description.exchangeInvariant_iff_factors`, `Description.renamed`, `Description.exchangeInvariant_iff_same_law`, `Description.exchangeInvariant_iff_renamed_eq`, `PairState.swapChanges_A2_iff_factors` | theorem |
+| A candidate that does not solve the equation: in the pair of two systems with two amplitudes each and the coefficients `(1/2) [[1, 1], [i, -i]]` no record of one system alone tells the two systems apart, and no function of the record without the names gives its probabilities; a record and its exchange have the probabilities `1/2` and `1/4`. | `PairState.examplePair_detectors`, `PairState.examplePair_not_factors`, `PairState.exists_alone_not_factors`, `PairState.examplePair_two_probabilities` | theorem |
 | The exchange of the two systems of a pair as a change of the detector: an antisymmetric pair satisfies its constraint for every type of readings, and with the smallest shared measurement the constraint holds exactly for the antisymmetric pairing. With this constraint in the place of reciprocity, the smallest shared measurement gives the four amplitudes: `n = 4`, each system alone in the uniform state `1/4`, `Bᵀ = -B`. | `PairState.swapChanges_A2_of_transpose_eq_neg`, `PairState.swapChanges_A2_iff`, `PairState.four_amplitudes_of_swapChanges_A2` | theorem |
 | The second assumption for every sort of parts: parts of one sort that are indistinguishable when each is taken alone can be exchanged everywhere, every probability kept; for the participants it is A2, and for every sort it is the constraint for the exchanges of two parts. It has content (a pair of systems with two amplitudes each that A1 allows and A2 excludes), and the description of what the two systems of a pair register in common satisfies it for its five lines and for its two systems. | `Description.A2For`, `Description.A2For_participantParts_iff`, `Description.A2For_iff_partsChanges`, `PairState.exists_alone_not_A2For`, `sharedDescription_A2For_lineParts`, `sharedDescription_A2For_participantParts` | theorem |
 | Parts of one kind: 'indistinguishable alone' is an equivalence relation, the renamings that carry every part to a part of its own kind form a group, and for a finite sort the second assumption for the parts is one constraint for all these renamings. | `Description.aloneSetoid`, `Description.aloneIndistinguishable_symm`, `Description.aloneIndistinguishable_trans`, `Description.sameKind`, `Description.sameKind_mul`, `Description.sameKind_inv`, `Description.A2For_iff_forall_perm`, `Description.A2For_iff_kindChanges` | theorem |
@@ -154,6 +163,9 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | Every definition that contains a number of the walk equals its body with the derived quantity in the place of the number: the `1/4` of the weights of the first returns and of the words is the entry of the walk, the moduli of a passage are those of the junction, the `296` is the mean interval to the next detecting transition, the `16` is the mean number of steps of a first return, and the ratio `295/296` and the exponents of the passage of the frame are ratios and occupations of counts. | `WalkNumbers.returnPMF_eq_turnWalk`, `WalkNumbers.wordSum_eq_turnWalk`, `WalkNumbers.returnProb_eq_turnWalk`, `WalkNumbers.signedReturn_eq_turnWalk`, `WalkNumbers.transmission_eq_junction`, `WalkNumbers.historyLength_eq_meanInterval`, `WalkNumbers.stepNorm_eq_meanSteps`, `WalkNumbers.turnTransmission_eq_counts`, `WalkNumbers.framePassage_eq_counts` | theorem |
 | On three or on five lines the junction built from the step is the reflection `(2/m) J - 1`: `2/m` passes to each other line and `1 - 2/m` stays, the phase is `π`; on five lines a change of line has `4/25`, staying has `9/25`, and a given other line has `1/4` of what changes, and the step applied by both systems reflects the direction it acts on; the transmission, the transmission of a turn, the passage of the frame and the strengths of two and of three marked lines are the moduli of its entries in their places, and the coefficients of the level equation are the signed first return in units of the amplitude that passes, with the numbers of labels as exponents. | `Step.junction_eq`, `Step.nextLine_five`, `both_apply`, `WalkNumbers.transmission_eq_junction` (on `RestEnergy.transmission`), `WalkNumbers.turnTransmission_eq_junction` (on `Recurrence.turnTransmission`), `WalkNumbers.framePassage_eq_junction`, `WalkNumbers.strengthTwo_eq_junction`, `WalkNumbers.strengthThree_eq_junction`, `ReadingNumbers.levelEquation_eq_labels` (on `RestEnergy.levelEquation`) | theorem |
 | The junction built from the step commutes with every permutation of its lines; lines that the step does not tell apart carry weights of equal square, and the weights `1/5` and `1/4` of a change of line, the table `B/4` of the next arrival and the probability of a word of changes are probabilities of records of one description of the pair. | `Step.junction_commutesPerm`, `unchanged_sq`, `next_arrival`, `prob_ruleSteps_given_changes` | theorem |
+| A turn is an arrival followed by a departure along another line, 320 of them. At the junction of the five lines, given a change of line, every other line has the same probability, one over the number of the other lines; it is the entry of the matrix of the turns, `1/4`. | `TurnWalk.Turn`, `TurnWalk.card_turn`, `TurnWalk.junctionFive_apply`, `TurnWalk.changeProb`, `TurnWalk.turnWalk`, `TurnWalk.turnWalk_apply` | theorem |
+| The matrix of the turns solved as a whole: its columns and its rows add up to one; a vector that it leaves unchanged is constant, so a distribution that it leaves unchanged gives every turn `1/320`; every turn occurs once in the mean between two occurrences of a given turn; its unit root is simple. | `TurnWalk.turnWalk_col_sum`, `TurnWalk.turnWalk_row_sum`, `TurnWalk.turnWalk_fixed_const`, `TurnWalk.stationary_turns`, `TurnWalk.stationary_turns_value`, `TurnWalk.mean_visits_eq_one`, `TurnWalk.simpleRoot` | theorem |
+| The turns and the matrix of the turns of `TurnWalk` are those of the earlier chapters. | `TurnWalkBridge.turn_eq`, `TurnWalkBridge.target_eq`, `TurnWalkBridge.turnWalk_eq`, `TurnWalkBridge.turnWalkC_eq` | theorem |
 
 ## The three equations for one finite matrix (`Equations`)
 
@@ -229,6 +241,14 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | The phase of a junction is fixed by an endpoint record: the return probability at m lines alike is `(1 − 2/m)² + (4(m − 1)/m²) cos²(δ/2)`, and with the weight `9/250` among ten labels at five lines and `1/72` among eight at three lines both phases are `π`. | `EndpointWeights.retProb_formula`, `EndpointWeights.junction_phases` | theorem |
 | What is a name in a frame: the sign of the phase, since on a real part the phases i and −i are not told apart, and the complement of the marked part, `q_{1−P}(c) = c q_P(c⁻¹)`; so a frame is fixed by `d = min(k, 6 − k)`, the four markings of a turn have `d = 0, 1, 2, 3`, and the weight of a step in the frame d is `c^(−d)/4`. | `Frames.sign_indistinguishable`, `Frames.marking_compl`, `Frames.compl_indistinguishable`, `Frames.frame_rank_iff`, `Frames.turnMarking_rank`, `Frames.frame_weight` | theorem |
 
+## What a turn can mark (`Source`)
+
+| statement | in the library | state |
+|---|---|---|
+| The marks of a turn: a set of lines is a mark when every renaming of the five lines that fixes the line out and the line in carries it onto itself. The marks are the sets that hold none or all of the three other lines, eight of them; of no line, of two lines and of three lines there is exactly one, of one line there are two, and one of them holds the line out; the eight are generated by three. | `TurnMarks.Keeps`, `TurnMarks.IsMark`, `TurnMarks.kept_iff`, `TurnMarks.isMark_iff`, `TurnMarks.card_marks`, `TurnMarks.mark_of_card`, `TurnMarks.mark_with_line_out`, `TurnMarks.marks_generated` | theorem |
+| The control: with the renamings that fix the line out only, four sets are kept, and the mark of two lines is not one of them. | `TurnMarks.marks_of_line_out_only`, `TurnMarks.card_marks_of_line_out_only` | theorem |
+| The four markings written in the earlier chapters are marks in this sense, each the only one of its number of lines (at one line, the one that holds the line out). | `TurnMarksBridge.turnMarking_isMark`, `TurnMarksBridge.turnMarking_unique`, `TurnMarksBridge.others_eq` | theorem |
+
 ## A source and its own history (`History`)
 
 | statement | in the library | state |
@@ -263,6 +283,16 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | The kernel `G_μ(r) = e^(−μr)/(4πr)` satisfies `(rG)''/r = μ² G` away from the origin, and its flux `−4πr² G' = e^(−μr)(1 + μr)` tends to one as r tends to zero. | `Recurrence.kernel_radial`, `Recurrence.kernel_flux`, `Recurrence.kernel_flux_limit` | theorem |
 | One law of what the system itself finds: a cycle of the history with a series G, `G(1) = 1`, and the norm `D = G'(1) ≠ 0`, that carries a mark with the probability p, has every root of its equation near one moving at `p/D`, and the norm must not vanish; the cycle with both ends has the norm one more. The rate `f/16` of a detection on a step, the weight `νH/D` of one recurrence and the share `\|T\|/320` of a set of transitions are its cases, the norm of a recurrence has three terms (one for the departure at the detection, where the recorded word is entered, the mean interval, the repeated returns), and the sum of the recurrences is the entry of the inverse of the matrix of the two roles. | `OneShift.shift_of_mark`, `OneShift.shift_needs_norm`, `OneShift.both_ends`, `OneShift.rate_of_detection`, `OneShift.pole_shift_of_mark`, `OneShift.recurrence_shift`, `OneShift.recurrence_sum_eq_inverse`, `OneShift.historyLength_three_terms`, `OneShift.share_of_set`, `OneShift.one_law` | theorem |
 | A return made again is the same return made twice: the word made j times spells the j-th power of its signed word and has the j-th power of its amplitude; on the walk its probability is `(4/5)(1/4)^(jl)` when it is a path and zero when a line is taken twice in succession; the weight of the repeated returns is the real part, at the overlap, of the sum over all first returns and all numbers of times of the record of that word. | `TraversedWord.spell_traversed`, `TraversedWord.amplitude_traversed`, `TraversedWord.wordProb_traversed`, `TraversedWord.traversalTerm_eq_record`, `TraversedWord.hasSum_recordTerm`, `TraversedWord.repeatedReturns_eq_re`, `TraversedWord.return_made_again` | theorem |
+
+## The labels of an end and the one weight equation (`Weights`)
+
+| statement | in the library | state |
+|---|---|---|
+| The labels of an end: a set of joint outcomes is read on the walk (two arrivals give the same outcome of the set) and at the endpoint (what stays at the junction, squared, over the number of the labels). The set that every renaming of the five lines keeps and on which the two readings agree is the ten outcomes with two lines, and no other; both readings are `9/250`. | `LabelSet.walkReading`, `LabelSet.walkReading_eq`, `LabelSet.endReading`, `LabelSet.endReading_eq`, `LabelSet.kept_iff_union`, `LabelSet.labels_unique`, `LabelSet.linesInto_twoLine`, `LabelSet.walkReading_twoLine`, `LabelSet.endReading_twoLine` | theorem |
+| The control: without the renamings the equation does not fix the set: the eight outcomes on which two given lines answer alike solve it as well, with both readings `9/200`, and not every renaming keeps them. | `LabelSet.not_unique_without_renamings`, `LabelSet.alike_not_kept` | theorem |
+| The factors of the weights, each a quantity of the one figure and none a written number: the kept turns (`296`, `60` along the line out, `59` along each other line); what stays and what passes at the junction (`3/5`, `1/3`, `1`; `2/5`); the probability of the same label (`9/250`); the mean length of a first return (`16`); the rate of a detection (`9/4000`); the period of the phase of a mark (`4`) and the placements `0, 1, 2, 3, 19`. | `FourWeights.kept_eq`, `FourWeights.M_eq`, `FourWeights.along_line_out`, `FourWeights.along_other`, `FourWeights.stays_five`, `FourWeights.stays_three`, `FourWeights.stays_one`, `FourWeights.passes_eq`, `FourWeights.sameLabel_eq`, `FourWeights.meanLength_eq`, `FourWeights.rate_eq`, `FourWeights.period_eq`, `FourWeights.placements_eq`, `FourWeights.lastPlacement_iff` | theorem |
+| The recurrence of a detection: `x = 1 + δ x` with `δ = ν H/(1 + M + 𝒩)`, the history being what the turn registers on one cycle of itself; its one solution is `(1 - δ)⁻¹`. With no mark, what passes of the three other lines over a return, with `Υ = 295/296`. | `FourWeights.closed_equation`, `FourWeights.history_eq`, `FourWeights.history_eq_registered`, `FourWeights.delta_eq`, `FourWeights.upsilon_eq`, `FourWeights.transfer_eq` | theorem |
+| The one weight equation: the weight of each of the four marks is the product of its share on the kept turns (`1`, `1/M²`, `M_h/M`, `M/M` for no line, one, two and three lines), the factor of the recurrences, the square of the modulus of what stays or passes, and the accepted pairs of labels. Its four values are the strengths `g₀`, `g₁`, `g₂` and the square `g₃²`, each enclosed; `137.035999177079 < 1/g₂ < 137.035999177080`. | `FourWeights.weight`, `FourWeights.weight_entries`, `FourWeights.weight_eq_strength`, `FourWeights.weight_values`, `FourWeights.weight_enclosures` | theorem |
 
 ## The strength as the motion of a root and as the coefficient of a response (`Strength`)
 
@@ -336,6 +366,9 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 | A closed path on the three other lines has no distinguished first step: in `det(1 − zT) = exp(−Σ_m z^m Tr(T^m)/m)` a closed path of m arrivals is counted once for each of its starting points and weighs `1/m`. The logarithm of the transmission at the origin is `(4/24) Σ_m (3/5)^m/m`, the share of the endpoint times the closed returns, `3/5` being what stays at the junction of five lines; it enters the phase of a return through the powers `Tⁿ = (1 − P) + (2/5)ⁿ P`, and over many recurrences the phase at the origin tends to `e^(−iv (1/6) ln(5/2))`. | `Kernel.det_kernel_trace`, `CompleteReturn.transmissionLog_eq_closed_returns`, `ReadingNumbers.transmissionLog_eq_closedReturns`, `ReadingNumbers.cW_eq_junction`, `RecurrencePhase.transmission_pow`, `RecurrencePhase.transmissionLog_eq_atOrigin`, `RecurrencePhase.tendsto_atOrigin_pow` | theorem; that the closed loops of the three other lines are read is chosen in the scope |
 | A control on the reading of the closed loops: the two excursions `h a h a` and `h k h k` of three different lines are one first return to the reference turn, of eight turns, whose closed loops read `121/125` (the excursion `h k h k` alone reads `0`); the update `1 + (e^(−iλvX) − 1)/6` used once (`λ = 1`) or twice (`λ = 2`) is one at zero phase with the squared modulus `(13 + 5 cos λvX)/18`, between `4/9` and `1`, and at `v = π/X` the two return with `4/9` and with `1`. The two rest energies differ by `ln(5/2)/6` and the rest energy of the library uses the share once; the rate `e^(−ivX/6)` and the update used once have the same value and slope at zero phase and the second derivatives `−X²/36` and `−X²/6`, and the update used once on each of m phases `v/m` tends to the rate. | `ReadingControl.isReturnWord_twoExcursions`, `ReadingControl.turns_twoExcursions`, `ReadingControl.readX_twoExcursions`, `ReadingControl.readX_single`, `ReadingControl.normSq_update`, `ReadingControl.normSq_update_bounds`, `ReadingControl.two_updates`, `ReadingControl.two_rest_energies`, `ReadingControl.restEnergyRatio_eq_once`, `ReadingControl.same_slope`, `ReadingControl.second_derivatives`, `ReadingControl.tendsto_update_pow` | theorem |
 | Successive returns: with the signs the next return does not depend on the line of arrival, so a prescribed sequence of m arrival labels has the signed weight `(−1/95)^m`; the walk that left on h first arrives on one of the three complementary lines with `75/121`, after such an arrival the next one is again on them with `73/121`, and `(121/125)(363/365)^m (75/121)(73/121)^m = (3/5)^(m+1)` for m arrivals on the three complementary lines. | `CompleteReturn.departure_mul_signedKernel`, `CompleteReturn.sum_returnKernel_complement`, `CompleteReturn.sum_departure_returnKernel_complement`, `CompleteReturn.prefix_count` | theorem |
+| The terms of the ratio of the rest energies, each a quantity of the one figure and none a written number: the count of a kept turn (`6`, and `7` along the line out) and its sum over the kept turns, `(1 + 5) M + M_h = 1836`; the closed loops of the three other lines, `-ln det(1 - B) = ln(5/2)`; the share of one label, `4/24 = 1/6`; the weight of a label, `5/38`; the two ways back, `(-a)⁵` and `(-a)³`; the response of the turn to its own field; the level, the one negative root of the equation of the turn coupled to its field. | `RestRatio.count_values`, `RestRatio.meanCount_eq_counts`, `RestRatio.meanCount_eq`, `RestRatio.loopMatrix_apply`, `RestRatio.det_one_sub_loopMatrix`, `RestRatio.loops_eq`, `RestRatio.hasSum_loops`, `RestRatio.labelShare_eq`, `RestRatio.labelWeight_eq`, `RestRatio.direct_eq`, `RestRatio.toFarEnd_eq`, `RestRatio.response_eq`, `RestRatio.levelEq_coupled`, `RestRatio.levelEq_unique`, `RestRatio.level_enclosure` | theorem |
+| The ratio is the mean count, plus the share of one label times the closed loops, plus the level: `R = 1836 + (1/6) ln(5/2) + s*`, `1836.152673412073 < R < 1836.152673412075`; it is the earlier definition of the rest energy and the mean reading of a first return. | `RestRatio.restRatio`, `RestRatio.restRatio_values`, `RestRatio.restRatio_enclosure`, `RestRatio.restRatio_eq`, `RestRatio.restRatio_mean` | theorem |
+| Lemmas of the ratio (the file `Return/RestRatioLemmas`): for `s` outside `0, 4, 8` the resolvent of the Laplacian of the sixteen outcomes is `((7 - s) + A - (2/s) J)/((4 - s)(8 - s))`; the determinant and the traces of a matrix with one entry; the far end of a turn. | `RestRatio.inv_laplacian_sub`, `RestRatio.source_resolvent_source`, `RestRatio.det_one_sub_const`, `RestRatio.trace_pow_const_succ`, `RestRatio.step_step_vEmpty` | theorem |
 
 ## Beside the line: chapters that no step of the line uses (`Beside`)
 
@@ -363,7 +396,7 @@ under its clause in `VARIABLES.md`, section 'The starting conditions'.
 
 | statement | in the library | state |
 |---|---|---|
-| **From the two assumptions to the numbers, in one statement**: under the constraint for the exchange of the two systems and the selection of the smallest unit, a pair with any number of amplitudes has four, with the reciprocity, the smallest shared measurement, `B B† = 1/4` and `Bᵀ = -B`; twice the coefficients is a pairing with a frame, and a direction that the renamings of the five lines leave unchanged, at which the junction keeps `3/5` of each line and passes `2/5` to each other one. The entry of the walk is what passes to one other line over all that does not stay, `(2/5)²/(1 - (3/5)²) = 1/4`; the strength of the law of two marked lines is its formula in constructed quantities and its sum on records over the recurrences, with `137.035999177079 < 1/g₂ < 137.035999177080`; the four strengths on records; the rest energy is its formula, the mean reading and the rate of the phase of a recurrence, with `1836.152673412073 < R < 1836.152673412075`; and the same for every number of amplitudes. | `FromTwoAssumptions.the_pair`, `FromTwoAssumptions.the_frame`, `FromTwoAssumptions.the_walk`, `FromTwoAssumptions.second_strength`, `FromTwoAssumptions.four_strengths`, `FromTwoAssumptions.rest_energy`, `FromTwoAssumptions.from_two_assumptions`, `FromTwoAssumptions.from_two_assumptions_every_number` | theorem |
+| **From the pair to the numbers, in one statement**: under the equation of A2 for the exchange of the two systems and the selection of the smallest unit, a pair with any number of amplitudes has four, with the reciprocity, the smallest shared measurement, `B B† = 1/4` and `Bᵀ = -B`; twice the coefficients is a pairing with a frame, and a direction that the renamings of the five lines leave unchanged, at which the junction keeps `3/5` of each line and passes `2/5` to each other one. The entry of the walk is what passes to one other line over all that does not stay, `(2/5)²/(1 - (3/5)²) = 1/4`; the strength of the law of two marked lines is its formula in constructed quantities and its sum on records over the recurrences, with `137.035999177079 < 1/g₂ < 137.035999177080`; the four strengths on records; the rest energy is its formula, the mean reading and the rate of the phase of a recurrence, with `1836.152673412073 < R < 1836.152673412075`; and the same for every number of amplitudes. | `FromTwoAssumptions.the_pair`, `FromTwoAssumptions.the_frame`, `FromTwoAssumptions.the_walk`, `FromTwoAssumptions.second_strength`, `FromTwoAssumptions.four_strengths`, `FromTwoAssumptions.rest_energy`, `FromTwoAssumptions.from_two_assumptions`, `FromTwoAssumptions.from_two_assumptions_every_number` | theorem |
 
 ## The finite part (`Problem`)
 
@@ -413,17 +446,17 @@ them.
 
 | Note | what it derives | in the library | state |
 |---|---|---|---|
-| 1 | reciprocal pair, common marginal, conditional amplitude | `Pairing`, `SharedMeasurement`, `TwoAssumptions`, `Constraints`, `ClosedDomain` | theorem |
+| 1 | reciprocal pair, common marginal, conditional amplitude | `Pairing`, `SharedMeasurement`, `TwoAssumptions`, `Constraints`, `ClosedDomain`, `OneProbability` | theorem |
 | 2 | indivisible shared outcomes and the dimension | `SharedMeasurement`, `SmallestUnit`, `OneUnit` | theorem |
 | 3 | five independent directions for shared binary measurements | `Observables` | theorem |
 | 4 | the sixteen joint outcomes and their transitions | `Problem.Pair`, `Problem.Graph`, `SharedRecords`, `Histories` | theorem |
-| 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns`, `Step`, `SharedRecords`, `PathReturns`, `Constraints`, `Histories`, `WalkNumbers`, `Kernel` | theorem |
+| 5 | junction amplitudes and the stationary walk | `Problem.Unit`, `Problem.Tables`, `Problem.Fixed`, `Problem.Det80`, `Problem.Returns`, `Step`, `SharedRecords`, `PathReturns`, `Constraints`, `Histories`, `WalkNumbers`, `TurnWalk`, `Kernel` | theorem |
 | 6 | the finite source equation and the readings at two distinct turns | `RestEnergy` (the response of a source), `Source`, `DirectedSource` | theorem |
 | 7 | distinguishable displacements and the propagation pole | `Propagation`, `Motion.one_step`, `StaticField`, `TransverseSymbol`, `GaussianKernel`, `FarFieldIntegral`, `FarField`, `TwoSources`, `PathsAndField` | theorem |
-| 8 | return probabilities and the rank of a phase shift | `Markings`, `MarkingGenerators`, `Problem.Charges`, `CommonPhase.common_phase`, `MarkingsWalk`, `Frames` | theorem |
-| 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths`, `Reference`, `Constraints`, `EndStates`, `JointSystem`, `Detection`, `OrientedVolume`, `TwoDetectors`, `DetectionRecords`, `SeparateLabels`, `EndNumbers`, `CommonAnswer` | theorem |
-| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `Recurrence`, `RegisteredStrengths`, `JointSystem`, `WalkNumbers`, `MarkNumbers`, `OneShift`, `TraversedWord`, `HistoryRealization`, `LongWavelength`, `StaticKernel`, `HistoryGram`, `ResponseBetweenEnds`, `MarkedOpenResponse`, `RegisteredResponse`, `ClosedLoops`, `SourceCycle`, `OneDenominator`, `EarlyEnd`, `KeptTurns`, `RootMotions`, `LawOnSpace` | theorem |
-| 11 | first-return phase and the lowest energy of the charged source | `RestEnergy`, `CompleteReturn`, `CommonPhase`, `Reading`, `EarlierRecord`, `Comparison`, `ReadingNumbers`, `RecurrencePhase`, `ThreeOperations`, `ReadingControl` | theorem |
+| 8 | return probabilities and the rank of a phase shift | `Markings`, `MarkingGenerators`, `Problem.Charges`, `CommonPhase.common_phase`, `MarkingsWalk`, `Frames`, `TurnMarks` | theorem |
+| 9 | equating the endpoint and path probabilities | `EndpointWeights`, `RegisteredStrengths`, `Reference`, `Constraints`, `EndStates`, `JointSystem`, `Detection`, `OrientedVolume`, `TwoDetectors`, `DetectionRecords`, `SeparateLabels`, `EndNumbers`, `CommonAnswer`, `LabelSet` | theorem |
+| 10 | recurrence, the four strengths and their source responses | `RepeatedReturns`, `Strengths`, `FourWeights`, `Recurrence`, `RegisteredStrengths`, `JointSystem`, `WalkNumbers`, `MarkNumbers`, `OneShift`, `TraversedWord`, `HistoryRealization`, `LongWavelength`, `StaticKernel`, `HistoryGram`, `ResponseBetweenEnds`, `MarkedOpenResponse`, `RegisteredResponse`, `ClosedLoops`, `SourceCycle`, `OneDenominator`, `EarlyEnd`, `KeptTurns`, `RootMotions`, `LawOnSpace` | theorem |
+| 11 | first-return phase and the lowest energy of the charged source | `RestEnergy`, `CompleteReturn`, `CommonPhase`, `Reading`, `EarlierRecord`, `Comparison`, `ReadingNumbers`, `RecurrencePhase`, `ThreeOperations`, `ReadingControl`, `RestRatio` | theorem |
 | 12 | inertial and gravitational mass, charge and weak contact | `Motion`, `Reading`, `ContactSums`, `FinerRecord`, `PoleAtMomentum`, `ChargedMode` | theorem |
 | 13 | finite transport, its variation and ordered colour rotations | `Transport`, `TransportTurns`, `ThirdMeeting` | theorem; the long-wavelength limits open |
 | 14 | complete descriptions and the signed-word calculation | `Assumptions`, `Uniqueness`, `TwoDescriptions`, `Paths` | theorem |
